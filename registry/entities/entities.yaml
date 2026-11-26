@@ -1,0 +1,136 @@
+# Entidades do piloto (ADR-0006): entity_id interno e opaco; ticker é identificador externo.
+# Somente fatos com fonte em docs/phase-1.5/COMPARISON_UNIVERSE_FACTS.md (acesso 2026-11-16);
+# o resto é `unknown`. grade: primary = [P] no levantamento; secondary = [S]; inferred = inferência
+# declarada no levantamento. Universo e peer_group: docs/phase-2/02_COLLECTION_PROTOCOL.md §1 e §6.
+# Validação: seib.registry.catalog.Entity.
+x-unknown: &unknown {value: unknown, grade: unknown}
+entities:
+  - entity_id: smartfit
+    display_name: Smart Fit
+    entity_type: group
+    parent_entity_id: null
+    peer_group: focal
+    role: focal
+    legal_name: {value: "Smartfit Escola de Ginástica e Dança S.A.", grade: secondary, source: "https://brapi.dev/quote/SMFT3"}
+    country_hq: {value: BR, grade: secondary, source: "https://brapi.dev/quote/SMFT3", note: "sede não verificada em fonte primária"}
+    presentation_currency: *unknown
+    fiscal_year_end: {value: "12-31", grade: inferred, note: "ano-calendário inferido da divulgação trimestral (3T26)"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: ticker, value: "B3:SMFT3", grade: primary, source: "https://investor.smartfit.com.br/"}
+      # data-engineer, 2026-11-17 (entity resolution do grupo B3, regra 6): lidos do índice do FRE
+      # (fre_cia_aberta_2024.csv, ID_DOC 148150 = documento já usado nas observações da Smart Fit)
+      - {type: cnpj, value: "07.594.978/0001-78", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/FRE/DADOS/fre_cia_aberta_2024.zip", note: "CNPJ_CIA da linha ID_DOC=148150 (DENOM_CIA SMARTFIT ESCOLA DE GINÁSTICA E DANÇA S.A.)"}
+      - {type: cvm_code, value: "24260", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/FRE/DADOS/fre_cia_aberta_2024.zip", note: "CD_CVM 024260 da mesma linha"}
+    as_of: "2026-11-16"
+
+  - entity_id: basic-fit
+    display_name: Basic-Fit
+    entity_type: group
+    parent_entity_id: null
+    peer_group: core
+    role: par principal
+    legal_name: {value: "Basic-Fit N.V.", grade: secondary, source: "docs/phase-1.5/COMPARISON_UNIVERSE_FACTS.md", note: "nome usado no levantamento; não lido em página primária"}
+    country_hq: *unknown
+    presentation_currency: *unknown
+    fiscal_year_end: *unknown
+    accounting_standard: *unknown
+    identifiers:
+      - {type: ticker, value: "Euronext Amsterdam:BFIT", grade: secondary, source: "https://quartr.com"}
+    as_of: "2026-11-16"
+
+  - entity_id: planet-fitness
+    display_name: Planet Fitness
+    entity_type: group
+    parent_entity_id: null
+    peer_group: core
+    role: par principal
+    legal_name: {value: "Planet Fitness, Inc.", grade: secondary, source: "docs/phase-1.5/COMPARISON_UNIVERSE_FACTS.md", note: "capa do 10-K não lida"}
+    country_hq: {value: US, grade: secondary, source: "https://www.sec.gov/Archives/edgar/data/1637207/000163720726000011/plnt-20251231.htm", note: "sede não lida"}
+    presentation_currency: {value: USD, grade: primary, source: "https://www.sec.gov/Archives/edgar/data/1637207/000163720726000011/plnt-20251231.htm"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://www.sec.gov/Archives/edgar/data/1637207/000163720726000011/plnt-20251231.htm"}
+    accounting_standard: {value: unknown, grade: unknown, note: "US GAAP não verificado no texto lido"}
+    identifiers:
+      - {type: cik, value: "1637207", grade: primary, source: "https://www.sec.gov/Archives/edgar/data/1637207/000163720726000011/plnt-20251231.htm"}
+      - {type: ticker, value: "NYSE:PLNT", grade: secondary, source: "https://www.sec.gov/Archives/edgar/data/1637207/000163720726000011/plnt-20251231.htm", note: "ticker no 10-K; bolsa não lida na capa"}
+    as_of: "2026-11-16"
+
+  - entity_id: the-gym-group
+    display_name: The Gym Group
+    entity_type: group
+    parent_entity_id: null
+    peer_group: core
+    role: par principal
+    legal_name: {value: "The Gym Group plc", grade: secondary, source: "docs/phase-1.5/COMPARISON_UNIVERSE_FACTS.md"}
+    country_hq: {value: GB, grade: primary, source: "https://www.tggplc.com/news-and-media/press-releases/interim-results-for-the-six-month-period-ended-30th-june-2026/"}
+    presentation_currency: {value: GBP, grade: primary, source: "https://www.tggplc.com/news-and-media/press-releases/interim-results-for-the-six-month-period-ended-30th-june-2026/"}
+    fiscal_year_end: {value: "12-31", grade: inferred, note: "comparativos 'Dec 2025' e resultado FY25 em 2026-03-11"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: ticker, value: "LSE:GYM", grade: secondary, source: "https://www.investegate.co.uk"}
+    as_of: "2026-11-16"
+
+  - entity_id: sats
+    display_name: SATS
+    entity_type: group
+    parent_entity_id: null
+    peer_group: core
+    role: par principal
+    legal_name: {value: "SATS ASA", grade: primary, source: "https://satsgroup.com"}
+    country_hq: *unknown
+    presentation_currency: {value: NOK, grade: secondary, source: "https://www.inderes.se"}
+    fiscal_year_end: *unknown
+    accounting_standard: {value: unknown, grade: unknown, note: "indício de IFRS (medidas 'before IFRS 16'); padrão não citado"}
+    identifiers:
+      - {type: ticker, value: "Oslo Børs:SATS", grade: primary, source: "https://satsgroup.com"}
+    as_of: "2026-11-16"
+    notes: "entity_id coincide textualmente com o ticker, mas é id interno fixado pelo protocolo."
+
+  - entity_id: viva-leisure
+    display_name: Viva Leisure
+    entity_type: group
+    parent_entity_id: null
+    peer_group: complementary
+    role: par complementar
+    legal_name: {value: "Viva Leisure Limited", grade: secondary, source: "docs/phase-1.5/COMPARISON_UNIVERSE_FACTS.md"}
+    country_hq: {value: AU, grade: secondary, source: "https://www.marketindex.com.au"}
+    presentation_currency: {value: AUD, grade: secondary, source: "https://www.marketindex.com.au", note: "símbolo '$'; não confirmado em fonte primária"}
+    fiscal_year_end: {value: "06-30", grade: secondary, source: "https://www.sustainabilityreports.com"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: ticker, value: "ASX:VVA", grade: secondary, source: "https://www.marketindex.com.au"}
+    as_of: "2026-11-16"
+
+  - entity_id: life-time
+    display_name: Life Time
+    entity_type: group
+    parent_entity_id: null
+    peer_group: complementary
+    role: referência complementar (modelo premium)
+    legal_name: {value: "Life Time Group Holdings, Inc.", grade: secondary, source: "docs/phase-1.5/COMPARISON_UNIVERSE_FACTS.md"}
+    country_hq: {value: US, grade: secondary, source: "https://finviz.com"}
+    presentation_currency: {value: USD, grade: secondary, source: "https://finviz.com"}
+    fiscal_year_end: {value: "12-31", grade: secondary, source: "https://www.sec.gov/Archives/edgar/data/1869198/000186919826000010/lth-20251231.htm", note: "10-K lido apenas via resumo de busca"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cik, value: "1869198", grade: primary, source: "https://www.sec.gov/Archives/edgar/data/1869198/000186919826000010/lth-20251231.htm"}
+      - {type: ticker, value: "NYSE:LTH", grade: secondary, source: "https://finviz.com"}
+    as_of: "2026-11-16"
+
+  # --- Universo estendido (protocolo §6.5): candidatas; comparabilidade não presumida. ---
+  - {entity_id: xponential-fitness, display_name: Xponential Fitness, entity_type: group, parent_entity_id: null, peer_group: extended, role: candidata do universo estendido,
+     legal_name: *unknown, country_hq: *unknown, presentation_currency: *unknown, fiscal_year_end: *unknown, accounting_standard: *unknown, identifiers: [], as_of: "2026-11-16"}
+  - {entity_id: leejam-sports, display_name: Leejam Sports, entity_type: group, parent_entity_id: null, peer_group: extended, role: candidata do universo estendido,
+     legal_name: *unknown, country_hq: *unknown, presentation_currency: *unknown, fiscal_year_end: *unknown, accounting_standard: *unknown, identifiers: [], as_of: "2026-11-16"}
+  - {entity_id: fast-fitness-japan, display_name: Fast Fitness Japan, entity_type: group, parent_entity_id: null, peer_group: extended, role: candidata do universo estendido,
+     legal_name: *unknown, country_hq: *unknown, presentation_currency: *unknown, fiscal_year_end: *unknown, accounting_standard: *unknown, identifiers: [], as_of: "2026-11-16"}
+  - {entity_id: curves-holdings, display_name: Curves Holdings, entity_type: group, parent_entity_id: null, peer_group: extended, role: candidata do universo estendido,
+     legal_name: *unknown, country_hq: *unknown, presentation_currency: *unknown, fiscal_year_end: *unknown, accounting_standard: *unknown, identifiers: [], as_of: "2026-11-16"}
+  - {entity_id: bluefit, display_name: Bluefit, entity_type: group, parent_entity_id: null, peer_group: extended, role: candidata do universo estendido,
+     legal_name: *unknown, country_hq: *unknown, presentation_currency: *unknown, fiscal_year_end: *unknown, accounting_standard: *unknown, identifiers: [], as_of: "2026-11-16"}
+  - {entity_id: bodytech, display_name: Bodytech, entity_type: group, parent_entity_id: null, peer_group: extended, role: candidata do universo estendido,
+     legal_name: *unknown, country_hq: *unknown, presentation_currency: *unknown, fiscal_year_end: *unknown, accounting_standard: *unknown, identifiers: [], as_of: "2026-11-16",
+     notes: "status de listagem não verificado (COMPARISON_UNIVERSE_FACTS §8.1)."}
+  - {entity_id: selfit, display_name: Selfit, entity_type: group, parent_entity_id: null, peer_group: extended, role: candidata do universo estendido,
+     legal_name: *unknown, country_hq: *unknown, presentation_currency: *unknown, fiscal_year_end: *unknown, accounting_standard: *unknown, identifiers: [], as_of: "2026-11-16",
+     notes: "pedido de IPO em 2021 citado por fonte secundária; resultado não verificado (COMPARISON_UNIVERSE_FACTS §8.1)."}

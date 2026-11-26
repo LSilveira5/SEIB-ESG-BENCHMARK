@@ -1,0 +1,165 @@
+# Coverage Matrix — fontes geoespaciais/climáticas x temas (agente geospatial-climate).
+# Nenhuma relação é `confirmed`: nenhuma fonte publica dado das unidades da Smart Fit; todas exigem
+# cruzamento com a localização verificada das unidades. Distinção: perigo (hazard) != exposição != vulnerabilidade.
+links:
+  - indicator_ref: X-GEO
+    source_id: ibge-malhas-territoriais
+    coverage: indirect
+    rationale: "Fornece limites municipais, estaduais e regionais oficiais para agregar e juntar espacialmente unidades a territórios; não traz endereços nem coordenadas de unidades."
+    limitations: "Apenas Brasil; licença e termos não verificados (página bloqueada); é base de contexto, não localização das unidades."
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: E-CLIMATE-PHYS
+    source_id: ibge-malhas-territoriais
+    coverage: indirect
+    rationale: "Os limites administrativos permitem agregar perigos e registros de desastres por município, etapa necessária para qualquer análise de exposição."
+    limitations: "Não contém perigo nem vulnerabilidade; só viabiliza o cruzamento espacial; sem equivalente fora do Brasil."
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: E-CLIMATE-PHYS
+    source_id: inmet-dados-historicos-bdmep
+    coverage: indirect
+    rationale: "Séries observadas de estações meteorológicas servem de insumo para o perigo de calor extremo e chuva intensa, após associação da unidade à estação."
+    limitations: "Perigo pontual de estação, não da unidade; resolução horária e conteúdo dos arquivos não confirmados; só Brasil; não mede exposição nem vulnerabilidade."
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: E-ENERGY
+    source_id: inmet-dados-historicos-bdmep
+    coverage: indirect
+    rationale: "Temperatura observada pode normalizar o consumo de energia por clima (graus-dia), insumo para comparar a intensidade energética entre unidades."
+    limitations: "Não fornece consumo de energia; exige consumo por unidade e método de normalização a definir."
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: E-CLIMATE-PHYS
+    source_id: cemaden-dados-abertos
+    coverage: potential
+    rationale: "A rede do CEMADEN monitora chuva e risco geo-hidrológico em municípios; cobre o tema em geral, mas a disponibilidade de séries para as cidades das unidades não foi verificada."
+    limitations: "Formato, histórico e licença não verificados; alertas são operacionais e municipais; só Brasil; perigo, não exposição da unidade."
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: E-WATER
+    source_id: ana-dados-abertos-snirh
+    coverage: indirect
+    rationale: "Dados hidrológicos de bacias apoiam a avaliação de disponibilidade hídrica regional, insumo do contexto de estresse hídrico das unidades."
+    limitations: "Não há consumo de água da empresa nem abastecimento por unidade; formatos e licença por dataset não verificados; só Brasil."
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: E-CLIMATE-PHYS
+    source_id: ana-dados-abertos-snirh
+    coverage: indirect
+    rationale: "Níveis e vazões de rios (telemetria e acervo hidrológico) são insumo para perigo de inundação após cruzar com a localização da unidade."
+    limitations: "Estações pontuais em rios; não mapeiam área inundável; perigo apenas; formatos não verificados."
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: E-WATER
+    source_id: wri-aqueduct-40
+    coverage: potential
+    rationale: "O Aqueduct publica estresse hídrico de base por sub-bacia e projeções globais, tema que o E-WATER descreve (exposição a estresse hídrico); aplicação à Smart Fit exige geolocalizar as unidades."
+    limitations: "Dado modelado e projetado, resolução de sub-bacia, não de ponto; página da WRI inacessível, licença não confirmada; mede perigo, não vulnerabilidade da unidade nem consumo."
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: E-CLIMATE-PHYS
+    source_id: wri-aqueduct-40
+    coverage: indirect
+    rationale: "Indicadores de seca e variabilidade hídrica complementam o perigo hídrico no risco físico, após o cruzamento com a localização das unidades."
+    limitations: "Modelado; apenas parte dos perigos físicos (água); cenário e horizonte a registrar; não cobre calor nem enchente local."
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: E-CLIMATE-PHYS
+    source_id: copernicus-era5-single-levels
+    coverage: indirect
+    rationale: "Reanálise global horária permite construir séries históricas de temperatura e precipitação por coordenada, insumo de índices de calor extremo."
+    limitations: "Reanálise, não observação; grade de 0,25 grau não capta ilha de calor urbana; acesso/cadastro e formatos não confirmados; perigo apenas."
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: E-ENERGY
+    source_id: copernicus-era5-single-levels
+    coverage: indirect
+    rationale: "Temperatura de reanálise pode normalizar consumo de energia por clima em unidades de qualquer país da América Latina."
+    limitations: "Não fornece energia; exige consumo por unidade; suavização espacial da grade."
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: E-CLIMATE-PHYS
+    source_id: chirps-precipitacao
+    coverage: indirect
+    rationale: "Precipitação de 0,05 grau diária serve de insumo para secas e chuvas extremas por ponto, após georreferenciar as unidades."
+    limitations: "Estimativa satélite e estações; só precipitação; cobertura 50S-50N; v2 em descontinuação; perigo apenas."
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: E-WATER
+    source_id: chirps-precipitacao
+    coverage: indirect
+    rationale: "Séries de chuva ajudam a caracterizar anomalias de disponibilidade hídrica regional."
+    limitations: "Não mede disponibilidade hídrica nem consumo; exige modelo hidrológico; incerteza em relevo complexo."
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: E-CLIMATE-PHYS
+    source_id: nasa-nex-gddp-cmip6
+    coverage: indirect
+    rationale: "Projeções diárias downscaled por cenário SSP permitem estimar mudança futura de temperatura e chuva nas localizações das unidades."
+    limitations: "Dado projetado, não observado; escolha de modelo, cenário e horizonte é metodológica; fontes divergem sobre os SSPs cobertos; resolução de ~25 km; perigo apenas."
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: E-CLIMATE-PHYS
+    source_id: mapbiomas-cobertura-uso-terra
+    coverage: indirect
+    rationale: "Cobertura e uso da terra de 30 m caracterizam o entorno das unidades (impermeabilização, vegetação), contexto para interpretar perigos de calor e enchente."
+    limitations: "Não é perigo nem exposição direta; classificação estimada; acesso atual via Earth Engine; cobertura fora do Brasil depende de cada coleção nacional."
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: E-CLIMATE-PHYS
+    source_id: inpe-queimadas-focos
+    coverage: under_investigation
+    rationale: "Focos de calor detectados por satélite poderiam informar perigo de incêndio, mas a fonte quase não foi verificada."
+    limitations: "Política de dados, formatos e cobertura não confirmados; foco ativo não equivale a perigo para unidade urbana."
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-GEO
+    source_id: openstreetmap-dados
+    coverage: potential
+    rationale: "O OSM mapeia pontos de interesse e endereços e poderia ajudar a localizar ou validar unidades, mas a completude para as academias da Smart Fit não foi verificada."
+    limitations: "Qualidade variável; ODbL com share-alike pode afetar bases derivadas; a lista oficial de unidades deve vir da empresa."
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-GEO
+    source_id: nominatim-osmf-geocodificacao
+    coverage: indirect
+    rationale: "Serviço de geocodificação converte endereços em coordenadas, etapa que precede a análise espacial das unidades."
+    limitations: "Política limita a 1 requisição por segundo e desencoraja lotes; cache exigido; ODbL no armazenamento; precisão do geocódigo varia e deve ser registrada."
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: E-CLIMATE-PHYS
+    source_id: sgb-setorizacao-risco-geologico
+    coverage: potential
+    rationale: "O SGB mapeia risco e perigo geológico e suscetibilidade a movimentos de massa e inundações, tema do risco físico, para áreas selecionadas."
+    limitations: "Cobertura parcial e não verificada para as cidades das unidades; ausência de setor não indica ausência de risco; formatos e licença desconhecidos; só Brasil."
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: E-CLIMATE-PHYS
+    source_id: atlas-digital-desastres-mdr
+    coverage: indirect
+    rationale: "Registros municipais de desastres de 1991 a 2025 documentam eventos passados (enchentes, secas), insumo de perigo histórico por município."
+    limitations: "Registro administrativo sujeito a subnotificação; granularidade municipal; não localiza evento nem unidade; licença não verificada; só Brasil."
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: E-CLIMATE-PHYS
+    source_id: thinkhazard-gfdrr
+    coverage: potential
+    rationale: "A ferramenta classifica perigos como inundação, calor extremo e escassez de água em escala global, adequada à triagem do tema entre países da América Latina."
+    limitations: "Nível máximo por unidade administrativa, não no ponto; camadas de terceiros com licenças próprias; detalhes vieram de busca; perigo apenas, sem exposição nem vulnerabilidade."
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: E-WATER
+    source_id: thinkhazard-gfdrr
+    coverage: indirect
+    rationale: "A camada de escassez de água (baseada no Aqueduct, segundo busca) dá uma triagem qualitativa de estresse hídrico por região administrativa."
+    limitations: "Qualitativa e administrativa; derivada de outra fonte; não mede consumo da unidade."
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: E-GHG
+    source_id: mcti-fator-emissao-sin
+    coverage: indirect
+    rationale: "O fator médio do SIN converte o consumo de eletricidade no Brasil em emissões de Escopo 2 por localização."
+    limitations: "Exige kWh por unidade, que a fonte não traz; só Brasil; periodicidade e histórico não verificados; CC BY-ND do site limita republicar versões modificadas."
+    evidence: []
+    last_verified: 2026-11-16

@@ -1,0 +1,135 @@
+# Fontes das candidatas japonesas do universo ESTENDIDO: Fast Fitness Japan (fast-fitness-japan) e Curves Holdings (curves-holdings).
+# Documentos usados vieram de material fornecido pelo usuario (lote restricted, protocolo de coleta secao 6); nenhum documento foi baixado
+# destes sites. Paginas verificadas em 2026-11-16. Permissoes nao verificadas = unknown.
+entries:
+  - id: edinet-fsa
+    name: EDINET (FSA, Japao) - sistema de divulgacao eletronica (yuho, relatorios semestrais/trimestrais)
+    entry_type: data_source
+    category: regulatory
+    provider: FSA - Financial Services Agency (Japao)
+    url: https://disclosure2dl.edinet-fsa.go.jp/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: open_with_conditions
+    data_license: "PDL-1.0 (Public Data License 1.0)"
+    access_type: public_api
+    authentication: unknown
+    cost: free
+    geographic_coverage: "Japao (emissores registrados na FSA)"
+    historical_coverage: unknown
+    update_frequency: "continua (a cada protocolo)"
+    related_indicators: []
+    storage_permission: allowed_with_conditions
+    redistribution_permission: allowed_with_conditions
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://disclosure2dl.edinet-fsa.go.jp/guide/static/disclosure/WZEK0030.html
+        note: Termos do EDINET - conteudo sob PDL1.0 com atribuicao e indicacao de edicao; coleta automatica por scraping proibida salvo via API do EDINET; logotipos e taxonomia fora da licenca.
+        accessed: 2026-11-16
+    limitations: "Os yuho usados neste ciclo vieram de copias fornecidas pelo usuario (origem comercial nao confirmada, pendencia D-02), nao do EDINET; a API do EDINET nao foi testada (chave/autenticacao e cobertura historica nao verificadas)."
+    notes: "Autoria dos documentos: as companhias (yuho). Atribuicao exigida pela PDL1.0 ao reutilizar."
+
+  - id: jpx-tdnet
+    name: TDnet (JPX) - divulgacao tempestiva (kessan tanshin)
+    entry_type: data_source
+    category: regulatory
+    provider: JPX - Japan Exchange Group
+    url: https://www.jpx.co.jp/equities/listing/disclosure/index.html
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: unknown
+    authentication: unknown
+    cost: unknown
+    geographic_coverage: "Japao (companhias listadas na TSE)"
+    historical_coverage: unknown
+    update_frequency: unknown
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P3
+    last_verified: 2026-11-16
+    verification_status: unverified
+    evidence:
+      - url: https://www.jpx.co.jp/equities/listing/disclosure/index.html
+        note: Acesso por WebFetch retornou HTTP 403 em 2026-11-16; nenhuma condicao de uso verificada; lacuna registrada, sem contornar o bloqueio.
+        accessed: 2026-11-16
+    limitations: "Termos de uso/licenca nao verificados. Os kessan tanshin usados vieram de copias fornecidas pelo usuario."
+    notes: "Referenciado como source_id dos kessan tanshin (documento de autoria da companhia, divulgado em TDnet)."
+
+  - id: curves-holdings-ir
+    name: Curves Holdings Co., Ltd. - Relacoes com Investidores (biblioteca de RI)
+    entry_type: data_source
+    category: corporate_disclosure
+    provider: Curves Holdings Co., Ltd.
+    url: https://www.curvesholdings.co.jp/ir/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: "Grupo Curves (Japao, Europa e licenciamento global)"
+    historical_coverage: unknown
+    update_frequency: "a cada divulgacao"
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.curvesholdings.co.jp/ir/
+        note: Biblioteca lista kessan tanshin, materiais de apresentacao, yuho e 統合報告書 (relatorio integrado); links de governanca e dados de sustentabilidade. Pagina de aviso legal (/ir/notice.html) nao lida; so ha copyright da companhia.
+        accessed: 2026-11-16
+    limitations: "Termos de reuso nao lidos; 統合報告書 e dados de sustentabilidade nao baixados nem lidos neste ciclo."
+    notes: null
+
+  - id: fast-fitness-japan-ir
+    name: Fast Fitness Japan Inc. - Relacoes com Investidores e ESG
+    entry_type: data_source
+    category: corporate_disclosure
+    provider: Fast Fitness Japan Inc.
+    url: https://www.fastfitnessjapan.jp/ir/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: "Japao (Anytime Fitness master franchisee), Alemanha e Singapura"
+    historical_coverage: unknown
+    update_frequency: "a cada divulgacao"
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.fastfitnessjapan.jp/ir/
+        note: Pagina de RI lista yuho (/ir/securities/), governanca (/ir/governance/), ESG (/esg/ e /esg/esg_data/), resultados, apresentacoes; sem relatorio integrado listado. Termos (/site-policy/) nao lidos. O dominio .co.jp tem certificado invalido; o dominio correto e .jp.
+        accessed: 2026-11-16
+    limitations: "Termos de reuso nao lidos; paginas /esg/ e esg_data nao baixadas nem lidas; Corporate Governance Report nao localizado/lido."
+    notes: null

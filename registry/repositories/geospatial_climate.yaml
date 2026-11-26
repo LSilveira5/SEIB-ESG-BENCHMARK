@@ -1,0 +1,291 @@
+# Repository Registry — ferramentas geoespaciais e climáticas (agente geospatial-climate).
+# Verificado em 2026-11-16 via API do GitHub (curl https://api.github.com/repos/OWNER/REPO e
+# .../releases/latest; o `gh` não está instalado). Nenhuma biblioteca foi instalada nem dado baixado.
+entries:
+  - id: geopandas
+    name: GeoPandas
+    entry_type: library
+    category: geospatial
+    provider: GeoPandas developers (comunidade)
+    url: https://geopandas.org/
+    repository: https://github.com/geopandas/geopandas
+    code_openness: open_source
+    code_license: BSD-3-Clause
+    data_openness: not_applicable
+    data_license: null
+    access_type: local_library
+    authentication: none
+    cost: free
+    geographic_coverage: "Independente de região (biblioteca)"
+    historical_coverage: "Não se aplica (biblioteca)"
+    update_frequency: "Releases periódicos (último verificado: v1.2.0 em 2026-09-28)"
+    related_indicators: [X-GEO, E-CLIMATE-PHYS, E-WATER]
+    storage_permission: not_applicable
+    redistribution_permission: not_applicable
+    repo_activity: active
+    repo_activity_note: "API GitHub em 2026-11-16: archived=false; pushed_at=2026-11-14T16:15:46Z; releases/latest=v1.2.0 publicado em 2026-09-28T17:13:12Z."
+    integration_status: under_evaluation
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: verified
+    evidence:
+      - url: https://api.github.com/repos/geopandas/geopandas
+        note: "license.spdx_id=BSD-3-Clause, archived=false, pushed_at=2026-11-14."
+        accessed: 2026-11-16
+      - url: https://api.github.com/repos/geopandas/geopandas/releases/latest
+        note: "Último release v1.2.0 (2026-09-28)."
+        accessed: 2026-11-16
+      - url: https://geopandas.org/en/stable/getting_started/install.html
+        note: "Instalação via conda ou pip; shapely, pyproj e pyogrio distribuem wheels binárias com GEOS/GDAL/PROJ embutidos para Windows, macOS e Linux; sem wheel, é preciso compilar as bibliotecas C."
+        accessed: 2026-11-16
+    limitations: "Aplicabilidade local-first/Windows: boa via wheels (pyogrio/shapely/pyproj) ou conda; dependências nativas (GEOS, GDAL, PROJ) vêm embutidas nas wheels, mas podem exigir compilação em combinações sem wheel. Ferramenta, não fonte de dados: não distribui dados nem resolve CRS por conta própria (o CRS deve ser registrado por camada). Exige pandas>=2.2, shapely>=2.1, pyogrio>=0.8, pyproj>=3.7 conforme a página de instalação."
+    notes: "Candidata central para junção espacial unidade x polígono de perigo (CRS explícito, sjoin). Não integrar sem ADR de dependência."
+
+  - id: osmnx
+    name: OSMnx
+    entry_type: library
+    category: geospatial
+    provider: Geoff Boeing
+    url: https://osmnx.readthedocs.io/
+    repository: https://github.com/gboeing/osmnx
+    code_openness: open_source
+    code_license: MIT
+    data_openness: open_with_conditions
+    data_license: "ODbL-1.0 (dados OpenStreetMap acessados via Overpass/Nominatim; licença distinta da do código MIT; atribuição e share-alike)"
+    access_type: local_library
+    authentication: none
+    cost: free
+    geographic_coverage: "Global, conforme a cobertura do OpenStreetMap"
+    historical_coverage: "Dados OSM atuais (consulta ao estado corrente via Overpass); histórico não verificado"
+    update_frequency: "Código: tags frequentes (última tag verificada v2.1.2); dados OSM: contínuo"
+    related_indicators: [X-GEO, S-ACCESS]
+    storage_permission: allowed_with_conditions
+    redistribution_permission: allowed_with_conditions
+    repo_activity: active
+    repo_activity_note: "API GitHub em 2026-11-16: archived=false; pushed_at=2026-11-15T00:13:37Z; releases/latest retornou 404 (sem GitHub Releases); última tag v2.1.2 (data da tag não verificada)."
+    integration_status: under_evaluation
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: verified
+    evidence:
+      - url: https://api.github.com/repos/gboeing/osmnx
+        note: "license.spdx_id=MIT, archived=false, pushed_at=2026-11-15."
+        accessed: 2026-11-16
+      - url: https://raw.githubusercontent.com/gboeing/osmnx/main/README.md
+        note: "README: OSMnx é MIT; a licença de dados aberta do OpenStreetMap exige atribuição em obras derivadas."
+        accessed: 2026-11-16
+      - url: https://osmnx.readthedocs.io/en/stable/getting-started.html
+        note: "Seção Usage Limits: respeitar limites do Overpass, não paralelizar para contornar limites, hospedar instância própria acima de ~1000 consultas/dia; remete à política de uso do Nominatim."
+        accessed: 2026-11-16
+      - url: https://osmnx.readthedocs.io/en/stable/installation.html
+        note: "Pure Python, mas dependências usam C/C++; conda-forge recomendado; pip e Docker possíveis."
+        accessed: 2026-11-16
+    limitations: "Licença do CÓDIGO (MIT) difere da dos DADOS (ODbL-1.0, share-alike): armazenar/redistribuir extrações OSM exige atribuição e avaliar share-alike para bases derivadas. Depende de Overpass/Nominatim públicos, com limites de uso. Foco em redes viárias e feições OSM, não em risco climático. Windows: instalação por conda recomendada; versões de Python e GDAL/GEOS/PROJ não indicadas nas páginas lidas."
+    notes: "Útil para POIs e rede viária no entorno de unidades. Qualidade e completude do OSM variam por país e cidade (não verificado para as cidades da Smart Fit)."
+
+  - id: climada-python
+    name: CLIMADA (climada_python)
+    entry_type: library
+    category: climate
+    provider: ETH Zurich (Weather and Climate Risk Group) e comunidade CLIMADA-project
+    url: https://climada.ethz.ch/
+    repository: https://github.com/CLIMADA-project/climada_python
+    code_openness: open_source
+    code_license: GPL-3.0
+    data_openness: open_with_conditions
+    data_license: "Por conjunto de dados: o registro de cada dataset da Data API traz campo `license` (amostra consultada: CC-BY-4.0); termos gerais da API não localizados. Licença distinta da do código (GPL-3.0)."
+    access_type: local_library
+    authentication: unknown
+    cost: free
+    geographic_coverage: "Global (framework); cobertura depende de cada dataset da Data API"
+    historical_coverage: "Depende do dataset"
+    update_frequency: "Releases frequentes (último verificado: v6.2.0 em 2026-11-06)"
+    related_indicators: [E-CLIMATE-PHYS, E-WATER, X-GEO]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: active
+    repo_activity_note: "API GitHub em 2026-11-16: archived=false; pushed_at=2026-11-16T17:52:50Z; releases/latest=v6.2.0 publicado em 2026-11-06T12:59:35Z."
+    integration_status: under_evaluation
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://api.github.com/repos/CLIMADA-project/climada_python
+        note: "license.spdx_id=GPL-3.0, archived=false, pushed_at=2026-11-16."
+        accessed: 2026-11-16
+      - url: https://api.github.com/repos/CLIMADA-project/climada_python/releases/latest
+        note: "Último release v6.2.0 (2026-11-06)."
+        accessed: 2026-11-16
+      - url: https://raw.githubusercontent.com/CLIMADA-project/climada_python/main/README.md
+        note: "README declara GPL v3 e que o CLIMADA roda em Windows, macOS e Linux; distribuição via conda-forge."
+        accessed: 2026-11-16
+      - url: https://climada-python.readthedocs.io/en/stable/guide/install.html
+        note: "Dependências complexas, não instaláveis só com pip; recomenda Mamba/Pixi; Python 3.11-3.13; no Windows a resolução do climada-petals via conda pode ser lenta (Pixi como alternativa)."
+        accessed: 2026-11-16
+      - url: https://climada.ethz.ch/data-api/v1/dataset?data_type=tropical_cyclone&status=active&name=tropical_cyclone_10synth_tracks_150arcsec_rcp26_BRA_2040
+        note: "Consulta de metadados (sem baixar dados) a um registro da Data API: campo license = CC-BY-4.0, doi nulo. Amostra de 1 dataset; não generaliza."
+        accessed: 2026-11-16
+    limitations: "Licença do código GPL-3.0 (copyleft: avaliar implicações antes de incorporar como dependência de código distribuído). Licença dos dados é por dataset; só um registro foi consultado, os demais e os termos gerais da Data API não foram verificados (daí storage/redistribution unknown). Instalação pesada (conda/Pixi), GDAL/PROJ/GEOS não listados na página de instalação. Modelo de risco (perigo x exposição x vulnerabilidade) exige funções de vulnerabilidade e valores expostos que a Smart Fit não fornece; cobertura de perigos para academias no Brasil/América Latina e resolução dos dados não avaliadas."
+    notes: "Escolha de modelo e de cenário climático é metodológica: escalar ao architect antes de adotar. Não confundir CLIMADA como framework com os dados que ele baixa."
+
+  - id: postgis
+    name: PostGIS
+    entry_type: library
+    category: geospatial
+    provider: PostGIS Project (OSGeo)
+    url: https://postgis.net/
+    repository: https://github.com/postgis/postgis
+    code_openness: open_source
+    code_license: GPL-2.0-or-later
+    data_openness: not_applicable
+    data_license: null
+    access_type: local_library
+    authentication: none
+    cost: free
+    geographic_coverage: "Independente de região (extensão de banco de dados)"
+    historical_coverage: "Não se aplica"
+    update_frequency: "Releases periódicos (postgis.net: 3.7.0 em 2026-10-30)"
+    related_indicators: [X-GEO, E-CLIMATE-PHYS]
+    storage_permission: not_applicable
+    redistribution_permission: not_applicable
+    repo_activity: active
+    repo_activity_note: "O repositório GitHub é ESPELHO (descrição 'mirror'; postgis.net: o oficial está em gitea.osgeo.org/postgis/postgis, não acessível por WebFetch: 403). API GitHub (espelho) em 2026-11-16: archived=false; pushed_at=2026-11-15T09:55:08Z; sem GitHub Releases. Release verificado no site oficial: PostGIS 3.7.0 (2026-10-30); bundle Windows 3.7.0 para PostgreSQL 18 e 19 em 2026-11-11."
+    integration_status: deferred
+    priority: P3
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://api.github.com/repos/postgis/postgis
+        note: "Descrição 'PostGIS spatial database extension to PostgreSQL [mirror]'; license.spdx_id=GPL-2.0; archived=false; pushed_at=2026-11-15 (espelho)."
+        accessed: 2026-11-16
+      - url: https://postgis.net/development/source_code/
+        note: "Repositório oficial no OSGeo (gitea.osgeo.org); GitHub, GitLab e Codeberg são espelhos."
+        accessed: 2026-11-16
+      - url: https://raw.githubusercontent.com/postgis/postgis/master/LICENSE.TXT
+        note: "Código sob GNU GPL versão 2 ou posterior, a critério do licenciado; componentes da árvore têm licenças próprias."
+        accessed: 2026-11-16
+      - url: https://postgis.net/documentation/getting_started/install_windows/released_versions/
+        note: "Última versão 3.7.0 (2026-10-30); bundles Windows para PostgreSQL 18 e 19 (2026-11-11), via StackBuilder/EnterpriseDB; inclui GEOS 3.15.0, PROJ 9.8.1, GDAL 3.13.1."
+        accessed: 2026-11-16
+    limitations: "Exige servidor PostgreSQL: aplicabilidade local-first depende do ADR de armazenamento (data-engineer). No Windows há bundle via StackBuilder, mas instaladores para PostgreSQL 15-17 estavam pendentes na data. Tags/commits do repositório canônico (gitea) não foram verificados. GPL-2.0-or-later aplica-se à extensão; confirmar implicações só se houver redistribuição."
+    notes: "Para o volume de unidades da Smart Fit, GeoPandas/Shapely podem bastar; PostGIS fica adiado até haver necessidade de consultas espaciais em banco."
+
+  - id: shapely
+    name: Shapely
+    entry_type: library
+    category: geospatial
+    provider: Shapely contributors (comunidade)
+    url: https://shapely.readthedocs.io/
+    repository: https://github.com/shapely/shapely
+    code_openness: open_source
+    code_license: BSD-3-Clause
+    data_openness: not_applicable
+    data_license: null
+    access_type: local_library
+    authentication: none
+    cost: free
+    geographic_coverage: "Independente de região (geometria planar)"
+    historical_coverage: "Não se aplica"
+    update_frequency: "Releases periódicos (último verificado: 2.2.0 em 2026-10-07)"
+    related_indicators: [X-GEO]
+    storage_permission: not_applicable
+    redistribution_permission: not_applicable
+    repo_activity: active
+    repo_activity_note: "API GitHub em 2026-11-16: archived=false; pushed_at=2026-11-06T21:19:33Z; releases/latest=2.2.0 publicado em 2026-10-07T09:20:49Z."
+    integration_status: under_evaluation
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: verified
+    evidence:
+      - url: https://api.github.com/repos/shapely/shapely
+        note: "license.spdx_id=BSD-3-Clause, archived=false, pushed_at=2026-11-06."
+        accessed: 2026-11-16
+      - url: https://api.github.com/repos/shapely/shapely/releases/latest
+        note: "Último release 2.2.0 (2026-10-07)."
+        accessed: 2026-11-16
+      - url: https://shapely.readthedocs.io/en/stable/installation.html
+        note: "Wheels do PyPI para Linux, macOS e Windows incluem o GEOS (DLLs dentro do módulo); conda-forge também embute GEOS."
+        accessed: 2026-11-16
+    limitations: "Geometria planar: não faz reprojeção nem trata datum/CRS (usar pyproj/GeoPandas); cálculos de distância e área em graus são inválidos sem projeção adequada. Versões de Python suportadas não constam na página lida."
+    notes: "Dependência transitiva do GeoPandas; Windows/local-first sem dependência nativa externa (GEOS embutido)."
+
+  - id: rasterio
+    name: Rasterio
+    entry_type: library
+    category: geospatial
+    provider: Rasterio contributors (originado na Mapbox)
+    url: https://rasterio.readthedocs.io/
+    repository: https://github.com/rasterio/rasterio
+    code_openness: open_source
+    code_license: BSD-3-Clause
+    data_openness: not_applicable
+    data_license: null
+    access_type: local_library
+    authentication: none
+    cost: free
+    geographic_coverage: "Independente de região (leitura/escrita de rasters)"
+    historical_coverage: "Não se aplica"
+    update_frequency: "Releases periódicos (último verificado: 1.5.2 em 2026-09-30)"
+    related_indicators: [E-CLIMATE-PHYS, E-WATER, X-GEO]
+    storage_permission: not_applicable
+    redistribution_permission: not_applicable
+    repo_activity: active
+    repo_activity_note: "API GitHub em 2026-11-16: archived=false; pushed_at=2026-11-03T16:56:49Z; releases/latest=1.5.2 publicado em 2026-09-30T13:38:05Z."
+    integration_status: under_evaluation
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://api.github.com/repos/rasterio/rasterio
+        note: "license.spdx_id=NOASSERTION ('Other'), archived=false, pushed_at=2026-11-03; licença exigiu abrir o LICENSE."
+        accessed: 2026-11-16
+      - url: https://raw.githubusercontent.com/rasterio/rasterio/main/LICENSE.txt
+        note: "Texto 'Copyright (c) 2013-2021, Mapbox' com cláusulas de redistribuição no formato BSD de 3 cláusulas (somente o início do arquivo foi lido); classificado como BSD-3-Clause por inspeção, não por SPDX da API."
+        accessed: 2026-11-16
+      - url: https://api.github.com/repos/rasterio/rasterio/releases/latest
+        note: "Último release 1.5.2 (2026-09-30)."
+        accessed: 2026-11-16
+      - url: https://rasterio.readthedocs.io/en/stable/installation.html
+        note: "Wheels do PyPI incluem libgdal e dependências, sem GDAL externo; destinadas a usos simples e omitem muitos drivers opcionais do GDAL; conda-forge para mais drivers; 1.4.4+ exige Python>=3.10 e GDAL>=3.5 (build a partir do fonte)."
+        accessed: 2026-11-16
+    limitations: "SPDX da API é NOASSERTION; BSD-3-Clause foi inferido do texto (leitura parcial do arquivo): confirmar o texto integral antes de decisão de licença. Wheels omitem drivers GDAL opcionais (formatos menos comuns podem exigir conda). Não faz análise multidimensional/NetCDF de alto nível (ver xarray)."
+    notes: "Leitura de GeoTIFF/COG (ex.: CHIRPS, Aqueduct raster, NEX-GDDP COG) e amostragem de raster por coordenada de unidade."
+
+  - id: xarray
+    name: Xarray
+    entry_type: library
+    category: climate
+    provider: Xarray developers (NumFOCUS, comunidade pydata)
+    url: https://xarray.dev/
+    repository: https://github.com/pydata/xarray
+    code_openness: open_source
+    code_license: Apache-2.0
+    data_openness: not_applicable
+    data_license: null
+    access_type: local_library
+    authentication: none
+    cost: free
+    geographic_coverage: "Independente de região (arrays N-dimensionais rotulados)"
+    historical_coverage: "Não se aplica"
+    update_frequency: "Releases frequentes (último verificado: v2026.09.0 em 2026-09-29)"
+    related_indicators: [E-CLIMATE-PHYS, E-WATER]
+    storage_permission: not_applicable
+    redistribution_permission: not_applicable
+    repo_activity: active
+    repo_activity_note: "API GitHub em 2026-11-16: archived=false; pushed_at=2026-11-15T18:14:22Z; releases/latest=v2026.09.0 publicado em 2026-09-29T23:05:24Z."
+    integration_status: under_evaluation
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: verified
+    evidence:
+      - url: https://api.github.com/repos/pydata/xarray
+        note: "license.spdx_id=Apache-2.0, archived=false, pushed_at=2026-11-15."
+        accessed: 2026-11-16
+      - url: https://api.github.com/repos/pydata/xarray/releases/latest
+        note: "Último release v2026.09.0 (2026-09-29)."
+        accessed: 2026-11-16
+      - url: https://docs.xarray.dev/en/stable/getting-started-guide/installing.html
+        note: "Python>=3.11, numpy>=1.26, pandas>=2.2; netCDF4, zarr e dask opcionais; Xarray é Python puro mas dependências não; conda-forge recomendado."
+        accessed: 2026-11-16
+    limitations: "Formatos como NetCDF/GRIB dependem de backends opcionais (netCDF4, cfgrib/eccodes não verificados) que podem ter dependências nativas no Windows. Não é ferramenta de vetores nem de reprojeção por si só (rioxarray/pyproj não avaliados aqui). Ferramenta, não fonte: não distribui dados."
+    notes: "Natural para ERA5, NEX-GDDP-CMIP6 e CHIRPS em NetCDF; o tratamento de calendário e unidades do dado deve ser registrado por conjunto de dados."

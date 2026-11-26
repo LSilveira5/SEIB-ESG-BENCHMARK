@@ -1,0 +1,635 @@
+# Ciclo 4 — fontes novas (architect, 2026-11-18).
+entries:
+  - id: fgv-registro-publico-emissoes
+    name: Registro Público de Emissões — Programa Brasileiro GHG Protocol (FGVces)
+    entry_type: data_source
+    category: environmental
+    provider: Centro de Estudos em Sustentabilidade (FGVces), FGV EAESP
+    url: https://registropublicodeemissoes.fgv.br/participantes
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: "Brasil; organizações participantes do Programa Brasileiro GHG Protocol"
+    historical_coverage: "inventários desde 2008; Grupo Smart Fit só 2025"
+    update_frequency: anual
+    related_indicators: [E-GHG]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P1
+    last_verified: 2026-11-18
+    verification_status: partially_verified
+    evidence:
+      - url: https://registropublicodeemissoes.fgv.br/estatistica/estatistica-participantes/10040
+        note: >-
+          Página pública do Grupo Smart Fit acessada em 2026-11-18 pelo navegador, sem login: inventário de 2025,
+          Escopo 1 18.714,41 tCO2e, Escopo 2 (localização) 5.634,26 e Escopo 3 30.712,00. O PDF do inventário
+          consolidado foi baixado pelo usuário e entregue ao projeto.
+        accessed: 2026-11-18
+    limitations: >-
+      Termos de uso e licença de reúso não lidos. O inventário publicado traz emissões por escopo e categoria,
+      não consumo de energia nem de combustíveis. Cobre só o Brasil.
+    notes: "Consulta manual por organização; o PDF é baixado pelo botão ao lado do ano em 'Inventários relatados'."
+  # --- Pisos legais, segunda rodada (research, 2026-11-18): textos entregues pelo usuário em data/raw/legal/ ---
+  - id: leg2-br-cvm-resolucoes-193-e-80
+    name: Resoluções CVM 193/2023 e 80/2022 consolidadas (arquivos recebidos)
+    entry_type: official_documentation
+    category: regulatory
+    provider: Comissão de Valores Mobiliários (CVM)
+    url: https://www.gov.br/cvm/pt-br
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: unknown
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: Brasil
+    historical_coverage: Res. 193 de 20/10/2023 com alterações até 29/05/2026 (Res. 219/24, 227/25, 244/26); Res. 80 de 29/03/2022 com alterações
+    update_frequency: unknown
+    related_indicators:
+    - E-CLIMATE-TRANS
+    - G-ETHICS
+    - G-BOARD
+    - G-COMPENSATION
+    - S-LABOR
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P1
+    last_verified: '2026-11-18'
+    verification_status: partially_verified
+    evidence:
+    - url: https://www.gov.br/cvm/pt-br
+      note: 'Arquivo local entregue pelo usuário em data/raw/legal/resol193consolid.pdf: Res. 193: art. 1º relato voluntário (p.2), art. 2º revogado
+        pela Res. 244 (p.3), parágrafo único do art. 3º pratique-ou-explique a partir de 01/01/2027 (p.4) (a data deste registro é a do recebimento
+        pelo projeto, 2026-11-18, não a de acesso a uma URL; a origem do download não foi registrada).'
+      accessed: '2026-11-18'
+    - url: https://www.gov.br/cvm/pt-br
+      note: 'Arquivo local entregue pelo usuário em data/raw/legal/resol080consolid.pdf: Res. 80: Anexo C item 7.1(e)-(f) (p.144), item 8.1(c)(i)
+        com indicadores ASG (p.149), item 1.9 ASG (p.121-122), integridade e canal (p.67 e p.139-140); Anexo D itens 20-21 e 27 (p.188-195) (a data
+        deste registro é a do recebimento pelo projeto, 2026-11-18, não a de acesso a uma URL; a origem do download não foi registrada).'
+      accessed: '2026-11-18'
+    limitations: Os arquivos se apresentam como consolidados da CVM; autenticidade não verificada contra o site. O arquivo da Res. 80 traz duas
+      versões do Anexo C (p.55-116 e p.117-172) sem indicar qual vigora em cada exercício.
+    notes: 'Pisos legais, segunda rodada (docs/phase-4/07_PISOS_LEGAIS_V02.md e adendo v0.3). A URL é a raiz do órgão emissor: o arquivo não traz
+      URL específica do documento. Termos de reutilização do texto não verificados.'
+  - id: leg2-uk-legislation-gov-uk-textos
+    name: 'Textos legais do Reino Unido (legislation.gov.uk): Companies Act 2006 Parte 15, Regulations 2008 Sch. 8 (original), PIDA 1998, Modern
+      Slavery Act 2015 e Bribery Act 2010 s.7'
+    entry_type: official_documentation
+    category: regulatory
+    provider: legislation.gov.uk (The National Archives)
+    url: https://www.legislation.gov.uk/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: unknown
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: Reino Unido
+    historical_coverage: Ver cada arquivo
+    update_frequency: unknown
+    related_indicators:
+    - E-CLIMATE-TRANS
+    - G-BOARD
+    - G-COMPENSATION
+    - G-ETHICS
+    - S-LABOR
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P1
+    last_verified: '2026-11-18'
+    verification_status: partially_verified
+    evidence:
+    - url: https://www.legislation.gov.uk/
+      note: 'Arquivo local entregue pelo usuário em data/raw/legal/data.pdf: Companies Act 2006, Parte 15, versão consolidada gerada em 06/11/2026:
+        s.414CA (p.57), s.414CB(2A) e (4A)-(4B) (p.60-61), ss.420-422 (p.68-70) (a data deste registro é a do recebimento pelo projeto, 2026-11-18,
+        não a de acesso a uma URL; a origem do download não foi registrada).'
+      accessed: '2026-11-18'
+    - url: https://www.legislation.gov.uk/
+      note: 'Arquivo local entregue pelo usuário em data/raw/legal/data (1).pdf: Large and Medium-sized Companies and Groups Regulations 2008, Schedule
+        8 NA REDAÇÃO ORIGINAL DE 2008 (legenda "draft... since made as SI"; a data 08/06/2023 é só a geração do arquivo): par. 3(2) (p.1-2). Não
+        é a redação vigente (a data deste registro é a do recebimento pelo projeto, 2026-11-18, não a de acesso a uma URL; a origem do download
+        não foi registrada).'
+      accessed: '2026-11-18'
+    - url: https://www.legislation.gov.uk/
+      note: 'Arquivo local entregue pelo usuário em data/raw/legal/data (2).pdf: Public Interest Disclosure Act 1998: ss.43A-43K do ERA 1996 (p.1-4);
+        nenhum dever de criar canal (a data deste registro é a do recebimento pelo projeto, 2026-11-18, não a de acesso a uma URL; a origem do download
+        não foi registrada).'
+      accessed: '2026-11-18'
+    - url: https://www.legislation.gov.uk/
+      note: 'Arquivo local entregue pelo usuário em data/raw/legal/data (3).pdf: Modern Slavery Act 2015, versão de 07/11/2026: s.54 (p.52-53) (a
+        data deste registro é a do recebimento pelo projeto, 2026-11-18, não a de acesso a uma URL; a origem do download não foi registrada).'
+      accessed: '2026-11-18'
+    - url: https://www.legislation.gov.uk/
+      note: 'Arquivo local entregue pelo usuário em data/raw/legal/data (4).pdf: Bribery Act 2010 s.7 (p.1) (a data deste registro é a do recebimento
+        pelo projeto, 2026-11-18, não a de acesso a uma URL; a origem do download não foi registrada).'
+      accessed: '2026-11-18'
+    - url: https://www.legislation.gov.uk/
+      note: 'Arquivo local entregue pelo usuário em data/raw/legal/uk_si_2008_410_schedule8_data5.pdf: SI 2008/410 inteiro (original data5 "data
+        (5).pdf"): cabeçalho "Status: This is the original version (as it was originally made)"; Schedule 8 par. 3(2) na p.151 do PDF; NÃO é a redação
+        vigente (data 2026-09-30 é só a geração do arquivo) (a data deste registro é a do recebimento pelo projeto, 2026-11-18, não a de acesso
+        a uma URL; a origem do download não foi registrada).'
+      accessed: '2026-11-18'
+    limitations: 'Versões consolidadas de 2026; não são necessariamente as vigentes em 2024-2025. A redação revista do Schedule 8 (relatório
+      de remuneração) foi recebida depois, em data/raw/legal/uk_si_2008_410_schedule8_revised_data6.pdf (SHA-256 66c65bb0a20e8c63..., documento
+      gerado em 2026-09-22, pp.174-199), e lida pelo architect e pelo auditor independente da v0.13; os dois primeiros arquivos do SI 2008/410
+      são a versão original de 2008.
+      O limite de faturamento do MSA está em regulamento não recebido.'
+    notes: 'Pisos legais, segunda rodada (docs/phase-4/07_PISOS_LEGAIS_V02.md e adendo v0.3). A URL é a raiz do órgão emissor: o arquivo não traz
+      URL específica do documento. Termos de reutilização do texto não verificados.'
+  - id: leg2-uk-moj-bribery-act-guidance
+    name: Bribery Act 2010 - orientação do Ministry of Justice (adequate procedures)
+    entry_type: official_documentation
+    category: regulatory
+    provider: Ministry of Justice (Reino Unido)
+    url: https://www.justice.gov.uk/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: unknown
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: Reino Unido
+    historical_coverage: Orientação de 2011
+    update_frequency: unknown
+    related_indicators:
+    - G-ETHICS
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P1
+    last_verified: '2026-11-18'
+    verification_status: partially_verified
+    evidence:
+    - url: https://www.justice.gov.uk/
+      note: 'Arquivo local entregue pelo usuário em data/raw/legal/bribery-act-2010-guidance.pdf: orientação: princípios não prescritivos (p.21)
+        e Princípio 5, comunicação incluindo treinamento (p.30) (a data deste registro é a do recebimento pelo projeto, 2026-11-18, não a de acesso
+        a uma URL; a origem do download não foi registrada).'
+      accessed: '2026-11-18'
+    limitations: Não há conferência de revisões posteriores da orientação.
+    notes: 'Pisos legais, segunda rodada (docs/phase-4/07_PISOS_LEGAIS_V02.md e adendo v0.3). A URL é a raiz do órgão emissor: o arquivo não traz
+      URL específica do documento. Termos de reutilização do texto não verificados.'
+  - id: leg2-uk-transparency-in-supply-chains-guidance
+    name: 'Transparency in supply chains: a practical guide (orientação estatutária, Home Office, atualizada em 01/12/2025)'
+    entry_type: official_documentation
+    category: regulatory
+    provider: Home Office (GOV.UK)
+    url: https://www.gov.uk/government/publications/transparency-in-supply-chains-a-practical-guide/transparency-in-supply-chains-a-practical-guide-accessible
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: unknown
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: Reino Unido
+    historical_coverage: Atualizada em 01/12/2025
+    update_frequency: unknown
+    related_indicators:
+    - S-LABOR
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P1
+    last_verified: '2026-11-18'
+    verification_status: partially_verified
+    evidence:
+    - url: https://www.gov.uk/government/publications/transparency-in-supply-chains-a-practical-guide/transparency-in-supply-chains-a-practical-guide-accessible
+      note: 'Arquivo local entregue pelo usuário em data/raw/legal/transperency.pdf: 84 páginas sem camada de texto; p.1 e p.4 lidas como imagem
+        (a URL consta do rodapé do próprio PDF); p.4 traz o limite de GBP 36 milhões de faturamento para o s.54 (a data deste registro é a do recebimento
+        pelo projeto, 2026-11-18, não a de acesso a uma URL; a origem do download não foi registrada).'
+      accessed: '2026-11-18'
+    limitations: Só as páginas 1 e 4 foram lidas. Orientação, não o regulamento que fixa o limite.
+    notes: Pisos legais, segunda rodada. A URL é a que consta do rodapé do arquivo.
+  - id: leg2-au-asx-cgc-4th-ed-e-listing-rules-cap-4
+    name: ASX Corporate Governance Principles and Recommendations 4ª ed. (fev. 2019) e ASX Listing Rules cap. 4 (arquivos recebidos)
+    entry_type: official_documentation
+    category: regulatory
+    provider: ASX Corporate Governance Council / ASX Limited
+    url: https://www.asx.com.au/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: unknown
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: Austrália
+    historical_coverage: 4ª edição, fevereiro de 2019; regra 4.10.3 com histórico até 2014 anotado
+    update_frequency: unknown
+    related_indicators:
+    - G-ETHICS
+    - G-BOARD
+    - G-COMPENSATION
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P1
+    last_verified: '2026-11-18'
+    verification_status: partially_verified
+    evidence:
+    - url: https://www.asx.com.au/
+      note: 'Arquivo local entregue pelo usuário em data/raw/legal/cgc-principles-and-recommendations-fourth-edn.pdf: Rec. 1.5 (p.12), Rec. 3.2
+        e comentário (p.19), Rec. 7.1 (p.29), Rec. 7.4 (p.30), Principle 8 (p.32-33); duas colunas intercaladas na extração (a data deste registro
+        é a do recebimento pelo projeto, 2026-11-18, não a de acesso a uma URL; a origem do download não foi registrada).'
+      accessed: '2026-11-18'
+    - url: https://www.asx.com.au/
+      note: 'Arquivo local entregue pelo usuário em data/raw/legal/Chapter04.pdf: Listing Rules cap. 4, regra 4.10.3 (p.9): declaração de governança
+        deve divulgar em que medida seguiu as recomendações (a data deste registro é a do recebimento pelo projeto, 2026-11-18, não a de acesso
+        a uma URL; a origem do download não foi registrada).'
+      accessed: '2026-11-18'
+    limitations: É a 4ª edição; edição vigente em 2026 não confirmada. Data de revisão do capítulo 4 não identificada.
+    notes: 'Pisos legais, segunda rodada (docs/phase-4/07_PISOS_LEGAIS_V02.md e adendo v0.3). A URL é a raiz do órgão emissor: o arquivo não traz
+      URL específica do documento. Termos de reutilização do texto não verificados.'
+  - id: leg2-au-aasb-s2-2024
+    name: AASB S2 Climate-related Disclosures (setembro de 2024)
+    entry_type: official_documentation
+    category: regulatory
+    provider: Australian Accounting Standards Board (AASB)
+    url: https://www.aasb.gov.au/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: unknown
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: Austrália
+    historical_coverage: Norma de setembro de 2024; aplicação a partir de 01/01/2025
+    update_frequency: unknown
+    related_indicators:
+    - E-CLIMATE-TRANS
+    - G-BOARD
+    - G-COMPENSATION
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P1
+    last_verified: '2026-11-18'
+    verification_status: partially_verified
+    evidence:
+    - url: https://www.aasb.gov.au/
+      note: 'Arquivo local entregue pelo usuário em data/raw/legal/AASBS2_09-24.pdf: application date e remissão à Corporations Act (p.4), par.
+        6 governança (p.6-7), par. 29(g) remuneração e par. 33 metas (p.13) (a data deste registro é a do recebimento pelo projeto, 2026-11-18,
+        não a de acesso a uma URL; a origem do download não foi registrada).'
+      accessed: '2026-11-18'
+    limitations: A Corporations Act de 2019 recebida não contém o regime de relatório de sustentabilidade (inserido por lei de 2024); quais entidades
+      aplicam e os limiares dos grupos seguem não lidos.
+    notes: 'Pisos legais, segunda rodada (docs/phase-4/07_PISOS_LEGAIS_V02.md e adendo v0.3). A URL é a raiz do órgão emissor: o arquivo não traz
+      URL específica do documento. Termos de reutilização do texto não verificados.'
+  - id: leg2-au-corporations-act-2001-compilacao-95
+    name: Corporations Act 2001, compilação nº 95 de 01/07/2019 (seis volumes)
+    entry_type: official_documentation
+    category: regulatory
+    provider: Office of Parliamentary Counsel / legislation.gov.au
+    url: https://www.legislation.gov.au/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: unknown
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: Austrália
+    historical_coverage: Compilação nº 95, 01/07/2019 (inclui emendas até Act No. 50 de 2019; versão autorizada C2019C00216 registrada em 15/07/2019)
+    update_frequency: unknown
+    related_indicators:
+    - G-COMPENSATION
+    - G-BOARD
+    - G-ETHICS
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P1
+    last_verified: '2026-11-18'
+    verification_status: partially_verified
+    evidence:
+    - url: https://www.legislation.gov.au/
+      note: 'Arquivo local entregue pelo usuário em data/raw/legal/C2019C00216VOL01REC01.pdf: Volume 1 (seções 1-260E): recebido, NÃO lido (a data
+        deste registro é a do recebimento pelo projeto, 2026-11-18, não a de acesso a uma URL; a origem do download não foi registrada).'
+      accessed: '2026-11-18'
+    - url: https://www.legislation.gov.au/
+      note: 'Arquivo local entregue pelo usuário em data/raw/legal/C2019C00216VOL02REC01.pdf: Volume 2 (seções 283AA-601DJ): s.300A(1)(a),(b),(ba)
+        lida nas p.88-89 do PDF (impressas 54-55) (a data deste registro é a do recebimento pelo projeto, 2026-11-18, não a de acesso a uma URL;
+        a origem do download não foi registrada).'
+      accessed: '2026-11-18'
+    - url: https://www.legislation.gov.au/
+      note: 'Arquivo local entregue pelo usuário em data/raw/legal/C2019C00216VOL03REC01.pdf: Volume 3 (seções 601EA-742): recebido, NÃO lido (a
+        data deste registro é a do recebimento pelo projeto, 2026-11-18, não a de acesso a uma URL; a origem do download não foi registrada).'
+      accessed: '2026-11-18'
+    - url: https://www.legislation.gov.au/
+      note: 'Arquivo local entregue pelo usuário em data/raw/legal/C2019C00216VOL04REC01.pdf: Volume 4 (seções 760A-993D): recebido, NÃO lido (a
+        data deste registro é a do recebimento pelo projeto, 2026-11-18, não a de acesso a uma URL; a origem do download não foi registrada).'
+      accessed: '2026-11-18'
+    - url: https://www.legislation.gov.au/
+      note: 'Arquivo local entregue pelo usuário em data/raw/legal/C2019C00216VOL05REC01.pdf: Volume 5 (seções 1010A-1369A): recebido, NÃO lido
+        (a data deste registro é a do recebimento pelo projeto, 2026-11-18, não a de acesso a uma URL; a origem do download não foi registrada).'
+      accessed: '2026-11-18'
+    - url: https://www.legislation.gov.au/
+      note: 'Arquivo local entregue pelo usuário em data/raw/legal/C2019C00216VOL06REC01.pdf: Volume 6 (seções 1370-1662, Schedules e Endnotes):
+        recebido, NÃO lido (a data deste registro é a do recebimento pelo projeto, 2026-11-18, não a de acesso a uma URL; a origem do download não
+        foi registrada).'
+      accessed: '2026-11-18'
+    limitations: 'Compilação de 2019: emendas posteriores (incluindo o regime de relatório de sustentabilidade de 2024 e qualquer alteração da s.300A)
+      não foram verificadas. Só a s.300A foi lida. O arquivo www5.austlii...pdf (0 bytes) segue vazio.'
+    notes: 'Pisos legais, segunda rodada (docs/phase-4/07_PISOS_LEGAIS_V02.md e adendo v0.3). A URL é a raiz do órgão emissor: o arquivo não traz
+      URL específica do documento. Termos de reutilização do texto não verificados.'
+  - id: leg2-us-sec-release-33-11275-clima
+    name: SEC Release 33-11275 (regra final de divulgação climática, 2024) e Release 33-11421 (proposta de rescisão, 2026)
+    entry_type: official_documentation
+    category: regulatory
+    provider: U.S. Securities and Exchange Commission (SEC)
+    url: https://www.sec.gov/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: unknown
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: Estados Unidos
+    historical_coverage: Regra final de 2024 (vigência formal 28/05/2024, suspensa em 04/04/2024); proposta de rescisão de 2026 (comentários até
+      03/08/2026)
+    update_frequency: unknown
+    related_indicators:
+    - E-CLIMATE-TRANS
+    - G-BOARD
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P1
+    last_verified: '2026-11-18'
+    verification_status: partially_verified
+    evidence:
+    - url: https://www.sec.gov/
+      note: 'Arquivo local entregue pelo usuário em data/raw/legal/33-11275.pdf: 885 páginas, lido por busca: vigência formal (p.1), supervisão
+        do conselho (p.168), preâmbulo sobre metas (p.199 e p.214) e texto da regra, Item 1504 (p.856) (a data deste registro é a do recebimento
+        pelo projeto, 2026-11-18, não a de acesso a uma URL; a origem do download não foi registrada).'
+      accessed: '2026-11-18'
+    - url: https://www.sec.gov/
+      note: 'Arquivo local entregue pelo usuário em data/raw/legal/33-11421.pdf: Release 33-11421, "Rescission of Climate-Related Disclosure Rules",
+        ação "Proposed withdrawal of final rules" (133 p.; PROPOSTA, não ato final): suspensão das regras em 04/04/2024 e encerramento da defesa
+        em 27/03/2025 (p.14), "the Final Rules remain stayed" (p.15), regras nunca codificadas no CFR (p.6), "have never gone into effect" (p.127)
+        (a data deste registro é a do recebimento pelo projeto, 2026-11-18, não a de acesso a uma URL; a origem do download não foi registrada).'
+      accessed: '2026-11-18'
+    limitations: O 33-11421 é proposta de rescisão, não ato final. A ordem de suspensão (Release 33-11280, 04/04/2024) e a decisão do Eighth Circuit
+      só são relatadas no 33-11421, não foram recebidas. A Regulation S-K não foi recebida.
+    notes: 'Pisos legais, segunda rodada (docs/phase-4/07_PISOS_LEGAIS_V02.md e adendo v0.3). A URL é a raiz do órgão emissor: o arquivo não traz
+      URL específica do documento. Termos de reutilização do texto não verificados.'
+  - id: leg2-us-nyse-303a-faq-2010
+    name: NYSE Listed Company Manual Section 303A - Frequently Asked Questions (revisado em 04/01/2010)
+    entry_type: official_documentation
+    category: regulatory
+    provider: New York Stock Exchange (NYSE)
+    url: https://www.nyse.com/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: unknown
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: Estados Unidos
+    historical_coverage: Revisão de 04/01/2010
+    update_frequency: unknown
+    related_indicators:
+    - G-ETHICS
+    - G-BOARD
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P1
+    last_verified: '2026-11-18'
+    verification_status: partially_verified
+    evidence:
+    - url: https://www.nyse.com/
+      note: 'Arquivo local entregue pelo usuário em data/raw/legal/final_faq_nyse_listed_company_manual_section_303a_updated_1_4_10.pdf: Section
+        G sobre 303A.10 (p.13) e prazos de publicação (p.1-4) (a data deste registro é a do recebimento pelo projeto, 2026-11-18, não a de acesso
+        a uma URL; a origem do download não foi registrada).'
+      accessed: '2026-11-18'
+    limitations: É o FAQ de 2010, não o Listed Company Manual; não trata de treinamento.
+    notes: 'Pisos legais, segunda rodada (docs/phase-4/07_PISOS_LEGAIS_V02.md e adendo v0.3). A URL é a raiz do órgão emissor: o arquivo não traz
+      URL específica do documento. Termos de reutilização do texto não verificados.'
+  - id: leg2-us-hr-1155-uflpa-versao-senado
+    name: H.R.1155 - Uyghur Forced Labor Prevention Act (versão recebida no Senado, 22/12/2022; NÃO é a lei promulgada)
+    entry_type: official_documentation
+    category: regulatory
+    provider: U.S. Congress (GovInfo)
+    url: https://www.congress.gov/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: unknown
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: Estados Unidos
+    historical_coverage: 117º Congresso, 2ª sessão
+    update_frequency: unknown
+    related_indicators:
+    - S-LABOR
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P1
+    last_verified: '2026-11-18'
+    verification_status: partially_verified
+    evidence:
+    - url: https://www.congress.gov/
+      note: 'Arquivo local entregue pelo usuário em data/raw/legal/BILLS-117hr1155rds.xml: seção 4 (presunção de vedação de importação, Tariff Act
+        s.307) e seção 9 (divulgação à SEC) (a data deste registro é a do recebimento pelo projeto, 2026-11-18, não a de acesso a uma URL; a origem
+        do download não foi registrada).'
+      accessed: '2026-11-18'
+    limitations: Versão de projeto de lei recebida no Senado, não a lei promulgada; o texto vigente não foi lido.
+    notes: 'Pisos legais, segunda rodada (docs/phase-4/07_PISOS_LEGAIS_V02.md e adendo v0.3). A URL é a raiz do órgão emissor: o arquivo não traz
+      URL específica do documento. Termos de reutilização do texto não verificados.'
+  - id: leg2-us-ca-transparency-supply-chains-resumo-oag
+    name: California Transparency in Supply Chains Act - resumo do Procurador-Geral da Califórnia (colado pelo usuário)
+    entry_type: official_documentation
+    category: regulatory
+    provider: California Department of Justice, Office of the Attorney General
+    url: https://oag.ca.gov/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: unknown
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: Estados Unidos (Califórnia)
+    historical_coverage: Lei S.B. 657 (resumo sem data)
+    update_frequency: unknown
+    related_indicators:
+    - S-LABOR
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P1
+    last_verified: '2026-11-18'
+    verification_status: partially_verified
+    evidence:
+    - url: https://oag.ca.gov/
+      note: 'Arquivo local entregue pelo usuário em data/raw/legal/california_transparency_in_supply_chains_act_oag_resumo.txt: abrangência (varejista
+        ou fabricante, receita global acima de US$ 100 milhões) e as cinco divulgações; o domínio oag.ca.gov consta do cabeçalho do texto colado
+        (a data deste registro é a do recebimento pelo projeto, 2026-11-18, não a de acesso a uma URL; a origem do download não foi registrada).'
+      accessed: '2026-11-18'
+    limitations: Resumo oficial colado, não o texto da lei; a página exata não foi registrada.
+    notes: 'Pisos legais, segunda rodada (docs/phase-4/07_PISOS_LEGAIS_V02.md e adendo v0.3). A URL é a raiz do órgão emissor: o arquivo não traz
+      URL específica do documento. Termos de reutilização do texto não verificados.'
+  - id: leg2-nl-dutch-corporate-governance-code-2022
+    name: Dutch Corporate Governance Code 2022
+    entry_type: official_documentation
+    category: regulatory
+    provider: Monitoring Committee Corporate Governance Code
+    url: https://www.mccg.nl/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: unknown
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: Países Baixos
+    historical_coverage: Código de dezembro de 2022
+    update_frequency: unknown
+    related_indicators:
+    - G-BOARD
+    - G-ETHICS
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P1
+    last_verified: '2026-11-18'
+    verification_status: partially_verified
+    evidence:
+    - url: https://www.mccg.nl/
+      note: 'Arquivo local entregue pelo usuário em data/raw/legal/Dutch+Corporate+Governance+Code+2022.pdf: comply-or-explain (p.9), princípio
+        2.1 e melhor prática 2.1.5 com nota explicativa que cita os arts. 2:142b e 2:166 BW (p.22-24) (a data deste registro é a do recebimento
+        pelo projeto, 2026-11-18, não a de acesso a uma URL; a origem do download não foi registrada).'
+      accessed: '2026-11-18'
+    limitations: Numeração de página do índice do PDF. Texto do Código Civil holandês não recebido.
+    notes: 'Pisos legais, segunda rodada (docs/phase-4/07_PISOS_LEGAIS_V02.md e adendo v0.3). A URL é a raiz do órgão emissor: o arquivo não traz
+      URL específica do documento. Termos de reutilização do texto não verificados.'
+  - id: leg2-nl-ser-vrouwenquotum-pagina
+    name: SER - Vrouwenquotum en de wet ingroeiquotum en streefcijfers (página explicativa; fonte oficial secundária)
+    entry_type: official_documentation
+    category: regulatory
+    provider: Sociaal-Economische Raad (SER)
+    url: https://www.ser.nl/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: unknown
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: Países Baixos
+    historical_coverage: Lei em vigor desde 01/01/2022
+    update_frequency: unknown
+    related_indicators:
+    - G-BOARD
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P1
+    last_verified: '2026-11-18'
+    verification_status: partially_verified
+    evidence:
+    - url: https://www.ser.nl/
+      note: 'Arquivo local entregue pelo usuário em data/raw/legal/ser.pdf: 4 páginas sem texto; p.1-2 lidas como imagem: cota de um terço no conselho
+        de supervisão das listadas e metas obrigatórias para a "grande" vennootschap (2 de 3 critérios) (a data deste registro é a do recebimento
+        pelo projeto, 2026-11-18, não a de acesso a uma URL; a origem do download não foi registrada).'
+      accessed: '2026-11-18'
+    limitations: Página explicativa do SER, não o texto da lei. Só as páginas 1-2 foram lidas.
+    notes: 'Pisos legais, segunda rodada (docs/phase-4/07_PISOS_LEGAIS_V02.md e adendo v0.3). A URL é a raiz do órgão emissor: o arquivo não traz
+      URL específica do documento. Termos de reutilização do texto não verificados.'
+  # --- Retorno do grupo (architect, 2026-11-19): relatório de corretora entregue pelo usuário ---
+  - id: xp-research-esg-radar
+    name: XP Research — ESG Radar, Smartfit (21/08/2023; arquivo recebido)
+    entry_type: commercial_provider
+    category: esg_ratings
+    provider: XP Investimentos (XP Research)
+    url: https://www.xpi.com.br/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: proprietary
+    data_license: unknown
+    access_type: unknown
+    authentication: unknown
+    cost: unknown
+    geographic_coverage: Brasil; relatório sobre a Smart Fit (SMFT3)
+    historical_coverage: Relatório datado de 21/08/2023; rating MSCI da Smart Fit na data do relatório
+    update_frequency: unknown
+    related_indicators: [X-RATINGS]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P2
+    last_verified: '2026-11-19'
+    verification_status: partially_verified
+    evidence:
+    - url: https://www.xpi.com.br/
+      note: 'Arquivo local entregue pelo usuário (20230817-ESG-Radar_Smartfit-vFinal-2.pdf, sha256 1313c741…f44ae), guardado em
+        data/restricted/user-provided/, não versionado (material de corretora). Os valores lidos (rating e pesos de um provedor comercial) foram retirados da cópia pública. A data deste
+        registro é a do recebimento pelo projeto; a origem do download não foi registrada e a URL é a raiz do emissor, não acessada.'
+      accessed: '2026-11-19'
+    limitations: Fonte secundária para os dados da MSCI (a MSCI não foi consultada). Dado de 2023, não atualizado. Termos de uso
+      do relatório não lidos; arquivo guardado como material restrito; o arquivo não é redistribuído. A citação pública do rating e dos pesos no
+      relatório do CFA é um uso autorizado pelo usuário em 2026-11-19 apesar de os termos não terem sido lidos (risco de
+      licença residual, assumido); a fonte secundária fica identificada no texto.
+    notes: 'Usado só como referência externa datada e como cenário de sensibilidade de pesos (C32, retirado da cópia pública).
+      Não entra na nota. Registro: docs/phase-4/03_DECISOES_CICLO_4.md §11.'

@@ -1,0 +1,74 @@
+# Derivações ESG do Ciclo 4 (seib.pipeline.derive). Arquivo NOVO: config/derivations_esg_v1.yaml não foi editado.
+# Regra aprovada pelo architect em 2026-11-18 a partir da proposta do esg-specialist
+# (docs/phase-4/02_proposta_derivacoes_social.yaml). Natureza `estimated`: as saídas da The Gym Group não são
+# publicadas; são implícitas na identidade de estoque e dependem de não ter havido transferência de pessoal.
+# Uso: uv run seib-data calc --config config/derivations_esg_v2.yaml [--dry-run]
+version: 1
+kind: esg_derivations
+description: Derivações do Ciclo 4 (arquivo novo; config/derivations_esg_v1.yaml não foi editado). Preliminares.
+rules:
+- id: DRV-S02-TGG-2025-ROLLFWD
+  rule_version: 1.0.0
+  description: 'Turnover uniforme da plataforma (saídas ÷ quadro final × 100) com SAÍDAS IMPLÍCITAS pela identidade
+    de estoque: saídas = quadro em 31/12/2024 + contratações de 2025 − quadro em 31/12/2025. Quadros do AR (582
+    F + 1.269 M em 2024, AR 2024 p.43; 662 F + 1.341 M em 2025, AR 2025 p.36), contratações do GRI 401-1 (954, GRI
+    Content Index 2025 p.8). Conta: (1.851 + 954 − 2.003) ÷ 2.003 × 100 = 802 ÷ 2.003 × 100 = 40,04 %.
+
+    '
+  decided_by: architect
+  decision_ref: docs/phase-4/03_DECISOES_CICLO_4.md (AD-18); análise em docs/phase-4/01_HARMONIZACAO_SOCIAL.md §2
+  output:
+    entity_id: the-gym-group
+    indicator_id: S02
+    perimeter: group
+    basis: leavers_over_closing_headcount
+    period_type: fiscal_year
+    period_start: 2025-01-01
+    period_end: 2025-12-31
+    unit: '%'
+    nature: estimated
+    comparability_flags:
+    - definição uniforme da plataforma (saídas ÷ quadro final)
+    - 'SAÍDAS IMPLÍCITAS: identidade de estoque (quadro inicial + contratações − quadro final); a empresa não publica
+      saídas'
+    - supõe ausência de transferências/aquisições de pessoal no ano e mesma base de headcount nos dois anos (AR,
+      todos os empregados, gênero binário forçado)
+    - contratações incluem temporários (49 em 31/12/2025); a fonte não separa
+    - 'sensibilidade: com quadro médio (1.927) = 41,6 %; com média mensal da nota 7 (1.924) = 41,7 %'
+  formula: (f_open + m_open + hires - f_close - m_close) / (f_close + m_close) * 100
+  inputs:
+    f_open:
+      indicator_id: S07
+      perimeter: group
+      basis: count_female
+      period_type: instant
+      period_end: 2024-12-31
+      source_id: the-gym-group-investors
+    m_open:
+      indicator_id: S07
+      perimeter: group
+      basis: count_male
+      period_type: instant
+      period_end: 2024-12-31
+      source_id: the-gym-group-investors
+    hires:
+      indicator_id: S02
+      perimeter: group
+      basis: new_hires_count
+      period_type: fiscal_year
+      period_end: 2025-12-31
+      source_id: the-gym-group-investors
+    f_close:
+      indicator_id: S07
+      perimeter: group
+      basis: count_female
+      period_type: instant
+      period_end: 2025-12-31
+      source_id: the-gym-group-investors
+    m_close:
+      indicator_id: S07
+      perimeter: group
+      basis: count_male
+      period_type: instant
+      period_end: 2025-12-31
+      source_id: the-gym-group-investors

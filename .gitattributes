@@ -1,0 +1,3 @@
+# Arquivos originais preservados byte a byte (os hashes em SHA256SUMS dependem disso).
+registry/indicators/original/* -text
+docs/methodology/original/* -text

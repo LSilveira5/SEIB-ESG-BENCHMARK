@@ -1,0 +1,2785 @@
+source:
+  file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  dictionary_version: 1.0.0
+  columns:
+    ID: id
+    Pilar: pillar
+    Subcategoria: subcategory
+    Indicador (nomenclatura original): name_original
+    Definição operacional proposta: operational_definition
+    Fórmula / critério de cálculo candidato: formula
+    Unidade: unit
+    Direção para avaliação: direction
+    Natureza da métrica: metric_nature
+    Granularidade preferencial: preferred_granularity
+    Periodicidade preferencial: preferred_periodicity
+    Uso proposto no modelo: proposed_use
+    Denominadores e variáveis de controle: denominators_and_controls
+    Regras de comparabilidade e interpretação: comparability_rules
+    Risco de sobreposição / dupla contagem: double_counting_risk
+    Fontes prioritárias a investigar: sources_to_investigate
+    Disponibilidade de dados: data_availability
+    Status da definição: definition_status
+  note: 'Gerado por `seib-registry import-indicators`. Não edite à mão: os 18 campos são cópia verbatim do CSV oficial.'
+indicators:
+- id: E01
+  pillar: Environmental
+  subcategory: Energia e eficiência
+  name_original: Consumo total de energia
+  operational_definition: Energia final consumida no perímetro operacional definido, consolidando eletricidade, combustíveis e outras fontes sem dupla contagem.
+  formula: Σ consumo de cada vetor energético convertido para MWh; reportar por fonte.
+  unit: MWh/ano
+  direction: Menor é melhor, condicionado ao porte e à atividade
+  metric_nature: KPI absoluto / contexto
+  preferred_granularity: Grupo; país; operação própria/franquia; unidade quando disponível
+  preferred_periodicity: Anual (idealmente mensal)
+  proposed_use: Contexto/controle; não pontuar isoladamente
+  denominators_and_controls: Número médio de academias, área, visitas e alunos ativos.
+  comparability_rules: Separar energia comprada e autoproduzida; definir controle operacional e evitar somar energia primária com energia final.
+  double_counting_risk: Base para E02-E04 e E10; não somar com intensidades como se fossem indicadores independentes.
+  sources_to_investigate: Relatórios corporativos; inventário energético; faturas e registros de concessionárias.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 2
+- id: E02
+  pillar: Environmental
+  subcategory: Energia e eficiência
+  name_original: Consumo de energia por academia
+  operational_definition: Consumo total de energia dividido pelo número médio de academias em operação no período.
+  formula: E01 (MWh) ÷ academias-mês em operação × 12, ou E01 ÷ número médio de academias.
+  unit: MWh/academia/ano
+  direction: Menor é melhor, ajustando clima, formato e horário
+  metric_nature: Intensidade operacional
+  preferred_granularity: Unidade; país; grupo, com operação própria/franquia separada
+  preferred_periodicity: Anual; mensal se possível
+  proposed_use: Elegível ao score após ajustes de comparabilidade
+  denominators_and_controls: Clima, área, horário, ocupação, tipo de unidade e dias de operação.
+  comparability_rules: Usar média de unidades-mês, não apenas quantidade no fechamento do exercício.
+  double_counting_risk: Relacionado a E01, E03 e E04; escolher ou ponderar intensidades para evitar dupla contagem.
+  sources_to_investigate: Relatórios corporativos; medição por unidade; faturas.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 3
+- id: E03
+  pillar: Environmental
+  subcategory: Energia e eficiência
+  name_original: Consumo por aluno
+  operational_definition: Energia consumida dividida pela média de alunos ativos no período, com regra uniforme para aluno ativo.
+  formula: E01 (kWh) ÷ média de alunos ativos.
+  unit: kWh/aluno/ano
+  direction: Menor é melhor, condicionado ao uso e ao mix de unidades
+  metric_nature: Intensidade operacional
+  preferred_granularity: Grupo; país; unidade se houver dados pareados
+  preferred_periodicity: Anual
+  proposed_use: Elegível ao score após validação do denominador
+  denominators_and_controls: Média de alunos ativos, visitas, área, mix de unidades e clima.
+  comparability_rules: A base de alunos deve ter definição consistente; franquias e próprias devem ser separadas ou consolidadas com cobertura explícita.
+  double_counting_risk: Relacionado a E02/E04; possível dupla contagem de eficiência energética.
+  sources_to_investigate: Relatórios operacionais; sistemas de gestão; relatórios de sustentabilidade.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 4
+- id: E04
+  pillar: Environmental
+  subcategory: Energia e eficiência
+  name_original: Consumo por área construída
+  operational_definition: Energia consumida dividida pela área operacional total efetivamente coberta pelo consumo reportado.
+  formula: E01 (kWh) ÷ área construída/operacional (m²).
+  unit: kWh/m²/ano
+  direction: Menor é melhor, controlando clima e intensidade de uso
+  metric_nature: Intensidade operacional
+  preferred_granularity: Unidade; país; grupo
+  preferred_periodicity: Anual
+  proposed_use: Elegível ao score após validação da área
+  denominators_and_controls: Área útil, climatologia, horas de funcionamento e ocupação.
+  comparability_rules: Não misturar área construída, área locável e área climatizada; manter critério uniforme.
+  double_counting_risk: Relacionado a E02/E03; usar como métrica alternativa de intensidade.
+  sources_to_investigate: Cadastro de instalações; relatórios corporativos; dados de engenharia.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 5
+- id: E05
+  pillar: Environmental
+  subcategory: Energia e eficiência
+  name_original: Participação de energia renovável
+  operational_definition: Parcela do consumo total de energia atribuível a fontes renováveis verificáveis.
+  formula: Energia renovável consumida (MWh) ÷ consumo total de energia (MWh) × 100.
+  unit: '% do consumo'
+  direction: Maior é melhor, conforme critérios de adicionalidade e rastreabilidade
+  metric_nature: KPI de composição
+  preferred_granularity: Grupo; país; operação própria/franquia
+  preferred_periodicity: Anual
+  proposed_use: Elegível ao score com verificação de atributos ambientais
+  denominators_and_controls: Mix de eletricidade por país, certificados e geração própria.
+  comparability_rules: Separar eletricidade renovável contratada, certificados, autoprodução e estimativas da rede; não presumir que tarifa verde equivale a adicionalidade.
+  double_counting_risk: Relaciona-se a E06, mas E05 mede participação do consumo e E06 cobertura de unidades.
+  sources_to_investigate: Relatórios de sustentabilidade; contratos; certificados; inventário GEE.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 6
+- id: E06
+  pillar: Environmental
+  subcategory: Energia e eficiência
+  name_original: Percentual de unidades abastecidas por energia renovável
+  operational_definition: Proporção de unidades que possuem suprimento renovável comprovado segundo critério previamente definido.
+  formula: Unidades com suprimento renovável comprovado ÷ unidades no perímetro × 100.
+  unit: '% de unidades'
+  direction: Maior é melhor, sob critério uniforme
+  metric_nature: KPI de cobertura
+  preferred_granularity: Unidade; país; grupo
+  preferred_periodicity: Anual
+  proposed_use: Elegível ao score como cobertura, separado de E05
+  denominators_and_controls: Número de unidades próprias e franqueadas e tipo de contrato.
+  comparability_rules: Definir se energia renovável significa contrato, certificado, autoprodução ou fornecimento rastreável; divulgar ponderação por consumo quando possível.
+  double_counting_risk: Sobreposição parcial com E05; não contar ambos com peso integral sem justificativa.
+  sources_to_investigate: Contratos de energia; comprovantes de certificados; inventário por unidade.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 7
+- id: E07
+  pillar: Environmental
+  subcategory: Energia e eficiência
+  name_original: Academias com sistemas automatizados de climatização
+  operational_definition: Cobertura de unidades com controles automatizados de HVAC, segundo checklist funcional padronizado.
+  formula: Unidades com automação operacional verificada ÷ unidades avaliadas × 100.
+  unit: '% de unidades'
+  direction: Maior é melhor como adoção de controle, não prova isolada de economia
+  metric_nature: Processo/tecnologia
+  preferred_granularity: Unidade; país; grupo
+  preferred_periodicity: Anual
+  proposed_use: Score qualitativo de implementação; não substituir resultado energético
+  denominators_and_controls: Tipo de sistema, tamanho, clima, idade da unidade e funcionamento.
+  comparability_rules: Automação instalada não implica operação correta nem economia efetiva; exigir evidência de funcionamento.
+  double_counting_risk: Relacionado a E08; E07 mede adoção, E08 mede resultado atribuído.
+  sources_to_investigate: Inventário de ativos; auditorias técnicas; relatórios de engenharia.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 8
+- id: E08
+  pillar: Environmental
+  subcategory: Energia e eficiência
+  name_original: Economia energética atribuída à automação
+  operational_definition: Redução de consumo atribuível a sistemas automatizados, estimada contra linha de base ajustada.
+  formula: Consumo da linha de base ajustada − consumo observado; também reportar % da linha de base.
+  unit: MWh/ano e %
+  direction: Maior economia é melhor, se método de atribuição for robusto
+  metric_nature: Resultado / estimativa
+  preferred_granularity: Unidade; grupo de unidades comparáveis
+  preferred_periodicity: Anual; medição contínua desejável
+  proposed_use: Elegível somente com medição e verificação documentadas
+  denominators_and_controls: Clima, horário, ocupação, área, mudanças de equipamento e tarifa.
+  comparability_rules: Exigir protocolo de medição e verificação; classificar estimativas separadamente de medições.
+  double_counting_risk: Relacionado a E07 e E10; não somar economias estimadas com reduções já incluídas no consumo total.
+  sources_to_investigate: Medição por unidade; auditorias energéticas; estudos técnicos.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 9
+- id: E09
+  pillar: Environmental
+  subcategory: Energia e eficiência
+  name_original: Cobertura de monitoramento energético
+  operational_definition: Percentual de unidades com medição e acompanhamento periódico de consumo, com dados utilizáveis.
+  formula: Unidades com monitoramento válido no período ÷ unidades no perímetro × 100.
+  unit: '% de unidades'
+  direction: Maior é melhor como qualidade de gestão e medição
+  metric_nature: Processo / data coverage
+  preferred_granularity: Unidade; país; grupo
+  preferred_periodicity: Anual
+  proposed_use: DQS/processo; score operacional apenas com evidência de uso
+  denominators_and_controls: Critério de monitoramento, frequência de leitura e completude.
+  comparability_rules: Instalação de medidor sem leitura ou tratamento de dados não conta como monitoramento efetivo.
+  double_counting_risk: Relacionado a E07 e E08; mede infraestrutura de informação.
+  sources_to_investigate: Sistemas de gestão energética; inventário de medidores; auditorias.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 10
+- id: E10
+  pillar: Environmental
+  subcategory: Energia e eficiência
+  name_original: Variação anual do consumo energético
+  operational_definition: Variação percentual do consumo total e, separadamente, da intensidade energética em base comparável.
+  formula: (Consumo_t ÷ consumo_t-1) − 1; calcular também variação same-store e intensidade.
+  unit: '% a/a'
+  direction: Menor variação é melhor apenas após ajuste por expansão e atividade
+  metric_nature: Trajetória
+  preferred_granularity: Grupo; país; mesmas unidades (same-store)
+  preferred_periodicity: Anual
+  proposed_use: Elegível como trajetória, usando série comparável
+  denominators_and_controls: Expansão líquida, fechamentos, visitas, área e clima.
+  comparability_rules: Queda absoluta pode refletir fechamento de unidades; crescimento pode refletir expansão. Não pontuar variação bruta isoladamente.
+  double_counting_risk: Relacionado a E01-E04; evitar dupla contagem de mesma redução.
+  sources_to_investigate: Séries de consumo; relatórios operacionais; cadastro histórico de unidades.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 11
+- id: E11
+  pillar: Environmental
+  subcategory: Clima e emissões
+  name_original: Emissões Scope 1
+  operational_definition: Emissões diretas de GEE das fontes pertencentes ou controladas pela organização no perímetro reportado.
+  formula: Σ dados de atividade × fatores de emissão para fontes Scope 1; preservar gases e fatores.
+  unit: tCO₂e/ano
+  direction: Menor é melhor, condicionado ao porte e ao perímetro
+  metric_nature: KPI absoluto
+  preferred_granularity: Grupo; país; fonte quando possível
+  preferred_periodicity: Anual
+  proposed_use: Componente de desempenho, acompanhado de intensidade e cobertura
+  denominators_and_controls: Unidades, combustíveis, refrigerantes, frota e perímetro operacional.
+  comparability_rules: Registrar gases, GWP, fatores, ano-base, exclusões e se franquias estão incluídas.
+  double_counting_risk: Relaciona-se a E15-E17; evitar dupla contagem entre absoluto e intensidade.
+  sources_to_investigate: Inventário GEE; relatórios de sustentabilidade; fatores oficiais.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 12
+- id: E12
+  pillar: Environmental
+  subcategory: Clima e emissões
+  name_original: Emissões Scope 2, location-based
+  operational_definition: Emissões indiretas da eletricidade/energia adquirida calculadas por fatores médios da rede local.
+  formula: Consumo de eletricidade por local × fator médio location-based correspondente.
+  unit: tCO₂e/ano
+  direction: Menor é melhor, com ajustes por consumo e geografia
+  metric_nature: KPI absoluto
+  preferred_granularity: País; região; unidade quando possível
+  preferred_periodicity: Anual
+  proposed_use: Componente de desempenho; comparar com E13 sem somar ambos
+  denominators_and_controls: Consumo elétrico e fator de emissão da rede de cada localidade.
+  comparability_rules: Guardar fator, fonte, versão e ano; não confundir com fator market-based.
+  double_counting_risk: E12 e E13 são duas visões alternativas de Scope 2, não devem ser somadas.
+  sources_to_investigate: Inventário GEE; dados de consumo; fatores oficiais do sistema elétrico.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 13
+- id: E13
+  pillar: Environmental
+  subcategory: Clima e emissões
+  name_original: Emissões Scope 2, market-based
+  operational_definition: Emissões de energia adquirida usando fatores específicos de contratos e instrumentos elegíveis.
+  formula: Σ consumo por instrumento/contrato × fator market-based aplicável.
+  unit: tCO₂e/ano
+  direction: Menor é melhor, com verificação de instrumentos
+  metric_nature: KPI absoluto
+  preferred_granularity: País; unidade; grupo
+  preferred_periodicity: Anual
+  proposed_use: Componente alternativo de desempenho, separado de E12
+  denominators_and_controls: Contratos, certificados, mix residual e consumo elétrico.
+  comparability_rules: Não usar fator zero sem evidência de instrumento elegível; preservar dados location-based em paralelo.
+  double_counting_risk: E12/E13 são alternativas metodológicas; não somar.
+  sources_to_investigate: Contratos de energia; certificados; inventário GEE; fatores residuais.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 14
+- id: E14
+  pillar: Environmental
+  subcategory: Clima e emissões
+  name_original: Emissões Scope 3
+  operational_definition: Emissões indiretas da cadeia de valor, reportadas por categoria material e perímetro.
+  formula: Σ emissões das categorias Scope 3 quantificadas, sem dupla contagem entre categorias.
+  unit: tCO₂e/ano
+  direction: Menor é melhor, condicionado à cobertura e metodologia
+  metric_nature: KPI absoluto / value chain
+  preferred_granularity: Grupo; categoria; país quando disponível
+  preferred_periodicity: Anual
+  proposed_use: Elegível somente com cobertura e método comparáveis
+  denominators_and_controls: Categorias materiais, franquias, compras, equipamentos, energia e deslocamento.
+  comparability_rules: Reportar categorias incluídas/excluídas, estimativas, fator de emissão e cobertura; não interpretar redução causada por menor cobertura como melhoria.
+  double_counting_risk: Relacionado a E15-E18; evitar dupla contagem e mudança de perímetro.
+  sources_to_investigate: Inventário GEE; relatórios; dados de fornecedores e logística.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 15
+- id: E15
+  pillar: Environmental
+  subcategory: Clima e emissões
+  name_original: Intensidade de carbono por receita
+  operational_definition: Emissões normalizadas pela receita líquida, em moeda constante e perímetro compatível.
+  formula: (Scope 1 + Scope 2, e opcionalmente Scope 3 em série separada) ÷ receita líquida real.
+  unit: tCO₂e / R$ milhão de receita
+  direction: Menor é melhor
+  metric_nature: Intensidade financeira
+  preferred_granularity: Grupo; país quando receita e emissões permitirem
+  preferred_periodicity: Anual
+  proposed_use: Elegível ao score com consistência de escopos e moeda
+  denominators_and_controls: Receita líquida, inflação, câmbio e escopos incluídos.
+  comparability_rules: Não misturar Scope 1+2 com total incluindo Scope 3 na mesma série; usar receita em moeda constante.
+  double_counting_risk: Relaciona E11-E14 e S15? Nenhuma; indicador próprio de intensidade.
+  sources_to_investigate: Inventário GEE; demonstrações financeiras; relatórios.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 16
+- id: E16
+  pillar: Environmental
+  subcategory: Clima e emissões
+  name_original: Emissões por aluno
+  operational_definition: Emissões por aluno ativo médio, com escopos explicitados e mesma definição de aluno.
+  formula: Emissões incluídas no perímetro ÷ média de alunos ativos.
+  unit: kgCO₂e/aluno/ano
+  direction: Menor é melhor, condicionado ao nível de uso
+  metric_nature: Intensidade operacional
+  preferred_granularity: Grupo; país; unidade se houver cobertura
+  preferred_periodicity: Anual
+  proposed_use: Elegível após validação do denominador e do perímetro
+  denominators_and_controls: Alunos ativos médios, visitas e franquias.
+  comparability_rules: Usar mesma definição de aluno de E03; apresentar escopos separadamente.
+  double_counting_risk: Relacionado a E03/E15; possível redundância entre denominadores.
+  sources_to_investigate: Inventário GEE; sistemas operacionais; relatórios.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 17
+- id: E17
+  pillar: Environmental
+  subcategory: Clima e emissões
+  name_original: Variação anual das emissões
+  operational_definition: Variação anual das emissões absolutas e da intensidade, mantendo perímetro e fatores comparáveis.
+  formula: (Emissões_t ÷ emissões_t-1) − 1; calcular série like-for-like quando possível.
+  unit: '% a/a'
+  direction: Menor é melhor após ajuste de perímetro e atividade
+  metric_nature: Trajetória
+  preferred_granularity: Grupo; escopo; categoria; país
+  preferred_periodicity: Anual
+  proposed_use: Elegível como trajetória, não isoladamente
+  denominators_and_controls: Expansão, aquisições, desinvestimentos, fatores e alterações metodológicas.
+  comparability_rules: Recalcular ano-base quando metodologia ou perímetro mudar; divulgar variação absoluta e intensidade.
+  double_counting_risk: Relaciona E11-E16; não contar duas vezes a mesma mudança.
+  sources_to_investigate: Inventário histórico GEE; relatórios anuais.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 18
+- id: E18
+  pillar: Environmental
+  subcategory: Clima e emissões
+  name_original: Cobertura do inventário de gases de efeito estufa
+  operational_definition: Completude dos escopos e categorias materiais quantificados em relação ao universo aplicável e justificado.
+  formula: Σ peso das categorias materiais quantificadas ÷ Σ peso das categorias materiais aplicáveis × 100; divulgar cobertura física também.
+  unit: '% de categorias/cobertura'
+  direction: Maior é melhor como completude de mensuração
+  metric_nature: Data coverage / DQS
+  preferred_granularity: Grupo; escopo; categoria; país
+  preferred_periodicity: Anual
+  proposed_use: DQS; não é redução de emissões
+  denominators_and_controls: Materialidade das categorias e transparência do perímetro.
+  comparability_rules: Pesos das categorias precisam de justificativa; não atribuir cobertura total apenas por declarar Scope 1, 2 e 3.
+  double_counting_risk: Relacionado ao DQS e E14; não confundir cobertura com desempenho climático.
+  sources_to_investigate: Inventário GEE; relatório metodológico; asseguração.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 19
+- id: E19
+  pillar: Environmental
+  subcategory: Clima e emissões
+  name_original: Existência de metas climáticas validadas
+  operational_definition: Existência e situação de metas de redução validadas por iniciativa reconhecida, com escopo e prazo identificáveis.
+  formula: 'Status categórico: inexistente / anunciada / submetida / validada / vencida; registrar escopos e ano-base.'
+  unit: Status; escala ordinal documentada
+  direction: Maturidade maior é melhor, mas não substitui desempenho realizado
+  metric_nature: Meta / compromisso
+  preferred_granularity: Grupo; escopo; entidade coberta
+  preferred_periodicity: Anual
+  proposed_use: Score qualitativo de estratégia; separado de desempenho
+  denominators_and_controls: Escopos cobertos, ano-base, prazo, ambição e progresso.
+  comparability_rules: Não tratar compromisso anunciado como meta validada; verificar validade e perímetro.
+  double_counting_risk: Relaciona-se a E17/E20 e G24/G25; evitar dupla contagem de metas.
+  sources_to_investigate: SBTi; relatório corporativo; documentação da iniciativa.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 20
+- id: E20
+  pillar: Environmental
+  subcategory: Clima e emissões
+  name_original: Investimentos em descarbonização
+  operational_definition: CAPEX e OPEX identificados como destinados a redução de emissões, eficiência ou transição energética.
+  formula: Valor anual por projeto e % do CAPEX total; registrar economia/abatimento esperado e realizado.
+  unit: Moeda; % do CAPEX; tCO₂e evitadas (quando mensurável)
+  direction: Neutra isoladamente; avaliar eficiência e resultado
+  metric_nature: Investimento / input
+  preferred_granularity: Projeto; unidade; país; grupo
+  preferred_periodicity: Anual
+  proposed_use: Contexto; score apenas por qualidade e resultado verificado
+  denominators_and_controls: CAPEX total, custo de capital, abatimento esperado/realizado e vida útil.
+  comparability_rules: Investimento elevado pode refletir maior exposição ou custo; não premiar valor bruto sem resultado.
+  double_counting_risk: Relaciona-se a E08, E40 e G37; evitar dupla contagem do mesmo CAPEX.
+  sources_to_investigate: Relatórios de CAPEX; projetos; notas explicativas; relatórios ESG.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 21
+- id: E21
+  pillar: Environmental
+  subcategory: Água
+  name_original: Captação total de água
+  operational_definition: Volume total de água retirada de fontes superficiais, subterrâneas, rede pública ou outras fontes, por fonte.
+  formula: Σ volume captado por fonte, dentro do perímetro e período.
+  unit: m³/ano ou ML/ano
+  direction: Menor é melhor, condicionado ao porte e à operação
+  metric_nature: KPI absoluto / contexto
+  preferred_granularity: Unidade; bacia; país; grupo
+  preferred_periodicity: Anual; mensal desejável
+  proposed_use: Contexto; avaliar com E22-E24 e exposição hídrica
+  denominators_and_controls: Unidades, visitas, área, clima e fonte de água.
+  comparability_rules: Distinguir retirada, consumo e descarga; não tratar conceitos como equivalentes.
+  double_counting_risk: Base de E22-E24; não somar com intensidades.
+  sources_to_investigate: Contas de água; concessionárias; medidores; relatórios.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 22
+- id: E22
+  pillar: Environmental
+  subcategory: Água
+  name_original: Consumo de água por academia
+  operational_definition: Consumo líquido de água por unidade média em operação, distinguindo retirada e consumo quando possível.
+  formula: Volume consumido no período ÷ academias-mês em operação × 12.
+  unit: m³/academia/ano
+  direction: Menor é melhor, controlando clima e serviços
+  metric_nature: Intensidade operacional
+  preferred_granularity: Unidade; país; grupo
+  preferred_periodicity: Anual
+  proposed_use: Elegível após definição uniforme de consumo
+  denominators_and_controls: Academias médias, piscinas/serviços, clima, ocupação e área.
+  comparability_rules: Não substituir consumo por retirada sem informar; explicar estimativas por rateio.
+  double_counting_risk: Relacionado a E21/E23/E24.
+  sources_to_investigate: Contas; medição por unidade; relatórios.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 23
+- id: E23
+  pillar: Environmental
+  subcategory: Água
+  name_original: Consumo por aluno
+  operational_definition: Consumo de água por aluno ativo médio no período.
+  formula: Água consumida (m³) ÷ média de alunos ativos.
+  unit: m³/aluno/ano
+  direction: Menor é melhor, ajustando frequência de uso
+  metric_nature: Intensidade operacional
+  preferred_granularity: Grupo; país; unidade se disponível
+  preferred_periodicity: Anual
+  proposed_use: Elegível após validação de aluno ativo
+  denominators_and_controls: Alunos ativos médios, visitas, chuveiros, clima e mix de unidades.
+  comparability_rules: Número de alunos não equivale a frequência; apresentar também consumo por visita se possível.
+  double_counting_risk: Relacionado a E22/E24.
+  sources_to_investigate: Contas; sistemas de membros; medidores.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 24
+- id: E24
+  pillar: Environmental
+  subcategory: Água
+  name_original: Consumo por visita
+  operational_definition: Consumo de água por entrada/visita efetiva de clientes nas unidades.
+  formula: Água consumida (m³) × 1.000 ÷ número de visitas.
+  unit: Litros/visita
+  direction: Menor é melhor, controlando serviços e condições locais
+  metric_nature: Intensidade operacional
+  preferred_granularity: Unidade; país; grupo
+  preferred_periodicity: Anual
+  proposed_use: Elegível se houver contagem de visitas comparável
+  denominators_and_controls: Número de visitas, chuveiros, serviços e sazonalidade.
+  comparability_rules: Não substituir visitas por alunos ativos; registrar método de contagem.
+  double_counting_risk: Relacionado a E22/E23.
+  sources_to_investigate: Medidores; sistemas de acesso; relatórios operacionais.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 25
+- id: E25
+  pillar: Environmental
+  subcategory: Água
+  name_original: Cobertura de telemetria hídrica
+  operational_definition: Percentual de unidades com medição digital ou leitura suficientemente frequente para monitorar consumo e detectar desvios.
+  formula: Unidades com telemetria ativa e dados válidos ÷ unidades no perímetro × 100.
+  unit: '% de unidades'
+  direction: Maior é melhor como controle e capacidade de medição
+  metric_nature: Processo / data coverage
+  preferred_granularity: Unidade; país; grupo
+  preferred_periodicity: Anual
+  proposed_use: DQS/processo; não é redução de consumo
+  denominators_and_controls: Frequência de leitura, completude e funcionamento.
+  comparability_rules: Medidor instalado sem dados acessíveis não conta; documentar cobertura temporal.
+  double_counting_risk: Relacionado a E09, mas aplicado à água.
+  sources_to_investigate: Sistemas de telemetria; inventário de medidores; auditorias.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 26
+- id: E26
+  pillar: Environmental
+  subcategory: Água
+  name_original: Reutilização de água
+  operational_definition: Parcela da demanda/consumo de água atendida por água reutilizada ou reciclada, conforme definição operacional.
+  formula: Volume de água reutilizada ÷ volume total de água utilizada (ou demanda total) × 100.
+  unit: '% do uso de água'
+  direction: Maior é melhor, sujeito a segurança e viabilidade local
+  metric_nature: KPI de circularidade
+  preferred_granularity: Unidade; país; grupo
+  preferred_periodicity: Anual
+  proposed_use: Elegível após validação do conceito e qualidade
+  denominators_and_controls: Demanda total, qualidade da água, tipo de reúso e restrições sanitárias.
+  comparability_rules: Definir se o denominador é uso total ou água captada; não misturar água pluvial captada com água tratada reutilizada sem discriminação.
+  double_counting_risk: Complementa E21-E24; não contar volume reutilizado como redução automática de retirada sem balanço hídrico.
+  sources_to_investigate: Relatórios ambientais; medidores; documentação de engenharia.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 27
+- id: E27
+  pillar: Environmental
+  subcategory: Água
+  name_original: Exposição das unidades a estresse hídrico
+  operational_definition: Proporção das unidades localizadas em áreas com estresse hídrico alto ou extremamente alto, segundo fonte e ano explicitados.
+  formula: Unidades em áreas acima do limiar definido ÷ unidades geolocalizadas × 100; complementar com receita/unidades ponderadas.
+  unit: '% de unidades expostas'
+  direction: Menor exposição é melhor; variável de risco, não desempenho gerencial
+  metric_nature: Exposição geográfica
+  preferred_granularity: Unidade geolocalizada; bacia; país; grupo
+  preferred_periodicity: Atualização anual ou por versão da base
+  proposed_use: Risk score/FMS; não misturar diretamente com eficiência hídrica
+  denominators_and_controls: Geolocalização, classificação de estresse, cenário e horizonte.
+  comparability_rules: A exposição não prova má gestão; usar fonte, cenário, resolução e data consistentes.
+  double_counting_risk: Relaciona-se a E28 e E38; distinguir risco hídrico de risco climático físico.
+  sources_to_investigate: WRI Aqueduct; órgãos de bacia; dados geoespaciais oficiais.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 28
+- id: E28
+  pillar: Environmental
+  subcategory: Água
+  name_original: Cobertura de planos de gestão hídrica
+  operational_definition: Cobertura de planos ativos de gestão de água nas unidades em áreas de maior estresse hídrico.
+  formula: Unidades expostas com plano implementado e revisado ÷ unidades expostas no perímetro × 100.
+  unit: '% de unidades expostas'
+  direction: Maior é melhor como mitigação
+  metric_nature: Processo / resiliência
+  preferred_granularity: Unidade; bacia; país
+  preferred_periodicity: Anual
+  proposed_use: Score de gestão de risco, condicionado à qualidade do plano
+  denominators_and_controls: Unidades expostas; metas, responsáveis, ações, monitoramento e revisão.
+  comparability_rules: Plano apenas documental não equivale a implementação; verificar ações e resultados.
+  double_counting_risk: Relacionado a E27 e E40.
+  sources_to_investigate: Planos hídricos; auditorias; relatórios operacionais.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 29
+- id: E29
+  pillar: Environmental
+  subcategory: Resíduos e circularidade
+  name_original: Resíduos totais gerados
+  operational_definition: Massa total de resíduos gerados no perímetro, separando perigosos/não perigosos e método de destinação.
+  formula: Σ massa de resíduos gerados por tipo e instalação.
+  unit: toneladas/ano
+  direction: Menor é melhor, condicionado à atividade e ao escopo
+  metric_nature: KPI absoluto / contexto
+  preferred_granularity: Unidade; tipo de resíduo; país; grupo
+  preferred_periodicity: Anual
+  proposed_use: Contexto; score por intensidade e destinação
+  denominators_and_controls: Unidades, visitas, reformas e equipamentos substituídos.
+  comparability_rules: Distinguir resíduos gerados de resíduos destinados; não somar fluxos intermediários duplicados.
+  double_counting_risk: Base de E30-E33; não pontuar junto sem controlar dupla contagem.
+  sources_to_investigate: Manifestos de resíduos; fornecedores licenciados; relatórios.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 30
+- id: E30
+  pillar: Environmental
+  subcategory: Resíduos e circularidade
+  name_original: Resíduos por academia
+  operational_definition: Massa de resíduos gerados por unidade média em operação.
+  formula: Resíduos totais (kg) ÷ academias-mês em operação × 12.
+  unit: kg/academia/ano
+  direction: Menor é melhor, controlando ocupação e reformas
+  metric_nature: Intensidade operacional
+  preferred_granularity: Unidade; país; grupo
+  preferred_periodicity: Anual
+  proposed_use: Elegível após cobertura comparável
+  denominators_and_controls: Número de unidades, visitas, reformas, formato e serviços.
+  comparability_rules: Reportar cobertura de unidades e extrapolações; diferenciar resíduos de construção e operação.
+  double_counting_risk: Relacionado a E29/E31/E32.
+  sources_to_investigate: Manifestos; contratos de resíduos; relatórios.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 31
+- id: E31
+  pillar: Environmental
+  subcategory: Resíduos e circularidade
+  name_original: Taxa de reciclagem
+  operational_definition: Parcela dos resíduos gerados encaminhada a reciclagem/reutilização com comprovação de destinação.
+  formula: Massa comprovadamente reciclada/reutilizada ÷ massa total gerada × 100.
+  unit: '% dos resíduos'
+  direction: Maior é melhor
+  metric_nature: KPI de circularidade
+  preferred_granularity: Unidade; tipo de resíduo; país; grupo
+  preferred_periodicity: Anual
+  proposed_use: Elegível com evidência de destinação final
+  denominators_and_controls: Massa total e massa por rota de destinação.
+  comparability_rules: Separar reciclagem, reutilização, recuperação energética e simples coleta seletiva.
+  double_counting_risk: Relaciona-se a E32 e E34; evitar somar rotas que se sobrepõem.
+  sources_to_investigate: Manifestos; certificados de destinação; relatórios.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 32
+- id: E32
+  pillar: Environmental
+  subcategory: Resíduos e circularidade
+  name_original: Percentual de resíduos destinados a aterros
+  operational_definition: Fração da massa total de resíduos gerados enviada a aterro sanitário ou disposição equivalente.
+  formula: Massa destinada a aterro ÷ massa total gerada × 100.
+  unit: '% dos resíduos'
+  direction: Menor é melhor
+  metric_nature: KPI de destinação
+  preferred_granularity: Unidade; país; grupo
+  preferred_periodicity: Anual
+  proposed_use: Elegível com cobertura completa
+  denominators_and_controls: Massa total e classificação legal da destinação.
+  comparability_rules: Distinguir aterro sanitário de lixão e outras formas; manter categorias de destinação separadas.
+  double_counting_risk: Complementar a E31; categorias de destino devem fechar balanço.
+  sources_to_investigate: Manifestos; comprovantes de destinação; relatórios.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 33
+- id: E33
+  pillar: Environmental
+  subcategory: Resíduos e circularidade
+  name_original: Resíduos perigosos
+  operational_definition: Massa de resíduos classificados como perigosos gerados e sua destinação licenciada.
+  formula: Σ massa de resíduos perigosos por tipo; reportar também kg por unidade/visita e % com destinação comprovada.
+  unit: kg ou t/ano; % destinado corretamente
+  direction: Menor geração é desejável, mas conformidade e tratamento são essenciais
+  metric_nature: KPI de risco / conformidade
+  preferred_granularity: Unidade; tipo; país; grupo
+  preferred_periodicity: Anual
+  proposed_use: Risk/compliance; score condicionado a intensidade e conformidade
+  denominators_and_controls: Tipos de equipamentos, produtos químicos, reformas e legislação local.
+  comparability_rules: Geração baixa não é suficiente se houver descarte irregular; separar volume e conformidade.
+  double_counting_risk: Relacionado a E29-E32; não duplicar massa já contada.
+  sources_to_investigate: Manifestos; licenças; registros de prestadores; órgãos ambientais.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 34
+- id: E34
+  pillar: Environmental
+  subcategory: Resíduos e circularidade
+  name_original: Equipamentos reutilizados ou reciclados
+  operational_definition: Parcela dos equipamentos substituídos ou descartados que é reutilizada, recondicionada ou reciclada com comprovação.
+  formula: Equipamentos ou massa reutilizada/reciclada ÷ total de equipamentos substituídos/descartados × 100.
+  unit: '% por quantidade e/ou massa'
+  direction: Maior é melhor
+  metric_nature: KPI de circularidade
+  preferred_granularity: Tipo de equipamento; unidade; grupo
+  preferred_periodicity: Anual
+  proposed_use: Elegível se o denominador e destino forem rastreáveis
+  denominators_and_controls: Número de equipamentos substituídos e vida útil.
+  comparability_rules: Separar revenda/reuso, recondicionamento, reciclagem material e descarte; não contar doação sem comprovação de uso.
+  double_counting_risk: Relacionado a E35; distinguir extensão de vida útil e destino final.
+  sources_to_investigate: Inventário patrimonial; notas fiscais; certificados de reciclagem.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 35
+- id: E35
+  pillar: Environmental
+  subcategory: Resíduos e circularidade
+  name_original: Vida útil média dos equipamentos
+  operational_definition: Tempo médio entre entrada em operação e substituição/retirada dos equipamentos, por categoria.
+  formula: Média ponderada de (data de retirada − data de entrada em operação), por tipo de ativo.
+  unit: Anos
+  direction: Maior pode ser melhor até limites de segurança, manutenção e eficiência
+  metric_nature: Indicador de ciclo de vida
+  preferred_granularity: Categoria de equipamento; unidade; grupo
+  preferred_periodicity: Anual
+  proposed_use: Score condicional, com controles de segurança e performance
+  denominators_and_controls: Tipo, intensidade de uso, manutenção, falhas e requisitos de segurança.
+  comparability_rules: Comparar categorias equivalentes; vida útil longa não deve incentivar equipamentos inseguros ou ineficientes.
+  double_counting_risk: Relacionado a E34 e CAPEX; não confundir com idade média do parque.
+  sources_to_investigate: Cadastro de ativos; manutenção; compras; descarte.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 36
+- id: E36
+  pillar: Environmental
+  subcategory: Resíduos e circularidade
+  name_original: Cobertura de gestão de resíduos
+  operational_definition: Percentual de unidades com segregação, coleta e destinação documentadas por prestadores habilitados.
+  formula: Unidades com sistema de gestão e evidência de destinação ÷ unidades no perímetro × 100.
+  unit: '% de unidades'
+  direction: Maior é melhor
+  metric_nature: Processo / compliance
+  preferred_granularity: Unidade; país; grupo
+  preferred_periodicity: Anual
+  proposed_use: Score de gestão; exigir evidência de implementação
+  denominators_and_controls: Tipo de resíduo, prestador, licença e frequência de coleta.
+  comparability_rules: Contrato com prestador isoladamente não comprova destinação correta.
+  double_counting_risk: Relacionado a E31-E33; cobertura não equivale a resultado.
+  sources_to_investigate: Contratos; licenças; manifestos; auditorias.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 37
+- id: E37
+  pillar: Environmental
+  subcategory: Exposição e resiliência
+  name_original: Cobertura ambiental de fornecedores
+  operational_definition: Percentual de fornecedores relevantes submetidos a triagem/avaliação ambiental, preferencialmente ponderada por gastos.
+  formula: Fornecedores relevantes avaliados ÷ fornecedores relevantes ativos × 100; reportar também % do spend coberto.
+  unit: '% de fornecedores e % do spend'
+  direction: Maior é melhor como cobertura
+  metric_nature: Processo / supply chain
+  preferred_granularity: Fornecedor; categoria de compra; grupo
+  preferred_periodicity: Anual
+  proposed_use: Score de gestão de cadeia; não confundir cobertura com desempenho do fornecedor
+  denominators_and_controls: Critério de relevância, risco, gastos e tier da cadeia.
+  comparability_rules: Definir fornecedores relevantes e critérios ambientais; registrar avaliação concluída, não apenas questionário enviado.
+  double_counting_risk: Sobreposição com S37/S38 e G35; coordenar cobertura única e dimensões separadas.
+  sources_to_investigate: Cadastro de fornecedores; due diligence; auditorias; relatórios.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 38
+- id: E38
+  pillar: Environmental
+  subcategory: Exposição e resiliência
+  name_original: Exposição das unidades a riscos climáticos
+  operational_definition: Exposição física das unidades a perigos climáticos relevantes, por cenário, horizonte e severidade.
+  formula: Unidades expostas por nível de risco ÷ unidades geolocalizadas; complementar com receita/ativos expostos.
+  unit: '% de unidades/ativos expostos; score de risco'
+  direction: Menor exposição é melhor; gestão é avaliada separadamente
+  metric_nature: Exposição geográfica
+  preferred_granularity: Unidade geolocalizada; perigo; cenário; país; grupo
+  preferred_periodicity: Anual ou quando bases forem atualizadas
+  proposed_use: Risk/FMS; não pontuar como desempenho gerencial
+  denominators_and_controls: Localização, cenário, horizonte, vulnerabilidade e adaptação.
+  comparability_rules: Distinguir perigo, exposição e vulnerabilidade; divulgar resolução e incerteza da base.
+  double_counting_risk: Relacionado a E27; água é um perigo específico e não deve ser duplicada sem controle.
+  sources_to_investigate: Bases climáticas; WRI; órgãos oficiais; análise geoespacial.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 39
+- id: E39
+  pillar: Environmental
+  subcategory: Exposição e resiliência
+  name_original: Ocorrências ambientais
+  operational_definition: Eventos ambientais confirmados atribuíveis às operações, classificados por tipo, gravidade, recorrência e status.
+  formula: Contagem por gravidade; taxa por 100 unidades/ano; registrar multas, danos e resolução separadamente.
+  unit: Número; taxa; moeda de penalidades
+  direction: Menor é melhor
+  metric_nature: Evento / controvérsia
+  preferred_granularity: Evento; unidade; país; grupo
+  preferred_periodicity: Contínua; consolidação anual
+  proposed_use: Risk & Controversy, separado do score operacional
+  denominators_and_controls: Exposição operacional, severidade, responsabilidade e reincidência.
+  comparability_rules: Separar alegação, investigação, decisão e evento confirmado; notícia não é prova automática.
+  double_counting_risk: Pode se relacionar a multas em G12; manter Event ID comum e evitar penalidade duplicada.
+  sources_to_investigate: Órgãos ambientais; decisões; registros públicos; divulgações corporativas.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 40
+- id: E40
+  pillar: Environmental
+  subcategory: Exposição e resiliência
+  name_original: Investimentos em resiliência operacional
+  operational_definition: Investimentos e despesas para reduzir vulnerabilidade a eventos climáticos, hídricos e interrupções operacionais.
+  formula: Valor por projeto e % do CAPEX/OPEX; registrar risco mitigado, unidades cobertas e resultado.
+  unit: Moeda; % CAPEX; unidades protegidas
+  direction: Neutra isoladamente; avaliar risco mitigado e eficácia
+  metric_nature: Investimento / input
+  preferred_granularity: Projeto; unidade; país; grupo
+  preferred_periodicity: Anual
+  proposed_use: Contexto/FMS; score apenas por eficácia comprovada
+  denominators_and_controls: Exposição inicial, CAPEX total, cenário, horizonte e benefício esperado.
+  comparability_rules: Maior investimento pode refletir maior risco; não premiar gasto sem evidência de redução de vulnerabilidade.
+  double_counting_risk: Relacionado a E28, E38 e G38; controlar dupla contagem com CAPEX ESG.
+  sources_to_investigate: CAPEX; planos de continuidade; estudos de risco; relatórios.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 41
+- id: S01
+  pillar: Social
+  subcategory: Trabalhadores
+  name_original: Número total de funcionários
+  operational_definition: Número de empregados no fechamento e média anual, em headcount e FTE, com segmentação por país e tipo de vínculo.
+  formula: Headcount na data-base e média de FTE do período; reportar próprios e terceiros separadamente.
+  unit: Pessoas; FTE
+  direction: Neutra/contextual
+  metric_nature: Escala / denominador
+  preferred_granularity: Grupo; país; função; próprio/terceiro
+  preferred_periodicity: Anual; fechamento e média
+  proposed_use: Contexto/denominador; não pontuar isoladamente
+  denominators_and_controls: FTE, terceirizados, sazonalidade, expansão e perímetro de consolidação.
+  comparability_rules: Não misturar funcionários próprios, terceirizados e trabalhadores de franquias; definir perímetro.
+  double_counting_risk: Denominador de S02-S04/S10-S14 e segurança.
+  sources_to_investigate: Relatórios anuais; RH; Formulários de Referência.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 42
+- id: S02
+  pillar: Social
+  subcategory: Trabalhadores
+  name_original: Taxa de turnover
+  operational_definition: Taxa de desligamentos no período em relação à força de trabalho média.
+  formula: Desligamentos no período ÷ headcount médio do período × 100; usar FTE como análise complementar.
+  unit: '% ao ano'
+  direction: Menor é geralmente melhor, com interpretação por função e mercado de trabalho
+  metric_nature: Resultado de workforce
+  preferred_granularity: Grupo; país; função; próprio/franquia separado
+  preferred_periodicity: Anual; trimestral quando disponível
+  proposed_use: Elegível após controle por mix ocupacional e expansão
+  denominators_and_controls: Headcount médio, função, país, idade da unidade e sazonalidade.
+  comparability_rules: Definir se inclui desligamentos voluntários/involuntários e aquisições; não comparar turnover de populações distintas.
+  double_counting_risk: Relacionado a S03; S02 total e S03 voluntário não devem receber peso integral simultâneo sem justificativa.
+  sources_to_investigate: Relatórios de RH; relatórios anuais; registros trabalhistas.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 43
+- id: S03
+  pillar: Social
+  subcategory: Trabalhadores
+  name_original: Turnover voluntário
+  operational_definition: Desligamentos voluntários em relação ao headcount médio.
+  formula: Desligamentos voluntários ÷ headcount médio × 100.
+  unit: '% ao ano'
+  direction: Menor é geralmente melhor
+  metric_nature: Resultado de workforce
+  preferred_granularity: Grupo; país; função
+  preferred_periodicity: Anual
+  proposed_use: Elegível com segmentação e consistência
+  denominators_and_controls: Headcount médio, funções, remuneração, condições locais e tempo de casa.
+  comparability_rules: Separar pedidos de demissão, aposentadorias e outras categorias; não inferir causa sem evidência.
+  double_counting_risk: Subconjunto de S02; evitar dupla contagem no score.
+  sources_to_investigate: Dados de RH; relatórios corporativos.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 44
+- id: S04
+  pillar: Social
+  subcategory: Trabalhadores
+  name_original: Taxa de absenteísmo
+  operational_definition: Horas de ausência não planejada em relação às horas de trabalho programadas.
+  formula: Horas de ausência não planejada ÷ horas programadas × 100.
+  unit: '% das horas programadas'
+  direction: Menor é melhor, com análise de causas e políticas de afastamento
+  metric_nature: Resultado de workforce
+  preferred_granularity: Grupo; país; função
+  preferred_periodicity: Mensal; consolidação anual
+  proposed_use: Elegível com definição uniforme
+  denominators_and_controls: Horas programadas, afastamentos legais, licenças e composição da força de trabalho.
+  comparability_rules: Definir ausências incluídas; não penalizar licença legalmente protegida sem contexto.
+  double_counting_risk: Relacionado a saúde e segurança, mas não é equivalente a acidentes S15-S18.
+  sources_to_investigate: RH; folha de ponto; relatórios.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 45
+- id: S05
+  pillar: Social
+  subcategory: Trabalhadores
+  name_original: Remuneração média
+  operational_definition: Remuneração bruta média anual por FTE, separada por país, função, nível e gênero quando permitido.
+  formula: Folha salarial bruta anual comparável ÷ FTE médio; reportar mediana e distribuição quando possível.
+  unit: Moeda local/FTE/ano; PPP para comparação
+  direction: Neutra; avaliar adequação relativa e equidade
+  metric_nature: Indicador de condições de trabalho
+  preferred_granularity: País; função; nível; gênero; próprio/franquia
+  preferred_periodicity: Anual
+  proposed_use: Score condicionado a benchmarks de adequação/equidade
+  denominators_and_controls: Inflação, câmbio, salário mínimo, horas, função e encargos.
+  comparability_rules: Não comparar médias nominais entre países; separar remuneração fixa, variável e benefícios.
+  double_counting_risk: Relaciona-se a S06 e acessibilidade interna; não usar salário mais alto como sinônimo automático de melhor resultado.
+  sources_to_investigate: Relatórios; folha de pagamento agregada; dados oficiais de salários.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 46
+- id: S06
+  pillar: Social
+  subcategory: Trabalhadores
+  name_original: Gender pay gap bruto e ajustado
+  operational_definition: Diferença salarial entre homens e mulheres em termos brutos e ajustados por função, nível, jornada e país.
+  formula: GPG bruto = (remuneração média homens − mulheres) ÷ homens × 100; modelo ajustado com variáveis explicativas documentadas.
+  unit: '% de diferença'
+  direction: Mais próximo de zero é melhor; reportar sinal e magnitude
+  metric_nature: Equidade / outcome
+  preferred_granularity: País; função; nível; jornada; entidade
+  preferred_periodicity: Anual
+  proposed_use: Elegível se metodologia e cobertura forem adequadas
+  denominators_and_controls: Mix ocupacional, senioridade, jornada, país e composição de bônus.
+  comparability_rules: Não tratar diferença bruta como prova de discriminação; divulgar metodologia, amostra e intervalos/limitações.
+  double_counting_risk: Relacionado a S05 e S07/S08; não duplicar representação com pay gap.
+  sources_to_investigate: Relatórios de remuneração; dados de RH; estudos salariais.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 47
+- id: S07
+  pillar: Social
+  subcategory: Trabalhadores
+  name_original: Participação feminina no quadro de funcionários
+  operational_definition: Percentual de mulheres na força de trabalho incluída no perímetro.
+  formula: Mulheres empregadas ÷ total de empregados no perímetro × 100.
+  unit: '% da força de trabalho'
+  direction: Maior representação pode ser desejável, com referência ao mercado e funções
+  metric_nature: Representação
+  preferred_granularity: Grupo; país; função; nível
+  preferred_periodicity: Anual
+  proposed_use: Elegível como representação, sem meta universal arbitrária
+  denominators_and_controls: Mercado de trabalho local, função, contratação, jornada e vínculo.
+  comparability_rules: Definir categorias e base de autodeclaração; respeitar privacidade e regras locais.
+  double_counting_risk: Relacionado a S08 e S09; evitar somar representação repetida em subgrupos.
+  sources_to_investigate: Relatórios; dados de RH; Formulário de Referência.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 48
+- id: S08
+  pillar: Social
+  subcategory: Trabalhadores
+  name_original: Participação feminina na liderança
+  operational_definition: Percentual de posições de liderança ocupadas por mulheres, com níveis de liderança definidos.
+  formula: Mulheres em cargos de liderança ÷ total de cargos de liderança × 100.
+  unit: '% de lideranças'
+  direction: Maior representação pode ser desejável, com análise de pipeline
+  metric_nature: Representação
+  preferred_granularity: Grupo; país; nível hierárquico; conselho separado
+  preferred_periodicity: Anual
+  proposed_use: Elegível como representação, com comparabilidade
+  denominators_and_controls: Definição de liderança, país, áreas e níveis.
+  comparability_rules: Separar liderança executiva, gerência e conselho; não contar conselho como empregado sem critério.
+  double_counting_risk: Relacionado a S07, S09 e G03; evitar duplicação entre gestão e conselho.
+  sources_to_investigate: Relatórios; RH; Formulário de Referência.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 49
+- id: S09
+  pillar: Social
+  subcategory: Trabalhadores
+  name_original: Diversidade na liderança
+  operational_definition: Composição da liderança em dimensões legalmente divulgáveis e categorias definidas pela empresa, incluindo diversidade além de gênero.
+  formula: Reportar composição por dimensão; quando comparável, índice 1 − Σ participação_categoria², sem substituir dados desagregados.
+  unit: Distribuição percentual; índice 0-1
+  direction: Maior diversidade pode ser desejável, condicionado à definição e à legalidade
+  metric_nature: Representação / diversidade
+  preferred_granularity: Grupo; país; nível hierárquico
+  preferred_periodicity: Anual
+  proposed_use: Score qualitativo/quantitativo apenas para dimensões comparáveis
+  denominators_and_controls: Categorias de diversidade, mercado de trabalho, privacidade e autodeclaração.
+  comparability_rules: Não inferir atributos sensíveis; não agregar categorias incompatíveis entre países; evitar índice opaco.
+  double_counting_risk: Relacionado a S07/S08/G02/G03; controlar sobreposição.
+  sources_to_investigate: Relatórios; dados de RH voluntários e agregados; disclosures regulatórios.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 50
+- id: S10
+  pillar: Social
+  subcategory: Trabalhadores
+  name_original: Horas de treinamento por funcionário
+  operational_definition: Horas de treinamento concluídas por FTE médio, distinguindo treinamento obrigatório, técnico e desenvolvimento.
+  formula: Total de horas concluídas ÷ FTE médio.
+  unit: Horas/FTE/ano
+  direction: Maior não é necessariamente melhor; avaliar relevância e resultados
+  metric_nature: Input de desenvolvimento
+  preferred_granularity: Grupo; país; função; tipo de treinamento
+  preferred_periodicity: Anual
+  proposed_use: Score condicionado a cobertura, conteúdo e efetividade
+  denominators_and_controls: FTE médio, população elegível, tipo e qualidade do treinamento.
+  comparability_rules: Separar horas oferecidas de horas concluídas e evitar contar repetição de conteúdo sem relevância.
+  double_counting_risk: Relacionado a S11 e S19; S19 trata treinamento de segurança.
+  sources_to_investigate: Learning management systems; RH; relatórios.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 51
+- id: S11
+  pillar: Social
+  subcategory: Trabalhadores
+  name_original: Investimento em treinamento
+  operational_definition: Despesa anual de treinamento e desenvolvimento, total e por FTE, em moeda constante.
+  formula: Despesas elegíveis de treinamento ÷ FTE médio; reportar valor total e custo real por FTE.
+  unit: Moeda/FTE/ano; moeda constante
+  direction: Neutra isoladamente; avaliar resultados e cobertura
+  metric_nature: Input financeiro
+  preferred_granularity: Grupo; país; função
+  preferred_periodicity: Anual
+  proposed_use: Contexto; score somente com efetividade demonstrada
+  denominators_and_controls: Inflação, FTE, salário, despesas terceirizadas e escopo.
+  comparability_rules: Definir despesas incluídas e não confundir orçamento com desembolso/participação.
+  double_counting_risk: Relacionado a S10; não atribuir peso duplicado ao mesmo programa.
+  sources_to_investigate: Contabilidade gerencial; RH; relatórios.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 52
+- id: S12
+  pillar: Social
+  subcategory: Trabalhadores
+  name_original: Cobertura de avaliações de desempenho
+  operational_definition: Percentual de empregados elegíveis que receberam avaliação formal no ciclo.
+  formula: Empregados elegíveis avaliados ÷ empregados elegíveis × 100.
+  unit: '% de empregados elegíveis'
+  direction: Maior é melhor como cobertura de processo
+  metric_nature: Processo de gestão
+  preferred_granularity: Grupo; país; função; nível
+  preferred_periodicity: Anual
+  proposed_use: Score de processo, condicionado à qualidade e follow-up
+  denominators_and_controls: População elegível, ciclo, critérios e sistema de avaliação.
+  comparability_rules: Não contar avaliações autodeclaradas sem registro; divulgar cobertura de terceiros se relevante.
+  double_counting_risk: Pode relacionar-se a S13; não representa desempenho por si só.
+  sources_to_investigate: RH; políticas; sistemas de avaliação.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 53
+- id: S13
+  pillar: Social
+  subcategory: Trabalhadores
+  name_original: Taxa de promoções internas
+  operational_definition: Frequência de promoções internas em relação à força de trabalho média e/ou vagas preenchidas.
+  formula: Promoções internas ÷ FTE médio × 100; complementar com promoções internas ÷ vagas preenchidas.
+  unit: '% ao ano'
+  direction: Neutra/contextual; maior mobilidade pode ser positiva, mas depende de oportunidades
+  metric_nature: Mobilidade / outcome
+  preferred_granularity: Grupo; país; função; nível
+  preferred_periodicity: Anual
+  proposed_use: Score condicionado a equidade, progressão e oportunidades
+  denominators_and_controls: Vagas preenchidas, expansão, função, senioridade e estrutura organizacional.
+  comparability_rules: Não tratar taxa baixa como falha se houver pouca abertura de vagas; usar as duas bases.
+  double_counting_risk: Relacionado a S12 e S08.
+  sources_to_investigate: RH; relatórios corporativos.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 54
+- id: S14
+  pillar: Social
+  subcategory: Trabalhadores
+  name_original: Cobertura de benefícios
+  operational_definition: Percentual de empregados elegíveis que recebem cada benefício definido, discriminado por tipo e vínculo.
+  formula: Empregados elegíveis cobertos por benefício ÷ empregados elegíveis × 100, por benefício.
+  unit: '% por tipo de benefício'
+  direction: Maior cobertura é geralmente melhor, observada adequação e acesso
+  metric_nature: Condição de trabalho / processo
+  preferred_granularity: Grupo; país; vínculo; tipo de benefício
+  preferred_periodicity: Anual
+  proposed_use: Score de cobertura, condicionado à relevância e qualidade
+  denominators_and_controls: Elegibilidade, país, jornada, vínculo e tipo do benefício.
+  comparability_rules: Não agregar benefícios heterogêneos em uma única taxa sem pesos transparentes.
+  double_counting_risk: Relacionado a S05 e condições de trabalho.
+  sources_to_investigate: Políticas de benefícios; RH; relatórios.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 55
+- id: S15
+  pillar: Social
+  subcategory: Saúde, segurança e direitos
+  name_original: Fatalidades relacionadas ao trabalho
+  operational_definition: Fatalidades ocupacionais de empregados e contratados, registradas por período e perímetro.
+  formula: Contagem de fatalidades; reportar por empregados/contratados e horas trabalhadas.
+  unit: Número de fatalidades
+  direction: Zero é o objetivo; qualquer ocorrência requer análise
+  metric_nature: Evento crítico
+  preferred_granularity: Evento; unidade; país; vínculo
+  preferred_periodicity: Contínua; consolidação anual
+  proposed_use: Risk & Controversy / limite crítico; não compensável
+  denominators_and_controls: Horas trabalhadas, contratados, definição de fatalidade e investigação.
+  comparability_rules: Separar evento de trabalho de deslocamento quando a norma aplicável distinguir; registrar investigação e responsabilidade.
+  double_counting_risk: Relaciona-se a S16-S18, mas fatalidades devem ser tratadas separadamente como evento crítico.
+  sources_to_investigate: Registros de segurança; autoridades trabalhistas; relatórios.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 56
+- id: S16
+  pillar: Social
+  subcategory: Saúde, segurança e direitos
+  name_original: LTIFR
+  operational_definition: Frequência de lesões ocupacionais com afastamento, normalizada por horas trabalhadas.
+  formula: Lesões com afastamento × 1.000.000 ÷ horas trabalhadas; preservar fórmula original reportada.
+  unit: Casos por milhão de horas
+  direction: Menor é melhor
+  metric_nature: Taxa de segurança
+  preferred_granularity: Grupo; país; unidade; vínculo
+  preferred_periodicity: Anual; registro contínuo
+  proposed_use: Elegível com definição e horas comparáveis
+  denominators_and_controls: Horas trabalhadas, contratados, gravidade e padrão de registro.
+  comparability_rules: Guardar definição de lesão com afastamento e fator multiplicador usado pela fonte; não misturar fórmulas sem conversão.
+  double_counting_risk: Relacionado a S17/S18; LTIFR e TRIR são diferentes.
+  sources_to_investigate: Registros de SST; relatórios; autoridades.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 57
+- id: S17
+  pillar: Social
+  subcategory: Saúde, segurança e direitos
+  name_original: TRIR
+  operational_definition: Frequência de lesões e doenças ocupacionais registráveis, normalizada por horas trabalhadas.
+  formula: Casos registráveis × 1.000.000 ÷ horas trabalhadas; preservar também a fórmula original da fonte.
+  unit: Casos por milhão de horas
+  direction: Menor é melhor
+  metric_nature: Taxa de segurança
+  preferred_granularity: Grupo; país; unidade; vínculo
+  preferred_periodicity: Anual; registro contínuo
+  proposed_use: Elegível com harmonização metodológica
+  denominators_and_controls: Horas trabalhadas, regras de registro, contratados e gravidade.
+  comparability_rules: Definição de caso registrável varia; armazenar taxa original, denominador e regra adotada.
+  double_counting_risk: Relacionado a S16/S18; não somar taxas.
+  sources_to_investigate: Registros de SST; relatórios; normas locais.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 58
+- id: S18
+  pillar: Social
+  subcategory: Saúde, segurança e direitos
+  name_original: Dias perdidos por acidentes
+  operational_definition: Dias de trabalho perdidos por acidentes ocupacionais, normalizados pelas horas trabalhadas.
+  formula: Dias perdidos × 1.000.000 ÷ horas trabalhadas; reportar total e severidade.
+  unit: Dias por milhão de horas
+  direction: Menor é melhor
+  metric_nature: Severidade de segurança
+  preferred_granularity: Grupo; país; unidade; vínculo
+  preferred_periodicity: Anual
+  proposed_use: Elegível com regra consistente de contagem
+  denominators_and_controls: Horas trabalhadas, calendário e regras para dias perdidos.
+  comparability_rules: Definir dias corridos versus dias úteis e tratamento de afastamentos prolongados.
+  double_counting_risk: Relacionado a S15-S17; mede gravidade, não frequência.
+  sources_to_investigate: Registros de SST; RH; seguradoras.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 59
+- id: S19
+  pillar: Social
+  subcategory: Saúde, segurança e direitos
+  name_original: Cobertura de treinamento em segurança
+  operational_definition: Percentual de trabalhadores elegíveis que concluíram treinamentos de segurança exigidos para sua função.
+  formula: Trabalhadores elegíveis que concluíram treinamento vigente ÷ trabalhadores elegíveis × 100.
+  unit: '% de trabalhadores elegíveis'
+  direction: Maior é melhor como controle; efetividade deve ser verificada
+  metric_nature: Processo / compliance
+  preferred_granularity: Grupo; país; função; unidade; próprio/terceiro
+  preferred_periodicity: Anual
+  proposed_use: Score de processo, não substitui indicadores de acidentes
+  denominators_and_controls: População elegível, conteúdo, atualização e horas de exposição.
+  comparability_rules: Treinamento concluído e válido; treinamento vencido ou apenas disponibilizado não conta.
+  double_counting_risk: Relaciona-se a S16-S18; evitar premiar processo em lugar de segurança real.
+  sources_to_investigate: Registros de treinamento; RH; SST.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 60
+- id: S20
+  pillar: Social
+  subcategory: Saúde, segurança e direitos
+  name_original: Auditorias trabalhistas em fornecedores
+  operational_definition: Cobertura e resultado de auditorias de condições trabalhistas em fornecedores classificados como relevantes/alto risco.
+  formula: Fornecedores de alto risco auditados ÷ fornecedores de alto risco ativos × 100; reportar achados e correções.
+  unit: '% de fornecedores de alto risco; número de achados'
+  direction: Maior cobertura e menor não conformidade são melhores
+  metric_nature: Supply chain / processo
+  preferred_granularity: Fornecedor; categoria; país; grupo
+  preferred_periodicity: Anual
+  proposed_use: Score de gestão de cadeia, separado de achados confirmados
+  denominators_and_controls: Risco do fornecedor, gasto, trabalhadores cobertos e severidade.
+  comparability_rules: Relatar auditorias independentes, amostrais e próprias separadamente; auditoria não garante ausência de violação.
+  double_counting_risk: Relacionado a S37/S38, E37 e G35.
+  sources_to_investigate: Auditorias; cadastro de fornecedores; due diligence; relatórios.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 61
+- id: S21
+  pillar: Social
+  subcategory: Saúde, segurança e direitos
+  name_original: Violações de direitos humanos
+  operational_definition: Casos confirmados de violações de direitos humanos ligados à operação ou cadeia de valor, com severidade e resposta.
+  formula: Contagem por status/severidade; taxa por trabalhadores/fornecedores em escopo quando apropriado.
+  unit: Número; taxa; severidade
+  direction: Menor é melhor; caso grave pode acionar revisão crítica
+  metric_nature: Evento / controvérsia
+  preferred_granularity: Evento; entidade; unidade; fornecedor; país
+  preferred_periodicity: Contínua
+  proposed_use: Risk & Controversy, separado do score de processo
+  denominators_and_controls: População coberta, gravidade, responsabilidade, recorrência e remediação.
+  comparability_rules: Separar alegações, investigações e violações confirmadas; registrar remediação e não retaliação.
+  double_counting_risk: Pode sobrepor S22 e S20; usar Event ID e classificação comum.
+  sources_to_investigate: Órgãos públicos; decisões; auditorias; mecanismos de reclamação.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 62
+- id: S22
+  pillar: Social
+  subcategory: Saúde, segurança e direitos
+  name_original: Reclamações trabalhistas
+  operational_definition: Reclamações e processos trabalhistas relacionados à companhia, separados por alegação, processo e decisão.
+  formula: Contagem por status; taxa por 1.000 empregados e valor provisionado/contingente quando disponível.
+  unit: Número; casos/1.000 empregados; moeda
+  direction: Menor é desejável, mas volume depende de acesso a canais e porte
+  metric_nature: Evento / exposição legal
+  preferred_granularity: Processo; entidade; país; tema; período
+  preferred_periodicity: Contínua; anual
+  proposed_use: Risk & Controversy; não pontuar volume bruto isoladamente
+  denominators_and_controls: Headcount, jurisdição, materialidade, estágio processual e taxa de litigiosidade.
+  comparability_rules: Não tratar reclamação como violação comprovada; diferenciar ação ajuizada, decisão e provisão.
+  double_counting_risk: Relaciona-se a S21 e pode cruzar G11/G12/G18; evitar dupla penalização.
+  sources_to_investigate: Justiça do Trabalho; CNJ/DataJud; demonstrações; relatórios.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 63
+- id: S23
+  pillar: Social
+  subcategory: Saúde, segurança e direitos
+  name_original: Cobertura do canal de denúncias
+  operational_definition: Parcela dos trabalhadores abrangidos por canal acessível, confidencial e com proteção contra retaliação.
+  formula: Trabalhadores cobertos por canal efetivo ÷ trabalhadores no perímetro × 100.
+  unit: '% de trabalhadores'
+  direction: Maior cobertura e acessibilidade são melhores
+  metric_nature: Governança social / processo
+  preferred_granularity: Grupo; país; próprio/terceiro/franquia
+  preferred_periodicity: Anual
+  proposed_use: Score de processo; não medir apenas existência formal
+  denominators_and_controls: Acesso, idiomas, anonimato, independência, divulgação e população coberta.
+  comparability_rules: Verificar acessibilidade real e proteção contra retaliação; não exigir divulgação de dados pessoais.
+  double_counting_risk: Relaciona-se a G15/G16 e G39; diferenciar canal de empregados e canal geral.
+  sources_to_investigate: Política de denúncias; relatório de compliance; auditoria.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 64
+- id: S24
+  pillar: Social
+  subcategory: Saúde, segurança e direitos
+  name_original: Percentual de denúncias resolvidas
+  operational_definition: Parcela de denúncias cuja investigação foi concluída e encerrada conforme protocolo, com status e prazo.
+  formula: Denúncias encerradas com investigação concluída ÷ denúncias cujo prazo de tratamento venceu no período × 100.
+  unit: '% de denúncias elegíveis'
+  direction: Maior é melhor, desde que resolução seja substancial e imparcial
+  metric_nature: Processo / remediação
+  preferred_granularity: Grupo; país; categoria de denúncia
+  preferred_periodicity: Anual
+  proposed_use: Score de processo e remediação
+  denominators_and_controls: Denúncias recebidas, elegibilidade, prazo, severidade e backlog.
+  comparability_rules: Não considerar denúncia improcedente automaticamente como resolvida; distinguir concluída, procedente, improcedente e inconclusiva.
+  double_counting_risk: Relacionado a G15; manter S24 para canal social/trabalhista e G15 para eficiência do processo de integridade, se escopos forem distintos.
+  sources_to_investigate: Relatório de compliance; canal de denúncias; auditoria.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 65
+- id: S25
+  pillar: Social
+  subcategory: Clientes e impacto social
+  name_original: Número de alunos ativos
+  operational_definition: Número de alunos ativos no fechamento e média do período, com regra de contagem uniforme e identificação de contratos/franquias.
+  formula: Contagem de alunos ativos na data-base e média mensal/anual.
+  unit: Alunos
+  direction: Neutra/contextual
+  metric_nature: Escala / denominador
+  preferred_granularity: Grupo; país; unidade; própria/franquia
+  preferred_periodicity: Mensal; anual
+  proposed_use: Contexto/denominador; não pontuar isoladamente
+  denominators_and_controls: Definição de ativo, congelamentos, inadimplência, duplicidade e franquias.
+  comparability_rules: Não confundir contratos, clientes únicos, check-ins e alunos ativos.
+  double_counting_risk: Denominador de E03/E16/E23 e S26/S27/S28.
+  sources_to_investigate: Relatórios operacionais; RI; sistemas de membros.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 66
+- id: S26
+  pillar: Social
+  subcategory: Clientes e impacto social
+  name_original: Crescimento da base de alunos
+  operational_definition: Crescimento da média de alunos ativos e da base de fechamento, com reconciliação de abertura, adições, cancelamentos e aquisições.
+  formula: (Alunos ativos_t ÷ alunos ativos_t-1) − 1; calcular orgânico e total separadamente.
+  unit: '% a/a'
+  direction: Neutra/contextual; crescimento não equivale automaticamente a impacto social positivo
+  metric_nature: Trajetória / escala
+  preferred_granularity: Grupo; país; unidade; próprias/franquias
+  preferred_periodicity: Trimestral; anual
+  proposed_use: Contexto operacional; não pontuar como desempenho social isolado
+  denominators_and_controls: Aberturas, fechamentos, M&A, churn, preço e população local.
+  comparability_rules: Separar crescimento orgânico de aquisição e efeito de perímetro; crescimento pode pressionar capacidade e qualidade.
+  double_counting_risk: Relaciona-se a S25/S27 e indicadores de acessibilidade.
+  sources_to_investigate: RI; relatórios operacionais; demonstrações.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 67
+- id: S27
+  pillar: Social
+  subcategory: Clientes e impacto social
+  name_original: Preço médio por aluno
+  operational_definition: Receita recorrente líquida de mensalidades por aluno ativo médio e por mês, em moeda local.
+  formula: Receita líquida de mensalidades ÷ média de alunos pagantes ÷ meses do período.
+  unit: Moeda/aluno/mês
+  direction: Neutra/contextual; menor preço pode ampliar acesso, mas depende de renda e qualidade
+  metric_nature: Preço / affordability input
+  preferred_granularity: País; cidade; segmento; marca
+  preferred_periodicity: Mensal; anual
+  proposed_use: Input para S32; não pontuar isoladamente
+  denominators_and_controls: Descontos, impostos, mix de planos, inadimplência, câmbio e renda local.
+  comparability_rules: Não confundir ticket médio com preço de tabela; usar receita líquida reconhecida e alunos pagantes médios.
+  double_counting_risk: Base de S32 e análise de receita; não duplicar no score.
+  sources_to_investigate: RI; dados operacionais; demonstrações; pesquisas de preço.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 68
+- id: S28
+  pillar: Social
+  subcategory: Clientes e impacto social
+  name_original: Reclamações por mil clientes
+  operational_definition: Volume de reclamações de clientes normalizado pela base média de clientes, com canal e tema identificados.
+  formula: Reclamações recebidas no período ÷ média de clientes ativos × 1.000.
+  unit: Reclamações/1.000 clientes/ano
+  direction: Menor é geralmente melhor, mas depende da acessibilidade do canal
+  metric_nature: Experiência / evento
+  preferred_granularity: Marca; país; canal; unidade quando identificável
+  preferred_periodicity: Mensal; anual
+  proposed_use: Elegível com canais e perímetro consistentes
+  denominators_and_controls: Clientes médios, canais cobertos, duplicidade e severidade.
+  comparability_rules: Separar reclamações internas, plataformas externas e órgãos oficiais; não contar contatos repetidos como eventos distintos sem regra.
+  double_counting_risk: Relacionado a S29/S30; volume não equivale a resolução ou satisfação.
+  sources_to_investigate: Consumidor.gov.br; canais corporativos; órgãos de defesa do consumidor.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 69
+- id: S29
+  pillar: Social
+  subcategory: Clientes e impacto social
+  name_original: Taxa de resolução de reclamações
+  operational_definition: Parcela de reclamações de clientes resolvidas de acordo com critérios de resposta e prazo definidos.
+  formula: Reclamações resolvidas conforme critério/SLA ÷ reclamações elegíveis cujo prazo venceu × 100.
+  unit: '% de reclamações'
+  direction: Maior é melhor, condicionado à qualidade da resolução
+  metric_nature: Remediação / experiência
+  preferred_granularity: Marca; país; canal
+  preferred_periodicity: Mensal; anual
+  proposed_use: Elegível com regra de coorte e satisfação pós-resolução
+  denominators_and_controls: Prazo, canal, complexidade, reincidência e satisfação do consumidor.
+  comparability_rules: Resposta enviada não significa resolução; acompanhar reincidência e avaliação do consumidor.
+  double_counting_risk: Relacionado a S28 e S30.
+  sources_to_investigate: Consumidor.gov.br; SAC; ouvidoria; pesquisa pós-atendimento.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 70
+- id: S30
+  pillar: Social
+  subcategory: Clientes e impacto social
+  name_original: Satisfação e NPS
+  operational_definition: Indicador padronizado de satisfação e recomendação, com método de pesquisa, amostra e período explícitos.
+  formula: NPS = % promotores − % detratores; reportar CSAT separadamente e metodologia de amostragem.
+  unit: NPS (-100 a +100); CSAT (%)
+  direction: Maior é melhor, com comparabilidade de pesquisa
+  metric_nature: Outcome / percepção
+  preferred_granularity: Marca; país; unidade; segmento
+  preferred_periodicity: Trimestral ou anual
+  proposed_use: Elegível se pesquisa representativa e metodologia estável
+  denominators_and_controls: Tamanho e viés da amostra, canal, taxa de resposta, país e perfil do cliente.
+  comparability_rules: Não comparar NPS de pesquisas distintas sem harmonização; divulgar amostra, pergunta e período.
+  double_counting_risk: Relacionado a S28/S29 e churn; não confundir percepção com segurança.
+  sources_to_investigate: Pesquisas corporativas; estudos independentes; relatórios.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 71
+- id: S31
+  pillar: Social
+  subcategory: Clientes e impacto social
+  name_original: Acessibilidade física das unidades
+  operational_definition: Cobertura de unidades que atendem critérios objetivos de acessibilidade física e comunicação, conforme legislação e padrão de referência.
+  formula: Unidades auditadas que cumprem checklist aplicável ÷ unidades auditadas × 100; também divulgar % de unidades auditadas.
+  unit: '% de unidades conformes'
+  direction: Maior é melhor
+  metric_nature: Acessibilidade / compliance
+  preferred_granularity: Unidade; país; tipo de barreira
+  preferred_periodicity: Anual
+  proposed_use: Elegível com checklist legal/técnico uniforme
+  denominators_and_controls: Legislação local, idade do imóvel, tipo de unidade e escopo do checklist.
+  comparability_rules: Não inferir acessibilidade total a partir de um único item; separar acessibilidade legal e desenho universal.
+  double_counting_risk: Relaciona-se a S33 e pode integrar risco de conformidade.
+  sources_to_investigate: Auditorias de acessibilidade; licenças; relatórios de instalações.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 72
+- id: S32
+  pillar: Social
+  subcategory: Clientes e impacto social
+  name_original: Acessibilidade financeira, considerando mensalidade e renda local
+  operational_definition: Esforço financeiro para contratar o plano de referência em relação à renda local, por cidade e segmento de renda.
+  formula: Mensalidade líquida de plano comparável ÷ renda mensal disponível mediana local × 100; reportar também por salário mínimo.
+  unit: '% da renda mensal'
+  direction: Menor esforço financeiro indica maior acessibilidade
+  metric_nature: Affordability / impacto
+  preferred_granularity: Cidade; país; bairro; plano; quintil de renda
+  preferred_periodicity: Anual; preços atualizados
+  proposed_use: Elegível após harmonização de planos e renda
+  denominators_and_controls: Renda disponível, preço efetivo, taxas, descontos e composição familiar.
+  comparability_rules: Não comparar preço nominal entre países; definir plano de referência e renda oficial; analisar distribuição local.
+  double_counting_risk: Usa S27 como preço; relacionado a S33 (geografia e renda).
+  sources_to_investigate: Preços oficiais; IBGE/estatísticas nacionais; dados locais de renda.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 73
+- id: S33
+  pillar: Social
+  subcategory: Clientes e impacto social
+  name_original: Cobertura geográfica por renda e região
+  operational_definition: Distribuição das unidades em áreas de diferentes níveis de renda, regiões e densidade populacional, para avaliar alcance territorial.
+  formula: Unidades por região/quintil de renda e população potencial; calcular unidades por 100 mil habitantes e distância/tempo de acesso quando possível.
+  unit: Distribuição %; unidades/100 mil habitantes; distância
+  direction: Neutra/contextual; avaliar equidade de acesso e lacunas
+  metric_nature: Exposição / acesso
+  preferred_granularity: Unidade geolocalizada; município; bairro; quintil
+  preferred_periodicity: Anual
+  proposed_use: FMS/IMS e contexto; score depende de critério explícito de equidade
+  denominators_and_controls: População, renda, transporte, densidade, concorrência e área de influência.
+  comparability_rules: Localização não comprova acesso efetivo; geocodificação e unidade de análise devem ser consistentes.
+  double_counting_risk: Relaciona-se a S31/S32; controlar contagem de unidades e população.
+  sources_to_investigate: Cadastro de unidades; IBGE; dados geoespaciais; fontes municipais.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 74
+- id: S34
+  pillar: Social
+  subcategory: Clientes e impacto social
+  name_original: Projetos sociais e beneficiários
+  operational_definition: Projetos sociais implementados, beneficiários únicos e resultados mensuráveis, separados por tipo e duração.
+  formula: Contagem de projetos ativos, beneficiários únicos e resultados/outcomes; reportar investimento e cobertura.
+  unit: Número de projetos; beneficiários; outcomes
+  direction: Neutra isoladamente; avaliar alcance, adicionalidade e resultados
+  metric_nature: Impacto / programa
+  preferred_granularity: Projeto; município; público-alvo; grupo
+  preferred_periodicity: Anual
+  proposed_use: Score qualitativo/impacto se resultados forem comprovados
+  denominators_and_controls: Beneficiários únicos, duração, orçamento, população-alvo e contrafactual quando possível.
+  comparability_rules: Não contar inscrições repetidas como pessoas únicas; distinguir atividade, output e outcome.
+  double_counting_risk: Relacionado a S40; evitar premiar volume de gasto/beneficiários sem resultado.
+  sources_to_investigate: Relatórios de projetos; parceiros; avaliações independentes.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 75
+- id: S35
+  pillar: Social
+  subcategory: Consumidores, fornecedores e comunidades
+  name_original: Incidentes com clientes por número de visitas
+  operational_definition: Incidentes de segurança, saúde ou integridade envolvendo clientes nas unidades, normalizados pelo número de visitas.
+  formula: Incidentes confirmados × 100.000 ÷ número de visitas; classificar gravidade e tipo.
+  unit: Incidentes/100 mil visitas
+  direction: Menor é melhor
+  metric_nature: Evento / segurança do consumidor
+  preferred_granularity: Evento; unidade; país; tipo
+  preferred_periodicity: Contínua; anual
+  proposed_use: Risk & Controversy e segurança operacional
+  denominators_and_controls: Visitas, gravidade, subnotificação e tipo de incidente.
+  comparability_rules: Definir incidente, quase acidente e evento reportável; contar eventos confirmados separadamente de alegações.
+  double_counting_risk: Relacionado a S28/S36 e controvérsias; manter evento único para evitar dupla contagem.
+  sources_to_investigate: Registros de incidentes; SAC; autoridades; relatórios.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 76
+- id: S36
+  pillar: Social
+  subcategory: Consumidores, fornecedores e comunidades
+  name_original: Incidentes de privacidade
+  operational_definition: Incidentes confirmados envolvendo dados pessoais de clientes, empregados ou terceiros, com severidade e população afetada.
+  formula: Contagem e severidade; taxa por milhão de titulares/registros afetados; reportar notificações e sanções separadamente.
+  unit: Número; pessoas/registros afetados; taxa
+  direction: Menor é melhor
+  metric_nature: Evento / privacidade
+  preferred_granularity: Evento; entidade; país; tipo de titular
+  preferred_periodicity: Contínua; anual
+  proposed_use: Risk & Controversy; complementar a G29-G31
+  denominators_and_controls: Base de titulares, severidade, tipo de dado e prazo de notificação.
+  comparability_rules: Separar incidente de segurança cibernética de violação de dados pessoais; não somar o mesmo evento duas vezes.
+  double_counting_risk: Relacionado a G29/G30; manter evento canônico com múltiplas classificações.
+  sources_to_investigate: Autoridades de proteção de dados; divulgações; registros corporativos.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 77
+- id: S37
+  pillar: Social
+  subcategory: Consumidores, fornecedores e comunidades
+  name_original: Percentual de fornecedores avaliados
+  operational_definition: Cobertura de fornecedores submetidos a avaliação formal de risco/qualidade no universo definido.
+  formula: Fornecedores avaliados no período ÷ fornecedores ativos no escopo × 100; reportar também cobertura por gasto.
+  unit: '% de fornecedores; % de spend'
+  direction: Maior é melhor como cobertura, não como resultado do fornecedor
+  metric_nature: Processo / supply chain
+  preferred_granularity: Fornecedor; categoria; país; grupo
+  preferred_periodicity: Anual
+  proposed_use: Score de processo; separar dimensão ambiental/social
+  denominators_and_controls: Definição de fornecedor ativo, materialidade, gasto e tier.
+  comparability_rules: Questionário enviado não equivale a avaliação concluída; discriminar critérios e resultados.
+  double_counting_risk: Sobreposição com E37/S20/S38/G35; construir uma visão única de fornecedores.
+  sources_to_investigate: Cadastro de fornecedores; sistemas de procurement; auditorias.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 78
+- id: S38
+  pillar: Social
+  subcategory: Consumidores, fornecedores e comunidades
+  name_original: Fornecedores submetidos a critérios sociais
+  operational_definition: Cobertura de fornecedores sujeitos a cláusulas, triagem ou avaliação social e trabalhista verificável.
+  formula: Fornecedores cobertos por critérios sociais ÷ fornecedores relevantes ativos × 100; complementar por gasto.
+  unit: '% de fornecedores; % de spend'
+  direction: Maior é melhor como cobertura de controles
+  metric_nature: Processo / supply chain
+  preferred_granularity: Fornecedor; categoria; país
+  preferred_periodicity: Anual
+  proposed_use: Score de processo, condicionado à execução e remediação
+  denominators_and_controls: Risco, gasto, trabalhadores na cadeia, auditorias e critérios aplicados.
+  comparability_rules: Contrato com cláusula não prova conformidade; registrar triagem, auditoria, achados e remediação.
+  double_counting_risk: Relacionado a S20/S37/G35 e E37; evitar contagem múltipla.
+  sources_to_investigate: Contratos; código de fornecedores; auditorias; due diligence.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 79
+- id: S39
+  pillar: Social
+  subcategory: Consumidores, fornecedores e comunidades
+  name_original: Reclamações comunitárias
+  operational_definition: Reclamações formais de comunidades afetadas pelas operações, classificadas por tema, gravidade e resolução.
+  formula: Contagem por tema e status; taxa por 100 unidades/ano; reportar prazo e taxa de resolução.
+  unit: Número; reclamações/100 unidades
+  direction: Menor é desejável, mas volume depende de canal e acesso
+  metric_nature: Stakeholder / evento
+  preferred_granularity: Unidade; município; comunidade; tema
+  preferred_periodicity: Contínua; anual
+  proposed_use: Risk/IMS; não pontuar volume bruto isoladamente
+  denominators_and_controls: Unidades em operação, canais acessíveis, gravidade e período.
+  comparability_rules: Separar reclamações verificadas de contatos gerais e alegações; documentar resposta e remediação.
+  double_counting_risk: Relacionado a S34/S40 e controvérsias; evitar duplicar mesmo evento.
+  sources_to_investigate: Canais corporativos; órgãos municipais; registros públicos.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 80
+- id: S40
+  pillar: Social
+  subcategory: Consumidores, fornecedores e comunidades
+  name_original: Investimento social em relação à receita
+  operational_definition: Recursos efetivamente desembolsados em projetos sociais como proporção da receita líquida, com classificação e resultados.
+  formula: Investimento social elegível ÷ receita líquida × 100; reportar valor real e beneficiários/outcomes.
+  unit: '% da receita; moeda constante'
+  direction: Neutra isoladamente; avaliar efetividade, adicionalidade e impacto
+  metric_nature: Input financeiro / impacto
+  preferred_granularity: Projeto; país; grupo
+  preferred_periodicity: Anual
+  proposed_use: Contexto; score somente com qualidade e resultados dos projetos
+  denominators_and_controls: Receita líquida, orçamento, doações em espécie e resultados.
+  comparability_rules: Separar investimento social, marketing, patrocínio e obrigação legal; gasto maior não significa impacto maior.
+  double_counting_risk: Relacionado a S34; evitar dupla contagem de projeto e beneficiários.
+  sources_to_investigate: Relatórios; contabilidade; avaliação de projetos; parceiros.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 81
+- id: G01
+  pillar: Governance
+  subcategory: Conselho de administração
+  name_original: Independência do conselho
+  operational_definition: Proporção de conselheiros classificados como independentes conforme definição legal/regulatória aplicável e critérios divulgados.
+  formula: Conselheiros independentes ÷ total de membros do conselho × 100.
+  unit: '% do conselho'
+  direction: Maior independência pode ser desejável, observadas definição e estrutura acionária
+  metric_nature: Estrutura / governança
+  preferred_granularity: Conselho; entidade; grupo
+  preferred_periodicity: Anual; por mudança de composição
+  proposed_use: Elegível ao score após validação da definição de independência
+  denominators_and_controls: Tamanho do conselho, acionistas controladores, vínculos e regras locais.
+  comparability_rules: Usar classificação oficial e avaliar vínculos materiais; não inferir independência apenas pelo rótulo.
+  double_counting_risk: Relacionado a G09 (comitê de auditoria) e G10 (concentração acionária).
+  sources_to_investigate: Formulário de Referência; estatuto; atas; RI.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 82
+- id: G02
+  pillar: Governance
+  subcategory: Conselho de administração
+  name_original: Diversidade do conselho
+  operational_definition: Composição do conselho em dimensões divulgadas e legalmente apropriadas, além de competências e experiências relevantes.
+  formula: Reportar composição por dimensão e matriz de competências; índice de diversidade apenas se categorias comparáveis.
+  unit: Distribuição percentual; índice 0-1
+  direction: Maior diversidade pode ser desejável, sem índice universal
+  metric_nature: Estrutura / diversidade
+  preferred_granularity: Conselho; entidade
+  preferred_periodicity: Anual
+  proposed_use: Score qualitativo/quantitativo com dimensões comparáveis
+  denominators_and_controls: Categorias divulgadas, composição, competências e mercado relevante.
+  comparability_rules: Não inferir atributos sensíveis; não substituir diversidade por um índice sem transparência.
+  double_counting_risk: Relacionado a G03 e S09; evitar duplicar participação feminina.
+  sources_to_investigate: Formulário de Referência; biografias; atas; RI.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 83
+- id: G03
+  pillar: Governance
+  subcategory: Conselho de administração
+  name_original: Participação feminina
+  operational_definition: Percentual de assentos do conselho ocupados por mulheres na data-base.
+  formula: Mulheres no conselho ÷ total de assentos ocupados × 100.
+  unit: '% de assentos'
+  direction: Maior representação pode ser desejável, considerando contexto e composição
+  metric_nature: Representação
+  preferred_granularity: Conselho; entidade
+  preferred_periodicity: Anual
+  proposed_use: Elegível como indicador de representação
+  denominators_and_controls: Assentos ocupados, mandatos e mudanças durante o período.
+  comparability_rules: Usar data-base consistente; distinguir membros titulares e suplentes.
+  double_counting_risk: Relacionado a G02 e S08; evitar dupla contagem entre conselho e liderança.
+  sources_to_investigate: Formulário de Referência; RI; atas.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 84
+- id: G04
+  pillar: Governance
+  subcategory: Conselho de administração
+  name_original: Frequência das reuniões
+  operational_definition: Número de reuniões realizadas pelo conselho no exercício e, quando útil, por comitê.
+  formula: Contagem de reuniões realizadas no período; comparar com calendário e atribuições.
+  unit: Reuniões/ano
+  direction: Faixa/contextual; frequência maior não é automaticamente melhor
+  metric_nature: Processo de governança
+  preferred_granularity: Conselho; comitê; entidade
+  preferred_periodicity: Anual
+  proposed_use: Contexto; score qualitativo de funcionamento, não pela contagem bruta
+  denominators_and_controls: Calendário, tamanho do conselho, comitês, reuniões extraordinárias e complexidade.
+  comparability_rules: Reuniões adicionais podem refletir crise; avaliar pauta, duração, participação e decisões.
+  double_counting_risk: Relacionado a G05 e G39; não somar frequência com supervisão sem distinguir.
+  sources_to_investigate: Atas; Formulário de Referência; calendário de reuniões.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 85
+- id: G05
+  pillar: Governance
+  subcategory: Conselho de administração
+  name_original: Taxa de presença
+  operational_definition: Participação dos conselheiros nas reuniões em que eram elegíveis a comparecer.
+  formula: Presenças registradas ÷ presenças possíveis dos membros em exercício × 100.
+  unit: '% de presença'
+  direction: Maior é melhor
+  metric_nature: Processo de governança
+  preferred_granularity: Conselheiro; conselho; comitê
+  preferred_periodicity: Anual
+  proposed_use: Elegível ao score
+  denominators_and_controls: Mandatos parciais, reuniões virtuais, justificativas e elegibilidade.
+  comparability_rules: Não contar ausência quando o membro ainda não ocupava o cargo ou não era elegível.
+  double_counting_risk: Relacionado a G04; medir presença, não qualidade das decisões.
+  sources_to_investigate: Atas; Formulário de Referência; RI.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 86
+- id: G06
+  pillar: Governance
+  subcategory: Conselho de administração
+  name_original: Mandato médio dos conselheiros
+  operational_definition: Tempo médio de serviço dos membros do conselho, com distribuição por faixa e renovação.
+  formula: Média dos anos de mandato dos membros em exercício; reportar mediana e dispersão.
+  unit: Anos
+  direction: Faixa/contextual; renovação e continuidade devem ser equilibradas
+  metric_nature: Estrutura / tenure
+  preferred_granularity: Conselheiro; conselho
+  preferred_periodicity: Anual
+  proposed_use: Contexto; avaliar risco de entrincheiramento e perda de memória institucional
+  denominators_and_controls: Mandatos, reeleições, independência e alterações no conselho.
+  comparability_rules: Mandato longo não é necessariamente negativo; analisar junto com independência e renovação.
+  double_counting_risk: Relacionado a G01/G03; não pontuar sem critério de faixa.
+  sources_to_investigate: Formulário de Referência; estatuto; atas.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 87
+- id: G07
+  pillar: Governance
+  subcategory: Conselho de administração
+  name_original: Separação entre CEO e chairman
+  operational_definition: Existência de pessoas distintas ocupando os cargos de diretor-presidente e presidente do conselho.
+  formula: 1 se cargos ocupados por pessoas distintas; 0 se acumulados; registrar interinidade.
+  unit: Binário (0/1) e status
+  direction: Separação é geralmente favorável à supervisão, com avaliação contextual
+  metric_nature: Estrutura de governança
+  preferred_granularity: Entidade; grupo
+  preferred_periodicity: Anual; por mudança
+  proposed_use: Score de estrutura, não suficiente isoladamente
+  denominators_and_controls: Concentração de poder, independência, lead independent director e regras locais.
+  comparability_rules: Registrar períodos de acumulação e justificativa; avaliar poderes efetivos do conselho.
+  double_counting_risk: Relacionado a G01 e G39.
+  sources_to_investigate: Formulário de Referência; estatuto; RI.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 88
+- id: G08
+  pillar: Governance
+  subcategory: Conselho de administração
+  name_original: Existência de comitês especializados
+  operational_definition: Existência e funcionamento de comitês pertinentes, como auditoria, riscos, remuneração e sustentabilidade.
+  formula: Checklist de comitês aplicáveis, com composição, mandato, reuniões e atividades; cobertura = comitês efetivos ÷ conjunto de referência.
+  unit: Checklist; % de cobertura
+  direction: Maior cobertura pertinente é melhor, não apenas quantidade
+  metric_nature: Estrutura / processo
+  preferred_granularity: Conselho; comitê; entidade
+  preferred_periodicity: Anual
+  proposed_use: Score de estrutura e funcionamento
+  denominators_and_controls: Complexidade, porte, legislação, composição e independência.
+  comparability_rules: Comitê criado formalmente sem atividade ou mandato claro não deve receber pontuação integral.
+  double_counting_risk: Relacionado a G09/G38/G39; decompor para não contar a mesma função duas vezes.
+  sources_to_investigate: Estatuto; regimentos; atas; Formulário de Referência.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 89
+- id: G09
+  pillar: Governance
+  subcategory: Conselho de administração
+  name_original: Independência do comitê de auditoria
+  operational_definition: Proporção de membros independentes no comitê de auditoria, conforme definição aplicável.
+  formula: Membros independentes do comitê ÷ membros totais × 100.
+  unit: '% do comitê'
+  direction: Maior independência é geralmente melhor
+  metric_nature: Estrutura / controle
+  preferred_granularity: Comitê de auditoria; entidade
+  preferred_periodicity: Anual
+  proposed_use: Elegível ao score, verificando mandato e competências
+  denominators_and_controls: Definição de independência, experiência financeira e composição.
+  comparability_rules: Quando não houver comitê, registrar não aplicável/ausente conforme estrutura, não zero automático.
+  double_counting_risk: Relacionado a G01/G08.
+  sources_to_investigate: Regimento do comitê; Formulário de Referência; atas.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 90
+- id: G10
+  pillar: Governance
+  subcategory: Conselho de administração
+  name_original: Concentração acionária
+  operational_definition: Concentração da propriedade votante e econômica, identificando controlador, maiores acionistas e free float.
+  formula: Reportar participação do maior acionista, top 3/top 5 e HHI dos direitos de voto e econômicos.
+  unit: '% do capital/votos; HHI 0-1'
+  direction: Neutra/contextual; concentração pode alinhar ou concentrar poder
+  metric_nature: Estrutura acionária
+  preferred_granularity: Acionista; classe de ação; entidade
+  preferred_periodicity: Trimestral/semestral; anual
+  proposed_use: Contexto de governança; não pontuar com direção universal
+  denominators_and_controls: Direitos de voto, acordos, ações preferenciais, free float e controle.
+  comparability_rules: Separar participação econômica e direitos de voto; identificar controlador e acordos.
+  double_counting_risk: Relacionado a G01/G07; útil para interpretar independência.
+  sources_to_investigate: Formulário de Referência; comunicados; posições acionárias oficiais.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 91
+- id: G11
+  pillar: Governance
+  subcategory: Compliance e integridade
+  name_original: Casos de corrupção identificados
+  operational_definition: Casos de corrupção confirmados ou formalmente adjudicados, diferenciados de alegações e investigações em curso.
+  formula: Contagem por status, gravidade e entidade; registrar pessoas envolvidas e período.
+  unit: Número; severidade
+  direction: Menor é melhor; casos graves podem acionar limite/revisão
+  metric_nature: Evento / controvérsia
+  preferred_granularity: Evento; entidade; país; período
+  preferred_periodicity: Contínua
+  proposed_use: Risk & Controversy; separado de controles preventivos
+  denominators_and_controls: Status jurídico, gravidade, responsabilidade, recorrência e remediação.
+  comparability_rules: Não tratar denúncia como caso confirmado; conservar fonte e status processual.
+  double_counting_risk: Relacionado a G12/G18 e S21/S22; usar evento canônico e evitar penalidade duplicada.
+  sources_to_investigate: Decisões judiciais; reguladores; comunicados; relatórios.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 92
+- id: G12
+  pillar: Governance
+  subcategory: Compliance e integridade
+  name_original: Penalidades e sanções
+  operational_definition: Sanções, multas e penalidades definitivas ou pagas relacionadas à integridade/compliance, por tipo e autoridade.
+  formula: Contagem e valor nominal/real; valor ÷ receita ou patrimônio como medida de materialidade.
+  unit: Número; moeda; % da receita
+  direction: Menor é melhor
+  metric_nature: Evento / exposição financeira
+  preferred_granularity: Evento; entidade; autoridade; país
+  preferred_periodicity: Contínua; anual
+  proposed_use: Risk & Controversy e FMS; não duplicar multas do mesmo evento
+  denominators_and_controls: Receita, moeda, fase recursal, pagamento, provisão e gravidade.
+  comparability_rules: Separar sanção definitiva, acordo, multa recorrida e provisão; não misturar valor nominal de anos distintos.
+  double_counting_risk: Pode coincidir com E39/S22/G11; compartilhar Event ID e regras de penalidade.
+  sources_to_investigate: Reguladores; decisões; demonstrações; relatórios.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 93
+- id: G13
+  pillar: Governance
+  subcategory: Compliance e integridade
+  name_original: Treinamento em ética e integridade
+  operational_definition: Cobertura de trabalhadores elegíveis que concluíram treinamento atualizado de ética, anticorrupção e integridade.
+  formula: Trabalhadores elegíveis que concluíram treinamento válido ÷ trabalhadores elegíveis × 100.
+  unit: '% de trabalhadores elegíveis'
+  direction: Maior cobertura é melhor como controle; efetividade requer avaliação
+  metric_nature: Processo / compliance
+  preferred_granularity: Grupo; país; função; terceiros/franquias quando aplicável
+  preferred_periodicity: Anual
+  proposed_use: Score de processo condicionado a avaliação de conhecimento
+  denominators_and_controls: População elegível, conteúdo, atualização, conclusão e testes.
+  comparability_rules: Treinamento disponibilizado não equivale a concluído; separar empregados e terceiros.
+  double_counting_risk: Relacionado a G11/G14 e S19; conteúdos distintos.
+  sources_to_investigate: Registros de treinamento; compliance; auditoria.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 94
+- id: G14
+  pillar: Governance
+  subcategory: Compliance e integridade
+  name_original: Compliance de fornecedores
+  operational_definition: Resultado de conformidade de fornecedores avaliados diante de requisitos éticos e de compliance definidos.
+  formula: Fornecedores avaliados sem não conformidade material ÷ fornecedores avaliados × 100; reportar cobertura e gravidade.
+  unit: '% de fornecedores avaliados; não conformidades'
+  direction: Maior conformidade é melhor, interpretada com cobertura de avaliação
+  metric_nature: Outcome / supply chain
+  preferred_granularity: Fornecedor; categoria; país
+  preferred_periodicity: Anual
+  proposed_use: Elegível como resultado se a cobertura for divulgada
+  denominators_and_controls: Critérios, universo avaliado, risco, gastos e plano corretivo.
+  comparability_rules: Sem denominador e cobertura não é possível interpretar a taxa; não confundir ausência de achados com ausência de risco.
+  double_counting_risk: Relacionado a G35; G14 mede resultado de compliance, G35 cobertura de avaliação ESG.
+  sources_to_investigate: Auditorias; due diligence; cadastro de fornecedores.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 95
+- id: G15
+  pillar: Governance
+  subcategory: Compliance e integridade
+  name_original: Tempo de resolução de denúncias
+  operational_definition: Tempo entre recebimento e encerramento de denúncias, com mediana, percentis e análise por gravidade.
+  formula: Mediana e P90 de dias entre recebimento e encerramento; % dentro do SLA.
+  unit: Dias; % dentro do SLA
+  direction: Menor tempo é melhor se investigação for adequada
+  metric_nature: Processo / remediação
+  preferred_granularity: Denúncia; categoria; país; entidade
+  preferred_periodicity: Anual
+  proposed_use: Elegível com análise da qualidade da investigação
+  denominators_and_controls: Severidade, complexidade, backlog, denúncias anônimas e SLA.
+  comparability_rules: Velocidade não pode substituir independência e profundidade da apuração; divulgar casos em aberto.
+  double_counting_risk: Relacionado a S24; evitar medir a mesma população duas vezes.
+  sources_to_investigate: Relatório de compliance; canal de denúncias; auditoria.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 96
+- id: G16
+  pillar: Governance
+  subcategory: Compliance e integridade
+  name_original: Conflitos de interesse
+  operational_definition: Conflitos de interesse identificados, divulgados, mitigados e não resolvidos, incluindo relacionados a administradores.
+  formula: Contagem por status; % de conflitos materiais com plano de mitigação e aprovação independente.
+  unit: Número; % mitigado
+  direction: Menor conflito não detectado não é necessariamente melhor; foco em transparência e mitigação
+  metric_nature: Evento / controle
+  preferred_granularity: Evento; administrador; entidade
+  preferred_periodicity: Contínua; anual
+  proposed_use: Score de controle e Risk & Controversy conforme status
+  denominators_and_controls: Declarações, processos de aprovação, materialidade e partes envolvidas.
+  comparability_rules: Baixa contagem pode refletir subnotificação; avaliar sistema de declaração e resolução.
+  double_counting_risk: Relacionado a G17 e governança do conselho.
+  sources_to_investigate: Políticas; atas; Formulário de Referência; relatórios de compliance.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 97
+- id: G17
+  pillar: Governance
+  subcategory: Compliance e integridade
+  name_original: Transações com partes relacionadas
+  operational_definition: Valor, natureza e condições das transações com partes relacionadas, incluindo processo de aprovação e independência.
+  formula: Valor das transações ÷ receita/ativo; quantidade; % submetida a aprovação independente.
+  unit: Moeda; % da receita/ativos; número
+  direction: Neutra/contextual; avaliar transparência, condições e controles
+  metric_nature: Exposição / disclosure
+  preferred_granularity: Transação; contraparte; entidade; período
+  preferred_periodicity: Trimestral/anual
+  proposed_use: Score de transparência e controle; valor isolado não define qualidade
+  denominators_and_controls: Receita, ativos, natureza da operação, preço de mercado e vínculos.
+  comparability_rules: Não presumir irregularidade; verificar condições, materialidade, aprovação e divulgação.
+  double_counting_risk: Relacionado a G10/G16; possível risco de governança.
+  sources_to_investigate: Demonstrações; notas explicativas; Formulário de Referência; atas.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 98
+- id: G18
+  pillar: Governance
+  subcategory: Compliance e integridade
+  name_original: Casos de fraude
+  operational_definition: Casos de fraude confirmados, internos ou externos, com perdas, recuperação e resposta de controle.
+  formula: Contagem e valor de perdas líquidas; taxa por receita/transações quando houver base confiável.
+  unit: Número; moeda; % da receita
+  direction: Menor é melhor
+  metric_nature: Evento / risco
+  preferred_granularity: Evento; entidade; país; período
+  preferred_periodicity: Contínua
+  proposed_use: Risk & Controversy; separar de controles preventivos
+  denominators_and_controls: Materialidade, recorrência, perdas, recuperação e status.
+  comparability_rules: Separar fraude confirmada de suspeita; preservar confidencialidade e status da investigação.
+  double_counting_risk: Relacionado a G11/G12; evitar dupla contagem de evento correlato.
+  sources_to_investigate: Decisões; relatórios; demonstrações; comunicados.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 99
+- id: G19
+  pillar: Governance
+  subcategory: Compliance e integridade
+  name_original: Ressalvas de auditoria
+  operational_definition: Opiniões modificadas, ressalvas, abstenções ou ênfases relevantes da auditoria independente.
+  formula: Classificar opinião por exercício; contar opiniões modificadas e descrever fundamentos.
+  unit: Categoria; número por exercício
+  direction: Opinião sem modificação é desejável; ressalvas materiais são negativas
+  metric_nature: Controle / auditoria
+  preferred_granularity: Empresa; demonstração; exercício
+  preferred_periodicity: Anual
+  proposed_use: Risk/governance; exigir leitura qualitativa da opinião
+  denominators_and_controls: Tipo de opinião, escopo, auditor e causa.
+  comparability_rules: Não confundir parágrafo de ênfase com opinião modificada; ler relatório completo.
+  double_counting_risk: Relacionado a G20 e DQS/asseguração.
+  sources_to_investigate: Relatório do auditor independente; demonstrações financeiras.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 100
+- id: G20
+  pillar: Governance
+  subcategory: Compliance e integridade
+  name_original: Republicações contábeis
+  operational_definition: Reapresentações ou republicações de demonstrações financeiras, suas causas e materialidade.
+  formula: Contagem de exercícios reapresentados; valor/itens afetados e natureza do ajuste.
+  unit: Número; moeda; classificação
+  direction: Menor é melhor, considerando correções voluntárias e materialidade
+  metric_nature: Evento / qualidade contábil
+  preferred_granularity: Empresa; demonstração; exercício
+  preferred_periodicity: Anual
+  proposed_use: Risk/governance e qualidade de reporte
+  denominators_and_controls: Materialidade, causa, período, voluntariedade e parecer do auditor.
+  comparability_rules: Correção voluntária não equivale automaticamente a fraude; distinguir erro material, mudança contábil e reclassificação.
+  double_counting_risk: Relacionado a G19 e G18.
+  sources_to_investigate: Demonstrações reapresentadas; CVM; auditor independente.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 101
+- id: G21
+  pillar: Governance
+  subcategory: Transparência e remuneração
+  name_original: Publicação de relatório ESG
+  operational_definition: Existência, periodicidade, acessibilidade e escopo de relatório corporativo de sustentabilidade/ESG.
+  formula: Status binário de publicação + checklist de conteúdo, perímetro, período e alinhamento a referenciais.
+  unit: Binário; checklist/score
+  direction: Publicação é melhor que ausência como disclosure, mas não comprova desempenho
+  metric_nature: Disclosure
+  preferred_granularity: Grupo; entidade; exercício
+  preferred_periodicity: Anual
+  proposed_use: Disclosure/DQS; não pontuar como desempenho ESG
+  denominators_and_controls: Período, perímetro, referenciais, consistência e acesso público.
+  comparability_rules: Não assumir ano do primeiro relatório sem evidência; verificar documento, data e entidade.
+  double_counting_risk: Relacionado a G22/G23/G28; tratar como componente de divulgação.
+  sources_to_investigate: RI; relatórios oficiais; repositórios corporativos.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 102
+- id: G22
+  pillar: Governance
+  subcategory: Transparência e remuneração
+  name_original: Asseguração externa
+  operational_definition: Parcela de métricas ESG asseguradas externamente e nível/escopo do trabalho de asseguração.
+  formula: Métricas asseguradas ÷ métricas materiais divulgadas × 100; classificar asseguração limitada/razoável e provedor.
+  unit: '% de métricas; nível de asseguração'
+  direction: Maior cobertura e nível são melhores, condicionado à independência
+  metric_nature: Assurance / DQS
+  preferred_granularity: Indicador; relatório; exercício
+  preferred_periodicity: Anual
+  proposed_use: DQS; não confundir asseguração de parte do relatório com relatório integral
+  denominators_and_controls: Escopo, padrão, provedor, independência e materialidade.
+  comparability_rules: Registrar exatamente quais métricas e períodos foram assegurados; opinião limitada não é auditoria integral.
+  double_counting_risk: Relacionado a G21/G23 e classe de evidência.
+  sources_to_investigate: Relatório de asseguração; relatório ESG; auditor independente.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 103
+- id: G23
+  pillar: Governance
+  subcategory: Transparência e remuneração
+  name_original: Cobertura das métricas materiais
+  operational_definition: Proporção de indicadores materiais aplicáveis para os quais a empresa divulga dados com definição e período.
+  formula: Métricas materiais divulgadas com dado utilizável ÷ métricas materiais aplicáveis × 100.
+  unit: '% de métricas materiais'
+  direction: Maior é melhor como cobertura de disclosure
+  metric_nature: Disclosure / DQS
+  preferred_granularity: Empresa; tema material; exercício
+  preferred_periodicity: Anual
+  proposed_use: DQS; não representa desempenho das métricas
+  denominators_and_controls: Universo de temas materiais, aplicabilidade, qualidade e granularidade.
+  comparability_rules: Definir universo material independentemente daquilo que a empresa divulga; não usar apenas métricas escolhidas pela própria empresa.
+  double_counting_risk: Relacionado a G21/G22 e DQS; não somar como desempenho.
+  sources_to_investigate: Relatórios ESG; SASB/GRI/ISSB mapping; documentos corporativos.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 104
+- id: G24
+  pillar: Governance
+  subcategory: Transparência e remuneração
+  name_original: Metas ESG com baseline e prazo
+  operational_definition: Cobertura de temas materiais com metas quantificadas, linha de base, prazo, perímetro e responsável identificados.
+  formula: Temas materiais com meta quantificada e baseline/prazo ÷ temas materiais aplicáveis × 100.
+  unit: '% de temas materiais com metas'
+  direction: Maior cobertura e qualidade são melhores
+  metric_nature: Meta / disclosure
+  preferred_granularity: Tema; grupo; entidade; escopo
+  preferred_periodicity: Anual
+  proposed_use: Score de estratégia/disclosure, separado de resultado
+  denominators_and_controls: Materialidade, baseline, prazo, escopo, governança e validação externa.
+  comparability_rules: Meta vaga sem baseline ou prazo não conta como meta completa; avaliar ambição e consistência.
+  double_counting_risk: Relacionado a E19/G25 e G28.
+  sources_to_investigate: Relatórios; planos de transição; metas públicas; atas.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 105
+- id: G25
+  pillar: Governance
+  subcategory: Transparência e remuneração
+  name_original: Cumprimento de metas vencidas
+  operational_definition: Percentual de metas ESG com prazo vencido que foram atingidas conforme definição original e evidência.
+  formula: Metas vencidas atingidas ÷ metas vencidas avaliáveis × 100; reportar parcialmente atingidas e não avaliáveis.
+  unit: '% de metas vencidas'
+  direction: Maior é melhor
+  metric_nature: Outcome / execução de metas
+  preferred_granularity: Meta; tema; grupo; exercício
+  preferred_periodicity: Anual
+  proposed_use: Elegível se metas e baseline forem verificáveis
+  denominators_and_controls: Ambição, escopo, prazo, alterações, baseline e asseguração.
+  comparability_rules: Não excluir metas fracassadas por revisão retroativa; manter versão original e registrar alteração.
+  double_counting_risk: Relacionado a E19/G24; distinguir meta criada de meta cumprida.
+  sources_to_investigate: Relatórios ESG; documentos de metas; asseguração.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 106
+- id: G26
+  pillar: Governance
+  subcategory: Transparência e remuneração
+  name_original: Transparência da remuneração executiva
+  operational_definition: Qualidade e completude da divulgação de remuneração fixa, variável, incentivos, critérios, pagamentos e governança.
+  formula: Checklist documentado de itens divulgados e verificáveis; score ordinal 0-100 com rubrica pública.
+  unit: Score qualitativo 0-100
+  direction: Maior transparência é melhor
+  metric_nature: Disclosure / governance
+  preferred_granularity: Executivo; conselho; empresa
+  preferred_periodicity: Anual
+  proposed_use: Score qualitativo de transparência, não nível absoluto de remuneração
+  denominators_and_controls: Regras regulatórias, componentes, política, metas e resultados.
+  comparability_rules: Separar remuneração paga, aprovada e provisionada; observar restrições legais de divulgação.
+  double_counting_risk: Relacionado a G27; evitar duplicação de disclosure e alinhamento ESG.
+  sources_to_investigate: Formulário de Referência; política de remuneração; assembleias; RI.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 107
+- id: G27
+  pillar: Governance
+  subcategory: Transparência e remuneração
+  name_original: Remuneração variável vinculada a metas ESG
+  operational_definition: Parcela da remuneração variável executiva vinculada a métricas ESG mensuráveis, com pesos, metas e resultados divulgados.
+  formula: Valor variável condicionado a metas ESG ÷ remuneração variável total elegível × 100; reportar peso e atingimento.
+  unit: '% da remuneração variável'
+  direction: Maior vínculo pode ser positivo, condicionado à materialidade e verificabilidade
+  metric_nature: Incentivos / governance
+  preferred_granularity: Executivo; plano; exercício
+  preferred_periodicity: Anual
+  proposed_use: Score qualitativo/quantitativo após verificar materialidade e desenho
+  denominators_and_controls: Peso dos indicadores, metas, resultado, payout, período e auditoria.
+  comparability_rules: Vínculo simbólico ou metas fáceis não devem ser premiados; avaliar efeito real no payout.
+  double_counting_risk: Relacionado a G24/G25 e G26.
+  sources_to_investigate: Política de remuneração; Formulário de Referência; atas.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 108
+- id: G28
+  pillar: Governance
+  subcategory: Transparência e remuneração
+  name_original: Divulgação de riscos ESG
+  operational_definition: Completude e especificidade da divulgação dos riscos ESG materiais, incluindo impactos financeiros, horizontes, gestão e métricas.
+  formula: Checklist dos riscos materiais com descrição, horizonte, exposição, mitigação, governança e efeito financeiro; score 0-100.
+  unit: Score qualitativo 0-100
+  direction: Maior qualidade de divulgação é melhor, não significa menor risco
+  metric_nature: Disclosure / risk governance
+  preferred_granularity: Tema de risco; empresa; exercício
+  preferred_periodicity: Anual
+  proposed_use: DQS/risco; separar exposição real da qualidade de divulgação
+  denominators_and_controls: Materialidade, horizonte, cenário, métricas, controles e efeitos financeiros.
+  comparability_rules: Não premiar texto extenso sem dados ou vínculo financeiro; distinguir risco reportado de risco efetivo.
+  double_counting_risk: Relacionado a E38/G38 e G23.
+  sources_to_investigate: Relatórios anuais; Formulário de Referência; ISSB/IFRS disclosures.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 109
+- id: G29
+  pillar: Governance
+  subcategory: Cibersegurança, franquias e estratégia
+  name_original: Incidentes cibernéticos
+  operational_definition: Incidentes confirmados de segurança da informação, incluindo indisponibilidade, acesso não autorizado e ataques, independentemente de dados pessoais.
+  formula: Contagem por gravidade e tipo; duração de indisponibilidade, custo e entidades afetadas.
+  unit: Número; horas; moeda
+  direction: Menor é melhor
+  metric_nature: Evento / risco operacional
+  preferred_granularity: Evento; sistema; entidade; país
+  preferred_periodicity: Contínua; anual
+  proposed_use: Risk & Controversy; controle também via G31
+  denominators_and_controls: Critério de incidente, criticidade, sistemas, disponibilidade e severidade.
+  comparability_rules: Separar tentativa bloqueada, incidente confirmado e violação de dados; registrar impacto e resposta.
+  double_counting_risk: Relacionado a G30/G31 e S36; evitar duplicar evento.
+  sources_to_investigate: Registros corporativos; autoridades; divulgações; decisões.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 110
+- id: G30
+  pillar: Governance
+  subcategory: Cibersegurança, franquias e estratégia
+  name_original: Vazamentos de dados
+  operational_definition: Eventos confirmados de exposição não autorizada de dados, com categorias de dados e titulares afetados.
+  formula: Contagem de eventos; titulares/registros afetados; taxa por milhão de registros; sanções separadas.
+  unit: Número; titulares/registros; taxa
+  direction: Menor é melhor
+  metric_nature: Evento / privacidade
+  preferred_granularity: Evento; entidade; tipo de dado; país
+  preferred_periodicity: Contínua
+  proposed_use: Risk & Controversy; conexão com S36
+  denominators_and_controls: Titulares, volume de dados, sensibilidade, severidade e notificação.
+  comparability_rules: Vazamento é subconjunto/manifestação de incidentes; não somar evento de G29 e G30 duas vezes.
+  double_counting_risk: Relacionado a S36/G29/G31; usar ID de evento único.
+  sources_to_investigate: Autoridades de proteção de dados; comunicados; decisões; registros.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 111
+- id: G31
+  pillar: Governance
+  subcategory: Cibersegurança, franquias e estratégia
+  name_original: Controles de privacidade
+  operational_definition: Maturidade de controles de privacidade e proteção de dados, incluindo governança, inventário, bases legais, direitos e retenção.
+  formula: 'Rubrica de maturidade com evidências: governança, inventário, DPIA/avaliações, resposta, treinamento, retenção e direitos.'
+  unit: Score qualitativo 0-100
+  direction: Maior maturidade é melhor
+  metric_nature: Controle / maturidade
+  preferred_granularity: Grupo; país; processo; sistema
+  preferred_periodicity: Anual
+  proposed_use: Score qualitativo, validado por evidências
+  denominators_and_controls: Leis locais, tipos de dados, volume, riscos e escopo.
+  comparability_rules: Política publicada sem implementação não recebe pontuação integral; respeitar segurança e confidencialidade.
+  double_counting_risk: Relacionado a G29/G30 e S36.
+  sources_to_investigate: Políticas; auditorias; relatórios de privacidade; autoridades.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 112
+- id: G32
+  pillar: Governance
+  subcategory: Cibersegurança, franquias e estratégia
+  name_original: Auditorias em franquias
+  operational_definition: Cobertura de franquias submetidas a auditorias periódicas, com escopo, independência, achados e acompanhamento.
+  formula: Unidades franqueadas auditadas ÷ unidades franqueadas ativas × 100; ponderar por risco e reportar cobertura por gasto/receita.
+  unit: '% de unidades franqueadas'
+  direction: Maior cobertura e fechamento de achados são melhores
+  metric_nature: Processo / controle de franquias
+  preferred_granularity: Unidade franqueada; franqueado; país
+  preferred_periodicity: Anual
+  proposed_use: Score de governança da rede
+  denominators_and_controls: Unidades/franqueados ativos, risco, escopo e frequência.
+  comparability_rules: Auditoria financeira/operacional não equivale a auditoria ESG; descrever escopo real.
+  double_counting_risk: Relacionado a G33/G34; distinguir cobertura, critérios e não conformidades.
+  sources_to_investigate: Contratos de franquia; auditorias; relatórios de rede.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 113
+- id: G33
+  pillar: Governance
+  subcategory: Cibersegurança, franquias e estratégia
+  name_original: Franquias com critérios ESG
+  operational_definition: Cobertura de unidades/franqueados vinculados a critérios ESG formais em contrato, manual ou processo de acompanhamento.
+  formula: Unidades franqueadas abrangidas por critérios ESG verificáveis ÷ unidades franqueadas ativas × 100.
+  unit: '% de unidades/franqueados'
+  direction: Maior cobertura é melhor, condicionada à implementação
+  metric_nature: Processo / governança da cadeia
+  preferred_granularity: Franqueado; unidade; país
+  preferred_periodicity: Anual
+  proposed_use: Score de processo; verificar cumprimento
+  denominators_and_controls: Cláusulas, manuais, treinamento, auditoria e remediação.
+  comparability_rules: Critério escrito sem monitoramento não comprova adoção; distinguir obrigação contratual e prática.
+  double_counting_risk: Relacionado a G32/G34 e E37/S38.
+  sources_to_investigate: Contratos; manuais; auditorias; relatórios.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 114
+- id: G34
+  pillar: Governance
+  subcategory: Cibersegurança, franquias e estratégia
+  name_original: Não conformidades em franquias
+  operational_definition: Não conformidades confirmadas em franquias, classificadas por gravidade, recorrência, prazo de correção e sanção.
+  formula: Não conformidades por 100 auditorias/unidades auditadas; % críticas em aberto e taxa de resolução.
+  unit: Número; taxa; % em aberto
+  direction: Menor gravidade/recorrência é melhor; maior resolução é melhor
+  metric_nature: Evento / controle
+  preferred_granularity: Unidade; franqueado; tipo; país
+  preferred_periodicity: Contínua; anual
+  proposed_use: Risk & Controversy e governança da rede
+  denominators_and_controls: Unidades auditadas, severidade, recorrência, tempo de correção.
+  comparability_rules: Não comparar contagem sem cobertura de auditoria; maior detecção pode refletir melhor supervisão.
+  double_counting_risk: Relacionado a G32/G33; mesma não conformidade não deve ser penalizada em duplicidade.
+  sources_to_investigate: Auditorias; relatórios de franquias; registros de compliance.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 115
+- id: G35
+  pillar: Governance
+  subcategory: Cibersegurança, franquias e estratégia
+  name_original: Avaliação ESG de fornecedores
+  operational_definition: Cobertura de fornecedores submetidos a avaliação integrada de riscos ambientais, sociais e de governança.
+  formula: Fornecedores relevantes com avaliação ESG concluída ÷ fornecedores relevantes ativos × 100; complementar por gasto.
+  unit: '% de fornecedores; % do spend'
+  direction: Maior cobertura é melhor como processo
+  metric_nature: Processo / supply chain
+  preferred_granularity: Fornecedor; categoria; país; grupo
+  preferred_periodicity: Anual
+  proposed_use: Score de processo; resultados de avaliação separados
+  denominators_and_controls: Universo de fornecedores, risco, gasto, profundidade e periodicidade.
+  comparability_rules: Não confundir avaliação com conformidade; divulgar critérios, achados e remediação.
+  double_counting_risk: Relacionado a E37/S20/S37/S38 e G14; criar mapeamento único para evitar dupla contagem.
+  sources_to_investigate: Procurement; due diligence; auditorias; código de fornecedores.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 116
+- id: G36
+  pillar: Governance
+  subcategory: Cibersegurança, franquias e estratégia
+  name_original: Due diligence
+  operational_definition: Cobertura de operações, aquisições e relações de alto risco submetidas a due diligence ESG/compliance antes da aprovação.
+  formula: Transações/relacionamentos de alto risco com due diligence concluída ÷ total de casos elegíveis × 100.
+  unit: '% de casos elegíveis'
+  direction: Maior cobertura é melhor
+  metric_nature: Processo / controle
+  preferred_granularity: Transação; aquisição; fornecedor; franquia; país
+  preferred_periodicity: Por evento; consolidação anual
+  proposed_use: Score de processo, condicionado a escopo e qualidade
+  denominators_and_controls: Universo de casos elegíveis, risco, etapas e resultado da análise.
+  comparability_rules: Definir previamente quais casos exigem due diligence; incluir exceções e aprovações de risco.
+  double_counting_risk: Relacionado a G14/G35; distinguir due diligence prévia da avaliação recorrente.
+  sources_to_investigate: Políticas; registros de aprovação; auditorias; contratos.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 117
+- id: G37
+  pillar: Governance
+  subcategory: Cibersegurança, franquias e estratégia
+  name_original: CAPEX sujeito a critérios ESG
+  operational_definition: Proporção do CAPEX aprovado submetida a avaliação formal de riscos e oportunidades ESG antes da decisão.
+  formula: CAPEX aprovado com avaliação ESG documentada ÷ CAPEX total aprovado × 100.
+  unit: '% do CAPEX'
+  direction: Maior cobertura é melhor como integração decisória
+  metric_nature: Processo de alocação de capital
+  preferred_granularity: Projeto; unidade; país; grupo
+  preferred_periodicity: Anual
+  proposed_use: Score de processo; verificar influência real na decisão
+  denominators_and_controls: CAPEX total, critérios, materialidade, exceções e resultados.
+  comparability_rules: Marcar avaliação apenas formal não prova que critérios influenciaram aprovação ou desenho do projeto.
+  double_counting_risk: Relacionado a E20/E40 e G38; evitar contar o mesmo projeto em vários indicadores de input.
+  sources_to_investigate: Comitês de investimento; CAPEX; políticas; atas.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 118
+- id: G38
+  pillar: Governance
+  subcategory: Cibersegurança, franquias e estratégia
+  name_original: Gestão de riscos climáticos
+  operational_definition: Maturidade do processo de identificação, avaliação, cenário, mitigação, monitoramento e integração de riscos climáticos.
+  formula: Rubrica 0-100 com evidência para governança, cenários, horizontes, exposição, plano, orçamento e monitoramento.
+  unit: Score qualitativo 0-100
+  direction: Maior maturidade é melhor
+  metric_nature: Gestão de risco / processo
+  preferred_granularity: Grupo; país; risco; horizonte
+  preferred_periodicity: Anual
+  proposed_use: Score qualitativo e FMS, sem confundir processo com exposição
+  denominators_and_controls: Cenários, horizontes, materialidade, unidades cobertas e medidas de adaptação.
+  comparability_rules: Relatório de risco sem análise de exposição ou ação não recebe pontuação integral.
+  double_counting_risk: Relacionado a E27/E28/E38 e G28; separar gestão da exposição física.
+  sources_to_investigate: Relatórios de risco; planos; atas; disclosures climáticos.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 119
+- id: G39
+  pillar: Governance
+  subcategory: Cibersegurança, franquias e estratégia
+  name_original: Supervisão ESG pelo conselho
+  operational_definition: Existência e efetividade de responsabilidade formal do conselho/comitê pela supervisão ESG, com agenda, informação e follow-up.
+  formula: 'Rubrica: mandato formal, responsável, frequência, pauta, KPIs, decisões e acompanhamento; score 0-100.'
+  unit: Score qualitativo 0-100
+  direction: Maior efetividade é melhor
+  metric_nature: Governança / oversight
+  preferred_granularity: Conselho; comitê; grupo
+  preferred_periodicity: Anual
+  proposed_use: Score qualitativo, condicionado a evidências de atuação
+  denominators_and_controls: Mandatos, reuniões, competências, informação recebida e decisões.
+  comparability_rules: Declaração de responsabilidade sem atas ou evidência de supervisão não recebe pontuação integral.
+  double_counting_risk: Relacionado a G08/G38; distinguir estrutura de comitês e supervisão efetiva.
+  sources_to_investigate: Estatuto; regimentos; atas; relatórios; Formulário de Referência.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 120
+- id: G40
+  pillar: Governance
+  subcategory: Cibersegurança, franquias e estratégia
+  name_original: Auditoria interna ESG
+  operational_definition: Cobertura do plano de auditoria interna sobre controles, dados e processos ESG, incluindo recomendações e encerramento.
+  formula: Temas/controles ESG auditados ÷ temas/controles materiais elegíveis × 100; % de recomendações encerradas no prazo.
+  unit: '% de cobertura; % de recomendações fechadas'
+  direction: Maior cobertura e resolução são melhores
+  metric_nature: Assurance interna / controle
+  preferred_granularity: Processo; controle; unidade; grupo
+  preferred_periodicity: Anual
+  proposed_use: Score de controle e DQS, separado de asseguração externa
+  denominators_and_controls: Plano de auditoria, independência, riscos, escopo e achados.
+  comparability_rules: Auditoria interna não é asseguração independente externa; divulgar escopo e limitações.
+  double_counting_risk: Relacionado a G22/G23/G39; distinguir auditoria interna de asseguração externa.
+  sources_to_investigate: Plano e relatórios de auditoria interna; comitê de auditoria; atas.
+  data_availability: Não avaliada
+  definition_status: Proposta operacional v1.0; validar antes de pontuar
+  version: 1.0.0
+  status: candidate
+  source_file: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv
+  source_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+  source_row: 121

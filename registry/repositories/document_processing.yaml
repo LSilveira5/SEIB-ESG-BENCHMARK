@@ -1,0 +1,272 @@
+entries:
+  - id: docling
+    name: Docling
+    entry_type: library
+    category: document_processing
+    provider: Docling Project (IBM Research / LF AI & Data)
+    url: https://github.com/docling-project/docling
+    repository: https://github.com/docling-project/docling
+    code_openness: open_source
+    code_license: "MIT"
+    data_openness: not_applicable
+    data_license: null
+    access_type: local_library
+    authentication: none
+    cost: free
+    geographic_coverage: "Não se aplica (ferramenta; sem dados distribuídos)"
+    historical_coverage: "Não se aplica"
+    update_frequency: "Releases frequentes (ver repo_activity_note)"
+    related_indicators: []
+    storage_permission: not_applicable
+    redistribution_permission: not_applicable
+    repo_activity: active
+    repo_activity_note: "API GitHub em 2026-11-16: licença MIT; archived=false; pushed_at 2026-11-16T17:16:27Z; último release v2.150.1 publicado em 2026-11-14T07:04:56Z."
+    integration_status: under_evaluation
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://api.github.com/repos/docling-project/docling
+        note: "license.spdx_id=MIT, archived=false, pushed_at=2026-11-16T17:16:27Z."
+        accessed: 2026-11-16
+      - url: https://api.github.com/repos/docling-project/docling/releases/latest
+        note: "Último release v2.150.1 (2026-11-14T07:04:56Z)."
+        accessed: 2026-11-16
+      - url: https://raw.githubusercontent.com/docling-project/docling/main/README.md
+        note: "README: código MIT; licenças de modelos individuais são as dos pacotes originais; execução local/air-gapped; layout, estrutura de tabelas e OCR."
+        accessed: 2026-11-16
+      - url: https://huggingface.co/api/models/docling-project/docling-layout-heron
+        note: "Metadado HF: license apache-2.0 (também consultados docling-models: cdla-permissive-2.0/apache-2.0 e granite-docling-258M: apache-2.0)."
+        accessed: 2026-11-16
+    limitations: >-
+      Código MIT, mas os modelos baixados (layout, tabelas, OCR de terceiros) têm licenças
+      próprias; verificados apenas docling-layout-heron, docling-models e granite-docling-258M.
+      Motores de OCR opcionais não auditados. Desempenho em PDFs em português não testado.
+      Exige download de modelos; pesado em CPU sem GPU.
+    notes: >-
+      Candidato principal a extrator de layout/tabelas com estrutura e proveniência (página/bbox
+      conforme documentação; não testado). Avaliar no teste de viabilidade
+      (docs/architecture/DOCUMENT_STRATEGY.md); auditar a licença de cada modelo antes de uso.
+  - id: camelot
+    name: Camelot
+    entry_type: library
+    category: document_processing
+    provider: camelot-dev
+    url: https://github.com/camelot-dev/camelot
+    repository: https://github.com/camelot-dev/camelot
+    code_openness: open_source
+    code_license: "MIT"
+    data_openness: not_applicable
+    data_license: null
+    access_type: local_library
+    authentication: none
+    cost: free
+    geographic_coverage: "Não se aplica (ferramenta; sem dados distribuídos)"
+    historical_coverage: "Não se aplica"
+    update_frequency: "Releases periódicos (ver repo_activity_note)"
+    related_indicators: []
+    storage_permission: not_applicable
+    redistribution_permission: not_applicable
+    repo_activity: active
+    repo_activity_note: "API GitHub em 2026-11-16: licença MIT; archived=false; pushed_at 2026-11-16T10:51:01Z; último release v2.0.0 publicado em 2026-06-04T16:30:24Z."
+    integration_status: under_evaluation
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: verified
+    evidence:
+      - url: https://api.github.com/repos/camelot-dev/camelot
+        note: "license.spdx_id=MIT, archived=false, pushed_at=2026-11-16T10:51:01Z."
+        accessed: 2026-11-16
+      - url: https://api.github.com/repos/camelot-dev/camelot/releases/latest
+        note: "Último release v2.0.0 (2026-06-04T16:30:24Z)."
+        accessed: 2026-11-16
+      - url: https://raw.githubusercontent.com/camelot-dev/camelot/master/README.md
+        note: "README: parsers lattice/stream/network/hybrid/ml; exige PDF com camada de texto; escaneados exigem extras [ml,ocr]; backend pdfium sem dependências de sistema (ghostscript/poppler opcionais)."
+        accessed: 2026-11-16
+    limitations: >-
+      Especializado em tabelas (não extrai texto corrido). Parsers heurísticos exigem PDF com
+      camada de texto; extras [ml,ocr] para escaneados trazem modelos cuja licença não foi
+      auditada. Qualidade em tabelas de relatórios brasileiros não testada.
+    notes: >-
+      Candidato a extrator de tabelas complementar (camada 2) para tabelas com bordas. Incluir
+      no teste de viabilidade comparando com Docling e PyMuPDF find_tables.
+  - id: marker
+    name: Marker
+    entry_type: library
+    category: document_processing
+    provider: Datalab (datalab-to)
+    url: https://github.com/datalab-to/marker
+    repository: https://github.com/datalab-to/marker
+    code_openness: open_source
+    code_license: "Apache-2.0 (código); pesos de modelo sob AI Pubs Open RAIL-M modificada, com restrição comercial"
+    data_openness: not_applicable
+    data_license: null
+    access_type: local_library
+    authentication: none
+    cost: free
+    geographic_coverage: "Não se aplica (ferramenta; sem dados distribuídos)"
+    historical_coverage: "Não se aplica"
+    update_frequency: "Releases frequentes (ver repo_activity_note)"
+    related_indicators: []
+    storage_permission: not_applicable
+    redistribution_permission: not_applicable
+    repo_activity: active
+    repo_activity_note: "API GitHub em 2026-11-16: licença do código Apache-2.0; archived=false; pushed_at 2026-11-14T04:35:23Z; último release v2.2.0 publicado em 2026-11-12T17:45:53Z."
+    integration_status: deferred
+    priority: P3
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://api.github.com/repos/datalab-to/marker
+        note: "license.spdx_id=Apache-2.0, archived=false, pushed_at=2026-11-14T04:35:23Z."
+        accessed: 2026-11-16
+      - url: https://api.github.com/repos/datalab-to/marker/releases/latest
+        note: "Último release v2.2.0 (2026-11-12T17:45:53Z)."
+        accessed: 2026-11-16
+      - url: https://raw.githubusercontent.com/datalab-to/marker/master/README.md
+        note: "Seção Commercial usage: código Apache 2.0; pesos sob AI Pubs Open RAIL-M modificada, grátis para pesquisa, uso pessoal e startups abaixo de US$5M de funding/receita; demais usos comerciais via preços da Datalab. Modos fast (CPU) e balanced/vllm (GPU + servidor de inferência local)."
+        accessed: 2026-11-16
+      - url: https://raw.githubusercontent.com/datalab-to/marker/master/MODEL_LICENSE
+        note: "MODEL_LICENSE: restrição para entidades com receita bruta > US$5M no ano anterior ou funding captado > US$5M, salvo uso pessoal/pesquisa."
+        accessed: 2026-11-16
+    limitations: >-
+      Pesos de modelo NÃO são livres para uso comercial amplo: restrição por receita/funding
+      (US$5M). Aplicabilidade a este projeto depende do enquadramento do usuário/organização,
+      não avaliado. Modos de maior qualidade exigem GPU/servidor de inferência. Licenças da
+      Surya e demais pesos não auditadas individualmente.
+    notes: >-
+      Adiar. Risco de licença dos pesos e dependência de GPU; reavaliar só se Docling/PyMuPDF
+      falharem em PDFs escaneados e após análise jurídica do MODEL_LICENSE.
+  - id: pymupdf
+    name: PyMuPDF
+    entry_type: library
+    category: document_processing
+    provider: Artifex Software
+    url: https://github.com/pymupdf/PyMuPDF
+    repository: https://github.com/pymupdf/PyMuPDF
+    code_openness: open_source
+    code_license: "AGPL-3.0 (licença comercial alternativa da Artifex)"
+    data_openness: not_applicable
+    data_license: null
+    access_type: local_library
+    authentication: none
+    cost: free
+    geographic_coverage: "Não se aplica (ferramenta; sem dados distribuídos)"
+    historical_coverage: "Não se aplica"
+    update_frequency: "Releases frequentes (ver repo_activity_note)"
+    related_indicators: []
+    storage_permission: not_applicable
+    redistribution_permission: not_applicable
+    repo_activity: active
+    repo_activity_note: "API GitHub em 2026-11-16: licença AGPL-3.0; archived=false; pushed_at 2026-11-16T17:25:21Z; último release 2.1 publicado em 2026-11-02T17:37:18Z."
+    integration_status: under_evaluation
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: verified
+    evidence:
+      - url: https://api.github.com/repos/pymupdf/PyMuPDF
+        note: "license.spdx_id=AGPL-3.0, archived=false, pushed_at=2026-11-16T17:25:21Z."
+        accessed: 2026-11-16
+      - url: https://api.github.com/repos/pymupdf/PyMuPDF/releases/latest
+        note: "Último release 2.1 (2026-11-02T17:37:18Z)."
+        accessed: 2026-11-16
+      - url: https://raw.githubusercontent.com/pymupdf/PyMuPDF/main/README.md
+        note: "README: badge AGPL; execução totalmente local; page.find_tables(); OCR via Tesseract (tessdata necessário); licença comercial da Artifex disponível."
+        accessed: 2026-11-16
+    limitations: >-
+      AGPL-3.0: uso em serviço de rede ou distribuição pode impor abertura do código derivado;
+      o repositório do projeto ainda não tem licença definida. Termos da licença comercial
+      não avaliados. OCR depende de Tesseract/tessdata.
+    notes: >-
+      Tecnicamente forte (texto com coordenadas, tabelas, OCR) mas com risco de licença. Usar
+      apenas se o projeto adotar licença compatível com AGPL ou adquirir licença comercial;
+      decisão do usuário. Alternativa permissiva leve: pypdf (sem coordenadas).
+  - id: unstructured
+    name: Unstructured (biblioteca open source)
+    entry_type: library
+    category: document_processing
+    provider: Unstructured Technologies (Unstructured-IO)
+    url: https://github.com/Unstructured-IO/unstructured
+    repository: https://github.com/Unstructured-IO/unstructured
+    code_openness: open_source
+    code_license: "Apache-2.0"
+    data_openness: not_applicable
+    data_license: null
+    access_type: local_library
+    authentication: none
+    cost: free
+    geographic_coverage: "Não se aplica (ferramenta; sem dados distribuídos)"
+    historical_coverage: "Não se aplica"
+    update_frequency: "Releases frequentes (ver repo_activity_note)"
+    related_indicators: []
+    storage_permission: not_applicable
+    redistribution_permission: not_applicable
+    repo_activity: active
+    repo_activity_note: "API GitHub em 2026-11-16: licença Apache-2.0; archived=false; pushed_at 2026-11-14T18:47:48Z; último release 0.27.37 publicado em 2026-11-06T21:29:04Z."
+    integration_status: deferred
+    priority: P3
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://api.github.com/repos/Unstructured-IO/unstructured
+        note: "license.spdx_id=Apache-2.0, archived=false, pushed_at=2026-11-14T18:47:48Z."
+        accessed: 2026-11-16
+      - url: https://api.github.com/repos/Unstructured-IO/unstructured/releases/latest
+        note: "Último release 0.27.37 (2026-11-06T21:29:04Z)."
+        accessed: 2026-11-16
+      - url: https://raw.githubusercontent.com/Unstructured-IO/unstructured/main/README.md
+        note: "README: biblioteca open source gratuita; PDFs exigem tesseract e poppler; modelos de maior qualidade ficam na API paga Transform."
+        accessed: 2026-11-16
+    limitations: >-
+      Dependências de sistema (poppler, tesseract). Licença dos modelos de layout do modo
+      hi_res não auditada. O README direciona maior qualidade para API comercial hospedada
+      (enviar documentos a terceiros conflita com execução local). Qualidade em português
+      não testada.
+    notes: >-
+      Adiar; sobrepõe o Docling com mais dependências de sistema. Reavaliar apenas se for
+      necessário particionamento multiformato.
+  - id: pypdf
+    name: pypdf
+    entry_type: library
+    category: document_processing
+    provider: py-pdf
+    url: https://github.com/py-pdf/pypdf
+    repository: https://github.com/py-pdf/pypdf
+    code_openness: open_source
+    code_license: "BSD-3-Clause (texto do LICENSE; a API do GitHub retorna NOASSERTION)"
+    data_openness: not_applicable
+    data_license: null
+    access_type: local_library
+    authentication: none
+    cost: free
+    geographic_coverage: "Não se aplica (ferramenta; sem dados distribuídos)"
+    historical_coverage: "Não se aplica"
+    update_frequency: "Releases frequentes (ver repo_activity_note)"
+    related_indicators: []
+    storage_permission: not_applicable
+    redistribution_permission: not_applicable
+    repo_activity: active
+    repo_activity_note: "API GitHub em 2026-11-16: license.spdx_id=NOASSERTION (LICENSE é texto no estilo BSD); archived=false; pushed_at 2026-11-16T16:57:16Z; último release 7.1.0 publicado em 2026-11-13T12:23:03Z."
+    integration_status: under_evaluation
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: verified
+    evidence:
+      - url: https://api.github.com/repos/py-pdf/pypdf
+        note: "license.spdx_id=NOASSERTION; archived=false; pushed_at=2026-11-16T16:57:16Z."
+        accessed: 2026-11-16
+      - url: https://api.github.com/repos/py-pdf/pypdf/releases/latest
+        note: "Último release 7.1.0 (2026-11-13T12:23:03Z)."
+        accessed: 2026-11-16
+      - url: https://raw.githubusercontent.com/py-pdf/pypdf/main/LICENSE
+        note: "LICENSE: texto de redistribuição com condições no estilo BSD; a classificação BSD-3-Clause é leitura do texto, não SPDX da API."
+        accessed: 2026-11-16
+      - url: https://raw.githubusercontent.com/py-pdf/pypdf/main/README.md
+        note: "README: biblioteca Python pura, livre; extração de texto, divisão/mescla e metadados."
+        accessed: 2026-11-16
+    limitations: >-
+      Sem OCR e sem detecção de tabelas; coordenadas de texto não são saída de primeira classe
+      (hipótese a testar). Ordem de leitura em layouts complexos tende a ser limitada (hipótese).
+    notes: >-
+      Camada leve padrão para metadados, contagem de páginas e texto de PDFs simples; licença
+      permissiva sem risco para o projeto.

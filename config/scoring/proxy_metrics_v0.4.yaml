@@ -1,0 +1,502 @@
+# SEIB — métricas alternativas e proxies dos indicadores do dicionário (v0.4, PRELIMINAR, não validada).
+# v0.4 (esg-specialist, Ciclo 2.1, 2026-11-17): cópia da v0.3 + PX-E03-DENS e PX-E16-MEMBEST (novos), valores
+# derivados de PX-E16-PERCLUB e nota de conflito em PX-S35-CFATCOUNT. Decisões: docs/phase-2.1/05_HARMONIZACAO_V07.md.
+# Correção pós-auditoria (2026-11-17, achado X-14 de docs/audits/2026-11-17-auditoria-v0.7-ciclo-2.1.md): TODOS os
+# proxies passam a ter o formato exigido pelo usuário (indicador original, id próprio, definição operacional, fórmula,
+# numerador e denominador, fonte, período, perímetro, limitações, relação conceitual, justificativa, comparabilidade
+# entre empresas). Campo desconhecido = `unknown` com o motivo. Novo: PX-E16-S1FULL (Escopo 1 completo, achado X-01).
+# Fontes citadas por documento e página como gravadas em data/silver (tabela evidence); valores não reconferidos no PDF
+# nesta revisão, salvo onde a auditoria os reconferiu.
+# Cabeçalho da v0.3 a seguir.
+# SEIB — métricas alternativas e proxies dos indicadores do dicionário (v0.3, PRELIMINAR, não validada).
+# Autor: esg-specialist, Ciclo 2, 2026-11-17 (UTC). Regras: docs/methodology/SCORING_METHOD_V0.2.md §5.
+# Regras invioláveis:
+#  - Proxy não é o indicador original: nunca entra na nota nem na cobertura dele, nem substitui valor ausente.
+#  - Exibição só no bloco "Proxies", ao lado do indicador original, com o rótulo do proxy e a razão da diferença.
+#  - Entre empresas, proxies só são exibidos lado a lado (descritivo); não há posto nem nota no Ciclo 2.
+#  - Não são indicadores novos do SEIB: cada um está vinculado a exatamente um indicador original.
+#  - version_id: prefixo de 8 caracteres da versão vigente em data/silver (Ciclo 1). Observações hoje gravadas sob
+#    o ID original continuam lá; a reclassificação para o ID do proxy é tarefa do data-engineer (não feita aqui).
+version: "0.4.0"
+status: preliminary
+source_dictionary_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+coverage_effect: "nenhum: proxies não contam para a cobertura do indicador original nem do pilar"
+proxies:
+  - id: PX-E05-ELEC
+    original_indicator: E05
+    definition: "Participação de fontes renováveis no consumo de ELETRICIDADE (não da energia total)."
+    why_not_original: "E05 tem denominador = energia final total. Onde há gás ou outros combustíveis, a fração renovável da eletricidade é maior que a da energia total; não há conversão sem o consumo por vetor."
+    unit: "% da eletricidade"
+    nature_expected: reported
+    display: "bloco Proxies de E05; nunca no posto de E05"
+    operational_definition: "Percentual da eletricidade consumida no exercício que a empresa declara como de fonte renovável, como publicado."
+    formula: "eletricidade renovável ÷ eletricidade total × 100 (como publicado; não recalculado)"
+    numerator: "eletricidade renovável declarada pela empresa (não publicada em MWh pela The Gym Group no SASB)"
+    denominator: "eletricidade total consumida no perímetro (The Gym Group: 53.798.928 kWh, AR2025)"
+    sources: "The Gym Group, SASB Report 2025 (SASB Index), p.1 ('approximately 92%'); AR2025 p.20 (100% nos sítios em que a empresa controla a compra)"
+    period: "exercício 2025"
+    perimeter: "grupo (92%); 'sites where TGG controls the purchase of energy' (100%); 23 sítios (~9% da eletricidade) fora do controle de compra"
+    limitations: "valor aproximado ('approximately'); critério de renovável (contratual/GO) não detalhado no SASB; ignora gás e outros vetores"
+    conceptual_relation: "subconjunto do E05: mesmo numerador conceitual, denominador só eletricidade"
+    justification: "é o único percentual renovável publicado pela The Gym Group; exibido para não perder a informação"
+    comparability: "baixa entre empresas: Basic-Fit, SATS e Planet Fitness publicam % da energia total. Desde a v0.7 o E05 da The Gym Group 2025 entra como ESTIMATIVA (76,17%) derivada deste proxy × eletricidade ÷ energia total"
+    observations:
+      - {entity: the-gym-group, year: 2025, value: 92, unit: "% da eletricidade", stored_as: E05, version_prefix: 5c8b02e7, status_in_harmonized_v0.2: exclude}
+    notes: "O E05 da Smart Fit (35,64% em 2024) é % da energia medida, que é toda eletricidade; continua em E05 com marca de viés, porque o denominador é o total medido."
+
+  - id: PX-E06-UNITCOUNT
+    original_indicator: E06
+    definition: "Número absoluto de unidades com suprimento renovável (mercado livre, geração distribuída ou solar), sem denominador."
+    why_not_original: "E06 é percentual de unidades; sem o total de unidades do mesmo perímetro e critério a contagem não vira percentual."
+    unit: unidades
+    nature_expected: reported
+    display: "bloco Proxies de E06"
+    operational_definition: "Contagem de unidades por país com suprimento renovável declarado (Brasil: mercado livre ou geração distribuída; México: geração distribuída; Colômbia: solar em telhado)."
+    formula: "contagem publicada (sem divisão)"
+    numerator: "unidades com suprimento renovável, por país"
+    denominator: "nenhum (unknown: total de unidades do mesmo critério por país não publicado junto)"
+    sources: "Smart Fit, Relatório de Sustentabilidade 2025, p.39"
+    period: "exercício 2025 (data de contagem não declarada: unknown)"
+    perimeter: "country:BR (370), country:MX (52), country:CO (6)"
+    limitations: "sem denominador; critérios diferentes por país; não informa a fração da energia de cada unidade que é renovável"
+    conceptual_relation: "numerador do E06 sem o denominador"
+    justification: "mantém visível a informação de suprimento renovável da Smart Fit sem fabricar percentual"
+    comparability: "nenhuma entre empresas (contagem absoluta depende do porte; nenhum par publica contagem equivalente)"
+    observations:
+      - {entity: smartfit, year: 2025, value: 370, perimeter: "country:BR", stored_as: E06, version_prefix: da835ca0}
+      - {entity: smartfit, year: 2025, value: 52, perimeter: "country:MX", stored_as: E06, version_prefix: 35b03053}
+      - {entity: smartfit, year: 2025, value: 6, perimeter: "country:CO", stored_as: E06, version_prefix: cfa7c847}
+
+  - id: PX-E16-PERCLUB
+    original_indicator: E16
+    definition: "Emissões Scope 1 + Scope 2 location-based por academia em operação no mesmo perímetro."
+    why_not_original: "E16 é por aluno ativo. Por academia é outro denominador (não ajusta ocupação) e não é indicador do dicionário; útil porque o número de academias é o denominador mais disponível (ver E02)."
+    unit: "tCO2e/academia/ano"
+    nature_expected: "calculated (E11 + E12 ÷ CTX-CLUBS do mesmo perímetro) ou reported"
+    display: "bloco Proxies de E16"
+    operational_definition: "tCO2e (Escopo 1 + Escopo 2 location-based) por academia em operação, média do exercício."
+    formula: "(E11 + E12 location) ÷ ((academias em 31/12 do ano anterior + academias em 31/12 do ano) ÷ 2)"
+    numerator: "E11 + E12 location-based do perímetro (Escopo 2 da SATS 2025 = 3.287, tabela ESRS; conflito com 3.274 resolvido em Silver em 2026-11-17)"
+    denominator: "CTX-CLUBS-* do mesmo perímetro (Planet Fitness: clubes próprios sem CSC/HQ)"
+    sources: "relatórios anuais / ESG de cada empresa (2024 e 2025)"
+    period: "exercícios 2024 e 2025"
+    perimeter: "grupo (SATS, TGG, Basic-Fit) ou clubes próprios (Planet Fitness)"
+    limitations: "academia não ajusta tamanho nem ocupação; Basic-Fit 2025 com ressalva W-9 (Clever Fit); Smart Fit fora (inventário só Brasil, sem contagem do mesmo perímetro); usa o Escopo 1 COMPLETO publicado, cujas fronteiras diferem entre empresas (Basic-Fit inclui refrigerantes; SATS só frota; TGG só gás; achado X-01)"
+    conceptual_relation: "numerador de E16 com Escopo 1 completo, denominador academia"
+    justification: "permite exibir a Planet Fitness lado a lado com os pares com um denominador publicado"
+    comparability: "média: mesmo método para as quatro empresas, salvo a fronteira do Escopo 1; 2025: Basic-Fit 18,3; SATS 12,6; TGG 38,0; Planet Fitness 143,2 tCO2e/academia (os clubes norte-americanos são muito maiores)"
+    observations:
+      - {entity: planet-fitness, year: 2025, value: 143.15, version_prefix: ff351aa5}
+      - {entity: planet-fitness, year: 2024, value: 140.38, version_prefix: bbeb5bdc}
+      - {entity: sats, year: 2025, value: 12.57, version_prefix: 7856094d}
+      - {entity: sats, year: 2024, value: 14.31, version_prefix: c0e6e1da}
+      - {entity: the-gym-group, year: 2025, value: 38.00, version_prefix: 2e8a06dc}
+      - {entity: the-gym-group, year: 2024, value: 44.84, version_prefix: d525e785}
+      - {entity: basic-fit, year: 2025, value: 18.27, version_prefix: 5bb447f2}
+      - {entity: basic-fit, year: 2024, value: 20.02, version_prefix: 427f50d7}
+    notes: "Fast Fitness Japan publica tCO2 médio por loja (Scope 1+2) — registrado só em notas de cobertura de E01/E05/E11/E12 (EDINET, exercícios a partir de mar/2023), não coletado como valor. Cálculo para pares exige mesmo perímetro e Scope 2 location-based (excluiria Smart Fit 2025: só Brasil e método não declarado)."
+
+  - id: PX-E22-WDLPERCLUB
+    original_indicator: E22
+    definition: "Retirada (captação) de água por academia no mesmo perímetro."
+    why_not_original: "E22 mede consumo líquido; o dicionário veda substituir consumo por retirada sem informar. Em academias a retirada tende a superar muito o consumo (a maior parte volta como efluente)."
+    unit: "m³/academia/ano"
+    nature_expected: "calculated (E21 ÷ unidades do mesmo perímetro)"
+    display: "bloco Proxies de E22"
+    operational_definition: "Megalitros de água retirada no exercício pelas unidades com telemetria hídrica, divididos pelo número dessas unidades, em m³ por unidade."
+    formula: "E21 (ML) × 1000 ÷ unidades com telemetria"
+    numerator: "E21 = 777 ML nas 478 unidades do Brasil com telemetria hídrica"
+    denominator: "478 unidades (mesmo perímetro, mesma página)"
+    sources: "Smart Fit, Relatório de Sustentabilidade 2025, p.42"
+    period: "exercício 2025"
+    perimeter: "partial: 478 unidades no Brasil com telemetria hídrica"
+    limitations: "retirada, não consumo; perímetro parcial (unidades com telemetria podem diferir das demais); contagem de unidades sem média do ano; valor não gravado como derivação em Silver (só os insumos)"
+    conceptual_relation: "outra grandeza (retirada) com o mesmo denominador por unidade"
+    justification: "único dado hídrico quantitativo da Smart Fit com perímetro declarado"
+    comparability: "nenhum par do conjunto de referência tem E21 por academia coletado: só dado"
+    observations:
+      - {entity: smartfit, year: 2025, inputs: "E21 = 777 ML (478 unidades no Brasil com telemetria) ÷ 478", stored_as: "E21 (linha E22 'exclude' na harmonizada v0.2)", version_prefix: d2be3035}
+
+  - id: PX-E32-DIVERSION
+    original_indicator: E32
+    definition: "Percentual dos resíduos desviados de aterro, como publicado."
+    why_not_original: "E32 é o percentual destinado a aterro. '100 − desvio' só equivale a E32 se o desvio cobrir todas as rotas não-aterro com o mesmo total; a definição de desvio não foi verificada. Também não é E31 (inclui recuperação energética)."
+    unit: "% desviado de aterro"
+    nature_expected: reported
+    display: "bloco Proxies de E32"
+    operational_definition: "Percentual da massa de resíduos gerada no exercício que a empresa declara não ter ido a aterro."
+    formula: "como publicado (massa desviada ÷ massa total × 100)"
+    numerator: "massa desviada de aterro (unknown: massa não publicada junto ao percentual)"
+    denominator: "massa total de resíduos (unknown: não publicada junto ao percentual)"
+    sources: "The Gym Group, Annual Report and Accounts 2025, p.20"
+    period: "exercício 2025"
+    perimeter: "grupo"
+    limitations: "definição de desvio não verificada (pode incluir incineração com recuperação de energia); sem massas"
+    conceptual_relation: "complemento aproximado de E32 (inverso do indicador do dicionário)"
+    justification: "único dado de resíduos publicado pela The Gym Group"
+    comparability: "nenhuma: nenhum par publica o mesmo percentual com a mesma definição"
+    observations:
+      - {entity: the-gym-group, year: 2025, value: 100, stored_as: E32, version_prefix: 48859a9d, flag: "inverse of the dictionary indicator"}
+
+  - id: PX-E34-REVLOGMASS
+    original_indicator: E34
+    definition: "Massa (t) de equipamentos e materiais encaminhados à logística reversa, sem o total descartado."
+    why_not_original: "E34 é percentual dos equipamentos substituídos ou descartados; sem denominador a massa absoluta depende do porte."
+    unit: t
+    nature_expected: reported
+    display: "bloco Proxies de E34"
+    operational_definition: "Toneladas de equipamentos (0,83 t) e de uniformes (8,34 t) encaminhados à logística reversa no exercício, como publicado."
+    formula: "massa publicada (sem divisão)"
+    numerator: "massa encaminhada à logística reversa, por tipo de material"
+    denominator: "nenhum (unknown: massa ou número de equipamentos substituídos/descartados não publicado)"
+    sources: "Smart Fit, Relatório de Sustentabilidade 2025, p.38"
+    period: "exercício 2025"
+    perimeter: "unknown (perímetro não declarado no relatório; gravado como 'unstated')"
+    limitations: "sem denominador e sem perímetro; mistura equipamentos e uniformes se somados (não somar)"
+    conceptual_relation: "numerador do E34 em massa, sem o total"
+    justification: "mantém visível a prática de logística reversa sem fabricar percentual"
+    comparability: "nenhuma entre empresas"
+    observations:
+      - {entity: smartfit, year: 2025, value: 0.83, basis: equipment_mass_reverse_logistics, stored_as: E34, version_prefix: 2c7c1736, status_in_harmonized_v0.2: exclude, note: "perímetro unstated"}
+      - {entity: smartfit, year: 2025, value: 8.34, basis: uniforms_mass_reverse_logistics, stored_as: E34, version_prefix: 0d0dbaa8, note: "perímetro unstated"}
+
+  - id: PX-E37-SBTSPEND
+    original_indicator: E37
+    definition: "Percentual do gasto com fornecedores que têm metas baseadas em ciência."
+    why_not_original: "E37 mede fornecedores submetidos a triagem ambiental pela empresa; ter meta SBT é atributo do fornecedor, não avaliação feita pela empresa."
+    unit: "% do spend"
+    nature_expected: reported
+    display: "bloco Proxies de E37"
+    operational_definition: "Percentual do gasto com fornecedores no exercício correspondente a fornecedores com metas baseadas em ciência, como publicado."
+    formula: "gasto com fornecedores com SBT ÷ gasto total com fornecedores × 100 (como publicado)"
+    numerator: "gasto com fornecedores que definiram metas baseadas em ciência (unknown: valor monetário não publicado)"
+    denominator: "gasto total com fornecedores (unknown: base de gasto não detalhada)"
+    sources: "The Gym Group, Annual Report and Accounts 2025, p.17"
+    period: "exercício 2025"
+    perimeter: "partial: fornecedores por gasto (grupo)"
+    limitations: "não informa se a meta é validada pela SBTi nem se a empresa avaliou o fornecedor; base de gasto não declarada"
+    conceptual_relation: "atributo da cadeia de fornecimento próximo de E37, mas não é triagem ambiental"
+    justification: "único dado de cadeia de fornecimento ambiental da The Gym Group"
+    comparability: "nenhuma: nenhum par publica o mesmo recorte"
+    observations:
+      - {entity: the-gym-group, year: 2025, value: 27, stored_as: E37, version_prefix: c4855687}
+
+  - id: PX-S04-SICKLEAVE
+    original_indicator: S04
+    definition: "Taxa de licença médica (sick leave)."
+    why_not_original: "S04 mede toda ausência não planejada sobre horas programadas; licença médica é parte dela, com base não declarada."
+    unit: "% (base não declarada)"
+    nature_expected: reported
+    display: "bloco Proxies de S04"
+    operational_definition: "Percentual de ausência por licença médica no exercício, como publicado (total 5,3%; curta 2,0%; longa 0,9%)."
+    formula: "como publicado (unknown: base de horas ou dias não declarada)"
+    numerator: "dias/horas de licença médica (unknown: não publicado)"
+    denominator: "dias/horas programados (unknown: base não declarada)"
+    sources: "SATS ASA, Annual Report 2025, pp.61-62"
+    period: "exercício 2025"
+    perimeter: "grupo"
+    limitations: "base não declarada; a linha é idêntica à do AR 2024 (possível repetição não esclarecida); componentes curta + longa (2,9%) não somam o total (5,3%) sem explicação"
+    conceptual_relation: "subconjunto da ausência não planejada do S04"
+    justification: "única medida de absenteísmo publicada pela SATS"
+    comparability: "nenhuma: nenhum par do conjunto de referência publica licença médica com base declarada"
+    observations:
+      - {entity: sats, year: 2025, value: 5.3, stored_as: S04, version_prefix: cd88e024, flag: "linha idêntica à do AR 2024 (possível repetição)"}
+
+  - id: PX-S06-FMRATIO
+    original_indicator: S06
+    definition: "Razão de remuneração mulheres/homens (100 = paridade), por categoria, contrato ou população, como publicada."
+    why_not_original: "S06 é o gap bruto agregado (H − M) ÷ H. Por identidade, gap = 100 − razão quando a razão é de médias da MESMA população agregada e o sentido é M/H; razões por categoria ou contrato não se agregam sem pesos, e razão sem sentido declarado não se converte."
+    unit: "% (razão M/H)"
+    nature_expected: reported
+    display: "bloco Proxies de S06"
+    operational_definition: "Remuneração média das mulheres como percentual da dos homens, no recorte publicado (tipo de contrato, categoria ou população total)."
+    formula: "remuneração média das mulheres ÷ remuneração média dos homens × 100 (como publicado)"
+    numerator: "remuneração média das mulheres do recorte (unknown: valores monetários não publicados)"
+    denominator: "remuneração média dos homens do mesmo recorte (unknown: não publicado)"
+    sources: "SATS AR2025 pp.61-62; Smart Fit RS 2025 p.51 (sentido da razão no índice GRI, p.87); Fast Fitness Japan, 有価証券報告書 (FY até 31/03/2025), p.13; Curves Holdings, 有価証券報告書 (FY até 31/08/2025), p.9"
+    period: "exercício 2025 de cada empresa (FFJ e Curves com exercícios fiscais deslocados)"
+    perimeter: "SATS grupo; Smart Fit 'salários globais' a partir de 2025 (RS p.51; países não listados); FFJ só a controladora; Curves só a Curves Japan"
+    limitations: "razões por categoria/contrato não se agregam sem pesos; perímetros e exercícios diferentes; Smart Fit publica 7 categorias, sem razão agregada"
+    conceptual_relation: "100 − razão = gap bruto do S06 apenas quando a razão é da população agregada no sentido M/H"
+    justification: "é a forma em que a maioria das empresas publica a equidade salarial"
+    comparability: "baixa entre empresas (recortes diferentes); FFJ e Curves (todos os trabalhadores, M/H por lei japonesa) seriam convertíveis, mas estão fora do conjunto de referência"
+    observations:
+      - {entity: sats, year: 2025, value: 92, basis: fixed_pay, stored_as: S06, version_prefix: cd56acbb}
+      - {entity: sats, year: 2025, value: 107, basis: hourly_pay, stored_as: S06, version_prefix: 079e8e09}
+      - {entity: smartfit, year: 2025, value: "0,88–1,00 por categoria (7 categorias)", stored_as: S06, flag: "sentido da razão declarado no índice GRI (M/H, p.87)"}
+      - {entity: fast-fitness-japan, year: 2025, value: 81.0, basis: all_workers, stored_as: S06, version_prefix: 0a8e7682, universe: estendido}
+      - {entity: curves-holdings, year: 2025, value: 83.8, basis: all_workers, stored_as: S06, version_prefix: b43941bd, universe: estendido}
+    notes: "Para FFJ e Curves (razão de todos os trabalhadores, sentido M/H pela lei japonesa), 100 − r é algebricamente o gap bruto; a conversão é decisão do architect (hoje excluída na harmonizada). Fora do conjunto de referência de qualquer forma. O S06 da Smart Fit 2025 pelos dois relatórios MTE (5,96% estimado) está fora da comparação desde a correção pós-auditoria (X-06) e é exibido como dado na linha S06."
+
+  - id: PX-S16-HCI1M
+    original_indicator: S16
+    definition: "Taxa de lesões de consequência grave, exceto óbitos (GRI 403-9), por milhão de horas."
+    why_not_original: "LTIFR conta toda lesão com afastamento; consequência grave é subconjunto (afastamento longo ou sem recuperação), portanto sistematicamente menor."
+    unit: "casos/milhão de horas"
+    nature_expected: reported
+    display: "bloco Proxies de S16"
+    operational_definition: "Lesões de consequência grave (exceto óbitos) por 1.000.000 de horas trabalhadas, como publicado (GRI 403-9)."
+    formula: "lesões de consequência grave ÷ horas trabalhadas × 1.000.000"
+    numerator: "lesões de consequência grave exceto óbitos (2025: 3 casos, 10 países)"
+    denominator: "horas trabalhadas (2025: 78.239.993 horas, 10 países)"
+    sources: "Smart Fit RS 2024 p.72 (0,28; Brasil); RS 2025 p.57 (0,04; 10 países)"
+    period: "exercícios 2024 e 2025"
+    perimeter: "2024: country:BR; 2025: partial:10 países (AR, BR, CL, CO, CR, MX, PA, PY, PE, UY)"
+    limitations: "perímetro muda entre os anos (série não comparável); subconjunto do LTIFR"
+    conceptual_relation: "subconjunto do S16 (afastamento) restrito às lesões graves"
+    justification: "única taxa de lesões com afastamento publicada pela Smart Fit"
+    comparability: "nenhuma no conjunto de referência (os pares publicam LTIFR, TRIR ou contagens com outras bases)"
+    observations:
+      - {entity: smartfit, year: 2024, value: 0.28, version_id: db86925f, perimeter: "country:BR", stored_as: S16}
+      - {entity: smartfit, year: 2025, value: 0.04, perimeter: "10 países", stored_as: S17, version_prefix: cb1c13bc}
+    notes: "No grupo B3, C&A e Raia Drogasil também gravaram em S16 lesões graves (> 15 dias); Lojas Renner grava acidentes com afastamento e CAT, que é conceitualmente S16. Grupo B3 fora do escopo desta matriz."
+
+  - id: PX-S17-ALLACC1M
+    original_indicator: S17
+    definition: "Todos os acidentes de trabalho registrados, de qualquer gravidade, por milhão de horas."
+    why_not_original: "S17 conta casos registráveis (exclui primeiros socorros); 'qualquer gravidade' é mais amplo."
+    unit: "acidentes/milhão de horas"
+    nature_expected: reported
+    display: "bloco Proxies de S17"
+    operational_definition: "Todos os acidentes de trabalho registrados no exercício por 1.000.000 de horas trabalhadas, como publicado."
+    formula: "acidentes registrados ÷ horas trabalhadas × 1.000.000"
+    numerator: "503 acidentes de trabalho registrados (grupo, 2025)"
+    denominator: "horas trabalhadas (unknown: não gravadas em Silver)"
+    sources: "Basic-Fit N.V., Annual Report 2025, p.62"
+    period: "exercício 2025"
+    perimeter: "grupo (também por país: BE 29,5; FR 76,3; DE 8,17; NL 2,0; ES 52,95)"
+    limitations: "inclui acidentes leves (primeiros socorros); variação grande entre países sugere critérios de registro diferentes"
+    conceptual_relation: "superconjunto do S17 (registráveis)"
+    justification: "única taxa de acidentes publicada pela Basic-Fit"
+    comparability: "nenhuma: a gravidade mínima difere da dos pares"
+    observations:
+      - {entity: basic-fit, year: 2025, value: 48.47, stored_as: S17, version_prefix: 4126ed4a}
+
+  - id: PX-S17-REPORT1M
+    original_indicator: S17
+    definition: "Acidentes de comunicação obrigatória (inclui óbitos) por milhão de horas, conforme regra legal local."
+    why_not_original: "O critério de comunicação obrigatória é legal e varia por país; a empresa não declara equivalência com caso registrável."
+    unit: "acidentes/milhão de horas"
+    nature_expected: reported
+    display: "bloco Proxies de S17"
+    operational_definition: "Acidentes de comunicação obrigatória por 1.000.000 de horas trabalhadas, como publicado na tabela de saúde e segurança."
+    formula: "acidentes de comunicação obrigatória ÷ horas trabalhadas × 1.000.000"
+    numerator: "143 acidentes de comunicação obrigatória (10 países, 2025)"
+    denominator: "78.239.993 horas trabalhadas (10 países, 2025)"
+    sources: "Smart Fit, Relatório de Sustentabilidade 2025, p.57"
+    period: "exercício 2025"
+    perimeter: "partial: 10 países (AR, BR, CL, CO, CR, MX, PA, PY, PE, UY)"
+    limitations: "critério legal varia por país; o índice SASB do mesmo relatório traz outras taxas com base inconsistente (0,15 empregados; 0,41 contratados); horas do texto (127 milhões, limite inferior) divergem das da tabela"
+    conceptual_relation: "próximo do S17, com critério de inclusão legal e não de registrabilidade"
+    justification: "é a taxa com numerador e denominador publicados na mesma tabela"
+    comparability: "nenhuma no conjunto de referência"
+    observations:
+      - {entity: smartfit, year: 2025, value: 1.83, perimeter: "10 países", stored_as: S17, version_prefix: 555df835}
+    notes: "Os valores do índice SASB da Smart Fit (0,15 empregados; 0,41 contratados) têm base inconsistente no próprio documento: não verificáveis."
+
+  - id: PX-S17-PER1000EMP
+    original_indicator: S17
+    definition: "Casos registráveis por 1.000 empregados."
+    why_not_original: "S17 normaliza por horas trabalhadas; por empregado depende da jornada (tempo parcial) e não converte sem horas."
+    unit: "casos/1.000 empregados"
+    nature_expected: reported
+    display: "bloco Proxies de S17"
+    operational_definition: "Incidentes registráveis por 1.000 empregados no exercício, como publicado no índice SASB."
+    formula: "incidentes registráveis ÷ empregados × 1.000"
+    numerator: "incidentes registráveis de empregados (0 casos, GRI 403-9 a)"
+    denominator: "empregados (unknown: contagem usada no índice não declarada)"
+    sources: "The Gym Group, SASB Report 2025 (SASB Index), p.1; GRI Content Index 2025, p.12"
+    period: "exercício 2025"
+    perimeter: "grupo (empregados próprios; contratados à parte, também 0)"
+    limitations: "sem horas trabalhadas; zero absoluto não diferencia desempenho de baixa captura de registros"
+    conceptual_relation: "mesmo numerador do S17, denominador por pessoa"
+    justification: "único dado de frequência de acidentes da The Gym Group"
+    comparability: "nenhuma: os pares normalizam por horas"
+    observations:
+      - {entity: the-gym-group, year: 2025, value: 0, stored_as: S17, version_prefix: f3d8b5ec}
+
+  - id: PX-S18-ABSDAYS
+    original_indicator: S18
+    definition: "Dias perdidos por acidentes, em número absoluto."
+    why_not_original: "S18 é taxa por milhão de horas; absoluto depende do porte."
+    unit: dias
+    nature_expected: reported
+    display: "bloco Proxies de S18 (referência complementar)"
+    operational_definition: "Dias perdidos por acidentes de trabalho no exercício, como publicado."
+    formula: "contagem publicada (sem divisão)"
+    numerator: "dias perdidos (4.446 em 2025; 5.181 em 2024)"
+    denominator: "nenhum (unknown: horas trabalhadas não publicadas junto)"
+    sources: "Life Time 2025 ESG Report p.46; Life Time 2024 ESG Report p.44"
+    period: "exercícios 2024 e 2025"
+    perimeter: "unknown (perímetro não declarado; gravado como 'unstated')"
+    limitations: "absoluto; sem perímetro; valores lidos em gráfico/tabela do relatório ESG"
+    conceptual_relation: "numerador do S18 sem o denominador"
+    justification: "único dado de gravidade de acidentes da Life Time"
+    comparability: "nenhuma (Life Time é referência complementar, fora do conjunto de referência)"
+    observations:
+      - {entity: life-time, year: 2025, value: 4446, version_id: ad6a1cf0, stored_as: S18}
+      - {entity: life-time, year: 2024, value: 5181, version_id: 378dbcd1, stored_as: S18}
+
+  - id: PX-S23-CLUBCHANNEL
+    original_indicator: S23
+    definition: "Percentual de clubes que oferecem canal de denúncia."
+    why_not_original: "S23 mede trabalhadores cobertos por canal efetivo; clube com canal não informa acesso, anonimato nem população coberta."
+    unit: "% de clubes"
+    nature_expected: reported
+    display: "bloco Proxies de S23"
+    operational_definition: "Percentual dos clubes do sistema (próprios e franqueados) com canal de denúncia disponível, como publicado."
+    formula: "clubes com canal ÷ clubes do sistema × 100 (como publicado)"
+    numerator: "clubes com canal de denúncia (unknown: contagem não publicada)"
+    denominator: "clubes do sistema (unknown: data da contagem não declarada no resumo)"
+    sources: "Planet Fitness 2025 ESG Summary, p.2 (resumo de 3 páginas, cópia fornecida pelo usuário)"
+    period: "exercício 2025"
+    perimeter: "partial: clubes do sistema (próprios e franqueados)"
+    limitations: "não mede trabalhadores cobertos nem efetividade; inclui franquias (trabalhadores não são empregados da empresa)"
+    conceptual_relation: "insumo de processo próximo do S23, sem a população coberta"
+    justification: "único dado de canal de denúncia da Planet Fitness"
+    comparability: "nenhuma: os pares publicam política, não percentual de clubes"
+    observations:
+      - {entity: planet-fitness, year: 2025, value: 100, perimeter: "sistema (próprias e franquias)", stored_as: S23, version_prefix: feb314d0}
+
+  - id: PX-S35-CFATRATE
+    original_indicator: S35
+    definition: "Fatalidades de clientes por milhão de visitas."
+    why_not_original: "S35 conta todos os incidentes com clientes por 100 mil visitas; fatalidade é o subconjunto mais grave. Não é S15 (S15 é fatalidade relacionada ao trabalho)."
+    unit: "fatalidades/milhão de visitas"
+    nature_expected: reported
+    display: "bloco Proxies de S35 e painel de risco (alerta crítico se > 0)"
+    operational_definition: "Fatalidades de clientes nas academias por 1.000.000 de visitas no exercício, como publicado no índice SASB."
+    formula: "fatalidades de clientes ÷ visitas × 1.000.000"
+    numerator: "fatalidades de clientes (unknown: contagem não publicada no índice)"
+    denominator: "visitas (unknown: número de visitas não publicado)"
+    sources: "The Gym Group, SASB Report 2025 (SASB Index), p.1"
+    period: "exercício 2025"
+    perimeter: "partial: clientes (grupo)"
+    limitations: "a observação está gravada em S15 e foi rejeitada na verificação (indicador errado; auditoria de 2026-11-17); a reclassificação é tarefa do data-engineer"
+    conceptual_relation: "subconjunto mais grave do S35"
+    justification: "único dado de segurança de clientes da The Gym Group; relevante para o painel de risco"
+    comparability: "nenhuma no conjunto de referência"
+    observations:
+      - {entity: the-gym-group, year: 2025, value: 0.04, version_id: f6efaa38, stored_as: S15, verification: "rejected (indicador errado; achado da auditoria de 2026-11-17)"}
+
+  - id: PX-S35-CFATCOUNT
+    original_indicator: S35
+    definition: "Número de fatalidades de clientes."
+    why_not_original: "S35 é taxa de incidentes (todos) por visitas; contagem de fatalidades não informa incidentes não fatais nem exposição."
+    unit: fatalidades
+    nature_expected: reported
+    display: "bloco Proxies de S35 e painel de risco"
+    operational_definition: "Fatalidades de clientes nas unidades próprias no exercício, como declarado no relatório de sustentabilidade."
+    formula: "contagem publicada (sem divisão)"
+    numerator: "fatalidades de clientes declaradas (0)"
+    denominator: "nenhum (unknown: visitas não publicadas)"
+    sources: "Smart Fit, Relatório de Sustentabilidade 2025, p.26; Relatório de Sustentabilidade 2024"
+    period: "exercícios 2024 e 2025"
+    perimeter: "owned_ops (unidades próprias)"
+    limitations: "em conflito com controvérsias registradas (ver notes); não se sabe se os casos ocorreram em unidades próprias nem se entram no conceito SASB"
+    conceptual_relation: "subconjunto mais grave do S35, sem exposição"
+    justification: "mantém visível a declaração da empresa ao lado do conflito"
+    comparability: "nenhuma; as linhas estão `exclude/in_conflict`"
+    observations:
+      - {entity: smartfit, year: 2025, value: 0, perimeter: owned_ops, stored_as: S35, version_prefix: 743f3d50}
+    notes: "v0.4: a contagem 0 da Smart Fit (RS 2025 p.26; RS 2024) está EM CONFLITO com mortes de clientes registradas em _controversies (smartfit-2024-002, smartfit-2025-004, smartfit-2025-005); linhas exclude/in_conflict na harmonizada v0.7, sem escolha."
+
+  - id: PX-G05-FLOOR75
+    original_indicator: G05
+    definition: "Declaração de que todos os conselheiros compareceram a pelo menos 75% das reuniões do conselho e dos comitês."
+    why_not_original: "G05 é taxa de presença do conselho; um piso agregado com comitês não é taxa."
+    unit: "piso (%)"
+    nature_expected: reported
+    display: "bloco Proxies de G05"
+    operational_definition: "Piso declarado de presença individual (≥ 75%) no conjunto de reuniões do conselho e dos comitês no exercício (regra de divulgação da SEC)."
+    formula: "declaração textual (sem conta)"
+    numerator: "unknown: presenças por conselheiro não publicadas"
+    denominator: "reuniões do conselho e dos comitês (Planet Fitness: 7 do conselho; Life Time: 4; Xponential: 16, das quais 12 extraordinárias)"
+    sources: "Planet Fitness Proxy Statement 2026 (DEF 14A) p.28; Life Time Proxy Statement DEF 14A (FY2025) p.23; Xponential Fitness Proxy Statement DEF 14A (FY2025) p.19"
+    period: "exercícios 2024 e 2025"
+    perimeter: "conselho de administração e comitês"
+    limitations: "piso, não taxa; mistura conselho e comitês; não distingue presença de 75% e de 100%"
+    conceptual_relation: "limite inferior da presença individual, não a taxa agregada do G05"
+    justification: "é o que as empresas norte-americanas publicam; mantém o dado visível"
+    comparability: "só entre empresas sob a mesma regra (SEC); não comparável com a taxa do G05 dos pares europeus/brasileiros"
+    observations:
+      - {entity: planet-fitness, year: 2025, value: "≥ 75", stored_as: G05, version_prefix: 7294527f, status_in_harmonized_v0.2: exclude}
+      - {entity: life-time, year: 2025, value: "≥ 75", stored_as: G05, version_prefix: 4fc7b849}
+      - {entity: xponential-fitness, year: 2025, value: "≥ 75", stored_as: G05, version_prefix: fa612ab1}
+
+  # ---------------------------------------------------------------- v0.4 (Ciclo 2.1): proxies novos ou com valor derivado
+  # Em Silver, cada proxy derivado é gravado sob a métrica CTX-PX-<id> (registry/indicators/metrics/esg_proxy_metrics_v1.yaml),
+  # porque o padrão de id de métrica do registry só aceita FIN-/CTX-.
+  - id: PX-E03-DENS
+    original_indicator: E03
+    definition: "Energia elétrica por aluno ESTIMADA pela densidade: energia por academia medida, extrapolada para todas as academias próprias e dividida pelos clientes delas."
+    why_not_original: "E03 exige energia e alunos do MESMO perímetro. A Smart Fit mede energia só em parte das academias (1.206 com fatura em 2025; 993 com medidor em 2024) e publica clientes por marca/região, não do perímetro medido; a extrapolação é hipótese, não medição."
+    unit: kWh/aluno
+    nature_expected: estimated
+    display: "bloco Proxies de E03 (E03 é context_only); nunca no lugar de E03 ou E02"
+    operational_definition: "kWh de eletricidade por cliente de academia própria em 31/12, supondo que as academias próprias sem energia medida consomem como a média das medidas."
+    formula: "E02_medido (MWh/academia) × academias próprias (31/12) ÷ clientes das academias próprias (31/12) × 1000"
+    numerator: "E02 derivado (DRV-E02-SMARTFIT-2025/2024: energia medida ÷ academias medidas) × CTX-CLUBS-OWNED owned_ops (1.683 em 2025; 1.407 em 2024)"
+    denominator: "S25 'segment:owned clubs (all brands)', clientes sem TotalPass (4.222 mil em 2025; 3.894 mil em 2024)"
+    sources: "RS 2025 p.41 e RS 2024 pp.38-39 (energia e academias medidas); releases 4T25 e 4T24 (academias próprias e clientes)"
+    period: "exercícios 2024 e 2025; contagens de fim de período"
+    perimeter: "academias próprias da Smart Fit, todas as marcas (sem franquias)"
+    limitations: "só eletricidade (combustíveis não controlados pela empresa): subestima; supõe consumo médio igual entre academias medidas e não medidas (o Peru fica fora da medição); clientes de fim de período, não média; mistura países de climas diferentes"
+    conceptual_relation: "mesmo conceito de E03 (energia por aluno), com numerador estimado; equivale a E02 × (academias ÷ alunos)"
+    justification: "único caminho para pôr a Smart Fit ao lado dos pares em energia por aluno sem imputar combustíveis; a hipótese é declarada e o valor fica fora da nota (E03 não pontua)"
+    comparability: "baixa: os pares têm E03 calculado (energia total ÷ média de membros do mesmo perímetro): TGG 59,3; Basic-Fit 65,8; SATS 127,4 kWh/aluno (2025). O PX-E03-DENS da Smart Fit (91,1 em 2025; 81,5 em 2024) é só eletricidade e estimado"
+    observations:
+      - {entity: smartfit, year: 2025, value: 91.12, unit: kWh/aluno, stored_as: CTX-PX-E03-DENS, nature: estimated, version_prefix: a1b9f5b0}
+      - {entity: smartfit, year: 2024, value: 81.51, unit: kWh/aluno, stored_as: CTX-PX-E03-DENS, nature: estimated, version_prefix: d3502a04}
+
+  - id: PX-E16-MEMBEST
+    original_indicator: E16
+    definition: "Escopo 1 + Escopo 2 location-based dos clubes próprios por aluno, com os alunos dos clubes próprios ESTIMADOS pela participação dos próprios no total de clubes."
+    why_not_original: "A Planet Fitness publica membros só do sistema (próprias + franquias) e emissões só dos clubes próprios; o denominador do perímetro das emissões não existe publicado."
+    unit: kgCO2e/aluno
+    nature_expected: estimated
+    display: "bloco Proxies de E16; nunca no posto de E16"
+    operational_definition: "kgCO2e por membro estimado dos clubes próprios (sem CSC/HQ) no exercício."
+    formula: "(E11 + E12 location, clubes próprios) ÷ (membros do sistema × clubes próprios ÷ clubes do sistema) × 1000"
+    numerator: "E11 scope1_corporate_clubs + E12 scope2_location_based_corporate_clubs (relatório ESG 2025, p.47)"
+    denominator: "S25 do sistema (20,8 mi em 2025; 19,7 mi em 2024, 10-K) × CTX-CLUBS-OWNED sem CSC/HQ (292; 277) ÷ CTX-CLUBS-TOTAL do sistema (2.896; 2.722)"
+    sources: "Planet Fitness ESG Report 2025 (emissões e clubes próprios); 10-K 2025 e 2024 (membros e clubes do sistema)"
+    period: "exercícios 2024 e 2025 (31/12)"
+    perimeter: "clubes próprios (corporate-owned), sem sede (CSC/HQ)"
+    limitations: "supõe o mesmo número de membros por clube em próprias e franquias (clubes próprios podem ser maiores ou menores); membros de fim de período; o resultado (19,4 kgCO2e/aluno em 2025; 18,7 em 2024) é sensível a essa hipótese na mesma proporção; usa o Escopo 1 completo publicado (composição do Escopo 1 dos clubes próprios não conferida frente ao conceito harmonizado do E16)"
+    conceptual_relation: "mesmo conceito de E16 (antes da harmonização do Escopo 1), com denominador estimado"
+    justification: "única forma de exibir a Planet Fitness na grandeza de E16; marcada como estimada e fora da nota"
+    comparability: "baixa: os pares têm E16 harmonizado (Escopo 1 de energia + Escopo 2 location) com membros publicados: SATS 4,54; Basic-Fit 6,24 (teto; piso 4,82); Smart Fit 6,64; TGG 10,39 (2025)"
+    observations:
+      - {entity: planet-fitness, year: 2025, value: 19.42, unit: kgCO2e/aluno, stored_as: CTX-PX-E16-MEMBEST, nature: estimated, version_prefix: b622ff53}
+      - {entity: planet-fitness, year: 2024, value: 18.66, unit: kgCO2e/aluno, stored_as: CTX-PX-E16-MEMBEST, nature: estimated, version_prefix: 70a5240a}
+
+  - id: PX-E16-S1FULL
+    original_indicator: E16
+    definition: "Escopo 1 COMPLETO como publicado (inclui fugitivas/refrigerantes quando a empresa os reporta) + Escopo 2 por aluno."
+    why_not_original: "Desde a correção pós-auditoria da v0.7 (X-01), E16 usa só o Escopo 1 relacionado a energia (combustão estacionária e móvel). As fronteiras do Escopo 1 completo diferem entre as empresas (Smart Fit separa 13.758,37 tCO2e de fugitivas; Basic-Fit inclui refrigerantes sem separar; SATS só frota; The Gym Group só gás), então o valor completo não é comparável; fica como contexto."
+    unit: "kgCO2e/aluno (Escopo 1 completo como publicado + Escopo 2)"
+    nature_expected: calculated
+    display: "bloco Proxies de E16; nunca no posto de E16"
+    operational_definition: "kgCO2e (Escopo 1 total publicado + Escopo 2) por aluno de fim de período, no perímetro do inventário."
+    formula: "(E11 total + E12) ÷ alunos (31/12) × 1000"
+    numerator: "E11 total publicado (sem separar componentes) + E12 location-based (Smart Fit: método do Escopo 2 não declarado)"
+    denominator: "alunos/memberships de 31/12 do mesmo perímetro (Smart Fit 1.595 mil próprias Smart Fit no Brasil; Basic-Fit 4,82 mi sem Clever Fit; SATS 755 mil; TGG 923 mil)"
+    sources: "Smart Fit RS 2025 p.37 e release 4T25 p.11; Basic-Fit AR2025 pp.43-44; SATS AR2025 p.53; The Gym Group AR2025 p.20"
+    period: "exercício 2025 (alunos em 31/12/2025)"
+    perimeter: "Smart Fit: inventário 'Dados do Brasil'; demais: grupo"
+    limitations: "fronteiras do Escopo 1 diferentes entre empresas (motivo do X-01); Smart Fit só Brasil e método do Escopo 2 não declarado; Basic-Fit com ~7 semanas de 39 Clever Fit nas emissões e não no denominador"
+    conceptual_relation: "E16 com Escopo 1 completo; difere do E16 harmonizado só pelas fugitivas/refrigerantes"
+    justification: "mantém visível a informação das fugitivas da Smart Fit (56,5% do Escopo 1+2), relevante para o risco de transição e para o tema de refrigerantes, sem penalizar no ranking o inventário mais completo"
+    comparability: "baixa entre empresas (fronteiras diferentes); 2025: Smart Fit 15,27 (8,63 de fugitivas); Basic-Fit 6,24 (refrigerantes não separados); The Gym Group 10,39 e SATS 4,54 (sem refrigerantes reportados)"
+    observations:
+      - {entity: smartfit, year: 2025, value: 15.27, version_prefix: d6ee43c5, nature: calculated}
+      - {entity: basic-fit, year: 2025, value: 6.24, version_prefix: 63851a05, nature: calculated}
+      - {entity: sats, year: 2025, value: 4.54, version_prefix: 8f814929, nature: calculated}
+      - {entity: the-gym-group, year: 2025, value: 10.39, inputs: "ratio no motor: E11 221ea5f2 + E12 7177d05b ÷ S25 85cac063"}
+
+not_created:
+  - id: PX-S16-TRIR200K
+    reason: "Não criado. O TRIR por 200 mil horas da Planet Fitness (2021–2024: 0,60; 0,56; 2,34; 1,97) é o próprio S17 após conversão de escala (× 5), permitida e registrada como transformação. Tratá-lo como proxy de S16 seria rotular como LTIFR algo que o dicionário já define em S17."
+  - id: PX-S17-TRIR-UNKBASE
+    reason: "Não criado. Life Time publica TRIR com base de horas não informada; sem a base o valor é 'não verificável' em S17, não uma métrica diferente."

@@ -1,0 +1,594 @@
+# Fontes públicas corporativas, financeiras, de mercado e macroeconômicas (Smart Fit / SMFT3 e comparáveis).
+# Pesquisa somente leitura; nenhum dataset foi baixado. Verificado em 2026-11-16.
+entries:
+  # ------------------------------------------------------------------ CVM
+  - id: cvm-dfp
+    name: CVM — Dados Abertos — Cias Abertas, DFP (Demonstrações Financeiras Padronizadas)
+    entry_type: dataset
+    category: regulatory
+    provider: CVM (Comissão de Valores Mobiliários)
+    url: https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: open_with_conditions
+    data_license: "ODbL-1.0"
+    access_type: public_download
+    authentication: none
+    cost: free
+    geographic_coverage: "Brasil (companhias abertas registradas na CVM)"
+    historical_coverage: "Conjunto principal: últimos 5 anos; histórico completo desde 2010 no repositório de arquivos"
+    update_frequency: "semanal (inclui reapresentações)"
+    related_indicators: [X-FIN, G-RISK-AUDIT]
+    storage_permission: allowed_with_conditions
+    redistribution_permission: allowed_with_conditions
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P0
+    last_verified: 2026-11-16
+    verification_status: verified
+    evidence:
+      - url: https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp
+        note: Página do dataset declara licença ODbL (Open Definition), periodicidade semanal, oito demonstrações (BPA, BPP, DFC-MD/MI, DMPL, DRA, DRE, DVA), ZIPs anuais 2021-2026 e histórico desde 2010.
+        accessed: 2026-11-16
+    limitations: "Condições da ODbL (atribuição, share-alike para bases derivadas) a tratar em decisão de armazenamento/redistribuição. Dados autodeclarados pelas companhias; layout CSV deve ser conferido no dicionário de dados (meta_dfp_cia_aberta_txt.zip), não inspecionado."
+    notes: "Fonte primária regulatória para demonstrações anuais da Smart Fit e comparáveis brasileiros. Complementa o FRE."
+
+  - id: cvm-itr
+    name: CVM — Dados Abertos — Cias Abertas, ITR (Informações Trimestrais)
+    entry_type: dataset
+    category: regulatory
+    provider: CVM (Comissão de Valores Mobiliários)
+    url: https://dados.cvm.gov.br/dataset/cia_aberta-doc-itr
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: open_with_conditions
+    data_license: "ODbL-1.0"
+    access_type: public_download
+    authentication: none
+    cost: free
+    geographic_coverage: "Brasil (companhias abertas registradas na CVM)"
+    historical_coverage: "Conjunto principal: últimos 5 anos; histórico completo desde 2011 no repositório de arquivos"
+    update_frequency: "semanal (inclui reapresentações)"
+    related_indicators: [X-FIN]
+    storage_permission: allowed_with_conditions
+    redistribution_permission: allowed_with_conditions
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P0
+    last_verified: 2026-11-16
+    verification_status: verified
+    evidence:
+      - url: https://dados.cvm.gov.br/dataset/cia_aberta-doc-itr
+        note: Página do dataset declara licença ODbL, periodicidade semanal, mesmas oito demonstrações da DFP em base trimestral e histórico desde 2011.
+        accessed: 2026-11-16
+    limitations: "Condições da ODbL a tratar em decisão de armazenamento. Demonstrações intermediárias; dicionário de dados não inspecionado."
+    notes: null
+
+  - id: cvm-fre
+    name: CVM — Dados Abertos — Cias Abertas, FRE (Formulário de Referência)
+    entry_type: dataset
+    category: corporate_disclosure
+    provider: CVM (Comissão de Valores Mobiliários)
+    url: https://dados.cvm.gov.br/dataset/cia_aberta-doc-fre
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: open_with_conditions
+    data_license: "ODbL-1.0"
+    access_type: public_download
+    authentication: none
+    cost: free
+    geographic_coverage: "Brasil (companhias abertas registradas na CVM)"
+    historical_coverage: "Conjunto principal: últimos 5 anos; histórico completo desde 2010 no repositório de arquivos"
+    update_frequency: "semanal (inclui reapresentações)"
+    related_indicators: [G-BOARD, G-COMPENSATION, G-OWNERSHIP, G-RISK-AUDIT, S-DIVERSITY, S-WORKFORCE, S-LABOR]
+    storage_permission: allowed_with_conditions
+    redistribution_permission: allowed_with_conditions
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P0
+    last_verified: 2026-11-16
+    verification_status: verified
+    evidence:
+      - url: https://dados.cvm.gov.br/dataset/cia_aberta-doc-fre
+        note: Página do dataset declara ODbL e lista grupos de CSV - composição de conselho/comitês (12.5-12.10), remuneração (13.x), acionistas (15-18), partes relacionadas (16.2), auditores, diversidade e empregados por gênero/raça/PCD (Anexo C, a partir de 2023).
+        accessed: 2026-11-16
+    limitations: "Seções de diversidade/empregados valem somente a partir da versão 2023 do FRE. Preenchimento efetivo pela Smart Fit em cada item/ano não foi inspecionado (nenhum arquivo foi baixado). Informação autodeclarada."
+    notes: "Principal fonte estruturada para governança (G-*) e parte do pilar social (força de trabalho, diversidade) da Smart Fit e comparáveis listados no Brasil."
+
+  - id: cvm-ipe
+    name: CVM — Dados Abertos — Cias Abertas, IPE (Documentos Periódicos e Eventuais)
+    entry_type: dataset
+    category: corporate_disclosure
+    provider: CVM (Comissão de Valores Mobiliários)
+    url: https://dados.cvm.gov.br/dataset/cia_aberta-doc-ipe
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: open_with_conditions
+    data_license: "ODbL-1.0"
+    access_type: public_download
+    authentication: none
+    cost: free
+    geographic_coverage: "Brasil (companhias abertas registradas na CVM)"
+    historical_coverage: "Conjunto principal: últimos 5 anos (ZIPs 2021-2026); histórico desde 2003 em repositório separado"
+    update_frequency: "semanal (ano corrente e anterior)"
+    related_indicators: [G-DISCLOSURE, G-ETHICS, G-OWNERSHIP, X-CONTROVERSIES]
+    storage_permission: allowed_with_conditions
+    redistribution_permission: allowed_with_conditions
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: verified
+    evidence:
+      - url: https://dados.cvm.gov.br/dataset/cia_aberta-doc-ipe
+        note: Página do dataset declara ODbL, atualização semanal e lista cerca de 50 categorias de documentos não estruturados (fato relevante, comunicado ao mercado, estatuto, carta anual de governança, políticas, relatório de sustentabilidade).
+        accessed: 2026-11-16
+    limitations: "Documentos não estruturados (exigem extração documental). Índice de metadados é estruturado; conteúdo dos documentos está sujeito a direitos das emissoras, não coberto pela licença do conjunto - não verificado."
+    notes: "Candidata à ingestão documental com proveniência (fatos relevantes, relatórios de sustentabilidade arquivados na CVM)."
+
+  - id: cvm-cadastro-cias-abertas
+    name: CVM — Dados Abertos — Cias Abertas, Informação Cadastral
+    entry_type: dataset
+    category: regulatory
+    provider: CVM (Comissão de Valores Mobiliários)
+    url: https://dados.cvm.gov.br/dataset/cia_aberta-cad
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: open_with_conditions
+    data_license: "ODbL-1.0"
+    access_type: public_download
+    authentication: none
+    cost: free
+    geographic_coverage: "Brasil (companhias abertas registradas na CVM)"
+    historical_coverage: "Posição do último dia útil (cadastro corrente); criado em 2017"
+    update_frequency: "diária"
+    related_indicators: [X-BENCH-B3, G-OWNERSHIP]
+    storage_permission: allowed_with_conditions
+    redistribution_permission: allowed_with_conditions
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: verified
+    evidence:
+      - url: https://dados.cvm.gov.br/dataset/cia_aberta-cad
+        note: Página do dataset declara ODbL, atualização diária, conteúdo cadastral (CNPJ, data e situação de registro) e dicionário de dados em TXT.
+        accessed: 2026-11-16
+    limitations: "Lista completa de campos (por exemplo, setor, controle acionário) não verificada - consta apenas no dicionário de dados, não inspecionado. Útil para identificar entidades por CNPJ e não apenas por ticker."
+    notes: "Chave de entidade (CNPJ) para ligar DFP/ITR/FRE/IPE a companhias."
+
+  # ------------------------------------------------------------------ Macro / mercado públicos
+  - id: bcb-sgs-api
+    name: Banco Central do Brasil — Dados Abertos / SGS (Sistema Gerenciador de Séries Temporais)
+    entry_type: api
+    category: macroeconomic
+    provider: Banco Central do Brasil
+    url: https://dadosabertos.bcb.gov.br/dataset/11-taxa-de-juros---selic
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: open_with_conditions
+    data_license: "ODbL-1.0 (declarada na página do dataset Selic, série 11; demais séries não verificadas)"
+    access_type: public_api
+    authentication: none
+    cost: free
+    geographic_coverage: "Brasil"
+    historical_coverage: "Varia por série (Selic, série 11, desde 04/06/1986)"
+    update_frequency: "varia por série (Selic: diária)"
+    related_indicators: [X-MARKET, X-MACRO]
+    storage_permission: allowed_with_conditions
+    redistribution_permission: allowed_with_conditions
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://dadosabertos.bcb.gov.br/dataset/11-taxa-de-juros---selic
+        note: Página do dataset declara ODbL, lista endpoints JSON/CSV em api.bcb.gov.br (bcdata.sgs.11), WSDL SOAP e metadados da série; informa que desde 26/03/2025 consultas JSON/CSV de séries diárias exigem filtros de data e janela máxima de 10 anos.
+        accessed: 2026-11-16
+      - url: https://dadosabertos.bcb.gov.br/
+        note: Portal exibe rodapé "Todos os direitos reservados" (direitos autorais) sem texto de licença ou termos de reúso na página inicial; a licença por dataset é a exibida em cada página.
+        accessed: 2026-11-16
+    limitations: "Licença verificada somente no dataset Selic; cada série SGS deve ter a licença conferida antes do uso. Página de documentação técnica geral da API SGS não foi lida (endpoints vieram da página do dataset). Rodapé do portal indica copyright reservado - possível tensão com a licença por dataset, a esclarecer."
+    notes: "Insumos de taxa de juros (Selic, CDI), câmbio, inflação para custo de capital e contexto macro."
+
+  - id: ibge-api-agregados
+    name: IBGE — API de dados agregados (SIDRA)
+    entry_type: api
+    category: macroeconomic
+    provider: IBGE (Instituto Brasileiro de Geografia e Estatística)
+    url: https://servicodados.ibge.gov.br/api/docs/agregados?versao=3
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: public_api
+    authentication: none
+    cost: free
+    geographic_coverage: "Brasil (níveis territoriais variáveis por pesquisa)"
+    historical_coverage: "varia por pesquisa/agregado"
+    update_frequency: "varia por pesquisa"
+    related_indicators: [X-MACRO, S-ACCESS, X-GEO]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://servicodados.ibge.gov.br/api/v3/agregados
+        note: Endpoint responde com JSON listando pesquisas e agregados (por exemplo, Cadastro Central de Empresas, Censo Agropecuário), comprovando que a API v3 está operacional e não exige autenticação.
+        accessed: 2026-11-16
+    limitations: "A página de documentação (servicodados.ibge.gov.br/api/docs/agregados) retornou HTTP 403 ao acesso automatizado e a página de termos de uso do IBGE também retornou 403: documentação técnica e termos não foram lidos. Licença e permissões de armazenamento/redistribuição desconhecidas. Existência da API comprovada pela resposta do endpoint, não pela documentação. Cost 'free' inferido do acesso anônimo observado."
+    notes: "Candidata a contexto demográfico/setorial. Verificar termos de uso do IBGE por canal alternativo."
+
+  - id: ipeadata-api-odata
+    name: IPEADATA — API OData v4
+    entry_type: api
+    category: macroeconomic
+    provider: Ipea (Instituto de Pesquisa Econômica Aplicada)
+    url: http://www.ipeadata.gov.br/api/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: public_api
+    authentication: none
+    cost: free
+    geographic_coverage: "Brasil (bases macroeconômica, regional e social)"
+    historical_coverage: "varia por série"
+    update_frequency: "varia por série"
+    related_indicators: [X-MACRO]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P3
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: http://www.ipeadata.gov.br/api/
+        note: Documentação da API OData v4 (base http://www.ipeadata.gov.br/api/odata4/) com endpoints Metadados, Valores, Temas, Paises e Territorios; sem menção a autenticação.
+        accessed: 2026-11-16
+      - url: https://www.ipeadata.gov.br/Default.aspx
+        note: Página inicial lista bases Macroeconômica, Regional e Social e exportação CSV/planilha; não apresenta termos de uso nem licença.
+        accessed: 2026-11-16
+    limitations: "Sem termos de uso ou licença localizados; cada série tem fonte original (FNTNOME/FNTURL nos metadados) cujos direitos podem diferir. Cost 'free' inferido da ausência de cobrança/autenticação."
+    notes: "Agregador de séries de terceiros; priorizar a fonte original (BCB, IBGE) quando houver."
+
+  - id: tesouro-transparente-taxas-tesouro-direto
+    name: Tesouro Transparente — Taxas dos Títulos Ofertados pelo Tesouro Direto
+    entry_type: dataset
+    category: financial_market
+    provider: Tesouro Nacional (CODIP)
+    url: https://www.tesourotransparente.gov.br/ckan/dataset/taxas-dos-titulos-ofertados-pelo-tesouro-direto
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: open_with_conditions
+    data_license: "ODbL-1.0"
+    access_type: public_download
+    authentication: none
+    cost: free
+    geographic_coverage: "Brasil"
+    historical_coverage: "janeiro de 2002 - presente"
+    update_frequency: "diária"
+    related_indicators: [X-MARKET]
+    storage_permission: allowed_with_conditions
+    redistribution_permission: allowed_with_conditions
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: verified
+    evidence:
+      - url: https://www.tesourotransparente.gov.br/ckan/dataset/taxas-dos-titulos-ofertados-pelo-tesouro-direto
+        note: Página do dataset declara ODbL, atualização diária, CSV desde 2002 (Selic, IPCA, IGPM, prefixados) e metadados em PDF; não descreve endpoints de API (somente download de arquivo).
+        accessed: 2026-11-16
+    limitations: "Taxas de varejo do Tesouro Direto (mercado secundário), não a curva de juros de referência (por exemplo, ANBIMA). Nenhuma API documentada nesta página - apenas download de arquivo. Portal roda sobre CKAN, mas a API CKAN não foi verificada."
+    notes: "Proxy de taxa livre de risco e estrutura a termo para custo de capital."
+
+  # ------------------------------------------------------------------ B3
+  - id: b3-cotacoes-historicas
+    name: B3 — Cotações Históricas (série histórica de negociação)
+    entry_type: data_source
+    category: financial_market
+    provider: B3 S.A. - Brasil, Bolsa, Balcão
+    url: https://www.b3.com.br/pt_br/market-data-e-indices/servicos-de-dados/market-data/historico/mercado-a-vista/cotacoes-historicas/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: restricted
+    data_license: "Termos e Condições de Uso da B3 (não lidos); B3 declara ser titular dos dados"
+    access_type: public_download
+    authentication: unknown
+    cost: unknown
+    geographic_coverage: "Brasil (mercado à vista, a termo e opções na B3)"
+    historical_coverage: "desde 1986"
+    update_frequency: unknown
+    related_indicators: [X-MARKET, X-BENCH-B3]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.b3.com.br/pt_br/market-data-e-indices/servicos-de-dados/market-data/historico/mercado-a-vista/cotacoes-historicas/
+        note: Página descreve arquivos ZIP/TXT de layout fixo com preços e volume desde 1986, sem ajuste por proventos; declara que a B3 é titular dos dados, de uso apenas para consulta informativa, e que a coleta automatizada é expressamente proibida, inclusive por ferramentas de IA.
+        accessed: 2026-11-16
+    limitations: "COLETA AUTOMATIZADA PROIBIDA segundo a página (qualquer finalidade). Download manual e armazenamento dependem dos Termos e Condições de Uso, não lidos. Custo, autenticação e periodicidade não declarados na página. Preços não ajustados a proventos."
+    notes: "Não automatizar nem raspar. Avaliar alternativas licenciadas para cotações ou importação manual conforme termos."
+
+  - id: b3-ise-b3
+    name: B3 — ISE B3 (Índice de Sustentabilidade Empresarial)
+    entry_type: data_source
+    category: sustainable_finance
+    provider: B3 S.A. - Brasil, Bolsa, Balcão
+    url: https://www.b3.com.br/pt_br/market-data-e-indices/indices/indices-de-sustentabilidade/indice-de-sustentabilidade-empresarial-ise-b3.htm
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: unknown
+    cost: unknown
+    geographic_coverage: "Brasil (companhias listadas na B3)"
+    historical_coverage: unknown
+    update_frequency: "carteira reavaliada em ciclo de seleção (2026-2027 citado na página)"
+    related_indicators: [X-BENCH-B3, X-RATINGS, G-DISCLOSURE]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.b3.com.br/pt_br/market-data-e-indices/indices/indices-de-sustentabilidade/indice-de-sustentabilidade-empresarial-ise-b3.htm
+        note: Página descreve o ISE B3 como índice de retorno total de companhias com compromisso reconhecido com sustentabilidade, menciona o Manual de Definições e Procedimentos dos Índices, a plataforma ESG Workspace (processo 2026-2027) e o site iseb3.com.br; seção "Composição da carteira" existe mas seu conteúdo não foi lido.
+        accessed: 2026-11-16
+    limitations: "Composição da carteira, metodologia, formato de download e termos de uso não verificados. Não verificado se SMFT3 integra o ISE B3: a página de RI da Smart Fit lista os índices IBOVESPA, IBrX-100, IGC, IBrX-50 e SMLL, sem citar o ISE. Questionário/dados do ESG Workspace são de acesso por empresas participantes (não verificado)."
+    notes: "Ausência no ISE não indica desempenho ESG ruim; é benchmark de pares."
+
+  # ------------------------------------------------------------------ Empresas
+  - id: smartfit-ri
+    name: Smart Fit — Relações com Investidores (Central de Resultados e Documentos)
+    entry_type: data_source
+    category: corporate_disclosure
+    provider: Smart Fit (Smart Fit Escola de Ginástica e Dança S.A.)
+    url: https://investor.smartfit.com.br/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: "Sem termos de uso localizados; rodapé: © 2026 Todos Direitos Reservados"
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: "Smart Fit (consolidado; operação multi-país)"
+    historical_coverage: "Resultados trimestrais 4T25 a 3T26 visíveis na página inicial; histórico completo não verificado"
+    update_frequency: "trimestral (resultados) e eventual (fatos relevantes)"
+    related_indicators: [X-FIN, G-BOARD, G-OWNERSHIP, G-ETHICS, G-DISCLOSURE, E-GHG]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P0
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://investor.smartfit.com.br/
+        note: Site de RI (SMFT3, B3; redirecionado de smartfit.com.br/ri) com Central de Resultados (ITR/DFP, release, apresentação, planilha), Governança Corporativa (informe de governança, composição acionária, conselho, estatuto e políticas, canal de denúncia), Documentos Entregues à CVM, seção Sustentabilidade em "O Grupo"; rodapé com copyright reservado e sem termos de uso.
+        accessed: 2026-11-16
+    limitations: "Nenhum termo de uso localizado; permissões de armazenamento e redistribuição desconhecidas (documentos de terceiros sob copyright reservado). Relatório anual/de sustentabilidade não localizado como seção dedicada na página inicial; conteúdo da seção Sustentabilidade não foi inspecionado. Documentos protocolados na CVM têm canal próprio sob ODbL (ver cvm-*), com ressalvas no cvm-ipe."
+    notes: "Fonte documental primária da emissora; preferir versões protocoladas na CVM para dados estruturados. Site hospedado/mantido por MZ (powered by MZ)."
+
+  - id: basic-fit-investors
+    name: Basic-Fit — Investor Relations (Annual Reports e Resultados)
+    entry_type: data_source
+    category: corporate_disclosure
+    provider: Basic-Fit N.V.
+    url: https://corporate.basic-fit.com/investors
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: "Sem termos de uso localizados; página aponta Disclaimer e Cookie Statement (não lidos)"
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: "Europa (Países Baixos, Bélgica, França, Espanha, Luxemburgo, Alemanha - não verificado nesta fonte)"
+    historical_coverage: "Relatórios anuais passados disponíveis (extensão não verificada)"
+    update_frequency: "anual e semestral, com trading updates trimestrais"
+    related_indicators: [X-BENCH-INTL, X-FIN, E-GHG]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://corporate.basic-fit.com/investors
+        note: Página de RI com seções Annual Reports, Financial Results (trading updates e resultados semestrais), Investor Presentations, Financial Calendar e link de Sustainability; rodapé com copyright e link de Disclaimer.
+        accessed: 2026-11-16
+    limitations: "Disclaimer e termos não lidos; permissões desconhecidas. Cobertura geográfica de operações não confirmada em fonte primária. Conteúdo da seção Sustainability não inspecionado. Relatório anual 2025 foi localizado apenas via busca (annualreport.basic-fit.com/2025), sem leitura direta."
+    notes: "Par europeu (Euronext Amsterdam). Dados em IFRS."
+
+  # ------------------------------------------------------------------ Pares internacionais
+  - id: sec-edgar-apis
+    name: SEC EDGAR — APIs data.sec.gov (submissions e XBRL)
+    entry_type: api
+    category: corporate_disclosure
+    provider: U.S. Securities and Exchange Commission
+    url: https://www.sec.gov/search-filings/edgar-application-programming-interfaces
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: open_with_conditions
+    data_license: "Conteúdo público do EDGAR livre para acesso e reúso (SEC webmaster FAQ); Fair Access: máx. 10 req/s e User-Agent declarado"
+    access_type: public_api
+    authentication: none
+    cost: free
+    geographic_coverage: "EUA (emissores registrados na SEC, por exemplo, Planet Fitness - PLNT; Life Time - LTH)"
+    historical_coverage: "XBRL: depende do emissor (formulários 10-K, 10-Q, 8-K, 20-F, 40-F, 6-K); histórico completo não verificado"
+    update_frequency: "tempo real (submissions < 1 s; XBRL < 1 min); bulk files noturnos (~3h ET)"
+    related_indicators: [X-BENCH-INTL, X-FIN, G-BOARD, G-COMPENSATION]
+    storage_permission: allowed_with_conditions
+    redistribution_permission: allowed_with_conditions
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: verified
+    evidence:
+      - url: https://www.sec.gov/search-filings/edgar-application-programming-interfaces
+        note: Documentação oficial das APIs data.sec.gov (submissions, companyconcept, companyfacts, frames), sem autenticação ou chave, bulk companyfacts.zip e submissions.zip noturnos, e atualização em tempo quase real.
+        accessed: 2026-11-16
+      - url: https://www.sec.gov/os/webmaster-faq
+        note: FAQ declara máximo de 10 requisições por segundo, exige user-agent declarado (empresa e e-mail de contato) e afirma que conteúdo governamental e filings públicos do EDGAR são livres para acesso e reúso.
+        accessed: 2026-11-16
+      - url: https://data.sec.gov/submissions/CIK0001637207.json
+        note: Endpoint de submissions retorna Planet Fitness, Inc. (PLNT, NYSE) com 10-K mais recente em 2026-02-25.
+        accessed: 2026-11-16
+      - url: https://data.sec.gov/submissions/CIK0001869198.json
+        note: Endpoint de submissions retorna Life Time Group Holdings, Inc. (LTH, NYSE) com 10-K mais recente em 2026-02-24 (ano fiscal 2025).
+        accessed: 2026-11-16
+    limitations: "Apenas XBRL com taxonomias padrão (tags customizadas não entram nas APIs de conceito). Sem suporte técnico da SEC. Texto de seções ESG (por exemplo, capital humano) exige extração documental. Pares fora dos EUA não são cobertos; cabeçalhos User-Agent devem ser configurados antes de qualquer acesso futuro. Conteúdo de terceiros anexado a filings pode ter restrições (não verificado)."
+    notes: "Identificar entidades por CIK, não por ticker (PLNT CIK 1637207, LTH CIK 1869198, conforme resposta dos endpoints)."
+
+  - id: companies-house-api
+    name: Companies House (Reino Unido) — API REST
+    entry_type: api
+    category: regulatory
+    provider: Companies House (UK)
+    url: https://developer.company-information.service.gov.uk/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: open_with_conditions
+    data_license: "OGL-UK-3.0 (declarada no catálogo api.gov.uk, 'exceto onde indicado'); dados pessoais excluídos da OGL; Crown copyright"
+    access_type: public_api
+    authentication: api_key
+    cost: unknown
+    geographic_coverage: "Reino Unido (empresas sob o Companies Act 2006, por exemplo, pares como The Gym Group - não verificado)"
+    historical_coverage: unknown
+    update_frequency: "dados em tempo real (segundo o developer hub)"
+    related_indicators: [X-BENCH-INTL, X-FIN, G-BOARD]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P3
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://developer.company-information.service.gov.uk/
+        note: Developer hub descreve a API de dados de empresas (dados "live e real-time"), com guias de autenticação, criação de aplicação, especificações e Crown copyright.
+        accessed: 2026-11-16
+      - url: https://developer-specs.company-information.service.gov.uk/guides/authorisation
+        note: Autenticação por API key via HTTP Basic (chave no campo usuário), obtida registrando uma aplicação do tipo API Key no Developer Hub.
+        accessed: 2026-11-16
+      - url: https://developer-specs.company-information.service.gov.uk/guides/rateLimiting
+        note: Limite de 600 requisições em janela de 5 minutos.
+        accessed: 2026-11-16
+      - url: https://www.api.gov.uk/ch/companies-house/
+        note: Catálogo oficial de APIs do governo britânico afirma conteúdo sob Open Government Licence v3.0, salvo indicação, e aponta documentação em developer.companieshouse.gov.uk/api/docs/.
+        accessed: 2026-11-16
+    limitations: "Exige registro e chave (não criada: pesquisa não cria contas). Custo não localizado em fonte primária. Termos de uso da API não lidos; busca encontrou indício histórico de que dados do registro seguem o Companies Act e não a OGL, e listagem no data.gov.uk com licença CC-BY para um dataset de dados básicos: divergência não resolvida. Não verificado que The Gym Group ou outro par tenha as contas/relatórios em formato útil (filings costumam ser PDF/iXBRL)."
+    notes: "Escalonar ao architect se a divergência de licença impactar armazenamento. Entidades identificadas pelo company number."
+
+  # ------------------------------------------------------------------ Custo de capital
+  - id: damodaran-online
+    name: Damodaran Online — Datasets de custo de capital, betas e prêmios de risco
+    entry_type: dataset
+    category: financial_market
+    provider: Aswath Damodaran (NYU Stern)
+    url: https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: public_download
+    authentication: none
+    cost: unknown
+    geographic_coverage: "Global, com recortes EUA, Europa, Japão, Austrália/NZ/Canadá, mercados emergentes, China, Índia"
+    historical_coverage: "Arquivos anuais arquivados; extensão não verificada"
+    update_frequency: "anual (janeiro), prêmios de risco-país com atualizações adicionais"
+    related_indicators: [X-MARKET, X-BENCH-INTL]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html
+        note: Página lista datasets de ERP implícito, prêmios de risco-país (ratings Moody's e CDS), custo de capital por indústria, betas e total betas; última atualização completa 9/jan/2026; cita a regra de crédito para o arquivo de alíquotas derivado da KPMG.
+        accessed: 2026-11-16
+    limitations: "Regras de uso (Usage rules) não foram lidas: a página referenciada retornou 404 e a página inicial não mostra termos. Licença, custo e permissões desconhecidos - tratar como uso interno até confirmação. Médias setoriais (não de empresa específica), reportadas com defasagem (dados até o 3o tri do ano anterior). Datas das versões de prêmio de risco-país (abr/jul 2026) não esclarecidas na página."
+    notes: "Fonte acadêmica de terceiros, não oficial; usar como insumo de custo de capital com atribuição."
+
+  # Acrescentada pelo Architect em 2026-11-16 após a auditoria independente (achado 1).
+  - id: smartfit-relatorio-sustentabilidade
+    name: Smart Fit — Relatório de Sustentabilidade e inventário de GEE
+    entry_type: data_source
+    category: corporate_disclosure
+    provider: Smartfit Escola de Ginástica e Dança S.A.
+    url: https://investor.smartfit.com.br/en/the-group/sustainability-2/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: "Grupo Smart Fit; inventário de GEE declarado apenas para a operação Brasil"
+    historical_coverage: "Relatórios desde o ciclo 2023 (primeiro relatório); asseguração externa a partir do relatório de 2024; primeiro inventário de GEE no ciclo 2025"
+    update_frequency: anual
+    related_indicators: [E-GHG, E-ENERGY, G-DISCLOSURE, S-WORKFORCE]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P0
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://investor.smartfit.com.br/en/the-group/sustainability-2/
+        note: "Página de Sustentabilidade do RI: link para o Relatório de Sustentabilidade (só em português); relatório de 2023 conforme GRI; relatório de 2024 com asseguração externa e métricas SASB; primeiro inventário de GEE (GHG Protocol, operação Brasil) no ciclo 2025; adoção de dupla materialidade."
+        accessed: 2026-11-16
+    limitations: "Somente a página-índice foi lida; nenhum relatório (PDF) foi aberto, portanto o conteúdo divulgado por tema não foi verificado. URL dos PDFs não registrada. Sem termos de uso localizados: permissões unknown. Relatório apenas em português. Inventário de GEE restrito ao Brasil, enquanto a companhia opera em outros países."
+    notes: "Principal fonte primária candidata para os pilares E e S. Documento PDF: depende da estratégia documental (docs/architecture/DOCUMENT_STRATEGY.md) e de D-08."

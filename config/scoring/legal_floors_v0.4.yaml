@@ -1,0 +1,1212 @@
+# legal_floors v0.4 (architect, 2026-11-18): cópia do v0.3 (NÃO editado). Única mudança: G27 UK -> confirmed, com a
+# redação revista do Schedule 8 do SI 2008/410 entregue pelo usuário. Cabeçalho do v0.3 a seguir.
+# Pisos legais das rubricas - terceira versão (Fase 4, research, 2026-11-18): correções da auditoria independente.
+# ARQUIVO NOVO: cópia do legal_floors_v0.2.yaml (preservado, não editado) com as correções decididas pelo architect:
+#  - E19 US e G27 UK rebaixadas a unverified (confirmed = a afirmação inteira da rubrica conferida em texto primário VIGENTE);
+#  - G27 AU promovida a confirmed (Corporations Act 2001, compilação nº 95, s.300A, volume 2);
+#  - E19 UK mantida confirmed, agora com a orientação de UKLR 6 p.25 sobre planos de transição;
+#  - vigência do UK Corporate Governance Code 2024 (exercícios iniciados a partir de 01/01/2025; FY2024 = Código 2018, não recebido)
+#    declarada em S23 UK, G27 UK e G39 UK.
+# Campos novos: alterada_na_v0_3, status_v0_2. Demais campos como no v0.2 (ver cabeçalho dele).
+# Nenhuma célula é P1. Registro de leitura, não parecer jurídico.
+version: 0.4.0
+verified_on: '2026-11-18'
+supersedes: legal_floors_v0.2.yaml (preservado, não editado)
+status_counts:
+  confirmed: 28
+  corrected: 9
+  unverified: 5
+cells:
+- rubrica: E19
+  jurisdicao: BR
+  empresa: Smart Fit
+  revisada_na_v0_2: true
+  status_v0_1: unverified
+  existencia_da_pratica_exigida: não
+  divulgacao_exigida: Voluntária em 2024-2026; a obrigatoriedade de 2026 (art. 2º) foi revogada pela Res. CVM 244/2026; a
+    partir de 01/01/2027 quem optar por não arquivar relatório de sustentabilidade deve justificar por comunicado ao mercado.
+  cumpra_ou_explique: Sim, a partir de 2027 (pratique-ou-explique sobre arquivar o relatório); não é dever de ter meta.
+  exigencia: O relatório ISSB/CBPS é opção voluntária (art. 1º); art. 2º revogado; parágrafo único do art. 3º (redação da
+    Res. 244) cria o pratique-ou-explique de 2027. Nenhum dispositivo lido obriga a ter meta climática.
+  base_legal: Resolução CVM 193/2023, arts. 1º, 2º (revogado) e 3º parágrafo único, texto consolidado com as Res. CVM 219/24,
+    227/25 e 244/26
+  citacao_curta: Fica estabelecida, em caráter voluntário, a opção de elaboração e divulgação
+  arquivo: data/raw/legal/resol193consolid.pdf
+  pagina: p.2 (art. 1º); p.3 (art. 2º revogado); p.4 (parágrafo único do art. 3º)
+  url: []
+  verificado_em: '2026-11-18'
+  status: confirmed
+  evidencia: primaria
+  afirmacao_em_rubrics_v0_2: 'Sem obrigacao de ter meta (CVM 193: adocao ISSB voluntaria ate 2025).'
+  veredito: Confere. O texto consolidado da Res. CVM 193 mostra relato voluntário, art. 2º revogado pela Res. 244 e pratique-ou-explique
+    só a partir de 2027. Não há dever de ter meta. A correção pedida na v0.1 (citar a Res. 244) está atendida na v0.5 das
+    rubricas.
+  classe_do_piso: nenhum (P2 só a partir de 2027, e sobre arquivar o relatório, não sobre ter meta)
+  muda_criterio_de_nivel: nao
+  correcao_proposta: '-'
+  lacunas: Adesão voluntária da Smart Fit ao padrão CBPS/ISSB em 2024-2025 não conferida em documento da empresa.
+  alterada_na_v0_3: false
+- rubrica: E19
+  jurisdicao: NL
+  empresa: Basic-Fit
+  revisada_na_v0_2: false
+  existencia_da_pratica_exigida: nao
+  divulgacao_exigida: ESRS E1-4 exige divulgar metas definidas; a lei holandesa de implementacao NAO estava em vigor (secundaria,
+    06/2026)
+  cumpra_ou_explique: Nao se aplica (dever de divulgar, nao cumpra-ou-explique)
+  exigencia: Se ha meta de GEE, E1-4 par. 34 exige ano-base, valor-base, escopos 1-3, valores para 2030 e declaracao sobre
+    base cientifica.
+  base_legal: ESRS E1-4 (Reg. Delegado 2023/2772); status holandes em De Brauw
+  citacao_curta: whether the GHG emission reduction targets are science-based
+  url:
+  - https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202302772
+  - https://www.debrauw.com/articles/further-delay-in-dutch-implementation-of-csrd-expected-following-council-of-state-advice
+  verificado_em: '2026-11-17'
+  status: corrected
+  evidencia: primaria (ESRS) + secundaria (status NL)
+  afirmacao_em_rubrics_v0_2: ESRS E1-4 obriga a DIVULGAR metas ou a ausencia delas, nao a te-las.
+  veredito: 'Nao confere na parte da base legal: o texto ESRS confirma o conteudo, mas fontes secundarias indicam que a transposicao
+    holandesa nao estava em vigor; para Basic-Fit o relato ESRS em 2024-2025 pode ser voluntario ou depender da regra transitoria.
+    Nenhum nivel muda: o nivel 1 premia ter meta, e ter meta nao e exigido.'
+  muda_criterio_de_nivel: nao
+  correcao_proposta: Trocar 'ESRS E1-4 obriga' por 'ESRS E1-4 define o conteudo; aplicabilidade a Basic-Fit em 2024-2025 a
+    confirmar'. A assimetria de nivel 0 para quem relata sob ESRS vale so se o ESRS for obrigatorio ou adotado voluntariamente.
+  alterada_na_v0_3: false
+- rubrica: E19
+  jurisdicao: US
+  empresa: Planet Fitness
+  revisada_na_v0_2: true
+  status_v0_1: unverified
+  existencia_da_pratica_exigida: 'não: nenhuma regra federal da SEC em vigor exige ter meta climática em 2024-2025 (as regras
+    finais de 33-11275 ficaram suspensas desde 04/04/2024 e nunca entraram em vigor); e, mesmo se vigentes, o Item 1504(a)
+    só exige divulgar meta já definida e material'
+  divulgacao_exigida: Nenhuma exigência federal em vigor em 2024-2025 segundo o texto do Release 33-11421 (regras suspensas);
+    se vigentes, o Item 1504(a) exigiria divulgar meta climática já definida e material (P2).
+  cumpra_ou_explique: Não
+  exigencia: 'Release 33-11421 (proposta de rescisão): em 04/04/2024 a Comissão suspendeu as regras finais pendente de revisão
+    judicial; em 27/03/2025 votou encerrar a defesa; as regras "never gone into effect" e seguem suspensas; não foram codificadas
+    no CFR. Item 1504(a) (texto da regra, 33-11275 p.856): dever de divulgar meta material já definida.'
+  base_legal: SEC Release 33-11421 (Rescission of Climate-Related Disclosure Rules; ação "Proposed withdrawal of final rules";
+    PROPOSTA, não ato final); SEC Release 33-11275, Item 1504(a); ordem de suspensão Release 33-11280 (04/04/2024), só citada
+    no 33-11421
+  citacao_curta: the Final Rules have never gone into effect
+  arquivo: data/raw/legal/33-11275.pdf; data/raw/legal/33-11421.pdf
+  pagina: 33-11421.pdf p.127 (citação), p.14 (ordem de suspensão de 04/04/2024; Comissão encerra a defesa em 27/03/2025),
+    p.15 ("the Final Rules remain stayed"), p.6 (regras nunca codificadas no CFR por estarem suspensas); 33-11275.pdf p.856
+    (texto da regra, § 229.1504(a))
+  url: []
+  verificado_em: '2026-11-18'
+  status: confirmed
+  evidencia: 'primaria (SEC: texto da regra em 33-11275 p.856; Release 33-11421, proposta de rescisão, p.14-15 e p.127, sobre
+    a suspensão)'
+  afirmacao_em_rubrics_v0_2: Sem obrigacao federal em vigor para os exercicios 2024-2025.
+  veredito: 'Volta a confirmada (decisão do architect, com o texto novo). O Release 33-11421 relata, em texto da própria SEC,
+    que as regras de 33-11275 foram suspensas em 04/04/2024, que nunca entraram em vigor e que seguem suspensas; isso sustenta
+    a afirmação inteira da rubrica (sem obrigação federal em vigor para 2024-2025). Registro: o 33-11421 é PROPOSTA de revogação
+    (comentários até 03/08/2026), não ato final; a suspensão é relatada no documento, e a ordem de suspensão (33-11280) não
+    foi recebida.'
+  classe_do_piso: P2 em qualquer hipótese (a regra só exige divulgar meta já definida); regras suspensas em 2024-2025
+  muda_criterio_de_nivel: nao
+  correcao_proposta: '-'
+  lacunas: 'Faltam o texto da ordem de suspensão (Release 33-11280, 04/04/2024) e a decisão do Eighth Circuit citada na nota
+    40 (só relatadas no 33-11421); o 33-11421 é proposta, não revogação final; Regulation S-K e leis estaduais (ex.: Califórnia)
+    não recebidas.'
+  status_v0_2: confirmed
+  alterada_na_v0_3: true
+- rubrica: E19
+  jurisdicao: UK
+  empresa: The Gym Group
+  revisada_na_v0_2: true
+  status_v0_1: unverified
+  existencia_da_pratica_exigida: não (nenhum dispositivo lido obriga a TER meta; a lei manda descrever as metas 'usadas' pela
+    empresa)
+  divulgacao_exigida: 'Sim: strategic report de companhia ''traded'' com mais de 500 empregados deve conter descrição das
+    metas usadas para gerir riscos climáticos e do desempenho contra elas; os subitens (e) a (h) podem ser omitidos com explicação
+    (4A)-(4B).'
+  cumpra_ou_explique: 'Sim para o TCFD nas Listing Rules (UKLR 6.6.6R(8): declarar se divulgou de forma consistente com o
+    TCFD e, se não, explicar); a lei societária é dever de divulgar, com omissão justificada.'
+  exigencia: 'Companies Act s.414CB(2A)(g)-(h): descrever metas usadas e desempenho contra elas e os KPIs; (4A)-(4B): omissão
+    de (e)-(h) com explicação. UKLR 6.6.6R(8): declaração comply-or-explain sobre divulgações consistentes com o TCFD. Orientação
+    UKLR 6 p.25: "Where making disclosures on transition plans" a companhia listada "is encouraged to assess" a compatibilidade
+    com o compromisso de net zero e, se não o fez, o FCA "encourages" a explicar.'
+  base_legal: Companies Act 2006 ss.414CA(1),(3)-(4) e 414CB(2A),(4A)-(4B); UKLR 6.6.6R(8)
+  citacao_curta: Where making disclosures on transition plans
+  arquivo: data/raw/legal/data.pdf; data/raw/legal/UKLR 6 Equity shares (commercial companies)_ continuing obligations.pdf
+  pagina: data.pdf p.57 (s.414CA), p.60-61 (s.414CB(2A)(g),(4A)-(4B)); UKLR 6 p.22 (6.6.6R(8)) e p.25 (orientação G sobre
+    planos de transição, ao lado de UKLR 6.6.12 a 6.6.16)
+  url: []
+  verificado_em: '2026-11-18'
+  status: confirmed
+  evidencia: primaria
+  afirmacao_em_rubrics_v0_2: Sem obrigacao de ter meta; planos de transicao nao obrigatorios em 2024-2025.
+  veredito: 'Confere. A orientação da p.25 resolve a parte que ficou pendente: o texto trata a divulgação de plano de transição
+    como condicional ("where making") e usa verbos de incentivo ("encouraged", "encourages"), e o s.414CB não menciona plano
+    de transição; logo nenhum dispositivo lido obriga a TER plano de transição nem meta. Ressalva: é orientação (G), na versão
+    de novembro de 2026.'
+  classe_do_piso: P2 / cumpra-ou-explique
+  muda_criterio_de_nivel: nao
+  correcao_proposta: '-'
+  lacunas: O UKLR 6 lido é a versão de novembro de 2026, não necessariamente o texto vigente nos exercícios 2024-2025 (a orientação
+    sobre planos de transição pode ter sido acrescentada depois); a Companies Act é a versão de 06-07/11/2026 (o s.414CB(A1)
+    vem de 2022). A Gym Group ser traded company com mais de 500 empregados e constituída no Reino Unido não foi conferido
+    em documento da empresa.
+  status_v0_2: confirmed
+  alterada_na_v0_3: true
+- rubrica: E19
+  jurisdicao: 'NO'
+  empresa: SATS
+  revisada_na_v0_2: false
+  existencia_da_pratica_exigida: nao
+  divulgacao_exigida: ESRS E1-4 (conteudo confirmado); vigencia norueguesa desde 01/11/2024 so em fonte secundaria
+  cumpra_ou_explique: Nao se aplica
+  exigencia: Mesmo conteudo de E1-4 da linha NL; E1-1 par. 16 exige explicar compatibilidade das metas com 1,5 C quando ha
+    plano de transicao.
+  base_legal: ESRS E1-4 e E1-1; Thommessen (vigencia)
+  citacao_curta: whether the GHG emission reduction targets are science-based
+  url:
+  - https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202302772
+  - https://www.thommessen.no/en/sustainability/database/regulation/corporate-sustainable-reporting-directive
+  verificado_em: '2026-11-17'
+  status: confirmed
+  evidencia: primaria (conteudo) + secundaria (vigencia)
+  afirmacao_em_rubrics_v0_2: ESRS E1-4 (divulgar metas ou ausencia).
+  veredito: 'Confere quanto ao conteudo. A vigencia na Noruega esta so em fonte secundaria e outra busca sugeria data posterior:
+    conferir em Lovdata.'
+  muda_criterio_de_nivel: nao
+  correcao_proposta: '-'
+  alterada_na_v0_3: false
+- rubrica: E19
+  jurisdicao: AU
+  empresa: Viva Leisure
+  revisada_na_v0_2: true
+  status_v0_1: unverified
+  existencia_da_pratica_exigida: não (AASB S2 manda divulgar metas que a entidade 'definiu'; não manda definir)
+  divulgacao_exigida: 'Sim, para as entidades que a Corporations Act determinar (três datas de aplicação: exercícios iniciados
+    em 01/01/2025, 01/07/2026 e 01/07/2027); a classificação da Viva em grupo depende da Corporations Act, que não foi recebida
+    (arquivo de 0 bytes).'
+  cumpra_ou_explique: Não
+  exigencia: 'AASB S2 par. 33: divulgar as metas quantitativas e qualitativas que a entidade definiu, e as exigidas por lei.
+    A Application date (p.4) remete à Corporations Act para dizer quem deve aplicar a norma.'
+  base_legal: AASB S2 (setembro 2024), par. 33 e seção Application date; Corporations Act 2001 (não lido)
+  citacao_curta: the quantitative and qualitative climate-related targets it has set
+  arquivo: data/raw/legal/AASBS2_09-24.pdf
+  pagina: p.13 (par. 33); p.4 (application date)
+  url: []
+  verificado_em: '2026-11-18'
+  status: confirmed
+  evidencia: primaria (AASB S2)
+  afirmacao_em_rubrics_v0_2: Sem obrigacao de ter meta (AASB S2 escalonado; divulgacao, nao meta).
+  veredito: 'Confere quanto ao ponto de piso: AASB S2 exige divulgar metas definidas, não ter meta (P2). A parte escalonada
+    (grupos e datas) agora tem confirmação primária das três datas (p.4), mas QUAL grupo a Viva integra depende dos limiares
+    da Corporations Act, não recebida.'
+  classe_do_piso: P2
+  muda_criterio_de_nivel: nao
+  correcao_proposta: '-'
+  lacunas: 'Grupo da Viva (G1, G2 ou G3) e limiares de receita, ativos e empregados: Corporations Act (Capítulo 2M, via www5.austlii...pdf,
+    0 bytes) não lida. Sem efeito de nível, porque o dever é de divulgação em qualquer grupo.'
+  alterada_na_v0_3: false
+- rubrica: S23
+  jurisdicao: BR
+  empresa: Smart Fit
+  revisada_na_v0_2: false
+  existencia_da_pratica_exigida: 'sim (Novo Mercado art. 31: codigo deve conter canal; Lei 14.457 art. 23 para CIPA)'
+  divulgacao_exigida: 'Sim: o codigo de conduta e documento obrigatorio e divulgado'
+  cumpra_ou_explique: Nao (regra de listagem obrigatoria)
+  exigencia: 'Codigo com canal para denuncias internas E EXTERNAS, indicacao do orgao apurador, anonimato e protecao contra
+    retaliacao; Lei 14.457: procedimento de denuncia com anonimato (assedio, empresas com CIPA); Decreto 11.129 art. 57 X:
+    canais abertos a funcionarios e terceiros (parametro de avaliacao).'
+  base_legal: Regulamento do Novo Mercado (2023) art. 31; Lei 14.457/2022 art. 23 II; Decreto 11.129/2022 art. 57 X
+  citacao_curta: o canal que possibilite o recebimento de denúncias internas e externas
+  url:
+  - https://www.b3.com.br/data/files/ED/C4/C1/2D/F99068101BBF1068AC094EA8/Regulamento%20do%20Novo%20Mercado%20_Versao%202023_.pdf
+  - https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/lei/l14457.htm
+  - https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/d11129.htm
+  verificado_em: '2026-11-17'
+  status: corrected
+  evidencia: primaria
+  afirmacao_em_rubrics_v0_2: Canal para denuncias de assedio em empresas com CIPA (Lei 14.457/2022).
+  veredito: 'Nao confere (incompleto): o piso brasileiro para companhia do Novo Mercado inclui canal aberto a denuncias externas,
+    anonimato e protecao contra retaliacao, alem do canal de assedio.'
+  muda_criterio_de_nivel: 'sim (nivel: atributo (b) para a Smart Fit)'
+  correcao_proposta: 'Para a Smart Fit, o atributo (b) ''aberto a clientes/alunos'' nao excede o piso se a empresa so declarar
+    canal para denuncias externas; so conta se o texto da empresa mostrar abertura explicita alem do exigido ou operacao por
+    terceiro independente (atributo a). Condicao: confirmar que a Smart Fit esta no Novo Mercado e qual versao do Regulamento
+    vigorava em 2024-2025 (a revisao de 2025 nao estava aprovada na pagina da B3 consultada).'
+  alterada_na_v0_3: false
+- rubrica: S23
+  jurisdicao: NL
+  empresa: Basic-Fit
+  revisada_na_v0_2: false
+  existencia_da_pratica_exigida: sim para 50+ empregados (Wbk art. 2; Diretiva art. 8(3))
+  divulgacao_exigida: 'ESRS G1-1 10(a),(c) e S2-3: descrever mecanismos, se aceita partes internas/externas, e protecao a
+    denunciantes (conteudo confirmado; aplicabilidade a Basic-Fit nao confirmada)'
+  cumpra_ou_explique: Nao
+  exigencia: Procedimento interno para os empregados; a Diretiva diz que o canal 'pode' abranger fornecedores e outros, nao
+    'deve'. Fornecedores sao PROTEGIDOS (art. 4(1)(d)), mas o canal interno obrigatorio e para trabalhadores.
+  base_legal: Diretiva 2019/1937 arts. 4, 8; Wet bescherming klokkenluiders art. 1-2; ESRS G1-1
+  citacao_curta: may enable other persons
+  url:
+  - https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L1937
+  - https://wetten.overheid.nl/BWBR0037852/2023-02-18
+  - https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202302772
+  verificado_em: '2026-11-17'
+  status: corrected
+  evidencia: primaria
+  afirmacao_em_rubrics_v0_2: Canal interno (Diretiva transposta); pessoas em contexto de trabalho, inclusive prestadores e
+    fornecedores.
+  veredito: 'Nao confere na parte de fornecedores: a abertura do canal interno a fornecedores e facultativa na Diretiva e
+    a lei holandesa lida define o procedimento para empregados (vinculo de emprego ou subordinacao). A protecao ao denunciante,
+    sim, alcanca fornecedores.'
+  muda_criterio_de_nivel: nao
+  correcao_proposta: 'Corrigir o texto do piso: abertura a fornecedores nao e piso na NL. Como o atributo (b) ja se restringe
+    a clientes/alunos, nenhum nivel muda; a rubrica poderia, porem, contar canal aberto a fornecedores como diferencial na
+    NL (decisao do esg-specialist).'
+  alterada_na_v0_3: false
+- rubrica: S23
+  jurisdicao: US
+  empresa: Planet Fitness
+  revisada_na_v0_2: false
+  existencia_da_pratica_exigida: sim, so para queixas contabeis e de auditoria (SOX 301)
+  divulgacao_exigida: nao verificado (NYSE 303A.10 nao acessado em fonte primaria)
+  cumpra_ou_explique: nao verificado
+  exigencia: Comite de auditoria deve ter procedimentos, inclusive submissao confidencial e anonima por empregados; SOX 806
+    protege empregados e proibe retaliacao por contratados e subcontratados.
+  base_legal: 15 U.S.C. 78j-1(m)(4); 18 U.S.C. 1514A
+  citacao_curta: confidential, anonymous submission by employees
+  url:
+  - https://www.law.cornell.edu/uscode/text/15/78j-1
+  verificado_em: '2026-11-17'
+  status: confirmed
+  evidencia: primaria
+  afirmacao_em_rubrics_v0_2: 'SOX 301: procedimento do comite de auditoria, inclusive anonimo, para temas contabeis.'
+  veredito: 'Confere. Lacuna: regra de listagem NYSE sobre codigo de conduta e mecanismos de denuncia nao lida.'
+  muda_criterio_de_nivel: nao
+  correcao_proposta: '-'
+  alterada_na_v0_3: false
+- rubrica: S23
+  jurisdicao: UK
+  empresa: The Gym Group
+  revisada_na_v0_2: true
+  status_v0_1: unverified
+  existencia_da_pratica_exigida: 'não por lei lida: a PIDA protege quem denuncia, não manda criar canal; o Código de Governança
+    (Provision 6) recomenda um meio para a força de trabalho, em cumpra-ou-explique'
+  divulgacao_exigida: A listada deve declarar como aplicou os Princípios do Código e se cumpriu as Provisions, explicando
+    os desvios (UKLR 6.6.6R(5)-(6)).
+  cumpra_ou_explique: Sim (Provision 6 do Código, via UKLR 6.6.6R(6))
+  exigencia: 'PIDA 1998 (Part IVA do Employment Rights Act): definições de ''protected disclosure'' e proteção de ''worker''
+    (ampliada pelo s.43K); nenhuma norma lida impõe canal. Código 2024, Provision 6: meio para a força de trabalho levantar
+    preocupações em sigilo e, se quiser, anonimamente.'
+  base_legal: Public Interest Disclosure Act 1998 (ss.43A-43K do ERA 1996); UK Corporate Governance Code 2024, Provision 6;
+    UKLR 6.6.6R(5)-(6)
+  citacao_curta: a means for the workforce to raise concerns in confidence
+  arquivo: data/raw/legal/uk_corporate_governance_code_2024_krcm5ss.pdf; data/raw/legal/data (2).pdf; data/raw/legal/UKLR
+    6 Equity shares (commercial companies)_ continuing obligations.pdf
+  pagina: Código p.8 (Provision 6) e p.5 (comply-or-explain); PIDA p.1-4; UKLR 6 p.21 (6.6.6R(5)-(6))
+  url: []
+  verificado_em: '2026-11-18'
+  status: confirmed
+  evidencia: primaria
+  afirmacao_em_rubrics_v0_2: Protecao ao denunciante (PIDA); canal nao obrigatorio por lei, mas recomendado pelo UK Corporate
+    Governance Code.
+  veredito: 'Confere: a PIDA não obriga a ter canal, e o Código recomenda em cumpra-ou-explique, restrito à ''workforce''.
+    A abertura do canal a externos (atributo b) e a operação por terceiro (atributo a) não são exigidas no Reino Unido.'
+  classe_do_piso: nenhum (cumpra-ou-explique)
+  muda_criterio_de_nivel: nao
+  correcao_proposta: '-'
+  lacunas: 'Páginas do Código citadas pelo índice do PDF (a numeração impressa tem deslocamento de 1). Aplicabilidade de UKLR
+    6.6.6R a The Gym Group não conferida em documento da empresa. Vigência do Código por exercício: o UK Corporate Governance
+    Code 2024 só se aplica a períodos contábeis iniciados a partir de 01/01/2025 (Código 2024 p.6; Provision 29 a partir de
+    01/01/2026); para períodos iniciados de 01/01/2019 até 31/12/2024 (FY2024 da The Gym Group) vale o Código de julho de
+    2018 (2018-uk-corporate-governance-code-final.pdf p.6), agora recebido e lido: a Provision 6 tem o mesmo texto nas duas
+    edições (2018 p.8; 2024 p.8) e o Código 2018 também não menciona ESG na remuneração (Provisions 32-41, p.16-17) nem atribui
+    ESG ao conselho (Provision 1, p.7; Provision 29, p.15). Datas de início do exercício da empresa não conferidas em documento
+    da empresa.'
+  status_v0_2: confirmed
+  alterada_na_v0_3: true
+- rubrica: S23
+  jurisdicao: 'NO'
+  empresa: SATS
+  revisada_na_v0_2: false
+  existencia_da_pratica_exigida: sim para 5+ empregados (Arbeidsmiljoloven 2 A-6)
+  divulgacao_exigida: ESRS G1-1/S1-3 (aplicabilidade a SATS em fonte secundaria)
+  cumpra_ou_explique: Nao
+  exigencia: Rotinas de varsling interno obrigatorias.
+  base_legal: Arbeidsmiljoloven 2 A-6(1)
+  citacao_curta: plikter å ha rutiner for intern varsling
+  url:
+  - https://lovdata.no/dokument/NL/lov/2005-06-17-62/§2a-6
+  verificado_em: '2026-11-17'
+  status: confirmed
+  evidencia: primaria
+  afirmacao_em_rubrics_v0_2: Canal interno obrigatorio (Arbeidsmiljoloven, empresas com 5+ empregados).
+  veredito: Confere (limiar de 5 empregados lido).
+  muda_criterio_de_nivel: nao
+  correcao_proposta: '-'
+  alterada_na_v0_3: false
+- rubrica: S23
+  jurisdicao: AU
+  empresa: Viva Leisure
+  revisada_na_v0_2: false
+  existencia_da_pratica_exigida: sim para companhias abertas (politica de whistleblower)
+  divulgacao_exigida: nao verificado
+  cumpra_ou_explique: Nao verificado
+  exigencia: Companhias abertas devem ter politica de whistleblower (ASIC RG 270). Elegibilidade de fornecedores e seus empregados
+    NAO verificada.
+  base_legal: ASIC RG 270; Corporations Act Pt 9.4AAA nao lido
+  citacao_curta: '-'
+  url:
+  - https://asic.gov.au/regulatory-resources/find-a-document/regulatory-guides/rg-270-whistleblower-policies/
+  verificado_em: '2026-11-17'
+  status: confirmed
+  evidencia: primaria (regulador), parcial
+  afirmacao_em_rubrics_v0_2: Politica de whistleblower para companhias abertas; denunciantes elegiveis incluem fornecedores
+    e seus empregados.
+  veredito: Confere quanto a politica obrigatoria. A parte sobre fornecedores nao foi localizada; sem efeito de nivel porque
+    o atributo (b) ja exclui fornecedores.
+  muda_criterio_de_nivel: nao
+  correcao_proposta: '-'
+  alterada_na_v0_3: false
+- rubrica: S38
+  jurisdicao: BR
+  empresa: Smart Fit
+  revisada_na_v0_2: true
+  status_v0_1: unverified
+  existencia_da_pratica_exigida: 'não: nenhum texto lido obriga a aplicar critérios sociais a fornecedores'
+  divulgacao_exigida: 'Parcial: o FRE (Anexo C da Res. CVM 80) exige dizer se o código de conduta abrange terceiros como fornecedores;
+    o Decreto 11.129 (art. 57) lista a extensão do código e a diligência de terceiros apenas como parâmetros de avaliação
+    do programa de integridade (anticorrupção).'
+  cumpra_ou_explique: Não
+  exigencia: 'Novo Mercado art. 31, parágrafo único: o código ''pode'' abranger terceiros. Lei 12.846 art. 7º VIII: existência
+    de mecanismos de integridade é critério de dosimetria da sanção; Decreto 11.129 art. 57 caput e III e XIII: parâmetros
+    de avaliação, não dever; tratam de integridade, não de critérios sociais.'
+  base_legal: Regulamento do Novo Mercado art. 31 par. único; Lei 12.846/2013 art. 7º VIII; Decreto 11.129/2022 art. 57; Res.
+    CVM 80 Anexo C
+  citacao_curta: O código de conduta pode abranger terceiros, tais como fornecedores e prestadores de serviço
+  arquivo: data/raw/legal/EMI.0011.pdf; data/raw/legal/decreto.pdf; data/raw/legal/LEI-FEDERAL-N°-12.846_2013-DISPOE-SOBRE-A-RESPONSABILIZACAO-ADMINISTRATIVA-E-CIVIL-DE-PESSOAS-JURIDICAS-POR-ATOS-CONTRA-A-ADMINISTRACAO-PUBLICA.pdf;
+    data/raw/legal/resol080consolid.pdf
+  pagina: EMI.0011 p.22; decreto.pdf p.14 (lido como imagem); Lei p.3; Res. 80 p.139-140 e p.67
+  url: []
+  verificado_em: '2026-11-18'
+  status: confirmed
+  evidencia: primaria (listagem, CVM, lei anticorrupção, decreto)
+  afirmacao_em_rubrics_v0_2: Sem obrigacao geral de diligencia em fornecedores.
+  veredito: 'Confere com ressalva de escopo: no conjunto lido (Novo Mercado completo, Res. CVM 80 completa, Lei 12.846 e Decreto
+    11.129 art. 57) não há dever de diligência social em fornecedores; o que existe é facultativo (''pode''), parâmetro de
+    dosimetria ou divulgação. Legislação fora do conjunto (ex.: normas trabalhistas gerais) não foi lida.'
+  classe_do_piso: P2 / facultativo
+  muda_criterio_de_nivel: nao
+  correcao_proposta: '-'
+  lacunas: O arquivo EMI.0011.pdf traz entrada em vigor em 02/01/2018 (art. 68) e não identifica a data da revisão; o art.
+    31 lido coincide com o da versão 2023 da rodada anterior. Adesão da Smart Fit ao Novo Mercado e versão vigente em 2024-2025
+    não conferidas.
+  alterada_na_v0_3: false
+- rubrica: S38
+  jurisdicao: NL
+  empresa: Basic-Fit
+  revisada_na_v0_2: false
+  existencia_da_pratica_exigida: 'nao em 2024-2025 (CSDDD: aplicacao inicial em 26/07/2027 no texto original)'
+  divulgacao_exigida: ESRS S2 e G1-2 quando material (conteudo confirmado; aplicabilidade a Basic-Fit nao confirmada)
+  cumpra_ou_explique: Nao
+  exigencia: S2-3 e S2-4 pedem descrever canais, remediacao e acoes; G1-2 15(b) pede dizer se usa criterios sociais e ambientais
+    na selecao de fornecedores; nenhum pede cobertura percentual.
+  base_legal: Diretiva 2024/1760 art. 2 e 37 (texto original); ESRS S2, G1-2
+  citacao_curta: '-'
+  url:
+  - https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202401760
+  - https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202302772
+  - https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L1937
+  verificado_em: '2026-11-17'
+  status: confirmed
+  evidencia: primaria
+  afirmacao_em_rubrics_v0_2: Divulgacao ESRS S2/G1-2 quando material; sem obrigacao de diligencia em 2024-2025 (CSDDD nao
+    aplicavel).
+  veredito: 'Confere. Ressalva: o Omnibus I (2026) mudou escopo e datas da CSDDD (so fonte secundaria); a conclusao para 2024-2025
+    nao muda, porque o texto original ja comecava em 2027.'
+  muda_criterio_de_nivel: nao
+  correcao_proposta: '-'
+  alterada_na_v0_3: false
+- rubrica: S38
+  jurisdicao: US
+  empresa: Planet Fitness
+  revisada_na_v0_2: true
+  status_v0_1: unverified
+  existencia_da_pratica_exigida: nenhum dos textos recebidos cria dever de aplicar critérios sociais a fornecedores, mas os
+    textos NÃO são os vigentes (ver lacunas)
+  divulgacao_exigida: 'Indício: a lei da Califórnia (resumo do Procurador-Geral) exige divulgar ''em que medida, se alguma''
+    a empresa faz verificação, auditoria, certificação, responsabilização interna e treinamento na cadeia, para varejista
+    ou fabricante com receita global acima de US$ 100 milhões.'
+  cumpra_ou_explique: Não
+  exigencia: 'UFLPA (versão do projeto H.R.1155 recebida no Senado, 22/12/2022; NÃO é a lei promulgada): art. 4 presume vedada
+    a importação de bens da região de Xinjiang (Tariff Act s.307); art. 9 cria divulgação à SEC de certas atividades. Califórnia
+    (resumo oficial colado pelo usuário, NÃO o texto da lei): divulgação ''to what extent, if any''.'
+  base_legal: H.R.1155, 117º Congresso, versão 'Received in Senate' (seções 4 e 9); California Transparency in Supply Chains
+    Act (S.B. 657), só o resumo do OAG
+  citacao_curta: disclose information regarding their efforts to eradicate human trafficking and slavery
+  arquivo: data/raw/legal/BILLS-117hr1155rds.xml; data/raw/legal/california_transparency_in_supply_chains_act_oag_resumo.txt
+  pagina: 'UFLPA: seções 4 e 9; resumo da Califórnia: texto inteiro'
+  url: []
+  verificado_em: '2026-11-18'
+  status: unverified
+  evidencia: 'parcial: versão não promulgada de projeto de lei + resumo oficial colado (nenhum é o texto vigente)'
+  afirmacao_em_rubrics_v0_2: Sem obrigacao geral (regras setoriais nao aplicaveis a academias).
+  veredito: 'Continua não verificado. O que os textos mostram: nenhum cria dever de critério social em fornecedores e a lei
+    da Califórnia é dever de DIVULGAR (P2), com a ressalva de que o enquadramento ''retail seller or manufacturer'' da Planet
+    Fitness (franqueadora de academias) não foi conferido. Falta o texto da UFLPA promulgada, o Tariff Act s.307 e o texto
+    da lei californiana.'
+  classe_do_piso: nenhum confirmado (P2 provável na Califórnia, aplicabilidade não conferida)
+  muda_criterio_de_nivel: nao
+  correcao_proposta: '-'
+  lacunas: Texto promulgado da UFLPA (Public Law); Tariff Act of 1930 s.307; texto do S.B. 657 e do Cal. Civ. Code (só o resumo);
+    outras leis estaduais; enquadramento da Planet Fitness (varejista/fabricante e receita na Califórnia).
+  alterada_na_v0_3: false
+- rubrica: S38
+  jurisdicao: UK
+  empresa: The Gym Group
+  revisada_na_v0_2: true
+  status_v0_1: unverified
+  existencia_da_pratica_exigida: 'não: o MSA permite declarar que a organização não tomou nenhuma medida'
+  divulgacao_exigida: Sim, para organização comercial que fornece bens ou serviços e tem faturamento igual ou acima do valor
+    prescrito em regulamento (GBP 36 milhões segundo a orientação oficial); o conteúdo do s.54(5) é facultativo ('may include').
+  cumpra_ou_explique: Não (dever legal de publicar a declaração, exequível por ação civil do Secretary of State)
+  exigencia: 'MSA 2015 s.54(1),(4)-(5),(7),(11): a declaração é um relato das medidas tomadas OU a declaração de que nenhuma
+    foi tomada; política, diligência, risco, eficácia e treinamento são conteúdo que a declaração ''may include''; o limite
+    de faturamento é fixado em regulamento (o s.54(2)(b) não traz o número).'
+  base_legal: 'Modern Slavery Act 2015 s.54; orientação estatutária ''Transparency in supply chains: a practical guide'' (atualizada
+    em 01/12/2025), p.4 do PDF'
+  citacao_curta: a statement that the organisation has taken no such steps
+  arquivo: data/raw/legal/data (3).pdf; data/raw/legal/transperency.pdf
+  pagina: data (3).pdf p.52-53 (s.54); transperency.pdf p.4 (limite de GBP 36 milhões; lido como imagem)
+  url: []
+  verificado_em: '2026-11-18'
+  status: confirmed
+  evidencia: primaria (Lei); orientação oficial (limite)
+  afirmacao_em_rubrics_v0_2: 'MSA 2015 s.54: declaracao anual acima do limiar de receita; conteudo recomendado, nao obrigatorio.'
+  veredito: 'Confere exatamente o que a rubrica afirma: declaração anual acima do limite de faturamento, conteúdo não obrigatório.
+    O limite de GBP 36 milhões foi lido na orientação estatutária (p.4), não no regulamento que o fixa. P2: só o dever de
+    publicar a declaração; o fato executado (avaliação, auditoria, achado) continua contando.'
+  classe_do_piso: P2
+  muda_criterio_de_nivel: nao
+  correcao_proposta: '-'
+  lacunas: O regulamento (SI) que fixa o limite não foi recebido; o faturamento da The Gym Group não foi comparado ao limite.
+    A orientação lida é a versão de 01/12/2025.
+  alterada_na_v0_3: false
+- rubrica: S38
+  jurisdicao: 'NO'
+  empresa: SATS
+  revisada_na_v0_2: false
+  existencia_da_pratica_exigida: sim, para empresas maiores (diligencia conforme a OCDE)
+  divulgacao_exigida: 'Sim: relato publico ate 30/06 de cada ano'
+  cumpra_ou_explique: Nao
+  exigencia: 'O relato deve conter descricao geral, impactos negativos reais e riscos significativos identificados, medidas
+    adotadas ou planejadas e ''o resultado ou os resultados esperados'' dessas medidas. Alcance: interesse publico ou dois
+    de tres (receita NOK 70 mi, ativo NOK 35 mi, 50 FTE). A lei NAO exige numeros de cobertura ou de achados.'
+  base_legal: Åpenhetsloven §§ 3, 4, 5
+  citacao_curta: resultatet eller forventede resultater av disse tiltakene
+  url:
+  - https://lovdata.no/lov/2021-06-18-99
+  verificado_em: '2026-11-17'
+  status: corrected
+  evidencia: primaria
+  afirmacao_em_rubrics_v0_2: 'Diligencia OCDE com relato publico de riscos e impactos identificados e medidas; piso: politica,
+    codigo, clausulas e declaracao generica; so pontua o que e quantificado.'
+  veredito: 'Confere em parte e corrige: o piso norueguês tambem inclui impactos reais identificados, medidas e resultados
+    (qualitativos). A condicao da rubrica (lei obrigar a publicar NUMEROS de cobertura ou achados) NAO se cumpre; por isso
+    o nivel 2 continua acima do piso se for numerico.'
+  muda_criterio_de_nivel: nao (esclarecimento de texto, sem mudar o nivel)
+  correcao_proposta: 'Reescrever o nivel 0 e a regra de evidencia: achados qualitativos e resultados de medidas sao piso na
+    SATS; so conta numero (n de fornecedores com impacto, n de auditorias com nao conformidade) e remediacao contada. Observar
+    que a SATS publica esses achados por obrigacao, entao descricao narrativa nunca sustenta nivel 2.'
+  alterada_na_v0_3: false
+- rubrica: S38
+  jurisdicao: AU
+  empresa: Viva Leisure
+  revisada_na_v0_2: false
+  existencia_da_pratica_exigida: nao (so declaracao)
+  divulgacao_exigida: 'Sim, para entidade com receita consolidada de ao menos A$100 mi (s5); criterios s16(1)(d)-(e): acoes,
+    diligencia, remediacao e como avalia a eficacia'
+  cumpra_ou_explique: Nao (dever legal, com sancao reputacional)
+  exigencia: Declaracao anual com acoes para avaliar e tratar riscos, incluindo diligencia e remediacao, e descricao de como
+    mede eficacia. Aplicabilidade a Viva depende da receita consolidada, NAO verificada.
+  base_legal: Modern Slavery Act 2018 (Cth) s5 e s16(1)(d)-(e)
+  citacao_curta: including due diligence and remediation processes
+  url:
+  - https://legislation.gov.au/C2018A00153/2024-10-14/2024-10-14/text/original/epub/OEBPS/document_1/document_1.html
+  verificado_em: '2026-11-17'
+  status: confirmed
+  evidencia: primaria
+  afirmacao_em_rubrics_v0_2: Declaracao para entidades acima do limiar de receita consolidada (a confirmar para a Viva).
+  veredito: 'Confere quanto ao limiar de A$100 milhoes e ao conteudo da declaracao. Pendente: receita consolidada da Viva
+    e existencia de declaracao no Modern Slavery Register.'
+  muda_criterio_de_nivel: nao
+  correcao_proposta: '-'
+  alterada_na_v0_3: false
+- rubrica: G13
+  jurisdicao: BR
+  empresa: Smart Fit
+  revisada_na_v0_2: false
+  existencia_da_pratica_exigida: 'Parcial: o codigo de conduta deve PREVER treinamentos periodicos (Novo Mercado art. 31);
+    Lei 14.457 art. 23 IV exige capacitacao anual sobre assedio para empresas com CIPA'
+  divulgacao_exigida: Sim, a previsao esta no codigo divulgado; execucao e cobertura nao
+  cumpra_ou_explique: Nao (regra de listagem)
+  exigencia: Previsao de treinamentos periodicos aos empregados no codigo de conduta; Decreto 11.129 art. 57 IV trata treinamentos
+    como parametro de avaliacao.
+  base_legal: Regulamento do Novo Mercado art. 31; Decreto 11.129/2022 art. 57 IV; Lei 14.457/2022 art. 23 IV
+  citacao_curta: a previsão de treinamentos periódicos aos empregados
+  url:
+  - https://www.b3.com.br/data/files/ED/C4/C1/2D/F99068101BBF1068AC094EA8/Regulamento%20do%20Novo%20Mercado%20_Versao%202023_.pdf
+  - https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/d11129.htm
+  - https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/lei/l14457.htm
+  verificado_em: '2026-11-17'
+  status: corrected
+  evidencia: primaria
+  afirmacao_em_rubrics_v0_2: 'Decreto 11.129/2022: treinamento e parametro de avaliacao do programa de integridade, nao obrigacao.'
+  veredito: 'Nao confere (incompleto): para companhia do Novo Mercado o codigo deve prever treinamentos periodicos.'
+  muda_criterio_de_nivel: sim (nivel 1 para a Smart Fit)
+  correcao_proposta: Para a Smart Fit, 'treinamento descrito' (nivel 1) so repete a previsao obrigatoria do codigo; o nivel
+    1 deve exigir evidencia de execucao no exercicio. Os niveis 2 e 3 (cobertura quantificada e periodicidade com reciclagem)
+    seguem acima do piso.
+  alterada_na_v0_3: false
+- rubrica: G13
+  jurisdicao: NL
+  empresa: Basic-Fit
+  revisada_na_v0_2: false
+  existencia_da_pratica_exigida: nao verificado na lei holandesa
+  divulgacao_exigida: 'ESRS G1-1 10(g) (politica de treinamento: publico, frequencia, profundidade) e G1-3 21 (percentual
+    de funcoes em risco coberto) - conteudo confirmado; aplicabilidade a Basic-Fit nao confirmada'
+  cumpra_ou_explique: Nao
+  exigencia: Dever de divulgar politica e cobertura de funcoes em risco, nao de ter treinamento.
+  base_legal: ESRS G1-1 par. 10(g); G1-3 par. 21
+  citacao_curta: percentage of functions-at-risk covered by training programmes
+  url:
+  - https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202302772
+  verificado_em: '2026-11-17'
+  status: corrected
+  evidencia: primaria
+  afirmacao_em_rubrics_v0_2: Sem obrigacao legal de treinamento para toda a forca de trabalho.
+  veredito: 'Confere quanto a existencia, mas omite o piso de divulgacao: para quem relata sob ESRS, a periodicidade do treinamento
+    (nivel 3) e a cobertura de funcoes em risco (insumo do nivel 2) sao conteudo exigido.'
+  muda_criterio_de_nivel: 'parcial (nivel 3: periodicidade; nivel 2: perimetro funcoes em risco)'
+  correcao_proposta: 'Registrar a assimetria como na D3: a periodicidade e conteudo ESRS para BF e SATS; o criterio de >=90%
+    do grupo continua alem do piso, porque o ESRS pede % de funcoes em risco, nao do grupo.'
+  alterada_na_v0_3: false
+- rubrica: G13
+  jurisdicao: US
+  empresa: Planet Fitness
+  revisada_na_v0_2: true
+  status_v0_1: unverified
+  existencia_da_pratica_exigida: não verificado
+  divulgacao_exigida: Não verificado quanto a treinamento. O FAQ da NYSE mostra que a empresa listada deve ter e publicar
+    no site código de conduta e ética e divulgar dispensas (303A.10), sem tratar de treinamento.
+  cumpra_ou_explique: não verificado
+  exigencia: O FAQ (revisado em 04/01/2010, NÃO é o Listed Company Manual) só trata de prazos de publicação do código e da
+    divulgação de dispensas. Nada sobre treinamento.
+  base_legal: NYSE Listed Company Manual 303A.10, via FAQ de 2010 (texto do Manual e Regulation S-K Item 406 não recebidos)
+  citacao_curta: Code of Business Conduct and Ethics Requirements
+  arquivo: data/raw/legal/final_faq_nyse_listed_company_manual_section_303a_updated_1_4_10.pdf
+  pagina: p.13 (Section G); p.1-2 e p.4
+  url: []
+  verificado_em: '2026-11-18'
+  status: unverified
+  evidencia: secundaria (FAQ da bolsa, edição de 2010)
+  afirmacao_em_rubrics_v0_2: Sem obrigacao geral (FCPA nao obriga treinamento).
+  veredito: Continua não verificado. O FAQ confirma a obrigação de ter código de conduta, mas não responde se há dever de
+    treinamento. Falta o texto do 303A.10 e o Item 406 da Regulation S-K.
+  classe_do_piso: nenhum confirmado
+  muda_criterio_de_nivel: nao
+  correcao_proposta: '-'
+  lacunas: Texto do NYSE Listed Company Manual 303A.10 (comentário); Regulation S-K Item 406; FCPA; edição do FAQ posterior
+    a 2010 (se houver).
+  alterada_na_v0_3: false
+- rubrica: G13
+  jurisdicao: UK
+  empresa: The Gym Group
+  revisada_na_v0_2: true
+  status_v0_1: unverified
+  existencia_da_pratica_exigida: 'não: ''procedimentos adequados'' são defesa, não obrigação; treinamento é item de orientação
+    não prescritiva'
+  divulgacao_exigida: 'Parcial: a declaração do MSA ''may include'' o treinamento disponível; o strategic report deve descrever
+    políticas anticorrupção e antissuborno (e explicar se não há política).'
+  cumpra_ou_explique: Não (nenhum dos textos lidos é cumpra-ou-explique sobre treinamento)
+  exigencia: 'Bribery Act s.7(2): defesa de ter procedimentos adequados; orientação do MoJ: princípios ''não prescritivos'',
+    treinamento dentro do Princípio 5. Companies Act s.414CB(1)(e),(2)(b),(4): políticas anticorrupção descritas, ou explicação
+    de por que não há. MSA s.54(5)(f): treinamento sobre escravidão moderna como conteúdo facultativo.'
+  base_legal: Bribery Act 2010 s.7; Bribery Act 2010 Guidance (Principle 5); Companies Act 2006 s.414CB(1)-(2),(4); MSA 2015
+    s.54(5)(f)
+  citacao_curta: a defence for C to prove that C had in place adequate procedures
+  arquivo: data/raw/legal/data (4).pdf; data/raw/legal/bribery-act-2010-guidance.pdf; data/raw/legal/data.pdf; data/raw/legal/data
+    (3).pdf
+  pagina: data (4).pdf p.1 (s.7(2)); guidance p.21 e p.30 (Principle 5); data.pdf p.59-60; data (3).pdf p.53
+  url: []
+  verificado_em: '2026-11-18'
+  status: confirmed
+  evidencia: primaria
+  afirmacao_em_rubrics_v0_2: 'Bribery Act: procedimentos adequados como defesa, nao obrigacao.'
+  veredito: 'Confere: o Bribery Act não impõe treinamento; cria uma defesa (que o réu deve provar) e a orientação oficial
+    diz que seus princípios não são prescritivos. O dever de descrever políticas anticorrupção (s.414CB) é de divulgação (P2).'
+  classe_do_piso: P2 (descrever políticas); defesa (não é obrigação)
+  muda_criterio_de_nivel: nao
+  correcao_proposta: '-'
+  lacunas: A defesa de 'adequate procedures' cria incentivo forte, mas isso não é obrigação legal de ter ou fazer. Aplicabilidade
+    do s.414CB a The Gym Group não conferida em documento da empresa.
+  alterada_na_v0_3: false
+- rubrica: G13
+  jurisdicao: 'NO'
+  empresa: SATS
+  revisada_na_v0_2: false
+  existencia_da_pratica_exigida: nao verificado na lei norueguesa
+  divulgacao_exigida: ESRS G1-1 10(g) e G1-3 21 (aplicabilidade a SATS em fonte secundaria)
+  cumpra_ou_explique: Nao
+  exigencia: Mesmo conteudo da linha NL.
+  base_legal: ESRS G1-1 par. 10(g); G1-3 par. 21
+  citacao_curta: frequency and depth of coverage
+  url:
+  - https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202302772
+  - https://www.thommessen.no/en/sustainability/database/regulation/corporate-sustainable-reporting-directive
+  verificado_em: '2026-11-17'
+  status: corrected
+  evidencia: primaria (ESRS) + secundaria (vigencia)
+  afirmacao_em_rubrics_v0_2: Sem obrigacao geral.
+  veredito: Confere quanto a existencia; omite o piso de divulgacao ESRS (ver NL).
+  muda_criterio_de_nivel: parcial (igual a NL)
+  correcao_proposta: Igual a NL.
+  alterada_na_v0_3: false
+- rubrica: G13
+  jurisdicao: AU
+  empresa: Viva Leisure
+  revisada_na_v0_2: true
+  status_v0_1: unverified
+  existencia_da_pratica_exigida: não verificado
+  divulgacao_exigida: não verificado na lei; o código ASX recomenda ter e divulgar código de conduta (Rec. 3.2) e o comentário
+    diz que todos os empregados devem receber treinamento adequado
+  cumpra_ou_explique: Sim (as Recomendações ASX são 'if not, why not', via Listing Rule 4.10.3)
+  exigencia: 'ASX CGC 4ª ed., Rec. 3.2 e comentário: treinamento sobre as obrigações do código. A lei australiana de 2024
+    sobre falha em prevenir suborno estrangeiro e a Corporations Act não foram recebidas.'
+  base_legal: ASX Corporate Governance Principles and Recommendations, 4ª ed. (fev. 2019), Rec. 3.2; Listing Rule 4.10.3;
+    lei de 2024 sobre suborno estrangeiro NÃO lida
+  citacao_curta: all employees must receive appropriate training on their obligations under the code
+  arquivo: data/raw/legal/cgc-principles-and-recommendations-fourth-edn.pdf; data/raw/legal/Chapter04.pdf
+  pagina: CGC p.19 (Rec. 3.2 e comentário); Chapter04 p.9 (regra 4.10.3)
+  url: []
+  verificado_em: '2026-11-18'
+  status: unverified
+  evidencia: primaria (código de bolsa, comply-or-explain); lei NÃO lida
+  afirmacao_em_rubrics_v0_2: 'Sem obrigacao geral (lei de 2024: a confirmar se cria dever).'
+  veredito: Continua não verificado. O código ASX é comply-or-explain e o texto sobre treinamento está no comentário, não
+    na recomendação. A pergunta de fundo (a lei australiana de 2024 impõe procedimentos?) não é respondida por nenhum arquivo
+    recebido.
+  classe_do_piso: nenhum confirmado (cumpra-ou-explique)
+  muda_criterio_de_nivel: nao
+  correcao_proposta: '-'
+  lacunas: Lei de 2024 (Crimes Legislation Amendment, suborno estrangeiro, 'failure to prevent'); Corporations Act. Edição
+    da ASX vigente em 2026 (o arquivo é a 4ª ed., fev. 2019).
+  alterada_na_v0_3: false
+- rubrica: G24
+  jurisdicao: BR
+  empresa: Smart Fit
+  revisada_na_v0_2: true
+  status_v0_1: unverified
+  existencia_da_pratica_exigida: 'não: o FRE só pede objetivos de diversidade ''se houver'''
+  divulgacao_exigida: 'Sim: o FRE (Anexo C) exige informar a composição por gênero e cor ou raça e, se houver, os objetivos
+    específicos de diversidade; o Novo Mercado art. 33 exige critérios de diversidade na política de indicação (critério,
+    não meta).'
+  cumpra_ou_explique: 'Sim para o Informe do Código de Governança (Anexo D da Res. 80: prática ''se segue e, se não, justifique'');
+    não para o FRE e para o Novo Mercado'
+  exigencia: 'Res. CVM 80 Anexo C item 7.1(e) ''se houver''; Novo Mercado art. 33 I (diversidade como critério de composição);
+    Informe CBGC (Anexo D): composição do conselho considera diversidade, comply-or-explain. Nenhum texto lido obriga a ter
+    meta ESG com linha de base e prazo.'
+  base_legal: Res. CVM 80, Anexo C item 7.1(e) e Anexo D (princípio 2.1); Regulamento do Novo Mercado art. 33
+  citacao_curta: se houver, objetivos específicos que o emissor possua com relação à diversidade de gênero
+  arquivo: data/raw/legal/resol080consolid.pdf; data/raw/legal/EMI.0011.pdf
+  pagina: Res. 80 p.144 (7.1(e)); p.181 (Anexo D); EMI.0011 p.23 (art. 33)
+  url: []
+  verificado_em: '2026-11-18'
+  status: confirmed
+  evidencia: primaria
+  afirmacao_em_rubrics_v0_2: Sem metas obrigatorias aplicaveis.
+  veredito: 'Confere: não há meta obrigatória. Ter objetivo de diversidade é opcional (''se houver'') e o resto é divulgação
+    (P2) ou comply-or-explain.'
+  classe_do_piso: P2 / cumpra-ou-explique
+  muda_criterio_de_nivel: nao
+  correcao_proposta: '-'
+  lacunas: O arquivo da Res. 80 traz duas versões do Anexo C (p.55-116 e p.117-172) sem dizer qual vigora em cada exercício;
+    o item 7.1(e) consta da segunda. Metas ambientais ou sociais não discutidas na norma lida (nenhuma exigência encontrada).
+  alterada_na_v0_3: false
+- rubrica: G24
+  jurisdicao: NL
+  empresa: Basic-Fit
+  revisada_na_v0_2: true
+  status_v0_1: unverified
+  existencia_da_pratica_exigida: 'Metas de gênero: sim, segundo a nota explicativa do Código e a página do SER (a lei não
+    foi lida); metas ESG em geral: não'
+  divulgacao_exigida: Segundo as duas fontes, a 'grande' NV ou BV deve fixar metas apropriadas e ambiciosas para conselho,
+    diretoria e subtopo e relatá-las ao SER; companhias listadas na Euronext Amsterdã têm cota de um terço no conselho de
+    supervisão.
+  cumpra_ou_explique: O Código 2022 (2.1.5) é comply-or-explain e pede metas específicas de diversidade; a lei é obrigação,
+    não cumpra-ou-explique
+  exigencia: 'Código holandês 2.1.5: política de D&I com metas específicas, apropriadas e ambiciosas; a nota explicativa diz
+    que isso vai além dos requisitos legais do art. 2:142b BW (cota) e do art. 2:166 BW (metas). SER: ''grande'' = 2 de 3
+    critérios (ativos > EUR 20 mi, receita líquida > EUR 40 mi, 250 empregados).'
+  base_legal: Código de Governança holandês 2022, melhor prática 2.1.5 e nota explicativa; arts. 2:142b e 2:166 do Código
+    Civil holandês (citados no Código, texto NÃO lido); SER (página explicativa)
+  citacao_curta: go further than the legal requirements of Article 2:142b of the Dutch Civil Code
+  arquivo: data/raw/legal/Dutch+Corporate+Governance+Code+2022.pdf; data/raw/legal/ser.pdf
+  pagina: Código p.24 (2.1.5 e nota), p.9 (comply-or-explain); ser.pdf p.1-2 (lido como imagem)
+  url: []
+  verificado_em: '2026-11-18'
+  status: unverified
+  evidencia: primaria (Código) que cita a lei + oficial secundária (SER); texto do Código Civil não lido
+  afirmacao_em_rubrics_v0_2: 'Lei de diversidade (2022): metas apropriadas e ambiciosas de equilibrio de genero na alta administracao
+    de grandes empresas.'
+  veredito: Continua não verificado quanto à lei, mas agora com dois indícios convergentes de que as metas de GÊNERO são obrigação
+    legal para a 'grande' vennootschap. A rubrica já exclui metas de gênero por lei da contagem do G24; por isso a célula
+    não muda critério. Se fosse promovida a confirmed, só reforçaria a exclusão atual.
+  classe_do_piso: P1 provável, só para metas de gênero (já excluídas na rubrica)
+  muda_criterio_de_nivel: nao
+  correcao_proposta: '-'
+  lacunas: Texto do art. 2:166 e 2:142b do Código Civil holandês e do Stb. 2022, 182. A Basic-Fit ser 'grande' e listada na
+    Euronext Amsterdã não foi conferido em documento da empresa.
+  alterada_na_v0_3: false
+- rubrica: G24
+  jurisdicao: US
+  empresa: Planet Fitness
+  revisada_na_v0_2: true
+  status_v0_1: unverified
+  existencia_da_pratica_exigida: não verificado (a regra climática da SEC trata só de metas de clima, que o E19 já cobre)
+  divulgacao_exigida: 'não verificado: Regulation S-K Item 407(c)(2)(vi) não foi recebida'
+  cumpra_ou_explique: Não
+  exigencia: 'Nenhum dos textos recebidos trata de metas ESG não climáticas nos EUA. Release 33-11275: Item 1504 é só sobre
+    metas climáticas.'
+  base_legal: Regulation S-K Item 407(c)(2)(vi) NÃO lida; SEC 33-11275 (clima)
+  citacao_curta: '-'
+  arquivo: data/raw/legal/33-11275.pdf; data/raw/legal/final_faq_nyse_listed_company_manual_section_303a_updated_1_4_10.pdf
+  pagina: 33-11275 p.214 (só metas climáticas)
+  url: []
+  verificado_em: '2026-11-18'
+  status: unverified
+  evidencia: nenhuma sobre o ponto (os arquivos recebidos não tratam de metas ESG não climáticas)
+  afirmacao_em_rubrics_v0_2: Sem metas obrigatorias.
+  veredito: 'Continua não verificado: o item que a rubrica cita (Reg. S-K 407(c)(2)(vi)) não foi recebido e nenhum outro arquivo
+    dos EUA responde.'
+  classe_do_piso: nenhum confirmado
+  muda_criterio_de_nivel: nao
+  correcao_proposta: '-'
+  lacunas: Regulation S-K Items 407 e 402; regras de listagem NYSE sobre diversidade.
+  alterada_na_v0_3: false
+- rubrica: G24
+  jurisdicao: UK
+  empresa: The Gym Group
+  revisada_na_v0_2: true
+  status_v0_1: unverified
+  existencia_da_pratica_exigida: 'não: a regra de listagem fixa metas de diversidade do conselho e exige DECLARAR se foram
+    atingidas; não obriga a atingi-las'
+  divulgacao_exigida: 'Sim: declaração com os alvos não atingidos, as razões, a data de referência, mudanças posteriores,
+    dados numéricos por gênero e etnia e a abordagem de coleta (UKLR 6.6.6R(9)-(11)).'
+  cumpra_ou_explique: Sim (cumpra-ou-explique sobre os alvos de 40% de mulheres, uma mulher em cargo sênior e um membro de
+    minoria étnica)
+  exigencia: 'UKLR 6.6.6R(9): declarar se a companhia atingiu os alvos de diversidade do conselho e, se não, quais e por quê;
+    (10)-(11): dados numéricos e metodologia.'
+  base_legal: UKLR 6.6.6R(9)-(11)
+  citacao_curta: whether the listed company has met the following targets on board diversity
+  arquivo: data/raw/legal/UKLR 6 Equity shares (commercial companies)_ continuing obligations.pdf
+  pagina: p.23 (6.6.6R(9)-(11))
+  url: []
+  verificado_em: '2026-11-18'
+  status: confirmed
+  evidencia: primaria
+  afirmacao_em_rubrics_v0_2: Sem metas obrigatorias (alvos de diversidade das Listing Rules sao comply-or-explain).
+  veredito: 'Confere: cumpra-ou-explique sobre alvos de diversidade do conselho, sem meta obrigatória. Metas de gênero em
+    conselho já são excluídas pelo G24.'
+  classe_do_piso: cumpra-ou-explique
+  muda_criterio_de_nivel: nao
+  correcao_proposta: '-'
+  lacunas: Versão de novembro de 2026 da regra; texto do exercício 2024-2025 não confrontado.
+  alterada_na_v0_3: false
+- rubrica: G24
+  jurisdicao: 'NO'
+  empresa: SATS
+  revisada_na_v0_2: false
+  existencia_da_pratica_exigida: sim (genero no conselho)
+  divulgacao_exigida: nao verificado
+  cumpra_ou_explique: Nao (lei societaria)
+  exigencia: 'Conselho de 9 ou mais membros: no maximo 60% do mesmo genero; faixas por tamanho para conselhos menores; eleitos
+    por empregados em 6-11 b.'
+  base_legal: Allmennaksjeloven 6-11 a
+  citacao_curta: maksimalt 60 prosent av styremedlemmene ha samme kjønn
+  url:
+  - https://lovdata.no/dokument/NL/lov/1997-06-13-45/§6-11a
+  verificado_em: '2026-11-17'
+  status: confirmed
+  evidencia: primaria
+  afirmacao_em_rubrics_v0_2: Cota de genero em conselhos (lei societaria).
+  veredito: Confere. O piso e 'no maximo 60% do mesmo genero' para 9+ membros e regras por tamanho abaixo disso; a rubrica
+    pode chamar de 'cota de 40%' so para conselhos grandes.
+  muda_criterio_de_nivel: nao
+  correcao_proposta: '-'
+  alterada_na_v0_3: false
+- rubrica: G24
+  jurisdicao: AU
+  empresa: Viva Leisure
+  revisada_na_v0_2: true
+  status_v0_1: unverified
+  existencia_da_pratica_exigida: 'não: Rec. 1.5 é recomendação'
+  divulgacao_exigida: 'Sim: a entidade deve divulgar no relatório de governança em que medida seguiu as recomendações e identificar
+    as não seguidas com as razões (regra 4.10.3).'
+  cumpra_ou_explique: 'Sim (Rec. 1.5: política de diversidade, objetivos mensuráveis de gênero ou, alternativamente, indicadores
+    da lei de igualdade de gênero; a regra 4.10.3 impõe o relato ''if not, why not'')'
+  exigencia: 'CGC 4ª ed. Rec. 1.5(b): fixar, por meio do conselho ou comitê, objetivos mensuráveis de diversidade de gênero
+    para conselho, diretoria sênior e força de trabalho; Listing Rule 4.10.3: declaração de governança disclosing extent followed.'
+  base_legal: ASX Corporate Governance Principles and Recommendations, 4ª ed., Rec. 1.5; ASX Listing Rules cap. 4, regra 4.10.3
+  citacao_curta: set measurable objectives for achieving gender diversity
+  arquivo: data/raw/legal/cgc-principles-and-recommendations-fourth-edn.pdf; data/raw/legal/Chapter04.pdf
+  pagina: CGC p.12 (Rec. 1.5); Chapter04 p.9 (4.10.3)
+  url: []
+  verificado_em: '2026-11-18'
+  status: confirmed
+  evidencia: primaria
+  afirmacao_em_rubrics_v0_2: Objetivos mensuraveis de genero recomendados pelo codigo ASX (comply-or-explain, nao lei).
+  veredito: 'Confere: objetivo mensurável de gênero é recomendação com relato ''if not, why not'', não lei. Metas de gênero
+    já são excluídas do G24.'
+  classe_do_piso: cumpra-ou-explique
+  muda_criterio_de_nivel: nao
+  correcao_proposta: '-'
+  lacunas: É a 4ª edição (fev. 2019); edição vigente em 2026 não confirmada. Lei australiana de igualdade de gênero (WGEA)
+    citada no código, não lida. Corporations Act não lida.
+  alterada_na_v0_3: false
+- rubrica: G27
+  jurisdicao: BR
+  empresa: Smart Fit
+  revisada_na_v0_2: true
+  status_v0_1: unverified
+  existencia_da_pratica_exigida: 'não: nenhum dispositivo lido exige métrica ESG na remuneração'
+  divulgacao_exigida: 'Sim: o FRE exige descrever a política de remuneração e os principais indicadores de desempenho de cada
+    elemento, ''se for o caso'' os ligados a ASG; o Informe do Código de Governança pede relatar se a diretoria é avaliada
+    por metas financeiras e não financeiras.'
+  cumpra_ou_explique: Sim, para o Informe do Código de Governança (práticas 3.3 e 3.4, comply-or-explain); não para o FRE
+  exigencia: 'Res. CVM 80 Anexo C item 8.1(c)(i): indicadores de desempenho do elemento, ''inclusive, se for o caso, indicadores
+    ligados a questões ASG''; Anexo D: práticas sobre avaliação da diretoria por metas financeiras e não financeiras e sobre
+    remuneração ligada a resultados, em comply-or-explain.'
+  base_legal: Res. CVM 80, Anexo C item 8.1(c)(i) (segunda versão do anexo; na primeira versão é o item 13.1(c)) e Anexo D
+    itens 20 e 21
+  citacao_curta: se for o caso, indicadores ligados a questões ASG
+  arquivo: data/raw/legal/resol080consolid.pdf
+  pagina: p.149 (item 8.1(c)(i)); p.87-88 (item 13.1, primeira versão); p.188-189 (Anexo D, itens 20-21)
+  url: []
+  verificado_em: '2026-11-18'
+  status: confirmed
+  evidencia: primaria
+  afirmacao_em_rubrics_v0_2: 'FRE item 8: divulgar o desenho; nao obriga metrica ESG.'
+  veredito: 'Confere: dever de DIVULGAR o desenho e, se for o caso, os indicadores ASG; ter indicador ASG não é exigido (P2);
+    o Informe do Código é comply-or-explain. A rubrica cita ''item 8'', que corresponde à segunda versão do Anexo C.'
+  classe_do_piso: P2 / cumpra-ou-explique
+  muda_criterio_de_nivel: nao
+  correcao_proposta: '-'
+  lacunas: O arquivo traz duas versões do Anexo C; qual vigora em cada exercício não está no texto. A coluna 'X' marca campos
+    facultativos para a categoria B; a categoria de registro da Smart Fit não foi verificada.
+  alterada_na_v0_3: false
+- rubrica: G27
+  jurisdicao: NL
+  empresa: Basic-Fit
+  revisada_na_v0_2: false
+  existencia_da_pratica_exigida: nao
+  divulgacao_exigida: 'ESRS 2 GOV-3: dizer se ha esquema, quais metas, % da remuneracao variavel dependente delas (conteudo
+    confirmado; aplicabilidade nao confirmada)'
+  cumpra_ou_explique: Nao
+  exigencia: Divulgar caracteristicas do esquema, se se avalia contra metas de sustentabilidade e quais, e a proporcao da
+    remuneracao variavel; nao exige ter metrica ESG.
+  base_legal: ESRS 2 GOV-3 par. 27-29
+  citacao_curta: where they exist
+  url:
+  - https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202302772
+  verificado_em: '2026-11-17'
+  status: confirmed
+  evidencia: primaria
+  afirmacao_em_rubrics_v0_2: 'ESRS 2 GOV-3: divulgar a integracao; nao obriga.'
+  veredito: 'Confere. Detalhe: quando o esquema existe, as metricas e o peso (proporcao) sao conteudo GOV-3; o valor da meta
+    nao esta listado, o que mantem ''meta divulgada'' do nivel 2 como diferencial.'
+  muda_criterio_de_nivel: nao
+  correcao_proposta: '-'
+  alterada_na_v0_3: false
+- rubrica: G27
+  jurisdicao: US
+  empresa: Planet Fitness
+  revisada_na_v0_2: false
+  existencia_da_pratica_exigida: nao
+  divulgacao_exigida: 'Sim: CD&A descreve os itens de desempenho considerados; niveis de meta nao sao obrigatorios'
+  cumpra_ou_explique: Nao
+  exigencia: Item 402(b); a Instruction 4 dispensa divulgar niveis de meta quantitativos (com explicacao de dificuldade se
+    omitir).
+  base_legal: Regulation S-K Item 402(b)
+  citacao_curta: not required to disclose target levels
+  url:
+  - https://www.law.cornell.edu/cfr/text/17/229.402
+  verificado_em: '2026-11-17'
+  status: confirmed
+  evidencia: primaria
+  afirmacao_em_rubrics_v0_2: 'Reg. S-K Item 402: divulgar o desenho; nao obriga.'
+  veredito: Confere, e reforca que 'meta divulgada' (nivel 2) excede o piso nos EUA. Say-on-pay (Exchange Act 14A) nao lido.
+  muda_criterio_de_nivel: nao
+  correcao_proposta: '-'
+  alterada_na_v0_3: false
+- rubrica: G27
+  jurisdicao: UK
+  empresa: The Gym Group
+  revisada_na_v0_2: true
+  status_v0_1: unverified
+  existencia_da_pratica_exigida: 'não: nenhum texto lido obriga a ter métrica ESG na remuneração'
+  divulgacao_exigida: 'Sim: o relatório de remuneração deve trazer, para cada componente variável, as medidas de desempenho
+    e o peso de cada uma, as metas fixadas no início do período e o desempenho medido contra elas (ex-post), e a política
+    deve explicar por que as medidas foram escolhidas e como as metas são definidas.'
+  cumpra_ou_explique: Os Códigos de 2018 e de 2024 são comply-or-explain e não mencionam métricas ESG na remuneração; a lei
+    é dever de divulgar
+  exigencia: 'Schedule 8 do SI 2008/410 na redação vigente (revista): Parte 3 (single total figure e detalhes das medidas,
+    pesos, metas e desempenho) e Parte 4 (política: notas explicando a escolha das medidas). O par. 2(5) dispensa a
+    divulgação de informação comercialmente sensível sobre medidas ou metas.'
+  base_legal: Large and Medium-sized Companies and Groups (Accounts and Reports) Regulations 2008 (SI 2008/410), Schedule 8,
+    versão revista ("Changes to legislation - There are currently no known outstanding effects"); Companies Act 2006
+    ss.420-422; UK Corporate Governance Code 2018 e 2024
+  citacao_curta: details of any performance measures and the relative weighting of each
+  arquivo: data/raw/legal/uk_si_2008_410_schedule8_revised_data6.pdf; data/raw/legal/data.pdf; data/raw/legal/2018-uk-corporate-governance-code-final.pdf;
+    data/raw/legal/uk_corporate_governance_code_2024_krcm5ss.pdf
+  pagina: uk_si_2008_410_schedule8_revised_data6.pdf p.174 (par. 2(5)), p.177 (par. 7(1)(c)), p.180 (detalhes das medidas, pesos
+    e metas), p.193 (par. 27, notas da política); data.pdf p.68-70 (ss.420-422); Códigos p.16-17
+  url: []
+  verificado_em: '2026-11-18'
+  status: confirmed
+  evidencia: primaria (redação revista do Schedule 8, entregue pelo usuário em 2026-11-18; lida pelo architect)
+  afirmacao_em_rubrics_v0_2: Relatorio de remuneracao; divulgacao ex-post de atingimento obrigatoria.
+  veredito: Confere. A redação revista do Schedule 8 exige divulgar as medidas de desempenho, os pesos, as metas e o
+    resultado medido (ex-post), e explicar a escolha das medidas. Nenhum dispositivo do Schedule 8 obriga a adotar métrica
+    ESG (nenhuma ocorrência de environment, sustainab, climate ou ESG no texto do Schedule 8 lido). Piso de divulgação.
+  classe_do_piso: P2 (dever de divulgar)
+  muda_criterio_de_nivel: nao
+  correcao_proposta: '-'
+  lacunas: 'A data da consolidação não foi identificada no arquivo além da nota "no known outstanding effects"; o Companies
+    Act anota a alteração S.I. 2025/439 no capítulo do relatório de remuneração, cujo efeito sobre o Schedule 8 não foi
+    conferido separadamente. Leitura feita pelo architect, sem segunda leitura independente. Vigência do Código por
+    exercício: Código 2018 para o FY2024 e Código 2024 para exercícios iniciados a partir de 01/01/2025; nenhum dos dois
+    menciona ESG na remuneração.'
+  status_v0_2: confirmed
+  status_v0_3: unverified
+  alterada_na_v0_4: true
+- rubrica: G27
+  jurisdicao: 'NO'
+  empresa: SATS
+  revisada_na_v0_2: false
+  existencia_da_pratica_exigida: nao
+  divulgacao_exigida: ESRS 2 GOV-3 (igual a NL); relatorio de remuneracao nao lido
+  cumpra_ou_explique: Nao
+  exigencia: Igual a NL.
+  base_legal: ESRS 2 GOV-3
+  citacao_curta: where they exist
+  url:
+  - https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202302772
+  - https://www.thommessen.no/en/sustainability/database/regulation/corporate-sustainable-reporting-directive
+  verificado_em: '2026-11-17'
+  status: confirmed
+  evidencia: primaria (ESRS) + secundaria (vigencia)
+  afirmacao_em_rubrics_v0_2: ESRS 2 GOV-3 e relatorio de remuneracao; nao obriga.
+  veredito: Confere quanto ao ESRS; relatorio de remuneracao norueguês nao verificado.
+  muda_criterio_de_nivel: nao
+  correcao_proposta: '-'
+  alterada_na_v0_3: false
+- rubrica: G27
+  jurisdicao: AU
+  empresa: Viva Leisure
+  revisada_na_v0_2: true
+  status_v0_1: unverified
+  existencia_da_pratica_exigida: 'não: a s.300A exige DISCUTIR a política de remuneração e, se um elemento depende de condição
+    de desempenho, resumir a condição; não exige ter métrica ESG nem condição de desempenho'
+  divulgacao_exigida: 'Sim, para companhia listada: seção separada do relatório dos diretores com discussão da política de
+    remuneração do pessoal-chave da administração (a), da relação entre a política e o desempenho (b) e, se um elemento depende
+    de condição de desempenho, resumo detalhado, razão da escolha e método de avaliação (ba); AASB S2 par. 29(g) acrescenta
+    descrição de se e como considerações climáticas entram na remuneração, para quem aplicar a norma.'
+  cumpra_ou_explique: Não para a lei (dever de divulgar); a s.300A(1)(d) exige explicar por que um elemento em valores mobiliários
+    não depende de condição de desempenho. As Recomendações ASX são comply-or-explain e silentes sobre ESG na remuneração.
+  exigencia: 'Corporations Act 2001, s.300A(1)(a),(b),(ba): discussão da política de remuneração, da relação com o desempenho
+    e, se houver condição de desempenho, seu resumo detalhado e a explicação da escolha. Nenhuma alínea lida exige métrica
+    ESG.'
+  base_legal: Corporations Act 2001, compilação nº 95 de 01/07/2019, s.300A(1)(a),(b),(ba),(d); AASB S2 par. 29(g)
+  citacao_curta: a detailed summary of the performance condition
+  arquivo: data/raw/legal/C2019C00216VOL02REC01.pdf; data/raw/legal/AASBS2_09-24.pdf
+  pagina: C2019C00216VOL02REC01.pdf p.88-89 do PDF (impressas 54-55; s.300A(1)(a),(b) na p.88 e (ba) na p.89); AASB S2 p.13
+    (par. 29(g))
+  url: []
+  verificado_em: '2026-11-18'
+  status: confirmed
+  evidencia: primaria (Corporations Act, compilação de 2019)
+  afirmacao_em_rubrics_v0_2: Relatorio de remuneracao (Corporations Act); nao obriga.
+  veredito: 'Promovida a confirmada (decisão do architect). A s.300A da compilação nº 95 (01/07/2019) obriga a DISCUTIR a
+    política e, havendo condição de desempenho, a resumi-la e explicá-la: dever de divulgar (P2); nada exige ter métrica ESG.
+    Ressalva: emendas posteriores a 2019 não foram verificadas.'
+  classe_do_piso: P2
+  muda_criterio_de_nivel: nao
+  correcao_proposta: '-'
+  lacunas: Emendas à Corporations Act posteriores a 01/07/2019 não foram verificadas (inclusive o regime de relatório de sustentabilidade
+    de 2024 e qualquer alteração da s.300A); só a s.300A foi lida nos seis volumes recebidos; a Viva ser companhia listada
+    no exercício não foi conferida em documento da empresa.
+  status_v0_2: unverified
+  alterada_na_v0_3: true
+- rubrica: G39
+  jurisdicao: BR
+  empresa: Smart Fit
+  revisada_na_v0_2: true
+  status_v0_1: unverified
+  existencia_da_pratica_exigida: 'não: nenhum texto lido exige supervisão de ESG pelo conselho'
+  divulgacao_exigida: 'Sim: o FRE exige descrever o papel dos órgãos de administração na avaliação, gerenciamento e supervisão
+    dos riscos e oportunidades relacionados ao clima.'
+  cumpra_ou_explique: 'Sim, para o Informe do Código de Governança (princípio 2.1: o conselho considera os impactos na sociedade
+    e no meio ambiente e avalia a exposição a riscos); não para o Novo Mercado'
+  exigencia: Res. CVM 80 Anexo C item 7.1(f) (descrever); Novo Mercado art. 22 IV(d) (o comitê de auditoria avalia e monitora
+    as exposições de risco), art. 32-34 (política de risco aprovada pelo conselho cobre riscos 'tais como' o ambiental).
+  base_legal: Res. CVM 80, Anexo C item 7.1(f) e Anexo D; Regulamento do Novo Mercado arts. 22, 32 e 34
+  citacao_curta: papel dos órgãos de administração na avaliação, gerenciamento e supervisão
+  arquivo: data/raw/legal/resol080consolid.pdf; data/raw/legal/EMI.0011.pdf
+  pagina: Res. 80 p.144 (7.1(f)) e p.179 (Anexo D); EMI.0011 p.16-17 e p.22-23
+  url: []
+  verificado_em: '2026-11-18'
+  status: confirmed
+  evidencia: primaria
+  afirmacao_em_rubrics_v0_2: Sem obrigacao de supervisao ESG pelo conselho.
+  veredito: 'Confere com uma observação ao architect: o Novo Mercado exige comitê de auditoria que monitore exposições de
+    risco e política de risco aprovada pelo conselho que cita risco ambiental como exemplo. Pelo padrão da própria rubrica
+    (mandato sobre riscos em geral não atribui supervisão ESG) isso NÃO é P1, mas a fronteira é fina e fica registrada.'
+  classe_do_piso: P2 (clima, FRE); fronteira registrada (NM art. 22 IV(d) e art. 34)
+  muda_criterio_de_nivel: nao
+  correcao_proposta: '-'
+  lacunas: Duas versões do Anexo C no arquivo (7.1(f) consta da segunda). Lei 6.404 e demais normas da CVM fora do conjunto.
+  alterada_na_v0_3: false
+- rubrica: G39
+  jurisdicao: NL
+  empresa: Basic-Fit
+  revisada_na_v0_2: false
+  existencia_da_pratica_exigida: nao
+  divulgacao_exigida: 'ESRS 2 GOV-1 22 e GOV-2 26: orgao responsavel, mandatos, cargo executivo, linhas de reporte, quem informa
+    o conselho e com que frequencia, lista de temas tratados no exercicio (conteudo confirmado; aplicabilidade nao confirmada)'
+  cumpra_ou_explique: Nao
+  exigencia: Os tres niveis da rubrica correspondem a conteudo de divulgacao ESRS; o dever e de descrever, nao de ter.
+  base_legal: ESRS 2 GOV-1 par. 22; GOV-2 par. 26
+  citacao_curta: whether, by whom and how frequently
+  url:
+  - https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202302772
+  verificado_em: '2026-11-17'
+  status: corrected
+  evidencia: primaria
+  afirmacao_em_rubrics_v0_2: 'ESRS 2 GOV-1/GOV-2: descrever, nao ter. Nenhum criterio e ditado pela lei.'
+  veredito: 'Confere quanto a existencia; nao confere em ''nenhum criterio e ditado'': periodicidade, cargo executivo e temas
+    tratados no exercicio (niveis 2 e 3) sao conteudo exigido de quem relata sob ESRS.'
+  muda_criterio_de_nivel: sim (assimetria nos niveis 1 a 3 para BF e SATS)
+  correcao_proposta: 'Registrar a assimetria como na D3: ESRS torna a divulgacao do nivel 1 ao 3 obrigatoria para BF e SATS,
+    quando aplicavel. Quem nao tem o arranjo declara isso; as outras quatro nao tem dever equivalente, e silencio delas nao
+    e nivel 0.'
+  alterada_na_v0_3: false
+- rubrica: G39
+  jurisdicao: US
+  empresa: Planet Fitness
+  revisada_na_v0_2: false
+  existencia_da_pratica_exigida: nao
+  divulgacao_exigida: 'Item 407(h): descrever o papel do conselho na supervisao de risco; nao ha referencia a ESG. Item 1C
+    e de cibersegurança'
+  cumpra_ou_explique: Nao
+  exigencia: Sem dever de supervisao ESG.
+  base_legal: Regulation S-K Item 407(h)
+  citacao_curta: extent of the board's role in the risk oversight
+  url:
+  - https://www.law.cornell.edu/cfr/text/17/229.407
+  verificado_em: '2026-11-17'
+  status: confirmed
+  evidencia: primaria
+  afirmacao_em_rubrics_v0_2: Sem obrigacao.
+  veredito: Confere.
+  muda_criterio_de_nivel: nao
+  correcao_proposta: '-'
+  alterada_na_v0_3: false
+- rubrica: G39
+  jurisdicao: UK
+  empresa: The Gym Group
+  revisada_na_v0_2: true
+  status_v0_1: unverified
+  existencia_da_pratica_exigida: 'não: o texto manda DESCREVER a governança de riscos climáticos, não ter supervisão; o Código
+    2024 não trata de ESG no conselho'
+  divulgacao_exigida: 'Sim: o strategic report deve descrever os arranjos de governança para avaliar e gerir riscos e oportunidades
+    climáticos; esse subitem (a) não pode ser omitido (a omissão do (4A) só alcança (e)-(h)).'
+  cumpra_ou_explique: Sim para o TCFD (UKLR 6.6.6R(8)) e para o Código (comply-or-explain); a lei é dever de divulgar
+  exigencia: 'Companies Act s.414CB(2A)(a)-(d) obrigatórios; (4A) permite omitir só (e)-(h). UKLR 6.6.6R(8): declaração sobre
+    divulgação consistente com TCFD, com explicação. Código 2024 (Provision 1 e seção de risco) fala de sustentabilidade do
+    modelo de negócio, sem atribuir ESG ao conselho.'
+  base_legal: Companies Act 2006 s.414CB(2A)(a),(4A); UKLR 6.6.6R(8); UK Corporate Governance Code 2024
+  citacao_curta: governance arrangements in relation to assessing and managing climate-related risks and opportunities
+  arquivo: data/raw/legal/data.pdf; data/raw/legal/UKLR 6 Equity shares (commercial companies)_ continuing obligations.pdf;
+    data/raw/legal/uk_corporate_governance_code_2024_krcm5ss.pdf
+  pagina: data.pdf p.60; UKLR 6 p.22; Código p.7
+  url: []
+  verificado_em: '2026-11-18'
+  status: confirmed
+  evidencia: primaria
+  afirmacao_em_rubrics_v0_2: Divulgacao climatica (TCFD/CFD) descreve governanca; UK Code recomenda.
+  veredito: 'Confere: dever de descrever a governança climática (P2) e comply-or-explain pelo TCFD; ter supervisão ESG no
+    conselho não é exigido. Os elementos dos níveis 1 a 3 continuam a pontuar para todas.'
+  classe_do_piso: P2
+  muda_criterio_de_nivel: nao
+  correcao_proposta: '-'
+  lacunas: 'Aplicabilidade a The Gym Group (traded company, mais de 500 empregados) não conferida em documento da empresa;
+    Código: leitura por busca de termos nas Provisions lidas, sem leitura integral da seção de risco. Vigência do Código por
+    exercício: o UK Corporate Governance Code 2024 só se aplica a períodos contábeis iniciados a partir de 01/01/2025 (Código
+    2024 p.6; Provision 29 a partir de 01/01/2026); para períodos iniciados de 01/01/2019 até 31/12/2024 (FY2024 da The Gym
+    Group) vale o Código de julho de 2018 (2018-uk-corporate-governance-code-final.pdf p.6), agora recebido e lido: a Provision
+    6 tem o mesmo texto nas duas edições (2018 p.8; 2024 p.8) e o Código 2018 também não menciona ESG na remuneração (Provisions
+    32-41, p.16-17) nem atribui ESG ao conselho (Provision 1, p.7; Provision 29, p.15). Datas de início do exercício da empresa
+    não conferidas em documento da empresa.'
+  status_v0_2: confirmed
+  alterada_na_v0_3: true
+- rubrica: G39
+  jurisdicao: 'NO'
+  empresa: SATS
+  revisada_na_v0_2: false
+  existencia_da_pratica_exigida: nao
+  divulgacao_exigida: ESRS 2 GOV-1/GOV-2 (igual a NL)
+  cumpra_ou_explique: Nao
+  exigencia: Igual a NL.
+  base_legal: ESRS 2 GOV-1 e GOV-2
+  citacao_curta: whether, by whom and how frequently
+  url:
+  - https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202302772
+  - https://www.thommessen.no/en/sustainability/database/regulation/corporate-sustainable-reporting-directive
+  verificado_em: '2026-11-17'
+  status: corrected
+  evidencia: primaria (ESRS) + secundaria (vigencia)
+  afirmacao_em_rubrics_v0_2: 'ESRS 2 GOV-1/GOV-2: descrever.'
+  veredito: 'Igual a NL: confere quanto a existencia; os niveis 1 a 3 sao conteudo exigido.'
+  muda_criterio_de_nivel: sim (igual a NL)
+  correcao_proposta: Igual a NL.
+  alterada_na_v0_3: false
+- rubrica: G39
+  jurisdicao: AU
+  empresa: Viva Leisure
+  revisada_na_v0_2: true
+  status_v0_1: unverified
+  existencia_da_pratica_exigida: 'não: Rec. 7.1 e 7.4 são recomendações; a norma climática manda descrever o órgão responsável,
+    não ter'
+  divulgacao_exigida: 'Sim: AASB S2 par. 6 exige identificar o órgão ou indivíduo responsável pela supervisão de riscos e
+    oportunidades climáticos (para quem aplicar a norma); a Rec. 7.4 pede divulgar exposição material a riscos ambientais
+    ou sociais e sua gestão.'
+  cumpra_ou_explique: Sim (Recs. 7.1 e 7.4 'if not, why not', via Listing Rule 4.10.3)
+  exigencia: 'CGC 4ª ed., Rec. 7.1(a): comitê para supervisionar risco; Rec. 7.4: divulgar exposição material a riscos ambientais
+    ou sociais e como são geridos; AASB S2 par. 6: órgão de governança e papel da gestão.'
+  base_legal: ASX Corporate Governance Principles and Recommendations, 4ª ed., Recs. 7.1 e 7.4; ASX Listing Rule 4.10.3; AASB
+    S2 par. 6
+  citacao_curta: whether it has any material exposure to environmental or social risks
+  arquivo: data/raw/legal/cgc-principles-and-recommendations-fourth-edn.pdf; data/raw/legal/Chapter04.pdf; data/raw/legal/AASBS2_09-24.pdf
+  pagina: CGC p.29 (Rec. 7.1) e p.30 (Rec. 7.4; marcas de nota de rodapé omitidas na citação); Chapter04 p.9; AASB S2 p.6-7
+  url: []
+  verificado_em: '2026-11-18'
+  status: confirmed
+  evidencia: primaria
+  afirmacao_em_rubrics_v0_2: Codigo ASX recomenda (7.1, 7.4); nao e lei.
+  veredito: 'Confere: o código ASX recomenda (não é lei) e a norma climática exige descrever. A Rec. 7.1 trata de comitê de
+    RISCO em geral, sem nomear ESG, e a 7.4 de divulgação. Nenhum critério do G39 sai.'
+  classe_do_piso: P2 / cumpra-ou-explique
+  muda_criterio_de_nivel: nao
+  correcao_proposta: '-'
+  lacunas: Corporations Act não recebida (nada sobre dever legal de supervisão ESG pode ser afirmado além do conjunto lido);
+    4ª edição (2019); grupo da Viva no regime climático não determinado.
+  alterada_na_v0_3: false

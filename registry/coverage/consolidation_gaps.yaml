@@ -1,0 +1,71 @@
+# Lacunas explícitas registradas pelo Architect na consolidação (2026-11-16).
+#
+# Estes temas não receberam nenhuma relação dos especialistas. Em vez de ficarem
+# ausentes da matriz, são registrados como `under_investigation` contra a fonte
+# documental mais provável, para que a lacuna apareça nas consultas. Nenhuma destas
+# relações afirma que o dado existe.
+links:
+  - indicator_ref: E-WASTE
+    source_id: smartfit-ri
+    coverage: under_investigation
+    rationale: "Resíduos, quando divulgados, costumam constar de relatório de sustentabilidade publicado no site de RI; nenhuma fonte catalogada foi verificada para este tema."
+    limitations: "Não foi localizada seção dedicada de relatório de sustentabilidade no RI da Smart Fit; conteúdo da seção Sustentabilidade não inspecionado. Lacuna aberta."
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: E-CLIMATE-TRANS
+    source_id: cdp-corporate-scores
+    coverage: under_investigation
+    rationale: "O questionário e os scores do CDP tratam de riscos e metas climáticas; não foi verificado se a Smart Fit responde ao CDP nem o que é público."
+    limitations: "Participação da Smart Fit no CDP não verificada; termos do CDP restringem o uso a fins internos não comerciais. Lacuna aberta."
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: S-TRAINING
+    source_id: smartfit-ri
+    coverage: under_investigation
+    rationale: "Indicadores de capacitação, quando divulgados, constam de relatórios da companhia; nenhuma fonte pública estruturada foi identificada para este tema."
+    limitations: "Nenhuma evidência de divulgação de horas ou investimento em treinamento foi localizada. Lacuna aberta."
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: S-PRIVACY
+    source_id: smartfit-ri
+    coverage: under_investigation
+    rationale: "Incidentes e práticas de proteção de dados podem constar de fatores de risco e relatórios da companhia; a publicação de sanções pela ANPD não pôde ser catalogada."
+    limitations: "Página oficial da ANPD inacessível na pesquisa (404/401), fonte não catalogada; nenhuma divulgação da companhia verificada. Lacuna aberta."
+    evidence: []
+    last_verified: 2026-11-16
+  # Relações da fonte acrescentada após a auditoria independente. Todas `potential`:
+  # a página-índice declara o que os relatórios contêm, mas nenhum relatório foi aberto.
+  - indicator_ref: E-GHG
+    source_id: smartfit-relatorio-sustentabilidade
+    coverage: potential
+    rationale: "A página de Sustentabilidade do RI declara a divulgação do primeiro inventário de GEE (GHG Protocol) no ciclo 2025."
+    limitations: "Inventário não aberto; escopos cobertos não verificados; declarado apenas para a operação Brasil."
+    evidence:
+      - url: https://investor.smartfit.com.br/en/the-group/sustainability-2/
+        note: "Menciona o primeiro inventário de emissões de GEE da operação Brasil conforme o GHG Protocol."
+        accessed: 2026-11-16
+    last_verified: 2026-11-16
+  - indicator_ref: E-ENERGY
+    source_id: smartfit-relatorio-sustentabilidade
+    coverage: potential
+    rationale: "O relatório de 2024 declara adoção de métricas SASB; o padrão setorial aplicável inclui gestão de energia (ver docs/methodology/FRAMEWORK_REVIEW.md)."
+    limitations: "Relatório não aberto; a presença de dado de consumo de energia não foi verificada."
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: G-DISCLOSURE
+    source_id: smartfit-relatorio-sustentabilidade
+    coverage: potential
+    rationale: "A página declara relatório conforme GRI (2023), métricas SASB e asseguração externa (2024) e dupla materialidade (2025)."
+    limitations: "Escopo e nível da asseguração não verificados; índices GRI/SASB não inspecionados."
+    evidence:
+      - url: https://investor.smartfit.com.br/en/the-group/sustainability-2/
+        note: "Declara GRI, SASB, asseguração por auditor externo e dupla materialidade."
+        accessed: 2026-11-16
+    last_verified: 2026-11-16
+  - indicator_ref: S-WORKFORCE
+    source_id: smartfit-relatorio-sustentabilidade
+    coverage: potential
+    rationale: "Relatórios conforme GRI costumam trazer indicadores de pessoal; a página não detalha os temas divulgados."
+    limitations: "Hipótese: nenhum indicador social foi verificado no relatório."
+    evidence: []
+    last_verified: 2026-11-16

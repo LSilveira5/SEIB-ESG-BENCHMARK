@@ -1,0 +1,109 @@
+# SEIB — CONJUNTO PONTUÁVEL v0.3 (método SCORING_METHOD_V0.3, Ciclo 3). PRELIMINAR.
+# Autor: esg-specialist, 2026-11-17, delegação do architect. Arquivo novo; não altera
+# indicator_matrix_v0.3.yaml (que segue fonte de temas, polaridade e classes) nem nenhum pilot.
+# Lido pelo motor 0.8.0 quando pilot.method_v03.enabled = true (method_v03.scoring_set_file).
+# Com method_v03 ausente ou desligado, o motor usa a matriz v0.3 como na v0.7.
+#
+# Regras (SCORING_METHOD_V0.3 §2):
+#  - uma unidade por overlap_group; o indicador listado é o que pontua a unidade;
+#  - tema = Subcategoria do dicionário (cópia verbatim, como na matriz v0.3);
+#  - kind: quant_rank (percentil por posto médio) | rubric_level (mapa fixo do rubrics_v0.2) |
+#    fixed_map (mapa fixo do pilot: G07);
+#  - publication_override: force_descriptive mantém a decisão V-2 da auditoria da v0.3 (S08);
+#  - data_status_*: contagem na base atual (exports/ciclo2/indicator_scores.csv v0.7, fitness_core,
+#    conjunto de referência; rubricas: indicator_matrix_long.csv e RUBRICS_PROPOSAL_V0.1 §4).
+#    "com valor" = valor comparável (linha use que chega ao motor); "sem nota" lista a categoria
+#    de ausência. Para rubricas, "evidência" = trecho avaliável já na base (nível NÃO atribuído).
+version: 0.3.0
+status: preliminary
+method_doc: docs/methodology/SCORING_METHOD_V0.3.md
+rubrics_file: config/scoring/rubrics_v0.2.yaml
+reference_set: [smartfit, basic-fit, planet-fitness, the-gym-group, sats, viva-leisure]
+
+pillar_structure:   # temas da estrutura completa (base da cobertura ESTRUTURAL)
+  E: [Energia e eficiência, Clima e emissões, Água, Resíduos e circularidade]
+  S: [Trabalhadores, "Saúde, segurança e direitos", Clientes e impacto social, "Consumidores, fornecedores e comunidades"]
+  G: [Conselho de administração, Compliance e integridade, Transparência e remuneração, "Cibersegurança, franquias e estratégia"]
+  themes_without_unit: {E: [Exposição e resiliência]}   # sem unidade pontuável: fora da estrutura
+
+units:
+# ------------------------------- E -----------------------------------------------------------
+- {unit_id: energy_intensity, indicator_id: E02, pillar: E, theme: Energia e eficiência, kind: quant_rank, polarity: lower_is_better,
+   origin: v0.7, data_status_2025: "com valor 5 (SF*,BF,PF,TGG,SATS); Viva não divulgado. *SF LIMITE INFERIOR (posição robusta)",
+   data_status_2024: "com valor 5 (SF*,BF,PF,TGG,SATS); Viva não divulgado"}
+- {unit_id: renewable_energy, indicator_id: E05, pillar: E, theme: Energia e eficiência, kind: quant_rank, polarity: higher_is_better,
+   origin: v0.7, data_status_2025: "com valor 5 (SF LIMITE SUPERIOR não robusto, BF, PF, TGG ESTIMATIVA, SATS); Viva não divulgado",
+   data_status_2024: "com valor 3 (BF,PF,SATS) -> indicativo; SF e TGG não comparáveis; Viva não divulgado"}
+- {unit_id: ghg_intensity, indicator_id: E16, pillar: E, theme: Clima e emissões, kind: quant_rank, polarity: lower_is_better,
+   origin: v0.7, proxy_substitution: [PX-E16-PERCLUB, PX-E16-MEMBEST],
+   data_status_2025: "com valor 4 (SF LIMITE SUPERIOR, BF LIMITE SUPERIOR, TGG, SATS); PF não comparável (proxy admissível); Viva não divulgado",
+   data_status_2024: "com valor 2 (TGG,SATS) -> só dado; BF e PF não comparáveis; SF e Viva não divulgado"}
+- {unit_id: climate_target, indicator_id: E19, pillar: E, theme: Clima e emissões, kind: rubric_level, polarity: higher_is_better,
+   origin: rubrics_v0.2, data_status_2025: "evidência 3 (BF 'em desenvolvimento', TGG SBTi, SATS meta própria); SF a coletar (regra do nível 0); PF e Viva silêncio/não coletado",
+   data_status_2024: "evidência 2 (BF, SATS); TGG a coletar; SF, PF, Viva não divulgado"}
+- {unit_id: water_intensity, indicator_id: E22, pillar: E, theme: Água, kind: quant_rank, polarity: lower_is_better,
+   origin: v0.7, data_status_2025: "com valor 0 (SF e PF não comparáveis; BF, TGG, SATS, Viva não divulgado) -> tema não avaliado",
+   data_status_2024: "com valor 0 -> tema não avaliado"}
+- {unit_id: waste_intensity, indicator_id: E30, pillar: E, theme: Resíduos e circularidade, kind: quant_rank, polarity: lower_is_better,
+   origin: v0.7, data_status_2025: "com valor 1 (TGG)", data_status_2024: "com valor 1 (TGG)"}
+- {unit_id: waste_destination, indicator_id: E31, pillar: E, theme: Resíduos e circularidade, kind: quant_rank, polarity: higher_is_better,
+   origin: v0.7, data_status_2025: "com valor 1 (TGG)", data_status_2024: "com valor 1 (TGG)"}
+- {unit_id: equipment_circularity, indicator_id: E34, pillar: E, theme: Resíduos e circularidade, kind: quant_rank, polarity: higher_is_better,
+   origin: v0.7, data_status_2025: "com valor 1 (PF) -> tema Resíduos não avaliado", data_status_2024: "com valor 1 (PF)"}
+# ------------------------------- S -----------------------------------------------------------
+- {unit_id: workforce_turnover, indicator_id: S02, pillar: S, theme: Trabalhadores, kind: quant_rank, polarity: lower_is_better,
+   origin: v0.7, data_status_2025: "com valor 3 (SF,BF,SATS) -> INDICATIVO; PF, TGG, Viva não divulgado",
+   data_status_2024: "com valor 3 (SF,BF,SATS; SATS com quebra de série X-11) -> INDICATIVO"}
+- {unit_id: S06, indicator_id: S06, pillar: S, theme: Trabalhadores, kind: quant_rank, polarity: lower_is_better, transform: abs,
+   origin: v0.7, data_status_2025: "com valor 2 (BF,TGG) -> só dado; SF, PF, SATS, Viva não comparáveis",
+   data_status_2024: "com valor 2 (BF,TGG)"}
+- {unit_id: gender_representation, indicator_id: S08, pillar: S, theme: Trabalhadores, kind: quant_rank, polarity: higher_is_better, transform: "cap:50",
+   origin: v0.7, publication_override: force_descriptive,
+   publication_override_reason: "V-2 da auditoria da v0.3 (definições de liderança não homogêneas); mantido. Cenário de sensibilidade C17 o ranqueia.",
+   data_status_2025: "com valor 5 (SF,BF,TGG,SATS,Viva), descritivo forçado; PF não verificável",
+   data_status_2024: "com valor 5, descritivo forçado"}
+- {unit_id: safety_frequency, indicator_id: S17, pillar: S, theme: "Saúde, segurança e direitos", kind: quant_rank, polarity: lower_is_better,
+   origin: v0.7, data_status_2025: "com valor 1 (PF); SF, BF, TGG não comparáveis (proxies NÃO admissíveis); SATS e Viva não divulgado",
+   data_status_2024: "com valor 1 (PF)"}
+- {unit_id: S18, indicator_id: S18, pillar: S, theme: "Saúde, segurança e direitos", kind: quant_rank, polarity: lower_is_better,
+   origin: v0.7, data_status_2025: "com valor 0 (todas não divulgado)", data_status_2024: "com valor 0"}
+- {unit_id: whistleblowing, indicator_id: S23, pillar: S, theme: "Saúde, segurança e direitos", kind: rubric_level, polarity: higher_is_better,
+   origin: rubrics_v0.2, data_status_2025: "evidência 3 (SF completa; TGG e Viva parciais); BF, PF, SATS a coletar (atributos)",
+   data_status_2024: "evidência parcial 3 (SF, PF, SATS)"}
+- {unit_id: customer_experience, indicator_id: S30, pillar: S, theme: Clientes e impacto social, kind: quant_rank, polarity: higher_is_better,
+   origin: v0.7, data_status_2025: "com valor 0 (SF não verificável; PF e TGG não comparáveis; demais não divulgado) -> tema não avaliado",
+   data_status_2024: "com valor 0 -> tema não avaliado"}
+- {unit_id: supplier_assessment_social, indicator_id: S38, pillar: S, theme: "Consumidores, fornecedores e comunidades", kind: rubric_level, polarity: higher_is_better,
+   origin: rubrics_v0.2, data_status_2025: "evidência 0 na base; SF, BF, PF, SATS não divulgado no relatório; SATS, TGG, Viva a coletar em declarações legais separadas",
+   data_status_2024: "evidência 0; não coletado"}
+# ------------------------------- G -----------------------------------------------------------
+- {unit_id: G01, indicator_id: G01, pillar: G, theme: Conselho de administração, kind: quant_rank, polarity: higher_is_better,
+   origin: v0.7, data_status_2025: "com valor 6 (SATS PROVISÓRIO 7 de 7)", data_status_2024: "com valor 6 (SATS PROVISÓRIO)"}
+- {unit_id: board_gender, indicator_id: G03, pillar: G, theme: Conselho de administração, kind: quant_rank, polarity: higher_is_better, transform: "cap:50",
+   origin: v0.7, data_status_2025: "com valor 6", data_status_2024: "com valor 6"}
+- {unit_id: G05, indicator_id: G05, pillar: G, theme: Conselho de administração, kind: quant_rank, polarity: higher_is_better,
+   origin: v0.7, data_status_2025: "com valor 4 (BF,TGG,SATS,Viva); PF só piso (proxy NÃO admissível); SF não divulgado",
+   data_status_2024: "com valor 3 (BF,TGG,Viva) -> INDICATIVO"}
+- {unit_id: G07, indicator_id: G07, pillar: G, theme: Conselho de administração, kind: fixed_map, polarity: higher_is_better,
+   origin: v0.7, data_status_2025: "com valor 6, todos 'separated' -> retirado por empate", data_status_2024: "com valor 5, empate -> retirado"}
+- {unit_id: G09, indicator_id: G09, pillar: G, theme: Conselho de administração, kind: quant_rank, polarity: higher_is_better,
+   origin: v0.7, data_status_2025: "com valor 6 (SF LIMITE INFERIOR)", data_status_2024: "com valor 6 (SF LIMITE INFERIOR)"}
+- {unit_id: ethics_training, indicator_id: G13, pillar: G, theme: Compliance e integridade, kind: rubric_level, polarity: higher_is_better,
+   origin: rubrics_v0.2, data_status_2025: "evidência 3 (SF % com perímetro a verificar, PF 100%, Viva descrito); BF e SATS não divulgado; TGG a coletar",
+   data_status_2024: "evidência 2 (SF, PF)"}
+- {unit_id: esg_targets, indicator_id: G24, pillar: G, theme: Transparência e remuneração, kind: rubric_level, polarity: higher_is_better,
+   origin: rubrics_v0.2, data_status_2025: "evidência 3 (BF sem metas, SATS, TGG); SF e PF a coletar; Viva não divulgado",
+   data_status_2024: "evidência 3 parciais (BF, PF, SF)"}
+- {unit_id: esg_incentives, indicator_id: G27, pillar: G, theme: Transparência e remuneração, kind: rubric_level, polarity: higher_is_better,
+   origin: rubrics_v0.2 (lote A), data_status_2025: "evidência 5 (SF, BF, PF, TGG, SATS); Viva não verificável (objetivos sem conteúdo)",
+   data_status_2024: "evidência 5 (Viva não divulgado)"}
+- {unit_id: board_esg_oversight, indicator_id: G39, pillar: G, theme: "Cibersegurança, franquias e estratégia", kind: rubric_level, polarity: higher_is_better,
+   origin: rubrics_v0.2 (lote A), data_status_2025: "evidência 6", data_status_2024: "evidência 3 (+TGG, BF a coletar; Viva não divulgado)"}
+
+not_in_set:   # candidatos examinados e deixados fora, com motivo
+  - {indicator_id: E37, reason: "rubrica não adotada (rubrics_v0.2.not_adopted)"}
+  - {indicator_id: G31, reason: "rubrica não adotada"}
+  - {indicator_id: G38, reason: "rubrica não adotada (piso legal para 3 das 6)"}
+  - {indicator_id: S07, reason: "contexto (sem meta universal, dicionário); não é proxy de S08"}
+  - {indicator_id: S03, reason: "alternativa em workforce_turnover; não divulgado pelas seis"}
+  - {indicator_id: S16, reason: "alternativa em safety_frequency (S17 preferido; troca S16->S17 segue pendente de aprovação, V-12)"}

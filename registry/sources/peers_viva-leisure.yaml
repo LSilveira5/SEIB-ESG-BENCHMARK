@@ -1,0 +1,44 @@
+# Fontes da Viva Leisure Limited (ASX: VVA) — coleta do piloto, ciclo 1 (docs/phase-2/02_COLLECTION_PROTOCOL.md).
+# Verificado em 2026-11-16 por leitura das páginas públicas do site de investidores da empresa.
+entries:
+  - id: viva-leisure-investors
+    name: Viva Leisure Limited — Investor Centre (relatórios anuais, Corporate Governance Statement e relatórios WGEA)
+    entry_type: data_source
+    category: corporate_disclosure
+    provider: Viva Leisure Limited (ASX VVA)
+    url: https://vivaleisure.group/investor-centre/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: public_download
+    authentication: none
+    cost: free
+    geographic_coverage: "Viva Leisure Limited e controladas (Austrália; franquias também em Nova Zelândia, Índia, Singapura e Reino Unido conforme o relatório anual 2026)"
+    historical_coverage: "Relatórios anuais FY2019 a FY2026 listados na página de relatórios anuais (exercício encerrado em 30 de junho); Corporate Governance Statement de 30/06/2025 e relatórios WGEA 2026 na página de governança"
+    update_frequency: "anual (relatório anual e Corporate Governance Statement); WGEA anual"
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://vivaleisure.group/annual-reports/
+        note: Página lista os PDFs dos relatórios anuais 2019 a 2026 hospedados em files.dash.vivaleisure.app; acesso público sem login (HTTP 200 em 2026-11-16).
+        accessed: 2026-11-16
+      - url: https://vivaleisure.group/corporate-governance/
+        note: Página lista o Corporate Governance Statement de 30/06/2025, políticas e os relatórios WGEA 2026, todos em PDF público.
+        accessed: 2026-11-16
+      - url: https://vivaleisure.group/robots.txt
+        note: robots.txt permite rastreamento geral (Allow /; Disallow /api/) e declara Content-Signal search=yes, ai-input=yes, ai-train=no.
+        accessed: 2026-11-16
+      - url: https://vivaleisure.group/legal/
+        note: Página legal consultada; não foi localizada cláusula explícita sobre armazenamento ou redistribuição dos relatórios, por isso as permissões permanecem unknown.
+        accessed: 2026-11-16
+    limitations: "Termos de uso do site não fornecem permissão explícita de armazenamento/redistribuição (unknown); uso interno autorizado apenas pela decisão do piloto (docs/phase-2/02_COLLECTION_PROTOCOL.md §3). Content-Signal do robots.txt declara ai-train=no: os documentos não devem ser usados para treinar modelos. Os PDFs ASX (announcements.asx.com.au) não foram acessados (HTTP 403 na Fase 1.5); o relatório anual 2025 não traz o parecer do auditor em formato legível, e os relatórios 2024 e 2026 trazem o parecer como imagem."
+    notes: "O site oficial migrou de vivaleisure.com.au para vivaleisure.group (redirecionamento HTTP 302 observado em 2026-11-16). Moeda de apresentação AUD (demonstrações em dólares australianos, símbolo $); exercício encerrado em 30 de junho."

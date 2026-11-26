@@ -1,0 +1,338 @@
+# Fontes de qualidade do trabalho (certificações, rankings de empregador, avaliações de empregados).
+# Coleta de 2026-11-17, somente leitura, agente research. Dados em data/staging/_external_refs/.
+# Ratings e selos externos são REFERÊNCIAS INDEPENDENTES (SCORING_METHOD_V0.2, seção 10): sem média entre
+# provedores, sem equiparar escalas, sem entrar em nota de pilar. `related_indicators` fica vazio de propósito.
+# Termos de uso de certificadores não foram lidos: permissões `unknown`. Plataformas de avaliação: ver cada entrada.
+entries:
+  - id: wq-glassdoor
+    name: Glassdoor (avaliações de empregados e Best Places to Work)
+    entry_type: data_source
+    category: social_labor
+    provider: Glassdoor LLC
+    url: https://www.glassdoor.com/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: unknown
+    cost: unknown
+    geographic_coverage: "Multi-país (perfis por país; cobertura por empresa não verificada)"
+    historical_coverage: unknown
+    update_frequency: contínua (avaliações voluntárias)
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: deferred
+    priority: P3
+    last_verified: 2026-11-17
+    verification_status: unverified
+    evidence:
+      - url: https://www.glassdoor.com/about/terms/
+        note: Falha de acesso - HTTP 403 ao buscar os termos de uso; também 403 em glassdoor.com.br/about/terms/. Termos NÃO lidos.
+        accessed: 2026-11-17
+    limitations: >-
+      Termos de uso não lidos; por isso nenhum perfil de empresa foi acessado (regra do projeto) e nenhum
+      agregado foi registrado. O usuário pode consultar manualmente as páginas públicas e informar nota geral,
+      nº de avaliações, % que recomenda, aprovação do CEO, país e data. Avaliações são voluntárias e
+      autosselecionadas.
+    notes: null
+
+  - id: wq-indeed
+    name: Indeed (avaliações de empresas)
+    entry_type: data_source
+    category: social_labor
+    provider: Indeed, Inc.
+    url: https://www.indeed.com/companies
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: unknown
+    cost: unknown
+    geographic_coverage: "Multi-país (perfis por país; cobertura por empresa não verificada)"
+    historical_coverage: unknown
+    update_frequency: contínua (avaliações voluntárias)
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: deferred
+    priority: P3
+    last_verified: 2026-11-17
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.indeed.com/legal
+        note: >-
+          Termos (atualizados em 29/09/2026) lidos em parte (caracteres 0-200.000 de 348.953). A seção 2 proíbe
+          "scraping the database"; a seção D reserva direitos não concedidos. Não localizei cláusula específica
+          sobre reprodução de avaliações no trecho lido.
+        accessed: 2026-11-17
+    limitations: >-
+      Leitura parcial dos termos (cerca de 43% do texto não lida) e cláusula contra scraping; nenhuma consulta
+      automatizada foi feita e nenhum perfil foi acessado. Consulta manual pelo usuário permanece possível.
+      Avaliações voluntárias e autosselecionadas.
+    notes: null
+
+  - id: wq-kununu
+    name: Kununu (avaliações de empregadores)
+    entry_type: data_source
+    category: social_labor
+    provider: New Work SE
+    url: https://www.kununu.com/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: unknown
+    cost: unknown
+    geographic_coverage: unknown
+    historical_coverage: unknown
+    update_frequency: contínua (avaliações voluntárias)
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: deferred
+    priority: P3
+    last_verified: 2026-11-17
+    verification_status: unverified
+    evidence:
+      - url: https://www.kununu.com/br/terms-of-use
+        note: Falha de acesso - HTTP 405 ao buscar os termos (também em /us/terms-of-use). Termos NÃO lidos.
+        accessed: 2026-11-17
+    limitations: >-
+      Termos não lidos; nenhum perfil acessado. Cobertura de Smart Fit e pares não verificada. Consulta manual
+      pelo usuário, se desejada.
+    notes: null
+
+  - id: wq-comparably
+    name: Comparably (avaliações e scores de cultura)
+    entry_type: data_source
+    category: social_labor
+    provider: Comparably, Inc.
+    url: https://www.comparably.com/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: unknown
+    cost: unknown
+    geographic_coverage: unknown
+    historical_coverage: unknown
+    update_frequency: unknown
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: deferred
+    priority: P3
+    last_verified: 2026-11-17
+    verification_status: unverified
+    evidence:
+      - url: https://www.comparably.com/terms
+        note: Falha de acesso - HTTP 403 ao buscar os termos de uso. Termos NÃO lidos.
+        accessed: 2026-11-17
+    limitations: >-
+      Termos não lidos; nenhum perfil acessado. Amostras são autosselecionadas e, em perfis pequenos, muito
+      reduzidas.
+    notes: null
+
+  - id: wq-gptw
+    name: Great Place to Work (certificação e rankings)
+    entry_type: data_source
+    category: social_labor
+    provider: Great Place to Work Institute (filiais nacionais)
+    url: https://www.greatplacetowork.com/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: none
+    cost: unknown
+    geographic_coverage: "Multi-país; selos por país e por entidade legal ou marca"
+    historical_coverage: unknown
+    update_frequency: anual (ciclos de certificação de 12 meses segundo post da TotalPass)
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: deferred
+    priority: P2
+    last_verified: 2026-11-17
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.greatplacetowork.no/lister/europas-beste-arbeidsplasser-2024
+        note: >-
+          Página do certificador descreve a lista Europa 2024: baseada em pesquisas confidenciais com empregados;
+          exige certificação GPTW e presença em listas nacionais.
+        accessed: 2026-11-17
+      - url: https://www.greatplacetowork.com/certified-company/7047056
+        note: >-
+          Perfil de empresa certificada (outra empresa) mostra o formato do dado: % que dizem ser ótimo lugar para
+          trabalhar versus empresa típica do país, sem data de validade.
+        accessed: 2026-11-17
+    limitations: >-
+      Termos de uso e custo da certificação não lidos. Diretório brasileiro (certificadas.gptw.com.br) é
+      renderizado por JavaScript e não pôde ser lido; "não consta" para as empresas do universo não foi afirmado.
+      Participação é voluntária e iniciada pela empresa.
+    notes: null
+
+  - id: wq-best-companies
+    name: Best Companies (acreditação e Sunday Times Best Places to Work)
+    entry_type: data_source
+    category: social_labor
+    provider: Best Companies Ltd
+    url: https://www.b.co.uk/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: none
+    cost: unknown
+    geographic_coverage: Reino Unido
+    historical_coverage: unknown
+    update_frequency: anual
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: deferred
+    priority: P2
+    last_verified: 2026-11-17
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.b.co.uk/companies/the-gym-group-plc
+        note: >-
+          Perfil da The Gym Group: sem pesquisa nos últimos 2 anos; acreditação de 1 estrela "no longer valid";
+          o programa mede a experiência dos empregados por pesquisa de engajamento.
+        accessed: 2026-11-17
+    limitations: Termos de uso e custo não lidos. Participação é voluntária e iniciada pela empresa.
+    notes: null
+
+  - id: wq-inspiring-workplaces
+    name: Inspiring Workplaces (prêmios Australasian Inspiring Workplaces)
+    entry_type: data_source
+    category: social_labor
+    provider: Inspiring Workplaces
+    url: https://www.inspiring-workplaces.com/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: none
+    cost: unknown
+    geographic_coverage: Austrália e Nova Zelândia
+    historical_coverage: unknown
+    update_frequency: anual
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: deferred
+    priority: P3
+    last_verified: 2026-11-17
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.inspiring-workplaces.com/company/viva-leisure/
+        note: >-
+          Perfil da Viva Leisure: vencedora Australásia 2026 e dois badges (Wellbeing, Inclusion); julgamento
+          independente da entrada escrita da empresa, sem menção a pesquisa com empregados.
+        accessed: 2026-11-17
+    limitations: Termos de uso e custo de inscrição não lidos. Prêmio por inscrição.
+    notes: null
+
+  - id: wq-where-you-work-matters
+    name: Where You Work Matters (American Opportunity Index)
+    entry_type: data_source
+    category: social_labor
+    provider: Schultz Family Foundation e Burning Glass Institute
+    url: https://whereyouworkmatters.org/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: none
+    cost: unknown
+    geographic_coverage: Estados Unidos (cerca de 1.750 empregadores)
+    historical_coverage: unknown
+    update_frequency: anual (edição 2026 vista)
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: deferred
+    priority: P3
+    last_verified: 2026-11-17
+    verification_status: partially_verified
+    evidence:
+      - url: https://whereyouworkmatters.org/
+        note: >-
+          Descreve a lista como índice independente baseado em progressão de carreira de mais de 12 milhões de
+          trabalhadores, sem pesquisa com empregados; tiers Platinum e Gold.
+        accessed: 2026-11-17
+    limitations: >-
+      Termos de uso não lidos; lista completa não lida (página inicial mostra 22 "leaders"). A inclusão da
+      Planet Fitness como Platinum vem do comunicado da companhia (09/04/2026).
+    notes: null
+
+  - id: wq-forbes-best-employers
+    name: Forbes America's Best Employers (com Statista)
+    entry_type: data_source
+    category: social_labor
+    provider: Forbes e Statista
+    url: https://www.forbes.com/sites/forbesstaff/2023/03/22/americas-best-midsize-employers-2023-the-top-100/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: none
+    cost: unknown
+    geographic_coverage: Estados Unidos
+    historical_coverage: unknown
+    update_frequency: anual
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: deferred
+    priority: P3
+    last_verified: 2026-11-17
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.prnewswire.com/news-releases/planet-fitness-recognized-by-forbes-as-one-of-americas-best-employers-2023-301747973.html
+        note: >-
+          Comunicado da Planet Fitness (15/02/2023) descreve o programa: Forbes e Statista, cerca de 3.500
+          empresas consideradas, 500 reconhecidas, pesquisa com cerca de 45.000 americanos sobre recomendar o empregador.
+        accessed: 2026-11-17
+    limitations: >-
+      Metodologia vista apenas em comunicado de companhia; página da Forbes (url da entrada) vista só em resultado
+      de busca, não lida. Termos de uso não lidos.
+    notes: null

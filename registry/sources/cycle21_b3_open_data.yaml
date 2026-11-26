@@ -1,0 +1,43 @@
+# Ciclo 2.1 — dados abertos estruturados da CVM para a comparação nacional (grupo b3_adjusted).
+# data-engineer, 2026-11-17, a pedido do architect. Só entram fontes NOVAS: cvm-fre, cvm-dfp e
+# cvm-fca já estão em corporate_financial.yaml. Inventário e regras: docs/phase-2.1/04_B3_DADOS_ABERTOS.md.
+# Arquivos baixados (públicos, sem login) e guardados por SHA-256 em data/raw/cvm-cgvn/.
+entries:
+  - id: cvm-cgvn
+    name: CVM — Dados Abertos — Cias Abertas, Informe do Código de Governança (ICBGC)
+    entry_type: dataset
+    category: regulatory
+    provider: CVM (Comissão de Valores Mobiliários)
+    url: https://dados.cvm.gov.br/dataset/cia_aberta-doc-cgvn
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: open_with_conditions
+    data_license: "ODbL-1.0"
+    access_type: public_download
+    authentication: none
+    cost: free
+    geographic_coverage: "Brasil (companhias abertas registradas na CVM obrigadas ao Informe)"
+    historical_coverage: "Lotes anuais 2018 a 2026 no diretório DADOS; a página declara os informes dos últimos cinco anos"
+    update_frequency: "lotes reprocessados pela CVM (todos os lotes 2022-2026 com data de 15/11/2026 na listagem)"
+    related_indicators: [G-BOARD, G-ETHICS, G-RISK-AUDIT, G-COMPENSATION]
+    storage_permission: allowed_with_conditions
+    redistribution_permission: allowed_with_conditions
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P1
+    last_verified: 2026-11-17
+    verification_status: verified
+    evidence:
+      - url: https://dados.cvm.gov.br/dataset/cia_aberta-doc-cgvn
+        note: "Página do conjunto de dados: licença 'Licença Aberta para Bases de Dados (ODbL) do Open Data Commons'; documento previsto no art. 32 da Resolução CVM 80; informes dos últimos cinco anos."
+        accessed: 2026-11-17
+      - url: https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/CGVN/DADOS/
+        note: "Listagem: cgvn_cia_aberta_2018.zip a cgvn_cia_aberta_2026.zip. Cada lote tem cgvn_cia_aberta_<ano>.csv (índice: CNPJ, Código CVM, versão, datas de início/fim do exercício, data de entrega) e cgvn_cia_aberta_praticas_<ano>.csv (uma linha por prática: ID_Item, Pratica_Recomendada, Pratica_Adotada, Explicacao)."
+        accessed: 2026-11-17
+      - url: https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/CGVN/META/meta_cgvn_cia_aberta.zip
+        note: "Dicionário de dados: campos do índice e das práticas; ID_Item, Pratica_Recomendada, Pratica_Adotada, Capitulo, Principio e Explicacao sem descrição preenchida pela CVM."
+        accessed: 2026-11-17
+    limitations: "Respostas autodeclaradas no regime 'pratique ou explique'; 'Não' acompanhado de explicação é conformidade com a regra, não descumprimento. O dicionário da CVM não descreve os campos das práticas. O lote do ano Y traz o exercício Y-1 (Data_Fim_Exercicio_Social). Atribuição ODbL exigida na redistribuição."
+    notes: "Usado no grupo b3_adjusted como dado de contexto (taxa de 'Sim') e como proxies categóricas de G07, G09, G17, G26 e S23; nunca como o indicador do dicionário. Baixados em 2026-11-17: lotes 2023 a 2026 e o dicionário (META)."

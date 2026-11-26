@@ -1,0 +1,218 @@
+links:
+  - indicator_ref: X-FIN
+    source_id: factset-workstation
+    coverage: potential
+    rationale: A FactSet é provedor de dados financeiros e fundamentos; cobertura de Smart Fit depende do entitlement do usuário.
+    limitations: Nenhum conjunto de dados ou cobertura verificado em documentação pública; entitlement do usuário desconhecido.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-MARKET
+    source_id: factset-workstation
+    coverage: potential
+    rationale: Dados de mercado e custo de capital são tipicamente cobertos por terminais financeiros; não comprovado para este entitlement.
+    limitations: Não verificado em fonte primária; sujeito aos termos do contrato do usuário.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-BENCH-INTL
+    source_id: factset-workstation
+    coverage: potential
+    rationale: Pares internacionais de academias podem ser consultados se o entitlement incluir dados globais de empresas.
+    limitations: Lista de pares e cobertura não verificadas.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-BENCH-B3
+    source_id: factset-workstation
+    coverage: under_investigation
+    rationale: Cobertura de companhias da B3 pelo entitlement do usuário ainda não foi avaliada.
+    limitations: Sem documentação pública lida sobre cobertura brasileira.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-RATINGS
+    source_id: factset-workstation
+    coverage: under_investigation
+    rationale: Não se sabe se o entitlement inclui ratings ESG de terceiros ou Truvalue.
+    limitations: Conteúdo ESG da Workstation do usuário não verificado.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-CONTROVERSIES
+    source_id: factset-truvalue-sasb-scores
+    coverage: potential
+    rationale: O Truvalue SASB Scores DataFeed pontua eventos ESG positivos e negativos a partir de notícias e outras fontes externas.
+    limitations: Cobertura de Smart Fit e disponibilidade no entitlement do usuário não verificadas; dado estimado por ML.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-RATINGS
+    source_id: factset-truvalue-sasb-scores
+    coverage: potential
+    rationale: O produto entrega scores SASB, percentis setoriais e ESG Ranks para mais de 260 mil empresas segundo a FactSet.
+    limitations: É score de sinal de notícias, não rating de agência; cobertura de Smart Fit não verificada.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-BENCH-INTL
+    source_id: factset-truvalue-sasb-scores
+    coverage: potential
+    rationale: Scores comparáveis por empresa podem apoiar benchmark de pares internacionais.
+    limitations: Pares e disponibilidade não verificados.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-FIN
+    source_id: factset-developer-portal-api
+    coverage: under_investigation
+    rationale: O Developer Portal da FactSet existe, mas nenhuma API foi lida e o acesso do usuário não está confirmado.
+    limitations: Bloqueado até confirmação de acesso; portal renderizado só com título.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-RATINGS
+    source_id: factset-developer-portal-api
+    coverage: under_investigation
+    rationale: Há indício não verificado de uma API ESG no portal; precisa ser confirmado por um humano.
+    limitations: Indício vem de resultado de busca, não de página lida.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-RATINGS
+    source_id: msci-esg-ratings
+    coverage: potential
+    rationale: A MSCI publica ratings ESG AAA a CCC para empresas globais; Smart Fit não foi checada.
+    limitations: Busca pública atual não verificada; termos do site proíbem popular banco de dados sem Order Form.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-CONTROVERSIES
+    source_id: msci-esg-ratings
+    coverage: under_investigation
+    rationale: Resultados de busca citam controvérsias na ferramenta de busca da MSCI; não confirmado em página aberta.
+    limitations: Fonte secundária apenas.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-BENCH-INTL
+    source_id: msci-esg-ratings
+    coverage: potential
+    rationale: Ratings relativos ao setor permitem comparar pares globais se cobertos.
+    limitations: Cobertura de pares não verificada.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-RATINGS
+    source_id: sustainalytics-esg-risk-ratings
+    coverage: potential
+    rationale: A Sustainalytics divulgou publicamente ratings de risco ESG de mais de 4.000 empresas em 2020.
+    limitations: Smart Fit não checada; consulta pública atual não verificada.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-CONTROVERSIES
+    source_id: sustainalytics-esg-risk-ratings
+    coverage: under_investigation
+    rationale: A Sustainalytics lista Controversies Research como produto; acesso e cobertura públicos não avaliados.
+    limitations: Produto listado em página de disclosure; sem dados lidos.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-BENCH-INTL
+    source_id: sustainalytics-esg-risk-ratings
+    coverage: potential
+    rationale: Escala comparável entre setores permite benchmark de pares globais.
+    limitations: Pares não verificados.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-RATINGS
+    source_id: sp-global-esg-scores
+    coverage: potential
+    rationale: A S&P Global divulgou scores 0-100 com dimensões E, S e G para 9.200 empresas em 2021.
+    limitations: Página atual retornou 403; cobertura de Smart Fit não verificada.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-BENCH-INTL
+    source_id: sp-global-esg-scores
+    coverage: potential
+    rationale: Scores por empresa e comparação com pares do setor.
+    limitations: Pares não verificados.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-BENCH-B3
+    source_id: sp-global-esg-scores
+    coverage: under_investigation
+    rationale: O CSA alimenta índices de sustentabilidade; cobertura de companhias da B3 não avaliada.
+    limitations: Sem verificação de empresas brasileiras.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-RATINGS
+    source_id: lseg-esg-scores
+    coverage: potential
+    rationale: A LSEG oferece um localizador público de ESG Scores e declara 16 mil+ empresas.
+    limitations: Smart Fit não checada; uso público limitado a fins não comerciais, sem reprodução.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-CONTROVERSIES
+    source_id: lseg-esg-scores
+    coverage: indirect
+    rationale: A página cita controvérsias dentro de ESG Scores Plus (métricas de risco e impacto), que são insumo e não rating isolado.
+    limitations: Plus é produto separado; acesso não verificado.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-BENCH-INTL
+    source_id: lseg-esg-scores
+    coverage: potential
+    rationale: Cobertura global declarada de 99% do FTSE All-World.
+    limitations: Autodeclarado; pares não verificados.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-BENCH-B3
+    source_id: lseg-esg-scores
+    coverage: under_investigation
+    rationale: Cobertura de empresas da B3 não avaliada.
+    limitations: Sem verificação de empresas brasileiras.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-RATINGS
+    source_id: iss-esg-corporate-rating
+    coverage: under_investigation
+    rationale: A ISS lista Corporate Rating para 8.600 empresas, mas o acesso parece restrito a clientes.
+    limitations: Sem consulta pública verificada; Smart Fit não checada.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-BENCH-INTL
+    source_id: iss-esg-corporate-rating
+    coverage: under_investigation
+    rationale: Possível benchmark de pares, ainda não avaliado.
+    limitations: Acesso e cobertura desconhecidos.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-RATINGS
+    source_id: cdp-corporate-scores
+    coverage: potential
+    rationale: O CDP publica scores públicos para empresas respondentes e A Lists.
+    limitations: Smart Fit pode não ter respondido; ausência de score não é desempenho ruim; uso só interno não comercial.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-BENCH-INTL
+    source_id: cdp-corporate-scores
+    coverage: potential
+    rationale: Mais de 22.100 empresas divulgaram em 2025, permitindo comparar pares que responderam.
+    limitations: Pares da Smart Fit não verificados.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-RATINGS
+    source_id: bloomberg-esg-scores
+    coverage: potential
+    rationale: A Bloomberg declara scores ESG para mais de 12 mil empresas via Terminal ou Data License.
+    limitations: Sem acesso confirmado; Smart Fit não checada.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-BENCH-INTL
+    source_id: bloomberg-esg-scores
+    coverage: potential
+    rationale: Série histórica de mais de 10 anos autodeclarada para empresas globais.
+    limitations: Sem acesso confirmado.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-CONTROVERSIES
+    source_id: reprisk-platform
+    coverage: potential
+    rationale: A RepRisk monitora riscos ESG diariamente em mais de 361 mil empresas segundo a própria página.
+    limitations: Acesso por demonstração; Smart Fit não checada; página de marketing.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-RATINGS
+    source_id: reprisk-platform
+    coverage: indirect
+    rationale: RepRisk oferece métricas de risco, que são insumo e não rating ESG convencional.
+    limitations: Métricas e acesso não verificados.
+    evidence: []
+    last_verified: 2026-11-16

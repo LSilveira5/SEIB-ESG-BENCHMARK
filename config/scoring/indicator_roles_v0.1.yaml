@@ -1,0 +1,1398 @@
+# SEIB — papéis dos 120 indicadores no piloto de scoring (v0.1, PRELIMINAR)
+# Autor: esg-specialist, 2026-11-16. Hipóteses do piloto; não aprovadas pelo usuário.
+# Fonte: registry/indicators/original/SEIB_Data_Dictionary_v1.0.csv (IDs e nomes intocados).
+# Regras de uso: docs/methodology/SCORING_PILOT_V0.1.md.
+# rationale cita literalmente as colunas "Uso proposto no modelo", "Direção para avaliação"
+# e "Natureza da métrica"; o que vem após "Julgamento esg-specialist" é julgamento próprio.
+# pilot_use: excluded = não entra em nenhuma nota do piloto (a observação continua guardada
+# e aparece na Indicator Coverage); context_only = exibido como contexto, sem nota.
+version: 0.1.0
+status: preliminary
+source_dictionary_sha256: 88e7f3035df8bea41fc0995bfe3adedbf347e3073f5d0979a2e37c45175615e4
+roles:
+- id: E01
+  role: context
+  polarity: none
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: energy_consumption
+  preferred_in_group: false
+  comparability_prerequisites: Valor absoluto depende de porte e perímetro; não comparável entre empresas
+    sem denominador
+  rationale: 'CSV: Uso="Contexto/controle; não pontuar isoladamente"; Direção="Menor é melhor, condicionado
+    ao porte e à atividade"; Natureza="KPI absoluto / contexto". Julgamento esg-specialist: Numerador
+    de E02-E04; não pontua (CSV).'
+- id: E02
+  role: performance
+  polarity: lower_is_better
+  value_kind: quantitative
+  pilot_use: pillar_score
+  overlap_group: energy_consumption
+  preferred_in_group: true
+  comparability_prerequisites: Mesmo perímetro no numerador e no denominador (próprias vs. incl. franquias,
+    declarado); mesmo exercício de comparação; denominador com a mesma definição (média vs. fim de período);
+    energia final (não primária); sem ajuste de clima/formato no piloto
+  rationale: 'CSV: Uso="Elegível ao score após ajustes de comparabilidade"; Direção="Menor é melhor, ajustando
+    clima, formato e horário"; Natureza="Intensidade operacional". Julgamento esg-specialist: Escolhido
+    como representante do grupo porque CTX-CLUBS-TOTAL é o denominador de coleta prioritária (02_COLLECTION_PROTOCOL
+    §2); o ajuste de clima e formato pedido no CSV não é feito no piloto e fica registrado como limitação.'
+- id: E03
+  role: performance
+  polarity: lower_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: energy_consumption
+  preferred_in_group: false
+  comparability_prerequisites: Mesmo perímetro no numerador e no denominador (próprias vs. incl. franquias,
+    declarado); mesmo exercício de comparação; denominador com a mesma definição (média vs. fim de período);
+    definição uniforme de aluno ativo
+  rationale: 'CSV: Uso="Elegível ao score após validação do denominador"; Direção="Menor é melhor, condicionado
+    ao uso e ao mix de unidades"; Natureza="Intensidade operacional". Julgamento esg-specialist: Alternativa
+    no grupo energy_consumption; exibida, não pontuada (evita dupla contagem com E02).'
+- id: E04
+  role: performance
+  polarity: lower_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: energy_consumption
+  preferred_in_group: false
+  comparability_prerequisites: Mesmo perímetro no numerador e no denominador (próprias vs. incl. franquias,
+    declarado); mesmo exercício de comparação; denominador com a mesma definição (média vs. fim de período);
+    área com mesma definição (bruta vs. útil)
+  rationale: 'CSV: Uso="Elegível ao score após validação da área"; Direção="Menor é melhor, controlando
+    clima e intensidade de uso"; Natureza="Intensidade operacional". Julgamento esg-specialist: Alternativa
+    no grupo; CTX-FLOOR-AREA só é coletada se divulgada.'
+- id: E05
+  role: performance
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: pillar_score
+  overlap_group: renewable_energy
+  preferred_in_group: true
+  comparability_prerequisites: Mesmo critério de atributo renovável (contratos/certificados aceitos ou
+    não) e mesmo perímetro; % do consumo final
+  rationale: 'CSV: Uso="Elegível ao score com verificação de atributos ambientais"; Direção="Maior é melhor,
+    conforme critérios de adicionalidade e rastreabilidade"; Natureza="KPI de composição". Julgamento
+    esg-specialist: Representa o grupo. Para não premiar duas vezes a compra de renováveis, a intensidade
+    de emissões (E16) usa Scope 2 location-based.'
+- id: E06
+  role: performance
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: renewable_energy
+  preferred_in_group: false
+  comparability_prerequisites: Critério uniforme de 'unidade abastecida'
+  rationale: 'CSV: Uso="Elegível ao score como cobertura, separado de E05"; Direção="Maior é melhor, sob
+    critério uniforme"; Natureza="KPI de cobertura". Julgamento esg-specialist: CSV pede não contar E05
+    e E06 com peso integral; mantido como alternativa exibida.'
+- id: E07
+  role: process_management
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: hvac_automation
+  preferred_in_group: false
+  comparability_prerequisites: Definição de 'unidade/fornecedor coberto' e critério de cobertura uniformes;
+    perímetro declarado
+  rationale: 'CSV: Uso="Score qualitativo de implementação; não substituir resultado energético"; Direção="Maior
+    é melhor como adoção de controle, não prova isolada de economia"; Natureza="Processo/tecnologia".
+    Julgamento esg-specialist: Adoção de tecnologia não é resultado; processo de E/S não entra no pilar
+    na v0.1 (julgamento).'
+- id: E08
+  role: performance
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: excluded
+  overlap_group: hvac_automation
+  preferred_in_group: false
+  comparability_prerequisites: Medição e verificação (M&V) documentadas e método de atribuição comparável
+  rationale: 'CSV: Uso="Elegível somente com medição e verificação documentadas"; Direção="Maior economia
+    é melhor, se método de atribuição for robusto"; Natureza="Resultado / estimativa". Julgamento esg-specialist:
+    Excluído: depende de estimativa de atribuição sem M&V verificável no piloto.'
+- id: E09
+  role: disclosure_dqs
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Definição de 'unidade/fornecedor coberto' e critério de cobertura uniformes;
+    perímetro declarado
+  rationale: 'CSV: Uso="DQS/processo; score operacional apenas com evidência de uso"; Direção="Maior é
+    melhor como qualidade de gestão e medição"; Natureza="Processo / data coverage". Julgamento esg-specialist:
+    Infraestrutura de medição; exibido no painel de dados, sem peso no DDQ v0.1 (julgamento).'
+- id: E10
+  role: performance
+  polarity: conditional
+  value_kind: quantitative
+  pilot_use: excluded
+  overlap_group: energy_consumption
+  preferred_in_group: false
+  comparability_prerequisites: Série comparável e ajuste por expansão e atividade
+  rationale: 'CSV: Uso="Elegível como trajetória, usando série comparável"; Direção="Menor variação é
+    melhor apenas após ajuste por expansão e atividade"; Natureza="Trajetória". Julgamento esg-specialist:
+    Excluído: direção só vale após ajuste por expansão; redes em crescimento seriam penalizadas por escala.'
+- id: E11
+  role: performance
+  polarity: lower_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: ghg_emissions
+  preferred_in_group: false
+  comparability_prerequisites: Valor absoluto depende de porte e perímetro; não comparável entre empresas
+    sem denominador; fronteira operacional/financeira declarada
+  rationale: 'CSV: Uso="Componente de desempenho, acompanhado de intensidade e cobertura"; Direção="Menor
+    é melhor, condicionado ao porte e ao perímetro"; Natureza="KPI absoluto". Julgamento esg-specialist:
+    Absoluto: insumo de E16; escala não entra em desempenho (restrição do usuário).'
+- id: E12
+  role: performance
+  polarity: lower_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: ghg_emissions
+  preferred_in_group: false
+  comparability_prerequisites: Valor absoluto depende de porte e perímetro; não comparável entre empresas
+    sem denominador
+  rationale: 'CSV: Uso="Componente de desempenho; comparar com E13 sem somar ambos"; Direção="Menor é
+    melhor, com ajustes por consumo e geografia"; Natureza="KPI absoluto". Julgamento esg-specialist:
+    Absoluto; insumo de E16 (location-based escolhido para E16).'
+- id: E13
+  role: performance
+  polarity: lower_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: ghg_emissions
+  preferred_in_group: false
+  comparability_prerequisites: Valor absoluto depende de porte e perímetro; não comparável entre empresas
+    sem denominador; instrumentos contratuais verificados
+  rationale: 'CSV: Uso="Componente alternativo de desempenho, separado de E12"; Direção="Menor é melhor,
+    com verificação de instrumentos"; Natureza="KPI absoluto". Julgamento esg-specialist: Absoluto; não
+    usado em E16 para evitar dupla contagem com E05.'
+- id: E14
+  role: performance
+  polarity: lower_is_better
+  value_kind: quantitative
+  pilot_use: excluded
+  overlap_group: ghg_emissions
+  preferred_in_group: false
+  comparability_prerequisites: Mesmas categorias de Scope 3 e mesmo método
+  rationale: 'CSV: Uso="Elegível somente com cobertura e método comparáveis"; Direção="Menor é melhor,
+    condicionado à cobertura e metodologia"; Natureza="KPI absoluto / value chain". Julgamento esg-specialist:
+    Excluído: cobertura de categorias de Scope 3 muito heterogênea entre empresas.'
+- id: E15
+  role: performance
+  polarity: lower_is_better
+  value_kind: quantitative
+  pilot_use: excluded
+  overlap_group: ghg_emissions
+  preferred_in_group: false
+  comparability_prerequisites: Mesmos escopos e mesma moeda
+  rationale: 'CSV: Uso="Elegível ao score com consistência de escopos e moeda"; Direção="Menor é melhor";
+    Natureza="Intensidade financeira". Julgamento esg-specialist: Excluído: o piloto não faz conversão
+    cambial (01_DATA_CONTRACT_V1 §5), logo tCO2e por receita não é comparável entre moedas.'
+- id: E16
+  role: performance
+  polarity: lower_is_better
+  value_kind: quantitative
+  pilot_use: pillar_score
+  overlap_group: ghg_emissions
+  preferred_in_group: true
+  comparability_prerequisites: Mesmo perímetro no numerador e no denominador (próprias vs. incl. franquias,
+    declarado); mesmo exercício de comparação; denominador com a mesma definição (média vs. fim de período);
+    numerador = Scope 1 + Scope 2 location-based do mesmo perímetro; definição uniforme de aluno ativo
+  rationale: 'CSV: Uso="Elegível após validação do denominador e do perímetro"; Direção="Menor é melhor,
+    condicionado ao nível de uso"; Natureza="Intensidade operacional". Julgamento esg-specialist: Representante
+    do grupo por usar denominador físico. Se calculado pela plataforma (E11+E12)/S25, é natureza ''calculated''
+    com transformação registrada.'
+- id: E17
+  role: performance
+  polarity: conditional
+  value_kind: quantitative
+  pilot_use: excluded
+  overlap_group: ghg_emissions
+  preferred_in_group: false
+  comparability_prerequisites: Série com perímetro constante
+  rationale: 'CSV: Uso="Elegível como trajetória, não isoladamente"; Direção="Menor é melhor após ajuste
+    de perímetro e atividade"; Natureza="Trajetória". Julgamento esg-specialist: Excluído: só interpretável
+    após ajuste de perímetro e atividade.'
+- id: E18
+  role: disclosure_dqs
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Mesma lista de escopos/categorias de referência
+  rationale: 'CSV: Uso="DQS; não é redução de emissões"; Direção="Maior é melhor como completude de mensuração";
+    Natureza="Data coverage / DQS". Julgamento esg-specialist: Exibido no painel DDQ; sem peso na v0.1
+    para não duplicar o componente de cobertura (julgamento).'
+- id: E19
+  role: process_management
+  polarity: higher_is_better
+  value_kind: categorical
+  pilot_use: context_only
+  overlap_group: esg_targets
+  preferred_in_group: false
+  comparability_prerequisites: Mesma escala ordinal (sem meta / meta própria / meta validada externamente)
+  rationale: 'CSV: Uso="Score qualitativo de estratégia; separado de desempenho"; Direção="Maturidade
+    maior é melhor, mas não substitui desempenho realizado"; Natureza="Meta / compromisso". Julgamento
+    esg-specialist: Compromisso não é desempenho (CSV: separado de desempenho).'
+- id: E20
+  role: context
+  polarity: none
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: esg_capex
+  preferred_in_group: false
+  comparability_prerequisites: Valor absoluto depende de porte e perímetro; não comparável entre empresas
+    sem denominador
+  rationale: 'CSV: Uso="Contexto; score apenas por qualidade e resultado verificado"; Direção="Neutra
+    isoladamente; avaliar eficiência e resultado"; Natureza="Investimento / input". Julgamento esg-specialist:
+    Input financeiro; direção neutra (CSV).'
+- id: E21
+  role: context
+  polarity: none
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: water_consumption
+  preferred_in_group: false
+  comparability_prerequisites: Valor absoluto depende de porte e perímetro; não comparável entre empresas
+    sem denominador
+  rationale: 'CSV: Uso="Contexto; avaliar com E22-E24 e exposição hídrica"; Direção="Menor é melhor, condicionado
+    ao porte e à operação"; Natureza="KPI absoluto / contexto". Julgamento esg-specialist: Numerador de
+    E22-E24.'
+- id: E22
+  role: performance
+  polarity: lower_is_better
+  value_kind: quantitative
+  pilot_use: pillar_score
+  overlap_group: water_consumption
+  preferred_in_group: true
+  comparability_prerequisites: Mesmo perímetro no numerador e no denominador (próprias vs. incl. franquias,
+    declarado); mesmo exercício de comparação; denominador com a mesma definição (média vs. fim de período);
+    mesma definição de consumo vs. captação
+  rationale: 'CSV: Uso="Elegível após definição uniforme de consumo"; Direção="Menor é melhor, controlando
+    clima e serviços"; Natureza="Intensidade operacional". Julgamento esg-specialist: Representante do
+    grupo pela mesma razão de E02; clima e serviços (piscina, spa) não ajustados — limitação explícita.'
+- id: E23
+  role: performance
+  polarity: lower_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: water_consumption
+  preferred_in_group: false
+  comparability_prerequisites: Mesmo perímetro no numerador e no denominador (próprias vs. incl. franquias,
+    declarado); mesmo exercício de comparação; denominador com a mesma definição (média vs. fim de período)
+  rationale: 'CSV: Uso="Elegível após validação de aluno ativo"; Direção="Menor é melhor, ajustando frequência
+    de uso"; Natureza="Intensidade operacional". Julgamento esg-specialist: Alternativa no grupo.'
+- id: E24
+  role: performance
+  polarity: lower_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: water_consumption
+  preferred_in_group: false
+  comparability_prerequisites: Mesmo perímetro no numerador e no denominador (próprias vs. incl. franquias,
+    declarado); mesmo exercício de comparação; denominador com a mesma definição (média vs. fim de período);
+    contagem de visitas comparável
+  rationale: 'CSV: Uso="Elegível se houver contagem de visitas comparável"; Direção="Menor é melhor, controlando
+    serviços e condições locais"; Natureza="Intensidade operacional". Julgamento esg-specialist: Alternativa
+    no grupo; CTX-VISITS raramente divulgada.'
+- id: E25
+  role: disclosure_dqs
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Definição de 'unidade/fornecedor coberto' e critério de cobertura uniformes;
+    perímetro declarado
+  rationale: 'CSV: Uso="DQS/processo; não é redução de consumo"; Direção="Maior é melhor como controle
+    e capacidade de medição"; Natureza="Processo / data coverage". Julgamento esg-specialist: Infraestrutura
+    de medição; sem peso no DDQ v0.1.'
+- id: E26
+  role: performance
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: excluded
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Conceito de reúso e balanço hídrico uniformes
+  rationale: 'CSV: Uso="Elegível após validação do conceito e qualidade"; Direção="Maior é melhor, sujeito
+    a segurança e viabilidade local"; Natureza="KPI de circularidade". Julgamento esg-specialist: Excluído:
+    CSV exige validação do conceito antes de pontuar.'
+- id: E27
+  role: exposure_fms_ims
+  polarity: lower_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: physical_risk_exposure
+  preferred_in_group: false
+  comparability_prerequisites: Mesma fonte de risco hídrico e mesmo limiar
+  rationale: 'CSV: Uso="Risk score/FMS; não misturar diretamente com eficiência hídrica"; Direção="Menor
+    exposição é melhor; variável de risco, não desempenho gerencial"; Natureza="Exposição geográfica".
+    Julgamento esg-specialist: Exposição, não gestão; FMS/IMS não calculados no piloto.'
+- id: E28
+  role: process_management
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Definição de 'unidade/fornecedor coberto' e critério de cobertura uniformes;
+    perímetro declarado
+  rationale: 'CSV: Uso="Score de gestão de risco, condicionado à qualidade do plano"; Direção="Maior é
+    melhor como mitigação"; Natureza="Processo / resiliência". Julgamento esg-specialist: Processo de
+    mitigação; fora do pilar na v0.1.'
+- id: E29
+  role: context
+  polarity: none
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: waste_volume
+  preferred_in_group: false
+  comparability_prerequisites: Valor absoluto depende de porte e perímetro; não comparável entre empresas
+    sem denominador
+  rationale: 'CSV: Uso="Contexto; score por intensidade e destinação"; Direção="Menor é melhor, condicionado
+    à atividade e ao escopo"; Natureza="KPI absoluto / contexto". Julgamento esg-specialist: Numerador
+    de E30.'
+- id: E30
+  role: performance
+  polarity: lower_is_better
+  value_kind: quantitative
+  pilot_use: pillar_score
+  overlap_group: waste_volume
+  preferred_in_group: true
+  comparability_prerequisites: Mesmo perímetro no numerador e no denominador (próprias vs. incl. franquias,
+    declarado); mesmo exercício de comparação; denominador com a mesma definição (média vs. fim de período);
+    cobertura de unidades completa ou declarada; reformas incluídas/excluídas de forma uniforme
+  rationale: 'CSV: Uso="Elegível após cobertura comparável"; Direção="Menor é melhor, controlando ocupação
+    e reformas"; Natureza="Intensidade operacional". Julgamento esg-specialist: Representante do grupo;
+    valor com cobertura parcial de unidades não entra (regra de comparabilidade).'
+- id: E31
+  role: performance
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: pillar_score
+  overlap_group: waste_destination
+  preferred_in_group: true
+  comparability_prerequisites: Mesmo perímetro de resíduos e evidência de destinação final
+  rationale: 'CSV: Uso="Elegível com evidência de destinação final"; Direção="Maior é melhor"; Natureza="KPI
+    de circularidade". Julgamento esg-specialist: E31 e E32 fecham o mesmo balanço de destinação; só E31
+    pontua.'
+- id: E32
+  role: performance
+  polarity: lower_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: waste_destination
+  preferred_in_group: false
+  comparability_prerequisites: Balanço de destinação completo
+  rationale: 'CSV: Uso="Elegível com cobertura completa"; Direção="Menor é melhor"; Natureza="KPI de destinação".
+    Julgamento esg-specialist: Espelho de E31; exibido.'
+- id: E33
+  role: risk_controversy
+  polarity: conditional
+  value_kind: quantitative
+  pilot_use: excluded
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Mesma classificação legal de resíduo perigoso
+  rationale: 'CSV: Uso="Risk/compliance; score condicionado a intensidade e conformidade"; Direção="Menor
+    geração é desejável, mas conformidade e tratamento são essenciais"; Natureza="KPI de risco / conformidade".
+    Julgamento esg-specialist: Excluído: unidade mista (massa e % destinado) e direção condicionada à
+    conformidade.'
+- id: E34
+  role: performance
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: pillar_score
+  overlap_group: equipment_circularity
+  preferred_in_group: true
+  comparability_prerequisites: Denominador (quantidade ou massa) e destino rastreáveis e iguais
+  rationale: 'CSV: Uso="Elegível se o denominador e destino forem rastreáveis"; Direção="Maior é melhor";
+    Natureza="KPI de circularidade". Julgamento esg-specialist: Representante do grupo; provável baixa
+    cobertura.'
+- id: E35
+  role: performance
+  polarity: conditional
+  value_kind: quantitative
+  pilot_use: excluded
+  overlap_group: equipment_circularity
+  preferred_in_group: false
+  comparability_prerequisites: Mesma política de manutenção/segurança
+  rationale: 'CSV: Uso="Score condicional, com controles de segurança e performance"; Direção="Maior pode
+    ser melhor até limites de segurança, manutenção e eficiência"; Natureza="Indicador de ciclo de vida".
+    Julgamento esg-specialist: Excluído: ''maior pode ser melhor até limites''.'
+- id: E36
+  role: process_management
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Definição de 'unidade/fornecedor coberto' e critério de cobertura uniformes;
+    perímetro declarado
+  rationale: 'CSV: Uso="Score de gestão; exigir evidência de implementação"; Direção="Maior é melhor";
+    Natureza="Processo / compliance". Julgamento esg-specialist: Cobertura não equivale a resultado (CSV).'
+- id: E37
+  role: process_management
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: supplier_assessment
+  preferred_in_group: false
+  comparability_prerequisites: Definição de 'unidade/fornecedor coberto' e critério de cobertura uniformes;
+    perímetro declarado; base % fornecedores vs. % spend
+  rationale: 'CSV: Uso="Score de gestão de cadeia; não confundir cobertura com desempenho do fornecedor";
+    Direção="Maior é melhor como cobertura"; Natureza="Processo / supply chain". Julgamento esg-specialist:
+    Visão única de fornecedores (CSV); fora do pilar.'
+- id: E38
+  role: exposure_fms_ims
+  polarity: lower_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: physical_risk_exposure
+  preferred_in_group: false
+  comparability_prerequisites: Mesmos cenários, perigos e horizonte
+  rationale: 'CSV: Uso="Risk/FMS; não pontuar como desempenho gerencial"; Direção="Menor exposição é melhor;
+    gestão é avaliada separadamente"; Natureza="Exposição geográfica". Julgamento esg-specialist: Exposição
+    física; não é desempenho gerencial; avaliação geoespacial fora do piloto.'
+- id: E39
+  role: risk_controversy
+  polarity: lower_is_better
+  value_kind: event_count
+  pilot_use: risk_score
+  overlap_group: sanctions_fines
+  preferred_in_group: false
+  comparability_prerequisites: Mesmo tipo e gravidade de evento, mesmo período; cada evento contado uma
+    vez por Event ID; somente o que a empresa declarou (autodeclaração)
+  rationale: 'CSV: Uso="Risk & Controversy, separado do score operacional"; Direção="Menor é melhor";
+    Natureza="Evento / controvérsia". Julgamento esg-specialist: Evento; deduplicar com G12 por Event
+    ID.'
+- id: E40
+  role: context
+  polarity: none
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: esg_capex
+  preferred_in_group: false
+  comparability_prerequisites: Valor absoluto depende de porte e perímetro; não comparável entre empresas
+    sem denominador
+  rationale: 'CSV: Uso="Contexto/FMS; score apenas por eficácia comprovada"; Direção="Neutra isoladamente;
+    avaliar risco mitigado e eficácia"; Natureza="Investimento / input". Julgamento esg-specialist: Input;
+    neutro isoladamente (CSV).'
+- id: S01
+  role: context
+  polarity: none
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Não aplicável à comparação (contexto/denominador)
+  rationale: 'CSV: Uso="Contexto/denominador; não pontuar isoladamente"; Direção="Neutra/contextual";
+    Natureza="Escala / denominador". Julgamento esg-specialist: Denominador.'
+- id: S02
+  role: performance
+  polarity: lower_is_better
+  value_kind: quantitative
+  pilot_use: pillar_score
+  overlap_group: workforce_turnover
+  preferred_in_group: true
+  comparability_prerequisites: Mesma fórmula (saídas / headcount médio), mesma inclusão de temporários/meio
+    período, mesmo perímetro
+  rationale: 'CSV: Uso="Elegível após controle por mix ocupacional e expansão"; Direção="Menor é geralmente
+    melhor, com interpretação por função e mercado de trabalho"; Natureza="Resultado de workforce". Julgamento
+    esg-specialist: Representante do grupo por ser mais comumente divulgado que S03 (julgamento). Mercado
+    de trabalho e expansão não ajustados: limitação.'
+- id: S03
+  role: performance
+  polarity: lower_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: workforce_turnover
+  preferred_in_group: false
+  comparability_prerequisites: Mesma definição de saída voluntária
+  rationale: 'CSV: Uso="Elegível com segmentação e consistência"; Direção="Menor é geralmente melhor";
+    Natureza="Resultado de workforce". Julgamento esg-specialist: Subconjunto de S02 (CSV); alternativa
+    exibida.'
+- id: S04
+  role: performance
+  polarity: lower_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Mesma definição de horas programadas e afastamentos
+  rationale: 'CSV: Uso="Elegível com definição uniforme"; Direção="Menor é melhor, com análise de causas
+    e políticas de afastamento"; Natureza="Resultado de workforce". Julgamento esg-specialist: Fora do
+    pilar (julgamento): regimes nacionais de licença médica dominam a variação entre países.'
+- id: S05
+  role: performance
+  polarity: conditional
+  value_kind: quantitative
+  pilot_use: excluded
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: PPP e benchmark de adequação
+  rationale: 'CSV: Uso="Score condicionado a benchmarks de adequação/equidade"; Direção="Neutra; avaliar
+    adequação relativa e equidade"; Natureza="Indicador de condições de trabalho". Julgamento esg-specialist:
+    Excluído: salário maior não é automaticamente melhor (CSV).'
+- id: S06
+  role: performance
+  polarity: lower_is_better
+  value_kind: quantitative
+  pilot_use: pillar_score
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Mesmo tipo (bruto vs. ajustado; média vs. mediana) e mesma cobertura
+  rationale: 'CSV: Uso="Elegível se metodologia e cobertura forem adequadas"; Direção="Mais próximo de
+    zero é melhor; reportar sinal e magnitude"; Natureza="Equidade / outcome". Julgamento esg-specialist:
+    CSV: ''mais próximo de zero é melhor''; o motor usa o valor absoluto |gap| antes de ordenar (regra
+    do SCORING_PILOT_V0.1 §1).'
+- id: S07
+  role: performance
+  polarity: conditional
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: gender_workforce
+  preferred_in_group: false
+  comparability_prerequisites: Referência de mercado por função
+  rationale: 'CSV: Uso="Elegível como representação, sem meta universal arbitrária"; Direção="Maior representação
+    pode ser desejável, com referência ao mercado e funções"; Natureza="Representação". Julgamento esg-specialist:
+    Sem meta universal (CSV); exibido.'
+- id: S08
+  role: performance
+  # Decisão do usuário (2026-11-16): pontuar como proporção até 50% (paridade); acima de
+  # 50% não acrescenta nota. Substitui o julgamento original do esg-specialist (excluded).
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: pillar_score
+  overlap_group: gender_workforce
+  preferred_in_group: true
+  comparability_prerequisites: Mesma definição de liderança
+  rationale: 'CSV: Uso="Elegível como representação, com comparabilidade"; Direção="Maior representação
+    pode ser desejável, com análise de pipeline"; Natureza="Representação". Julgamento esg-specialist:
+    Excluído na v0.1: direção ''pode ser desejável'' não é monotônica; transformação por distância da
+    paridade é pergunta ao usuário.'
+- id: S09
+  role: performance
+  polarity: conditional
+  value_kind: categorical
+  pilot_use: excluded
+  overlap_group: gender_workforce
+  preferred_in_group: false
+  comparability_prerequisites: Dimensões legalmente comparáveis
+  rationale: 'CSV: Uso="Score qualitativo/quantitativo apenas para dimensões comparáveis"; Direção="Maior
+    diversidade pode ser desejável, condicionado à definição e à legalidade"; Natureza="Representação
+    / diversidade". Julgamento esg-specialist: Excluído: definição e legalidade variam por país.'
+- id: S10
+  role: process_management
+  polarity: conditional
+  value_kind: quantitative
+  pilot_use: excluded
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Conteúdo e efetividade
+  rationale: 'CSV: Uso="Score condicionado a cobertura, conteúdo e efetividade"; Direção="Maior não é
+    necessariamente melhor; avaliar relevância e resultados"; Natureza="Input de desenvolvimento". Julgamento
+    esg-specialist: Excluído: ''maior não é necessariamente melhor''.'
+- id: S11
+  role: context
+  polarity: none
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Valor absoluto depende de porte e perímetro; não comparável entre empresas
+    sem denominador
+  rationale: 'CSV: Uso="Contexto; score somente com efetividade demonstrada"; Direção="Neutra isoladamente;
+    avaliar resultados e cobertura"; Natureza="Input financeiro". Julgamento esg-specialist: Input financeiro.'
+- id: S12
+  role: process_management
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Definição de 'unidade/fornecedor coberto' e critério de cobertura uniformes;
+    perímetro declarado
+  rationale: 'CSV: Uso="Score de processo, condicionado à qualidade e follow-up"; Direção="Maior é melhor
+    como cobertura de processo"; Natureza="Processo de gestão". Julgamento esg-specialist: Processo; fora
+    do pilar.'
+- id: S13
+  role: performance
+  polarity: conditional
+  value_kind: quantitative
+  pilot_use: excluded
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Oportunidades comparáveis
+  rationale: 'CSV: Uso="Score condicionado a equidade, progressão e oportunidades"; Direção="Neutra/contextual;
+    maior mobilidade pode ser positiva, mas depende de oportunidades"; Natureza="Mobilidade / outcome".
+    Julgamento esg-specialist: Excluído: neutro/contextual.'
+- id: S14
+  role: process_management
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Mesmo tipo de benefício e regime legal
+  rationale: 'CSV: Uso="Score de cobertura, condicionado à relevância e qualidade"; Direção="Maior cobertura
+    é geralmente melhor, observada adequação e acesso"; Natureza="Condição de trabalho / processo". Julgamento
+    esg-specialist: Benefícios obrigatórios variam por país; exibido.'
+- id: S15
+  role: risk_controversy
+  polarity: lower_is_better
+  value_kind: event_count
+  pilot_use: risk_score
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Mesmo tipo e gravidade de evento, mesmo período; cada evento contado uma
+    vez por Event ID; somente o que a empresa declarou (autodeclaração)
+  rationale: 'CSV: Uso="Risk & Controversy / limite crítico; não compensável"; Direção="Zero é o objetivo;
+    qualquer ocorrência requer análise"; Natureza="Evento crítico". Julgamento esg-specialist: Evento
+    crítico não compensável (CSV); qualquer valor > 0 gera alerta crítico.'
+- id: S16
+  role: performance
+  polarity: lower_is_better
+  value_kind: quantitative
+  pilot_use: pillar_score
+  overlap_group: safety_frequency
+  preferred_in_group: true
+  comparability_prerequisites: Mesma base de horas (convertida para 1 milhão), mesma definição de afastamento,
+    inclui ou exclui terceiros de forma uniforme
+  rationale: 'CSV: Uso="Elegível com definição e horas comparáveis"; Direção="Menor é melhor"; Natureza="Taxa
+    de segurança". Julgamento esg-specialist: Representante do grupo (julgamento: LTIFR mais divulgado
+    fora dos EUA); conversão 200 mil -> 1 milhão de horas é de escala, permitida.'
+- id: S17
+  role: performance
+  polarity: lower_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: safety_frequency
+  preferred_in_group: false
+  comparability_prerequisites: Harmonização OSHA vs. outras definições
+  rationale: 'CSV: Uso="Elegível com harmonização metodológica"; Direção="Menor é melhor"; Natureza="Taxa
+    de segurança". Julgamento esg-specialist: Alternativa no grupo; não somar taxas (CSV).'
+- id: S18
+  role: performance
+  polarity: lower_is_better
+  value_kind: quantitative
+  pilot_use: pillar_score
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Mesma regra de contagem de dias e base de horas
+  rationale: 'CSV: Uso="Elegível com regra consistente de contagem"; Direção="Menor é melhor"; Natureza="Severidade
+    de segurança". Julgamento esg-specialist: Severidade, dimensão distinta da frequência (CSV); provável
+    baixa cobertura.'
+- id: S19
+  role: process_management
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Definição de 'unidade/fornecedor coberto' e critério de cobertura uniformes;
+    perímetro declarado
+  rationale: 'CSV: Uso="Score de processo, não substitui indicadores de acidentes"; Direção="Maior é melhor
+    como controle; efetividade deve ser verificada"; Natureza="Processo / compliance". Julgamento esg-specialist:
+    Processo não substitui acidentes (CSV).'
+- id: S20
+  role: process_management
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: supplier_assessment
+  preferred_in_group: false
+  comparability_prerequisites: Definição de 'unidade/fornecedor coberto' e critério de cobertura uniformes;
+    perímetro declarado
+  rationale: 'CSV: Uso="Score de gestão de cadeia, separado de achados confirmados"; Direção="Maior cobertura
+    e menor não conformidade são melhores"; Natureza="Supply chain / processo". Julgamento esg-specialist:
+    Processo de cadeia.'
+- id: S21
+  role: risk_controversy
+  polarity: lower_is_better
+  value_kind: event_count
+  pilot_use: risk_score
+  overlap_group: labor_rights_events
+  preferred_in_group: false
+  comparability_prerequisites: Mesmo tipo e gravidade de evento, mesmo período; cada evento contado uma
+    vez por Event ID; somente o que a empresa declarou (autodeclaração)
+  rationale: 'CSV: Uso="Risk & Controversy, separado do score de processo"; Direção="Menor é melhor; caso
+    grave pode acionar revisão crítica"; Natureza="Evento / controvérsia". Julgamento esg-specialist:
+    Evento; caso grave aciona revisão humana.'
+- id: S22
+  role: risk_controversy
+  polarity: lower_is_better
+  value_kind: event_count
+  pilot_use: context_only
+  overlap_group: labor_rights_events
+  preferred_in_group: false
+  comparability_prerequisites: Volume normalizado e sistema jurídico comparável
+  rationale: 'CSV: Uso="Risk & Controversy; não pontuar volume bruto isoladamente"; Direção="Menor é desejável,
+    mas volume depende de acesso a canais e porte"; Natureza="Evento / exposição legal". Julgamento esg-specialist:
+    Fora do risk_score (julgamento): CSV veda pontuar volume bruto e a litigiosidade trabalhista varia
+    estruturalmente por país.'
+- id: S23
+  role: process_management
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: whistleblowing
+  preferred_in_group: false
+  comparability_prerequisites: Definição de 'unidade/fornecedor coberto' e critério de cobertura uniformes;
+    perímetro declarado
+  rationale: 'CSV: Uso="Score de processo; não medir apenas existência formal"; Direção="Maior cobertura
+    e acessibilidade são melhores"; Natureza="Governança social / processo". Julgamento esg-specialist:
+    Processo.'
+- id: S24
+  role: process_management
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: whistleblowing
+  preferred_in_group: false
+  comparability_prerequisites: Mesma definição de denúncia elegível e resolução
+  rationale: 'CSV: Uso="Score de processo e remediação"; Direção="Maior é melhor, desde que resolução
+    seja substancial e imparcial"; Natureza="Processo / remediação". Julgamento esg-specialist: Processo.'
+- id: S25
+  role: context
+  polarity: none
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Não aplicável à comparação (contexto/denominador); definição de aluno ativo
+  rationale: 'CSV: Uso="Contexto/denominador; não pontuar isoladamente"; Direção="Neutra/contextual";
+    Natureza="Escala / denominador". Julgamento esg-specialist: Denominador.'
+- id: S26
+  role: context
+  polarity: none
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Não aplicável à comparação (contexto/denominador)
+  rationale: 'CSV: Uso="Contexto operacional; não pontuar como desempenho social isolado"; Direção="Neutra/contextual;
+    crescimento não equivale automaticamente a impacto social positivo"; Natureza="Trajetória / escala".
+    Julgamento esg-specialist: Crescimento não é impacto (CSV).'
+- id: S27
+  role: context
+  polarity: none
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Moeda local; sem conversão no piloto
+  rationale: 'CSV: Uso="Input para S32; não pontuar isoladamente"; Direção="Neutra/contextual; menor preço
+    pode ampliar acesso, mas depende de renda e qualidade"; Natureza="Preço / affordability input". Julgamento
+    esg-specialist: Insumo de S32.'
+- id: S28
+  role: performance
+  polarity: lower_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: customer_experience
+  preferred_in_group: false
+  comparability_prerequisites: Canais e perímetro consistentes
+  rationale: 'CSV: Uso="Elegível com canais e perímetro consistentes"; Direção="Menor é geralmente melhor,
+    mas depende da acessibilidade do canal"; Natureza="Experiência / evento". Julgamento esg-specialist:
+    Volume depende do acesso ao canal (CSV); exibido.'
+- id: S29
+  role: performance
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: customer_experience
+  preferred_in_group: false
+  comparability_prerequisites: Mesma regra de coorte
+  rationale: 'CSV: Uso="Elegível com regra de coorte e satisfação pós-resolução"; Direção="Maior é melhor,
+    condicionado à qualidade da resolução"; Natureza="Remediação / experiência". Julgamento esg-specialist:
+    Alternativa no grupo.'
+- id: S30
+  role: performance
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: pillar_score
+  overlap_group: customer_experience
+  preferred_in_group: true
+  comparability_prerequisites: Mesma métrica (NPS, não CSAT), pesquisa com a base de alunos, método declarado
+  rationale: 'CSV: Uso="Elegível se pesquisa representativa e metodologia estável"; Direção="Maior é melhor,
+    com comparabilidade de pesquisa"; Natureza="Outcome / percepção". Julgamento esg-specialist: Representante
+    do grupo; comparabilidade fraca (viés cultural e método próprio de cada empresa) — registrado como
+    risco.'
+- id: S31
+  role: performance
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: excluded
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Checklist técnico uniforme
+  rationale: 'CSV: Uso="Elegível com checklist legal/técnico uniforme"; Direção="Maior é melhor"; Natureza="Acessibilidade
+    / compliance". Julgamento esg-specialist: Excluído: não há checklist comum entre jurisdições.'
+- id: S32
+  role: performance
+  polarity: lower_is_better
+  value_kind: quantitative
+  pilot_use: excluded
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Planos harmonizados e renda local
+  rationale: 'CSV: Uso="Elegível após harmonização de planos e renda"; Direção="Menor esforço financeiro
+    indica maior acessibilidade"; Natureza="Affordability / impacto". Julgamento esg-specialist: Excluído:
+    exige dados de renda local e harmonização fora do piloto; tema material para o modelo low-cost.'
+- id: S33
+  role: exposure_fms_ims
+  polarity: none
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Critério explícito de equidade
+  rationale: 'CSV: Uso="FMS/IMS e contexto; score depende de critério explícito de equidade"; Direção="Neutra/contextual;
+    avaliar equidade de acesso e lacunas"; Natureza="Exposição / acesso". Julgamento esg-specialist: FMS/IMS
+    e contexto (CSV).'
+- id: S34
+  role: process_management
+  polarity: none
+  value_kind: qualitative_rubric
+  pilot_use: context_only
+  overlap_group: social_investment
+  preferred_in_group: false
+  comparability_prerequisites: Exige rubrica aprovada com evidências observáveis (§7.2 do documento-base);
+    inexistente no piloto
+  rationale: 'CSV: Uso="Score qualitativo/impacto se resultados forem comprovados"; Direção="Neutra isoladamente;
+    avaliar alcance, adicionalidade e resultados"; Natureza="Impacto / programa". Julgamento esg-specialist:
+    Neutro isoladamente (CSV).'
+- id: S35
+  role: risk_controversy
+  polarity: lower_is_better
+  value_kind: quantitative
+  pilot_use: risk_score
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Mesmo tipo e gravidade de evento, mesmo período; cada evento contado uma
+    vez por Event ID; somente o que a empresa declarou (autodeclaração); mesma base de visitas
+  rationale: 'CSV: Uso="Risk & Controversy e segurança operacional"; Direção="Menor é melhor"; Natureza="Evento
+    / segurança do consumidor". Julgamento esg-specialist: Taxa de incidentes autodeclarada.'
+- id: S36
+  role: risk_controversy
+  polarity: lower_is_better
+  value_kind: event_count
+  pilot_use: risk_score
+  overlap_group: data_privacy_events
+  preferred_in_group: false
+  comparability_prerequisites: Mesmo tipo e gravidade de evento, mesmo período; cada evento contado uma
+    vez por Event ID; somente o que a empresa declarou (autodeclaração)
+  rationale: 'CSV: Uso="Risk & Controversy; complementar a G29-G31"; Direção="Menor é melhor"; Natureza="Evento
+    / privacidade". Julgamento esg-specialist: Evento canônico compartilhado com G29/G30.'
+- id: S37
+  role: process_management
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: supplier_assessment
+  preferred_in_group: false
+  comparability_prerequisites: Definição de 'unidade/fornecedor coberto' e critério de cobertura uniformes;
+    perímetro declarado
+  rationale: 'CSV: Uso="Score de processo; separar dimensão ambiental/social"; Direção="Maior é melhor
+    como cobertura, não como resultado do fornecedor"; Natureza="Processo / supply chain". Julgamento
+    esg-specialist: Processo.'
+- id: S38
+  role: process_management
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: supplier_assessment
+  preferred_in_group: false
+  comparability_prerequisites: Definição de 'unidade/fornecedor coberto' e critério de cobertura uniformes;
+    perímetro declarado
+  rationale: 'CSV: Uso="Score de processo, condicionado à execução e remediação"; Direção="Maior é melhor
+    como cobertura de controles"; Natureza="Processo / supply chain". Julgamento esg-specialist: Processo.'
+- id: S39
+  role: risk_controversy
+  polarity: lower_is_better
+  value_kind: event_count
+  pilot_use: context_only
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Canal e acesso comparáveis
+  rationale: 'CSV: Uso="Risk/IMS; não pontuar volume bruto isoladamente"; Direção="Menor é desejável,
+    mas volume depende de canal e acesso"; Natureza="Stakeholder / evento". Julgamento esg-specialist:
+    Fora do risk_score: CSV veda pontuar volume bruto.'
+- id: S40
+  role: context
+  polarity: none
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: social_investment
+  preferred_in_group: false
+  comparability_prerequisites: Moeda local; sem conversão
+  rationale: 'CSV: Uso="Contexto; score somente com qualidade e resultados dos projetos"; Direção="Neutra
+    isoladamente; avaliar efetividade, adicionalidade e impacto"; Natureza="Input financeiro / impacto".
+    Julgamento esg-specialist: Input financeiro.'
+- id: G01
+  role: performance
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: pillar_score
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Definição de independência do código local declarada; estrutura de conselho
+    (um ou dois níveis) identificada
+  rationale: 'CSV: Uso="Elegível ao score após validação da definição de independência"; Direção="Maior
+    independência pode ser desejável, observadas definição e estrutura acionária"; Natureza="Estrutura
+    / governança". Julgamento esg-specialist: Julgamento: no pilar G, a estrutura do conselho é o estado
+    observável avaliado; definições de independência diferem entre B3, UK Code, NYSE/Nasdaq, Oslo e ASX.'
+- id: G02
+  role: performance
+  polarity: conditional
+  value_kind: categorical
+  pilot_use: excluded
+  overlap_group: board_gender
+  preferred_in_group: false
+  comparability_prerequisites: Dimensões comparáveis
+  rationale: 'CSV: Uso="Score qualitativo/quantitativo com dimensões comparáveis"; Direção="Maior diversidade
+    pode ser desejável, sem índice universal"; Natureza="Estrutura / diversidade". Julgamento esg-specialist:
+    Excluído: sem índice universal (CSV).'
+- id: G03
+  role: performance
+  # Decisão do usuário (2026-11-16): pontuar como proporção até 50% (paridade); acima de
+  # 50% não acrescenta nota. Substitui o julgamento original do esg-specialist (excluded).
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: pillar_score
+  overlap_group: board_gender
+  preferred_in_group: true
+  comparability_prerequisites: Composição do conselho comparável
+  rationale: 'CSV: Uso="Elegível como indicador de representação"; Direção="Maior representação pode ser
+    desejável, considerando contexto e composição"; Natureza="Representação". Julgamento esg-specialist:
+    Excluído na v0.1: direção ''pode ser desejável'' (CSV); paridade como alvo é pergunta ao usuário.
+    Sobrepõe S08 entre pilares.'
+- id: G04
+  role: context
+  polarity: conditional
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Não aplicável à comparação (contexto/denominador)
+  rationale: 'CSV: Uso="Contexto; score qualitativo de funcionamento, não pela contagem bruta"; Direção="Faixa/contextual;
+    frequência maior não é automaticamente melhor"; Natureza="Processo de governança". Julgamento esg-specialist:
+    Contagem bruta não pontua (CSV).'
+- id: G05
+  role: process_management
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: pillar_score
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Mesmo órgão (conselho de administração ou supervisão) e mesmo exercício
+  rationale: 'CSV: Uso="Elegível ao score"; Direção="Maior é melhor"; Natureza="Processo de governança".
+    Julgamento esg-specialist: CSV: ''Elegível ao score'', sem condição; métrica objetiva de funcionamento
+    do conselho.'
+- id: G06
+  role: context
+  polarity: conditional
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Não aplicável à comparação (contexto/denominador)
+  rationale: 'CSV: Uso="Contexto; avaliar risco de entrincheiramento e perda de memória institucional";
+    Direção="Faixa/contextual; renovação e continuidade devem ser equilibradas"; Natureza="Estrutura /
+    tenure". Julgamento esg-specialist: Faixa/contextual (CSV).'
+- id: G07
+  role: performance
+  polarity: higher_is_better
+  value_kind: boolean
+  pilot_use: pillar_score
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Conselho de dois níveis (Basic-Fit, por exemplo) registrado como separação
+    estrutural
+  rationale: 'CSV: Uso="Score de estrutura, não suficiente isoladamente"; Direção="Separação é geralmente
+    favorável à supervisão, com avaliação contextual"; Natureza="Estrutura de governança". Julgamento
+    esg-specialist: Critério observável objetivo: CEO e presidente do conselho são pessoas diferentes
+    = 1.'
+- id: G08
+  role: process_management
+  polarity: higher_is_better
+  value_kind: categorical
+  pilot_use: context_only
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Lista de comitês pertinentes definida
+  rationale: 'CSV: Uso="Score de estrutura e funcionamento"; Direção="Maior cobertura pertinente é melhor,
+    não apenas quantidade"; Natureza="Estrutura / processo". Julgamento esg-specialist: Pertinência sem
+    rubrica; exibido.'
+- id: G09
+  role: performance
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: pillar_score
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Mesma definição de independência; comitê de auditoria ou órgão equivalente
+  rationale: 'CSV: Uso="Elegível ao score, verificando mandato e competências"; Direção="Maior independência
+    é geralmente melhor"; Natureza="Estrutura / controle". Julgamento esg-specialist: Julgamento como
+    G01; obrigatório por lei em alguns mercados, logo pouco discriminante.'
+- id: G10
+  role: context
+  polarity: none
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Não aplicável à comparação (contexto/denominador)
+  rationale: 'CSV: Uso="Contexto de governança; não pontuar com direção universal"; Direção="Neutra/contextual;
+    concentração pode alinhar ou concentrar poder"; Natureza="Estrutura acionária". Julgamento esg-specialist:
+    Sem direção universal (CSV).'
+- id: G11
+  role: risk_controversy
+  polarity: lower_is_better
+  value_kind: event_count
+  pilot_use: risk_score
+  overlap_group: integrity_events
+  preferred_in_group: false
+  comparability_prerequisites: Mesmo tipo e gravidade de evento, mesmo período; cada evento contado uma
+    vez por Event ID; somente o que a empresa declarou (autodeclaração)
+  rationale: 'CSV: Uso="Risk & Controversy; separado de controles preventivos"; Direção="Menor é melhor;
+    casos graves podem acionar limite/revisão"; Natureza="Evento / controvérsia". Julgamento esg-specialist:
+    Evento.'
+- id: G12
+  role: risk_controversy
+  polarity: lower_is_better
+  value_kind: quantitative
+  pilot_use: risk_score
+  overlap_group: sanctions_fines
+  preferred_in_group: false
+  comparability_prerequisites: Mesmo tipo e gravidade de evento, mesmo período; cada evento contado uma
+    vez por Event ID; somente o que a empresa declarou (autodeclaração); moeda local
+  rationale: 'CSV: Uso="Risk & Controversy e FMS; não duplicar multas do mesmo evento"; Direção="Menor
+    é melhor"; Natureza="Evento / exposição financeira". Julgamento esg-specialist: Deduplicar com E39/S22/G11
+    por Event ID.'
+- id: G13
+  role: process_management
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Definição de 'unidade/fornecedor coberto' e critério de cobertura uniformes;
+    perímetro declarado
+  rationale: 'CSV: Uso="Score de processo condicionado a avaliação de conhecimento"; Direção="Maior cobertura
+    é melhor como controle; efetividade requer avaliação"; Natureza="Processo / compliance". Julgamento
+    esg-specialist: Processo.'
+- id: G14
+  role: performance
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: excluded
+  overlap_group: supplier_assessment
+  preferred_in_group: false
+  comparability_prerequisites: Cobertura de avaliação divulgada e comparável
+  rationale: 'CSV: Uso="Elegível como resultado se a cobertura for divulgada"; Direção="Maior conformidade
+    é melhor, interpretada com cobertura de avaliação"; Natureza="Outcome / supply chain". Julgamento
+    esg-specialist: Excluído: o resultado depende da cobertura e do critério de auditoria, heterogêneos.'
+- id: G15
+  role: process_management
+  polarity: lower_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: whistleblowing
+  preferred_in_group: false
+  comparability_prerequisites: Mesma definição de SLA
+  rationale: 'CSV: Uso="Elegível com análise da qualidade da investigação"; Direção="Menor tempo é melhor
+    se investigação for adequada"; Natureza="Processo / remediação". Julgamento esg-specialist: Processo.'
+- id: G16
+  role: risk_controversy
+  polarity: conditional
+  value_kind: event_count
+  pilot_use: excluded
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Status de mitigação comparável
+  rationale: 'CSV: Uso="Score de controle e Risk & Controversy conforme status"; Direção="Menor conflito
+    não detectado não é necessariamente melhor; foco em transparência e mitigação"; Natureza="Evento /
+    controle". Julgamento esg-specialist: Excluído: ''menor não é necessariamente melhor'' (CSV).'
+- id: G17
+  role: context
+  polarity: none
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Não aplicável à comparação (contexto/denominador)
+  rationale: 'CSV: Uso="Score de transparência e controle; valor isolado não define qualidade"; Direção="Neutra/contextual;
+    avaliar transparência, condições e controles"; Natureza="Exposição / disclosure". Julgamento esg-specialist:
+    Neutro/contextual (CSV).'
+- id: G18
+  role: risk_controversy
+  polarity: lower_is_better
+  value_kind: event_count
+  pilot_use: risk_score
+  overlap_group: integrity_events
+  preferred_in_group: false
+  comparability_prerequisites: Mesmo tipo e gravidade de evento, mesmo período; cada evento contado uma
+    vez por Event ID; somente o que a empresa declarou (autodeclaração)
+  rationale: 'CSV: Uso="Risk & Controversy; separar de controles preventivos"; Direção="Menor é melhor";
+    Natureza="Evento / risco". Julgamento esg-specialist: Evento.'
+- id: G19
+  role: risk_controversy
+  polarity: lower_is_better
+  value_kind: categorical
+  pilot_use: risk_score
+  overlap_group: audit_reporting
+  preferred_in_group: false
+  comparability_prerequisites: Opinião sobre as demonstrações financeiras do mesmo exercício
+  rationale: 'CSV: Uso="Risk/governance; exigir leitura qualitativa da opinião"; Direção="Opinião sem
+    modificação é desejável; ressalvas materiais são negativas"; Natureza="Controle / auditoria". Julgamento
+    esg-specialist: Categórico objetivo: sem modificação / com ressalva / adversa / abstenção; modificação
+    = alerta crítico.'
+- id: G20
+  role: risk_controversy
+  polarity: lower_is_better
+  value_kind: event_count
+  pilot_use: risk_score
+  overlap_group: audit_reporting
+  preferred_in_group: false
+  comparability_prerequisites: Mesmo tipo e gravidade de evento, mesmo período; cada evento contado uma
+    vez por Event ID; somente o que a empresa declarou (autodeclaração); materialidade declarada
+  rationale: 'CSV: Uso="Risk/governance e qualidade de reporte"; Direção="Menor é melhor, considerando
+    correções voluntárias e materialidade"; Natureza="Evento / qualidade contábil". Julgamento esg-specialist:
+    Evento de qualidade contábil.'
+- id: G21
+  role: disclosure_dqs
+  polarity: higher_is_better
+  value_kind: boolean
+  pilot_use: disclosure_score
+  overlap_group: esg_reporting
+  preferred_in_group: false
+  comparability_prerequisites: Relatório ESG publicado para o exercício
+  rationale: 'CSV: Uso="Disclosure/DQS; não pontuar como desempenho ESG"; Direção="Publicação é melhor
+    que ausência como disclosure, mas não comprova desempenho"; Natureza="Disclosure". Julgamento esg-specialist:
+    Divulgação, não desempenho (CSV).'
+- id: G22
+  role: disclosure_dqs
+  polarity: higher_is_better
+  value_kind: categorical
+  pilot_use: disclosure_score
+  overlap_group: esg_reporting
+  preferred_in_group: false
+  comparability_prerequisites: Nível (nenhuma/limitada/razoável) e escopo (métricas asseguradas) declarados
+  rationale: 'CSV: Uso="DQS; não confundir asseguração de parte do relatório com relatório integral";
+    Direção="Maior cobertura e nível são melhores, condicionado à independência"; Natureza="Assurance
+    / DQS". Julgamento esg-specialist: Componente A do DDQ; asseguração parcial não vale para o relatório
+    inteiro (CSV).'
+- id: G23
+  role: disclosure_dqs
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: esg_reporting
+  preferred_in_group: false
+  comparability_prerequisites: Lista de métricas materiais por empresa definida
+  rationale: 'CSV: Uso="DQS; não representa desempenho das métricas"; Direção="Maior é melhor como cobertura
+    de disclosure"; Natureza="Disclosure / DQS". Julgamento esg-specialist: Sem peso: materialidade por
+    empresa não definida; a cobertura do piloto é medida pela plataforma (Indicator Coverage), evitando
+    dupla contagem.'
+- id: G24
+  role: process_management
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: esg_targets
+  preferred_in_group: false
+  comparability_prerequisites: Mesma lista de temas materiais
+  rationale: 'CSV: Uso="Score de estratégia/disclosure, separado de resultado"; Direção="Maior cobertura
+    e qualidade são melhores"; Natureza="Meta / disclosure". Julgamento esg-specialist: Meta não é resultado
+    (CSV).'
+- id: G25
+  role: performance
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: excluded
+  overlap_group: esg_targets
+  preferred_in_group: false
+  comparability_prerequisites: Metas de ambição comparável
+  rationale: 'CSV: Uso="Elegível se metas e baseline forem verificáveis"; Direção="Maior é melhor"; Natureza="Outcome
+    / execução de metas". Julgamento esg-specialist: Excluído (julgamento): metas são autodefinidas; cumprir
+    meta fácil renderia nota alta.'
+- id: G26
+  role: disclosure_dqs
+  polarity: higher_is_better
+  value_kind: qualitative_rubric
+  pilot_use: excluded
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Exige rubrica aprovada com evidências observáveis (§7.2 do documento-base);
+    inexistente no piloto
+  rationale: 'CSV: Uso="Score qualitativo de transparência, não nível absoluto de remuneração"; Direção="Maior
+    transparência é melhor"; Natureza="Disclosure / governance". Julgamento esg-specialist: Excluído:
+    sem rubrica aprovada.'
+- id: G27
+  role: process_management
+  polarity: conditional
+  value_kind: quantitative
+  pilot_use: excluded
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Materialidade e desenho do incentivo
+  rationale: 'CSV: Uso="Score qualitativo/quantitativo após verificar materialidade e desenho"; Direção="Maior
+    vínculo pode ser positivo, condicionado à materialidade e verificabilidade"; Natureza="Incentivos
+    / governance". Julgamento esg-specialist: Excluído: direção condicionada (CSV).'
+- id: G28
+  role: disclosure_dqs
+  polarity: higher_is_better
+  value_kind: qualitative_rubric
+  pilot_use: excluded
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Exige rubrica aprovada com evidências observáveis (§7.2 do documento-base);
+    inexistente no piloto
+  rationale: 'CSV: Uso="DQS/risco; separar exposição real da qualidade de divulgação"; Direção="Maior
+    qualidade de divulgação é melhor, não significa menor risco"; Natureza="Disclosure / risk governance".
+    Julgamento esg-specialist: Excluído: sem rubrica aprovada.'
+- id: G29
+  role: risk_controversy
+  polarity: lower_is_better
+  value_kind: event_count
+  pilot_use: risk_score
+  overlap_group: data_privacy_events
+  preferred_in_group: false
+  comparability_prerequisites: Mesmo tipo e gravidade de evento, mesmo período; cada evento contado uma
+    vez por Event ID; somente o que a empresa declarou (autodeclaração)
+  rationale: 'CSV: Uso="Risk & Controversy; controle também via G31"; Direção="Menor é melhor"; Natureza="Evento
+    / risco operacional". Julgamento esg-specialist: Evento.'
+- id: G30
+  role: risk_controversy
+  polarity: lower_is_better
+  value_kind: event_count
+  pilot_use: risk_score
+  overlap_group: data_privacy_events
+  preferred_in_group: false
+  comparability_prerequisites: Mesmo tipo e gravidade de evento, mesmo período; cada evento contado uma
+    vez por Event ID; somente o que a empresa declarou (autodeclaração)
+  rationale: 'CSV: Uso="Risk & Controversy; conexão com S36"; Direção="Menor é melhor"; Natureza="Evento
+    / privacidade". Julgamento esg-specialist: Evento; mesmo vazamento não é contado em S36 e G30.'
+- id: G31
+  role: process_management
+  polarity: higher_is_better
+  value_kind: qualitative_rubric
+  pilot_use: excluded
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Exige rubrica aprovada com evidências observáveis (§7.2 do documento-base);
+    inexistente no piloto
+  rationale: 'CSV: Uso="Score qualitativo, validado por evidências"; Direção="Maior maturidade é melhor";
+    Natureza="Controle / maturidade". Julgamento esg-specialist: Excluído: sem rubrica aprovada.'
+- id: G32
+  role: process_management
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: franchise_controls
+  preferred_in_group: false
+  comparability_prerequisites: Definição de 'unidade/fornecedor coberto' e critério de cobertura uniformes;
+    perímetro declarado
+  rationale: 'CSV: Uso="Score de governança da rede"; Direção="Maior cobertura e fechamento de achados
+    são melhores"; Natureza="Processo / controle de franquias". Julgamento esg-specialist: Processo da
+    rede.'
+- id: G33
+  role: process_management
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: franchise_controls
+  preferred_in_group: false
+  comparability_prerequisites: Definição de 'unidade/fornecedor coberto' e critério de cobertura uniformes;
+    perímetro declarado
+  rationale: 'CSV: Uso="Score de processo; verificar cumprimento"; Direção="Maior cobertura é melhor,
+    condicionada à implementação"; Natureza="Processo / governança da cadeia". Julgamento esg-specialist:
+    Processo da rede.'
+- id: G34
+  role: risk_controversy
+  polarity: conditional
+  value_kind: event_count
+  pilot_use: context_only
+  overlap_group: franchise_controls
+  preferred_in_group: false
+  comparability_prerequisites: Mesma intensidade de auditoria
+  rationale: 'CSV: Uso="Risk & Controversy e governança da rede"; Direção="Menor gravidade/recorrência
+    é melhor; maior resolução é melhor"; Natureza="Evento / controle". Julgamento esg-specialist: Fora
+    do risk_score: mais auditoria detecta mais não conformidades (julgamento).'
+- id: G35
+  role: process_management
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: supplier_assessment
+  preferred_in_group: false
+  comparability_prerequisites: Definição de 'unidade/fornecedor coberto' e critério de cobertura uniformes;
+    perímetro declarado
+  rationale: 'CSV: Uso="Score de processo; resultados de avaliação separados"; Direção="Maior cobertura
+    é melhor como processo"; Natureza="Processo / supply chain". Julgamento esg-specialist: Processo.'
+- id: G36
+  role: process_management
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Definição de 'unidade/fornecedor coberto' e critério de cobertura uniformes;
+    perímetro declarado
+  rationale: 'CSV: Uso="Score de processo, condicionado a escopo e qualidade"; Direção="Maior cobertura
+    é melhor"; Natureza="Processo / controle". Julgamento esg-specialist: Processo.'
+- id: G37
+  role: process_management
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: esg_capex
+  preferred_in_group: false
+  comparability_prerequisites: Definição de 'unidade/fornecedor coberto' e critério de cobertura uniformes;
+    perímetro declarado
+  rationale: 'CSV: Uso="Score de processo; verificar influência real na decisão"; Direção="Maior cobertura
+    é melhor como integração decisória"; Natureza="Processo de alocação de capital". Julgamento esg-specialist:
+    Processo de alocação de capital.'
+- id: G38
+  role: process_management
+  polarity: higher_is_better
+  value_kind: qualitative_rubric
+  pilot_use: excluded
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Exige rubrica aprovada com evidências observáveis (§7.2 do documento-base);
+    inexistente no piloto
+  rationale: 'CSV: Uso="Score qualitativo e FMS, sem confundir processo com exposição"; Direção="Maior
+    maturidade é melhor"; Natureza="Gestão de risco / processo". Julgamento esg-specialist: Excluído:
+    sem rubrica aprovada.'
+- id: G39
+  role: process_management
+  polarity: higher_is_better
+  value_kind: qualitative_rubric
+  pilot_use: excluded
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Exige rubrica aprovada com evidências observáveis (§7.2 do documento-base);
+    inexistente no piloto
+  rationale: 'CSV: Uso="Score qualitativo, condicionado a evidências de atuação"; Direção="Maior efetividade
+    é melhor"; Natureza="Governança / oversight". Julgamento esg-specialist: Excluído: sem rubrica; a
+    evidência booleana coletada (comitê com mandato ESG) fica guardada para a rubrica futura.'
+- id: G40
+  role: process_management
+  polarity: higher_is_better
+  value_kind: quantitative
+  pilot_use: context_only
+  overlap_group: null
+  preferred_in_group: false
+  comparability_prerequisites: Definição de 'unidade/fornecedor coberto' e critério de cobertura uniformes;
+    perímetro declarado
+  rationale: 'CSV: Uso="Score de controle e DQS, separado de asseguração externa"; Direção="Maior cobertura
+    e resolução são melhores"; Natureza="Assurance interna / controle". Julgamento esg-specialist: Controle
+    interno; distinto de G22 (CSV).'

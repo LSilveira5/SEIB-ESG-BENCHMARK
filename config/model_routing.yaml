@@ -1,0 +1,32 @@
+# FONTE ÚNICA DE VERDADE do roteamento de modelos dos subagentes.
+#
+# Para alterar: edite este arquivo e execute `uv run seib-agents sync`, que reescreve
+# o campo `model:` no frontmatter de .claude/agents/*.md. `uv run seib-agents check`
+# (e a suíte de testes) falha se houver divergência.
+#
+# Valores aceitos em `default`: aliases documentados pelo Claude Code para o campo
+# `model` de subagentes — sonnet, opus, haiku, fable (verificado em 2026-11-16 em
+# https://code.claude.com/docs/en/sub-agents). Aliases não fixam versão: seguem o
+# modelo mais recente de cada família.
+#
+# `escalation` NÃO é aplicado automaticamente: um subagente não troca de modelo em
+# execução. O escalonamento é feito por quem delega, reinvocando o agente com o
+# parâmetro `model` da ferramenta Agent (ver docs/agents/MODEL_ROUTING.md).
+accepted_aliases: [haiku, sonnet, opus, fable]
+
+difficulty_classes:
+  T1: haiku
+  T2: sonnet
+  T3: opus
+  T4: fable   # se indisponível: opus + revisão adicional do independent-auditor
+
+agents:
+  architect:             {default: opus,   escalation: fable}
+  data-engineer:         {default: opus,   escalation: fable}
+  research:              {default: sonnet, escalation: opus}
+  esg-specialist:        {default: opus,   escalation: fable}
+  financial-analyst:     {default: opus,   escalation: fable}
+  document-intelligence: {default: sonnet, escalation: opus, triage: haiku}
+  geospatial-climate:    {default: sonnet, escalation: opus}
+  testing-qa:            {default: sonnet, escalation: opus}
+  independent-auditor:   {default: opus,   escalation: fable}

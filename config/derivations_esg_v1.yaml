@@ -1,0 +1,2114 @@
+# Derivações ESG explícitas (seib.pipeline.derive). Versionado no git.
+#
+# Uma regra = UMA saída (entidade × indicador × perímetro × base × período), com natureza
+# declarada (`calculated` ou `estimated`). Não há pareamento automático: cada insumo aponta
+# uma observação de Silver pela chave natural (usa a versão VIGENTE no momento do cálculo)
+# ou, excepcionalmente, por `version_id` fixo com `reason` obrigatório.
+#
+# Fórmula: aritmética restrita (+ - * /, parênteses, números, nomes de insumos/constantes).
+# Os insumos entram pelo VALOR NORMALIZADO (energia em MWh, emissões em tCO2e, escala
+# aplicada). `unit` no insumo é a unidade normalizada esperada; divergiu -> não calcula.
+#
+# Sem `nature` explícita no insumo, a chave natural só casa observações reported/ai_extracted;
+# usar um valor derivado como insumo exige `nature: calculated|estimated`. A saída de uma
+# regra nunca é insumo dela mesma.
+#
+# Insumo ausente, ambíguo, rejeitado ou em conflito não resolvido -> a regra não calcula e
+# o motivo vai para o relatório. Mudar a regra (qualquer campo exceto `description`) ou um
+# insumo ganhar versão nova gera nova versão da saída (`recalculation`); a anterior fica.
+#
+# Uso: uv run seib-data calc --config config/derivations_esg_v1.yaml [--dry-run]
+version: 1
+kind: esg_derivations
+description: >
+  Regras iniciais decididas pelo architect em 2026-11-17 (Ciclo 2.1): indicadores obtidos
+  combinando valores publicados. Resultados são preliminares e não substituem valores
+  publicados pela empresa.
+
+rules:
+  # ------------------------------------------------------------------ 1. E02 Smart Fit
+  - id: DRV-E02-SMARTFIT-2025
+    rule_version: "1.0.0"
+    description: >
+      Energia por academia: energia medida (só eletricidade; RS 2025 p.41: 275.660.071 kWh
+      = 992.376,26 GJ) ÷ 1.206 academias do mesmo perímetro (mesma página).
+    decided_by: architect
+    decision_ref: "instrução do architect 2026-11-17 (derivações ESG explícitas, regra 1)"
+    output:
+      entity_id: smartfit
+      indicator_id: E02
+      perimeter: "partial:unidades proprias com fatura de energia (1.206 academias em 2025; exclui Peru)"
+      basis: na
+      period_type: fiscal_year
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      unit: MWh/academia
+      nature: calculated
+      comparability_flags:
+        - "só eletricidade (empresa declara não controlar combustíveis): LIMITE INFERIOR"
+        - "contagem única de academias (inauguradas até novembro), sem média do ano"
+        - "perímetro parcial: 1.206 academias em 9 países"
+    formula: "energy / clubs"
+    inputs:
+      energy:
+        indicator_id: E01
+        perimeter: "partial:unidades proprias com fatura de energia (1.206 academias em 2025; exclui Peru)"
+        basis: total_gj
+        period_type: fiscal_year
+        period_end: 2025-12-31
+        source_id: smartfit-relatorio-sustentabilidade
+        unit: MWh
+      clubs:
+        indicator_id: CTX-CLUBS-TOTAL
+        perimeter: "partial:unidades proprias com fatura de energia (1.206 academias em 2025; exclui Peru)"
+        basis: na
+        period_type: instant
+        period_end: 2025-12-31
+        source_id: smartfit-relatorio-sustentabilidade
+        unit: academias
+
+  - id: DRV-E02-SMARTFIT-2024
+    rule_version: "1.0.0"
+    description: >
+      Energia por academia 2024: 806.433,39 GJ ÷ 993 academias do mesmo perímetro (RS 2024 pp.38-39).
+    decided_by: architect
+    decision_ref: "instrução do architect 2026-11-17 (derivações ESG explícitas, regra 1)"
+    output:
+      entity_id: smartfit
+      indicator_id: E02
+      perimeter: "partial:unidades com medidor proprio de energia (993 academias em 2024; AR, BR, CL, CO, CR, HN, MX, PA, PY, PE, UY)"
+      basis: na
+      period_type: fiscal_year
+      period_start: 2024-01-01
+      period_end: 2024-12-31
+      unit: MWh/academia
+      nature: calculated
+      comparability_flags:
+        - "só eletricidade (empresa declara não controlar combustíveis): LIMITE INFERIOR"
+        - "contagem única de academias, sem média do ano"
+        - "perímetro parcial: 993 academias com medidor próprio"
+    formula: "energy / clubs"
+    inputs:
+      energy:
+        indicator_id: E01
+        perimeter: "partial:unidades com medidor proprio de energia (993 academias em 2024; AR, BR, CL, CO, CR, HN, MX, PA, PY, PE, UY)"
+        basis: total_gj
+        period_type: fiscal_year
+        period_end: 2024-12-31
+        source_id: smartfit-relatorio-sustentabilidade
+        unit: MWh
+      clubs:
+        indicator_id: CTX-CLUBS-TOTAL
+        perimeter: "partial:unidades com medidor proprio de energia (993 academias em 2024; AR, BR, CL, CO, CR, HN, MX, PA, PY, PE, UY)"
+        basis: na
+        period_type: instant
+        period_end: 2024-12-31
+        source_id: smartfit-relatorio-sustentabilidade
+        unit: academias
+
+  # ------------------------------------------------------------------ 2. E05 Smart Fit
+  - id: DRV-E05-SMARTFIT-2025
+    rule_version: "1.0.0"
+    description: "Participação renovável: 298.780,94 GJ ÷ 992.376,26 GJ × 100 (RS 2025 p.41)."
+    decided_by: architect
+    decision_ref: "instrução do architect 2026-11-17 (derivações ESG explícitas, regra 2)"
+    output:
+      entity_id: smartfit
+      indicator_id: E05
+      perimeter: "partial:unidades proprias com fatura de energia (1.206 academias em 2025; exclui Peru)"
+      basis: na
+      period_type: fiscal_year
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      unit: "%"
+      nature: calculated
+      comparability_flags:
+        - "denominador é só eletricidade: LIMITE SUPERIOR da participação na energia total"
+    formula: "renewable / total * 100"
+    inputs:
+      renewable:
+        indicator_id: E05
+        perimeter: "partial:unidades proprias com fatura de energia (1.206 academias em 2025; exclui Peru)"
+        basis: renewable_gj
+        period_type: fiscal_year
+        period_end: 2025-12-31
+        source_id: smartfit-relatorio-sustentabilidade
+        unit: MWh
+      total:
+        indicator_id: E01
+        perimeter: "partial:unidades proprias com fatura de energia (1.206 academias em 2025; exclui Peru)"
+        basis: total_gj
+        period_type: fiscal_year
+        period_end: 2025-12-31
+        source_id: smartfit-relatorio-sustentabilidade
+        unit: MWh
+
+  # ------------------------------------------------------------------ 3. E05 The Gym Group
+  - id: DRV-E05-TGG-2025
+    rule_version: "1.0.0"
+    description: >
+      Participação renovável na energia total, estimada: ~92% da eletricidade (SASB 2025,
+      gravado em Silver como E05 '% of electricity') × eletricidade ÷ energia total.
+    decided_by: architect
+    decision_ref: "instrução do architect 2026-11-17 (derivações ESG explícitas, regra 3)"
+    output:
+      entity_id: the-gym-group
+      indicator_id: E05
+      perimeter: group
+      basis: na
+      period_type: fiscal_year
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      unit: "%"
+      nature: estimated
+      comparability_flags:
+        - "percentual publicado como aproximado"
+        - "supõe que a energia não elétrica (gás, calor) não é renovável"
+    formula: "renewable_share_of_electricity * electricity / total_energy"
+    inputs:
+      renewable_share_of_electricity:
+        indicator_id: E05
+        perimeter: group
+        basis: na
+        period_type: fiscal_year
+        period_end: 2025-12-31
+        source_id: the-gym-group-investors
+        unit: "% of electricity"
+      electricity:
+        indicator_id: E01
+        perimeter: group
+        basis: electricity_only
+        period_type: fiscal_year
+        period_end: 2025-12-31
+        source_id: the-gym-group-investors
+        unit: MWh
+      total_energy:
+        indicator_id: E01
+        perimeter: group
+        basis: na
+        period_type: fiscal_year
+        period_end: 2025-12-31
+        source_id: the-gym-group-investors
+        unit: MWh
+
+  # ------------------------------------------------------------------ 4. E16 SATS
+  - id: DRV-E16-SATS-2025
+    rule_version: "1.0.0"
+    description: "(Escopo 1 + Escopo 2 location-based) ÷ membros × 1000 -> kgCO2e por membro."
+    decided_by: architect
+    decision_ref: "instrução do architect 2026-11-17 (derivações ESG explícitas, regra 4)"
+    output:
+      entity_id: sats
+      indicator_id: E16
+      perimeter: group
+      basis: location_based
+      period_type: fiscal_year
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      unit: kgCO2e/aluno
+      nature: calculated
+      comparability_flags:
+        - "membros de fim de período (31/12), sem média do ano"
+        - "Escopo 2 fixado na tabela ESRS E1-6 (3.287) após conflito com o texto (3.274)"
+    formula: "(scope1 + scope2) / members * 1000"
+    constants: {}
+    inputs:
+      scope1:
+        indicator_id: E11
+        perimeter: group
+        basis: na
+        period_type: fiscal_year
+        period_end: 2025-12-31
+        source_id: sats-ir
+        unit: tCO2e
+      scope2:
+        version_id: 2983190d-fe4a-52b5-b61d-e1c12715b12c
+        reason: >
+          conflito 3.274 (texto) × 3.287 (tabela) decidido pelo architect a favor da tabela
+          oficial, que fecha com o total publicado de 51.905
+        indicator_id: E12
+        basis: location_based
+        period_end: 2025-12-31
+        unit: tCO2e
+      members:
+        indicator_id: S25
+        perimeter: group
+        basis: na
+        period_type: instant
+        period_end: 2025-12-31
+        source_id: sats-ir
+        unit: members
+
+  # ------------------------------------------------------------------ 5. E16 Basic-Fit
+  - id: DRV-E16-BASICFIT-2025
+    rule_version: "1.0.0"
+    description: >
+      (Escopo 1 + Escopo 2 location-based) ÷ 4,82 mi memberships dos clubes Basic-Fit
+      (exclui Clever Fit) × 1000 -> kgCO2e por membro.
+    decided_by: architect
+    decision_ref: "instrução do architect 2026-11-17 (derivações ESG explícitas, regra 5)"
+    output:
+      entity_id: basic-fit
+      indicator_id: E16
+      perimeter: group
+      basis: location_based
+      period_type: fiscal_year
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      unit: kgCO2e/aluno
+      nature: calculated
+      comparability_flags:
+        - "emissões incluem ~7 semanas de 39 clubes Clever Fit sem os respectivos membros (efeito estimado < 1%)"
+        - "denominador em memberships (não pessoas únicas), fim de período (31/12)"
+        - "Escopo 2 location-based conforme rótulo da tabela (gravado com basis 'na' na Silver)"
+    formula: "(scope1 + scope2) / members * 1000"
+    inputs:
+      scope1:
+        indicator_id: E11
+        perimeter: group
+        basis: na
+        period_type: fiscal_year
+        period_end: 2025-12-31
+        source_id: basic-fit-investors
+        unit: tCO2e
+      scope2:
+        indicator_id: E12
+        perimeter: group
+        basis: na
+        period_type: fiscal_year
+        period_end: 2025-12-31
+        source_id: basic-fit-investors
+        unit: tCO2e
+      members:
+        indicator_id: S25
+        perimeter: "partial:Basic-Fit owned clubs excluding Clever Fit"
+        basis: na
+        period_type: instant
+        period_end: 2025-12-31
+        source_id: basic-fit-investors
+        unit: memberships
+
+  # ------------------------------------------------------------------ 6. E16 Smart Fit
+  - id: DRV-E16-SMARTFIT-2025
+    rule_version: "1.0.0"
+    description: >
+      (Escopo 1 18.714,41 + Escopo 2 5.634,25 tCO2e, inventário 'Dados do Brasil', RS 2025)
+      ÷ clientes das academias próprias Smart Fit no Brasil em 31/12/2025 (1.595 mil,
+      release 4T25) × 1000 -> kgCO2e por aluno.
+    decided_by: architect
+    decision_ref: "instrução do architect 2026-11-17 (derivações ESG explícitas, regra 6)"
+    output:
+      entity_id: smartfit
+      indicator_id: E16
+      perimeter: country:BR
+      basis: na
+      period_type: fiscal_year
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      unit: kgCO2e/aluno
+      nature: calculated
+      source_id: smartfit-relatorio-sustentabilidade
+      comparability_flags:
+        - "perímetro do inventário declarado só como Brasil; marcas/unidades cobertas não declaradas"
+        - "método do Escopo 2 não declarado"
+        - "alunos de fim de período"
+      notes: >
+        Numerador do relatório de sustentabilidade; denominador do release de resultados 4T25
+        (fonte smartfit-ri). source_id da saída = fonte das emissões.
+    formula: "(scope1 + scope2) / clients * 1000"
+    inputs:
+      scope1:
+        indicator_id: E11
+        perimeter: country:BR
+        basis: na
+        period_type: fiscal_year
+        period_end: 2025-12-31
+        source_id: smartfit-relatorio-sustentabilidade
+        unit: tCO2e
+      scope2:
+        indicator_id: E12
+        perimeter: country:BR
+        basis: unstated_method
+        period_type: fiscal_year
+        period_end: 2025-12-31
+        source_id: smartfit-relatorio-sustentabilidade
+        unit: tCO2e
+      clients:
+        indicator_id: E16
+        perimeter: "partial:Brasil, academias proprias da marca Smart Fit (exclui franquias, Bio Ritmo, Studios e usuarios TotalPass)"
+        basis: denominator_clients_br_smartfit_own_end_period
+        period_type: instant
+        period_end: 2025-12-31
+        source_id: smartfit-ri
+        unit: "clientes (milhares)"   # rótulo herdado; o valor normalizado já está em unidades (1.595.000)
+
+  # ------------------------------------------------------------------ 7. S06 Smart Fit por estabelecimento
+  - id: DRV-S06-SMARTFIT-2025-CNPJ-07594978002626
+    rule_version: "1.0.0"
+    description: "Gap = 100 − razão M/H da remuneração média mensal (relatório MTE de transparência salarial)."
+    decided_by: architect
+    decision_ref: "instrução do architect 2026-11-17 (derivações ESG explícitas, regra 7)"
+    output:
+      entity_id: smartfit
+      indicator_id: S06
+      perimeter: "partial:estabelecimento CNPJ 07.594.978/0026-26 (BR)"
+      basis: gap_mean_monthly_remuneration_pct
+      period_type: fiscal_year
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      unit: "%"
+      nature: calculated
+      comparability_flags:
+        - "UM estabelecimento, não a companhia nem o grupo"
+        - "gap bruto (não ajustado) da remuneração média mensal"
+    formula: "100 - ratio_women_to_men"
+    inputs:
+      ratio_women_to_men:
+        indicator_id: S06
+        perimeter: "partial:estabelecimento CNPJ 07.594.978/0026-26 (BR)|medida=mean_monthly_remuneration_ratio_women_to_men"
+        basis: ratio_women_to_men_pct
+        period_type: fiscal_year
+        period_end: 2025-12-31
+        source_id: mte-pdet-painel-transparencia-salarial
+        unit: "%"
+
+  - id: DRV-S06-SMARTFIT-2025-CNPJ-58410341000387
+    rule_version: "1.0.0"
+    description: "Gap = 100 − razão M/H da remuneração média mensal (relatório MTE de transparência salarial)."
+    decided_by: architect
+    decision_ref: "instrução do architect 2026-11-17 (derivações ESG explícitas, regra 7)"
+    output:
+      entity_id: smartfit
+      indicator_id: S06
+      perimeter: "partial:estabelecimento CNPJ 58.410.341/0003-87 (BR)"
+      basis: gap_mean_monthly_remuneration_pct
+      period_type: fiscal_year
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      unit: "%"
+      nature: calculated
+      comparability_flags:
+        - "UM estabelecimento, não a companhia nem o grupo"
+        - "gap bruto (não ajustado) da remuneração média mensal"
+        - "relação societária da raiz 58.410.341 com a Smart Fit não conferida"
+    formula: "100 - ratio_women_to_men"
+    inputs:
+      ratio_women_to_men:
+        indicator_id: S06
+        perimeter: "partial:estabelecimento CNPJ 58.410.341/0003-87 (BR)|medida=mean_monthly_remuneration_ratio_women_to_men"
+        basis: ratio_women_to_men_pct
+        period_type: fiscal_year
+        period_end: 2025-12-31
+        source_id: mte-pdet-painel-transparencia-salarial
+        unit: "%"
+
+  # ------------------------------------------------------------------ 8. S02 definição uniforme
+  - id: DRV-S02-BASICFIT-2024
+    rule_version: "1.0.0"
+    description: "Turnover uniforme = saídas no ano ÷ quadro (headcount) em 31/12 × 100."
+    decided_by: architect
+    decision_ref: "instrução do architect 2026-11-17 (derivações ESG explícitas, regra 8)"
+    output: &s02_out_bf
+      entity_id: basic-fit
+      indicator_id: S02
+      perimeter: group
+      basis: leavers_over_closing_headcount
+      period_type: fiscal_year
+      period_start: 2024-01-01
+      period_end: 2024-12-31
+      unit: "%"
+      nature: calculated
+      comparability_flags:
+        - "definição uniforme da plataforma (saídas ÷ quadro final); a empresa publica saídas ÷ quadro médio"
+    formula: "leavers / closing_headcount * 100"
+    inputs:
+      leavers: {indicator_id: S02, perimeter: group, basis: count_leavers, period_type: fiscal_year,
+                period_end: 2024-12-31, source_id: basic-fit-investors}
+      closing_headcount: {indicator_id: S01, perimeter: group, basis: na, period_type: instant,
+                          period_end: 2024-12-31, source_id: basic-fit-investors}
+
+  # 1.1.0 (2026-11-17, auditoria da v0.7, achado X-10): as 4.309 saídas excluem a Clever Fit; o quadro passa a ser
+  # o de 9.084 SEM Clever Fit (AR2025 p.55), em vez dos 9.432 do grupo. A versão 1.0.0 (45,68 %) fica em Silver como
+  # versão superada.
+  - id: DRV-S02-BASICFIT-2025
+    rule_version: "1.1.0"
+    description: "Turnover uniforme = saídas no ano ÷ quadro (headcount) em 31/12 × 100, ambos sem Clever Fit."
+    decided_by: architect
+    decision_ref: "instrução do architect 2026-11-17 (derivações ESG explícitas, regra 8); correção do perímetro do quadro pelo achado X-10 da auditoria da v0.7"
+    output:
+      <<: *s02_out_bf
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      comparability_flags:
+        - "definição uniforme da plataforma (saídas ÷ quadro final); a empresa publica saídas ÷ quadro médio"
+        - "numerador e denominador sem Clever Fit: 4.309 saídas (Clever Fit excluída, AR2025 p.58) ÷ 9.084 empregados Basic-Fit sem Clever Fit (AR2025 p.55)"
+    formula: "leavers / closing_headcount * 100"
+    inputs:
+      leavers: {indicator_id: S02, perimeter: group, basis: count_leavers, period_type: fiscal_year,
+                period_end: 2025-12-31, source_id: basic-fit-investors}
+      closing_headcount: {indicator_id: S01, perimeter: "partial:Basic-Fit excluding Clever Fit", basis: na, period_type: instant,
+                          period_end: 2025-12-31, source_id: basic-fit-investors}
+
+  - id: DRV-S02-SATS-2024
+    rule_version: "1.0.0"
+    description: "Turnover uniforme = saídas no ano ÷ quadro (headcount) em 31/12 × 100."
+    decided_by: architect
+    decision_ref: "instrução do architect 2026-11-17 (derivações ESG explícitas, regra 8)"
+    output: &s02_out_sats
+      entity_id: sats
+      indicator_id: S02
+      perimeter: group
+      basis: leavers_over_closing_headcount
+      period_type: fiscal_year
+      period_start: 2024-01-01
+      period_end: 2024-12-31
+      unit: "%"
+      nature: calculated
+      comparability_flags:
+        - "definição uniforme da plataforma (saídas ÷ quadro final)"
+    formula: "leavers / closing_headcount * 100"
+    inputs:
+      leavers: {indicator_id: S02, perimeter: group, basis: count_leavers, period_type: fiscal_year,
+                period_end: 2024-12-31, source_id: sats-ir}
+      closing_headcount: {indicator_id: S01, perimeter: group, basis: na, period_type: instant,
+                          period_end: 2024-12-31, source_id: sats-ir}
+
+  - id: DRV-S02-SATS-2025
+    rule_version: "1.0.0"
+    description: "Turnover uniforme = saídas no ano ÷ quadro (headcount) em 31/12 × 100."
+    decided_by: architect
+    decision_ref: "instrução do architect 2026-11-17 (derivações ESG explícitas, regra 8)"
+    output:
+      <<: *s02_out_sats
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+    formula: "leavers / closing_headcount * 100"
+    inputs:
+      leavers: {indicator_id: S02, perimeter: group, basis: count_leavers, period_type: fiscal_year,
+                period_end: 2025-12-31, source_id: sats-ir}
+      closing_headcount: {indicator_id: S01, perimeter: group, basis: na, period_type: instant,
+                          period_end: 2025-12-31, source_id: sats-ir}
+
+  - id: DRV-S02-SMARTFIT-2024
+    rule_version: "1.0.0"
+    description: "Turnover uniforme = desligamentos no Brasil ÷ quadro Brasil em 31/12 × 100 (RS)."
+    decided_by: architect
+    decision_ref: "instrução do architect 2026-11-17 (derivações ESG explícitas, regra 8)"
+    output: &s02_out_sf
+      entity_id: smartfit
+      indicator_id: S02
+      perimeter: country:BR
+      basis: leavers_over_closing_headcount
+      period_type: fiscal_year
+      period_start: 2024-01-01
+      period_end: 2024-12-31
+      unit: "%"
+      nature: calculated
+      comparability_flags:
+        - "definição uniforme da plataforma (saídas ÷ quadro final)"
+        - "perímetro Brasil (desligamentos e quadro do relatório de sustentabilidade)"
+    formula: "leavers / closing_headcount * 100"
+    inputs:
+      leavers: {indicator_id: S02, perimeter: "country:BR", basis: exits_count, period_type: instant,
+                period_end: 2024-12-31, source_id: smartfit-relatorio-sustentabilidade}
+      closing_headcount: {indicator_id: S01, perimeter: "country:BR", basis: headcount, period_type: instant,
+                          period_end: 2024-12-31, source_id: smartfit-relatorio-sustentabilidade}
+
+  - id: DRV-S02-SMARTFIT-2025
+    rule_version: "1.0.0"
+    description: "Turnover uniforme = desligamentos no Brasil ÷ quadro Brasil em 31/12 × 100 (RS)."
+    decided_by: architect
+    decision_ref: "instrução do architect 2026-11-17 (derivações ESG explícitas, regra 8)"
+    output:
+      <<: *s02_out_sf
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      comparability_flags:
+        - "definição uniforme da plataforma (saídas ÷ quadro final)"
+        - "perímetro Brasil (desligamentos e quadro do relatório de sustentabilidade)"
+        - "quadro Brasil 31/12/2025 diverge entre RS (11.754) e FRE (10.652); usado o RS, mesma fonte dos desligamentos"
+    formula: "leavers / closing_headcount * 100"
+    inputs:
+      leavers: {indicator_id: S02, perimeter: "country:BR", basis: exits_count, period_type: instant,
+                period_end: 2025-12-31, source_id: smartfit-relatorio-sustentabilidade}
+      closing_headcount: {indicator_id: S01, perimeter: "country:BR", basis: headcount, period_type: instant,
+                          period_end: 2025-12-31, source_id: smartfit-relatorio-sustentabilidade}
+
+  # ------------------------------------------------------------------ 9. PX-E03-DENS (desabilitada)
+  - id: DRV-PX-E03-DENS-SMARTFIT-2025
+    rule_version: "0.1.0"
+    enabled: false
+    disabled_reason: >
+      PX-E03-DENS não existe em config/scoring/proxy_metrics_v0.3.yaml nem no registry;
+      cadastrar o proxy (definição, unidade, display) é domínio do esg-specialist. A fórmula
+      abaixo é ESBOÇO a confirmar na definição do proxy.
+    description: >
+      Proxy (NÃO é E03 nem E02): energia por aluno estimada = energia medida por academia
+      × academias próprias totais ÷ alunos em academias.
+    decided_by: architect
+    decision_ref: "instrução do architect 2026-11-17 (derivações ESG explícitas, regra 9)"
+    output:
+      entity_id: smartfit
+      indicator_id: PX-E03-DENS
+      perimeter: group
+      basis: na
+      period_type: fiscal_year
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      unit: MWh/aluno
+      nature: estimated
+      comparability_flags:
+        - "proxy estimado: extrapola a energia por academia do perímetro medido para todas as academias"
+    formula: "energy / measured_clubs * total_clubs / clients"
+    inputs:
+      energy:
+        indicator_id: E01
+        perimeter: "partial:unidades proprias com fatura de energia (1.206 academias em 2025; exclui Peru)"
+        basis: total_gj
+        period_type: fiscal_year
+        period_end: 2025-12-31
+        source_id: smartfit-relatorio-sustentabilidade
+        unit: MWh
+      measured_clubs:
+        indicator_id: CTX-CLUBS-TOTAL
+        perimeter: "partial:unidades proprias com fatura de energia (1.206 academias em 2025; exclui Peru)"
+        basis: na
+        period_type: instant
+        period_end: 2025-12-31
+        source_id: smartfit-relatorio-sustentabilidade
+      total_clubs:
+        indicator_id: CTX-CLUBS-OWNED
+        perimeter: group
+        basis: na
+        period_type: instant
+        period_end: 2025-12-31
+        source_id: smartfit-ri
+      clients:
+        indicator_id: S25
+        perimeter: group
+        basis: clients_in_clubs_excl_totalpass
+        period_type: instant
+        period_end: 2025-12-31
+        source_id: smartfit-ri
+
+  # ==================================================================================================
+  # Ciclo 2.1, Parte A (esg-specialist, 2026-11-17, delegação do architect): regras acrescentadas ao
+  # final; as 16 regras acima não foram alteradas. Decisões e testes de robustez:
+  # docs/phase-2.1/05_HARMONIZACAO_V07.md. Valores preliminares; não substituem valores publicados.
+  # ==================================================================================================
+
+  # ------------------------------------------------------------------ 10. E05 conferência (SATS, Basic-Fit)
+  # A empresa publica o percentual; a regra refaz a conta com as massas do mix energético (lote .c9)
+  # para conferir. Na tabela harmonizada continua o percentual PUBLICADO (preferência por reportado).
+  - id: DRV-E05-SATS-2025
+    rule_version: "1.0.0"
+    description: "Conferência de E05: renovável (MWh) ÷ energia total (MWh) × 100 (AR 2025, mix energético)."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: E05 de SATS e Basic-Fit pelo mix do lote .c9)"
+    output: &e05chk_sats
+      entity_id: sats
+      indicator_id: E05
+      perimeter: group
+      basis: renewable_mwh_over_total_energy_mwh
+      period_type: fiscal_year
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      unit: "%"
+      nature: calculated
+      comparability_flags:
+        - "conferência do percentual publicado (24,39%); a tabela harmonizada usa o publicado"
+    formula: "renewable / total * 100"
+    inputs:
+      renewable: {indicator_id: E05, perimeter: group, basis: renewable_mwh, period_type: fiscal_year,
+                  period_end: 2025-12-31, source_id: sats-ir, unit: MWh}
+      total: {indicator_id: E01, perimeter: group, basis: na, period_type: fiscal_year,
+              period_end: 2025-12-31, source_id: sats-ir, unit: MWh}
+
+  - id: DRV-E05-SATS-2024
+    rule_version: "1.0.0"
+    description: "Conferência de E05: renovável (MWh) ÷ energia total (MWh) × 100 (AR 2024/2025, mix energético)."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: E05 de SATS e Basic-Fit pelo mix do lote .c9)"
+    output:
+      <<: *e05chk_sats
+      period_start: 2024-01-01
+      period_end: 2024-12-31
+      comparability_flags:
+        - "conferência do percentual publicado (19,91%); a tabela harmonizada usa o publicado"
+    formula: "renewable / total * 100"
+    inputs:
+      renewable: {indicator_id: E05, perimeter: group, basis: renewable_mwh, period_type: fiscal_year,
+                  period_end: 2024-12-31, source_id: sats-ir, unit: MWh}
+      total: {indicator_id: E01, perimeter: group, basis: na, period_type: fiscal_year,
+              period_end: 2024-12-31, source_id: sats-ir, unit: MWh}
+
+  - id: DRV-E05-BASICFIT-2025
+    rule_version: "1.0.0"
+    description: "Conferência de E05: renovável (comprada + autogerada, MWh) ÷ energia total (MWh) × 100 (AR 2025)."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: E05 de SATS e Basic-Fit pelo mix do lote .c9)"
+    output: &e05chk_bf
+      entity_id: basic-fit
+      indicator_id: E05
+      perimeter: group
+      basis: renewable_mwh_over_total_energy_mwh
+      period_type: fiscal_year
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      unit: "%"
+      nature: calculated
+      comparability_flags:
+        - "conferência do percentual publicado (22%, inteiro); a tabela harmonizada usa o publicado"
+        - "energia inclui os 39 Clever Fit sob controle desde 10/11/2025 (consumo estimado pela empresa pela mediana)"
+    formula: "renewable / total * 100"
+    inputs:
+      renewable: {indicator_id: E05, perimeter: group, basis: renewable_mwh, period_type: fiscal_year,
+                  period_end: 2025-12-31, source_id: basic-fit-investors, unit: MWh}
+      total: {indicator_id: E01, perimeter: group, basis: na, period_type: fiscal_year,
+              period_end: 2025-12-31, source_id: basic-fit-investors, unit: MWh}
+
+  - id: DRV-E05-BASICFIT-2024
+    rule_version: "1.0.0"
+    description: "Conferência de E05: renovável (MWh) ÷ energia total (MWh) × 100 (AR 2024/2025)."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: E05 de SATS e Basic-Fit pelo mix do lote .c9)"
+    output:
+      <<: *e05chk_bf
+      period_start: 2024-01-01
+      period_end: 2024-12-31
+      comparability_flags:
+        - "conferência do percentual publicado (31%, inteiro); a tabela harmonizada usa o publicado"
+    formula: "renewable / total * 100"
+    inputs:
+      renewable: {indicator_id: E05, perimeter: group, basis: renewable_mwh, period_type: fiscal_year,
+                  period_end: 2024-12-31, source_id: basic-fit-investors, unit: MWh}
+      total: {indicator_id: E01, perimeter: group, basis: na, period_type: fiscal_year,
+              period_end: 2024-12-31, source_id: basic-fit-investors, unit: MWh}
+
+  # ------------------------------------------------------------------ 11. E05 Smart Fit 2024
+  - id: DRV-E05-SMARTFIT-2024
+    rule_version: "1.0.0"
+    description: "Participação renovável 2024: renovável (GJ) ÷ energia medida (GJ) × 100 (RS 2024, 993 academias)."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A; mesma regra de DRV-E05-SMARTFIT-2025)"
+    output:
+      entity_id: smartfit
+      indicator_id: E05
+      perimeter: "partial:unidades com medidor proprio de energia (993 academias em 2024; AR, BR, CL, CO, CR, HN, MX, PA, PY, PE, UY)"
+      basis: na
+      period_type: fiscal_year
+      period_start: 2024-01-01
+      period_end: 2024-12-31
+      unit: "%"
+      nature: calculated
+      comparability_flags:
+        - "denominador é só eletricidade: LIMITE SUPERIOR da participação na energia total"
+    formula: "renewable / total * 100"
+    inputs:
+      renewable: {indicator_id: E05, perimeter: "partial:unidades com medidor proprio de energia (993 academias em 2024; AR, BR, CL, CO, CR, HN, MX, PA, PY, PE, UY)",
+                  basis: renewable_gj, period_type: fiscal_year, period_end: 2024-12-31,
+                  source_id: smartfit-relatorio-sustentabilidade, unit: MWh}
+      total: {indicator_id: E01, perimeter: "partial:unidades com medidor proprio de energia (993 academias em 2024; AR, BR, CL, CO, CR, HN, MX, PA, PY, PE, UY)",
+              basis: total_gj, period_type: fiscal_year, period_end: 2024-12-31,
+              source_id: smartfit-relatorio-sustentabilidade, unit: MWh}
+
+  # ------------------------------------------------------------------ 12. E02 Smart Fit 2023
+  - id: DRV-E02-SMARTFIT-2023
+    rule_version: "1.0.0"
+    description: "Energia por academia 2023: energia medida (só eletricidade) ÷ 836 academias do mesmo perímetro (RS 2023)."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A; mesma regra de DRV-E02-SMARTFIT-2024/2025)"
+    output:
+      entity_id: smartfit
+      indicator_id: E02
+      perimeter: "partial:unidades com medidor proprio de energia (836 academias em 2023; BR, MX, CO, PA, CR, PE, CL, HN, AR, PY, UY)"
+      basis: na
+      period_type: fiscal_year
+      period_start: 2023-01-01
+      period_end: 2023-12-31
+      unit: MWh/academia
+      nature: calculated
+      comparability_flags:
+        - "só eletricidade (empresa declara não controlar combustíveis): LIMITE INFERIOR"
+        - "contagem única de academias, sem média do ano"
+        - "perímetro parcial: 836 academias com medidor próprio"
+    formula: "energy / clubs"
+    inputs:
+      energy: {indicator_id: E01, perimeter: "partial:unidades com medidor proprio de energia (836 academias em 2023; BR, MX, CO, PA, CR, PE, CL, HN, AR, PY, UY)",
+               basis: total_gj, period_type: fiscal_year, period_end: 2023-12-31,
+               source_id: smartfit-relatorio-sustentabilidade, unit: MWh}
+      clubs: {indicator_id: CTX-CLUBS-TOTAL, perimeter: "partial:unidades com medidor proprio de energia (836 academias em 2023; BR, MX, CO, PA, CR, PE, CL, HN, AR, PY, UY)",
+              basis: na, period_type: instant, period_end: 2023-12-31,
+              source_id: smartfit-relatorio-sustentabilidade, unit: academias}
+
+  # ------------------------------------------------------------------ 13. E03 energia por aluno (contexto)
+  # Regra única (matriz v0.3): E01 do perímetro ÷ média de alunos (fim do ano anterior + fim do ano) × 1000.
+  - id: DRV-E03-TGG-2025
+    rule_version: "1.0.0"
+    description: "Energia por aluno: E01 (MWh) ÷ média dos membros em 31/12/2024 e 31/12/2025 × 1000 -> kWh/aluno."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: E03); matriz v0.3 (denominador = média de alunos)"
+    output: &e03_tgg
+      entity_id: the-gym-group
+      indicator_id: E03
+      perimeter: group
+      basis: energy_over_average_members
+      period_type: fiscal_year
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      unit: kWh/aluno
+      nature: calculated
+      comparability_flags:
+        - "contexto (E03 não pontua; evita dupla contagem com E02)"
+        - "média simples dos membros de início e fim; a empresa também publica média anual própria"
+    formula: "energy / ((members_open + members_close) / 2) * 1000"
+    inputs:
+      energy: {indicator_id: E01, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2025-12-31,
+               source_id: the-gym-group-investors, unit: MWh}
+      members_open: {indicator_id: S25, perimeter: group, basis: na, period_type: instant, period_end: 2024-12-31,
+                     source_id: the-gym-group-investors}
+      members_close: {indicator_id: S25, perimeter: group, basis: na, period_type: instant, period_end: 2025-12-31,
+                      source_id: the-gym-group-investors}
+
+  - id: DRV-E03-TGG-2024
+    rule_version: "1.0.0"
+    description: "Energia por aluno: E01 (MWh) ÷ média dos membros em 31/12/2023 e 31/12/2024 × 1000 -> kWh/aluno."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: E03); matriz v0.3 (denominador = média de alunos)"
+    output:
+      <<: *e03_tgg
+      period_start: 2024-01-01
+      period_end: 2024-12-31
+    formula: "energy / ((members_open + members_close) / 2) * 1000"
+    inputs:
+      energy: {indicator_id: E01, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2024-12-31,
+               source_id: the-gym-group-investors, unit: MWh}
+      members_open: {indicator_id: S25, perimeter: group, basis: na, period_type: instant, period_end: 2023-12-31,
+                     source_id: the-gym-group-investors}
+      members_close: {indicator_id: S25, perimeter: group, basis: na, period_type: instant, period_end: 2024-12-31,
+                      source_id: the-gym-group-investors}
+
+  - id: DRV-E03-SATS-2025
+    rule_version: "1.0.0"
+    description: "Energia por aluno: E01 (MWh) ÷ média dos membros em 31/12/2024 e 31/12/2025 × 1000 -> kWh/aluno."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: E03); matriz v0.3 (denominador = média de alunos)"
+    output: &e03_sats
+      entity_id: sats
+      indicator_id: E03
+      perimeter: group
+      basis: energy_over_average_members
+      period_type: fiscal_year
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      unit: kWh/aluno
+      nature: calculated
+      comparability_flags:
+        - "contexto (E03 não pontua; evita dupla contagem com E02)"
+        - "energia inclui calor distrital (clima nórdico)"
+    formula: "energy / ((members_open + members_close) / 2) * 1000"
+    inputs:
+      energy: {indicator_id: E01, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2025-12-31,
+               source_id: sats-ir, unit: MWh}
+      members_open: {indicator_id: S25, perimeter: group, basis: na, period_type: instant, period_end: 2024-12-31, source_id: sats-ir}
+      members_close: {indicator_id: S25, perimeter: group, basis: na, period_type: instant, period_end: 2025-12-31, source_id: sats-ir}
+
+  - id: DRV-E03-SATS-2024
+    rule_version: "1.0.0"
+    description: "Energia por aluno: E01 (MWh) ÷ média dos membros em 31/12/2023 e 31/12/2024 × 1000 -> kWh/aluno."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: E03); matriz v0.3 (denominador = média de alunos)"
+    output:
+      <<: *e03_sats
+      period_start: 2024-01-01
+      period_end: 2024-12-31
+    formula: "energy / ((members_open + members_close) / 2) * 1000"
+    inputs:
+      energy: {indicator_id: E01, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2024-12-31,
+               source_id: sats-ir, unit: MWh}
+      members_open: {indicator_id: S25, perimeter: group, basis: na, period_type: instant, period_end: 2023-12-31, source_id: sats-ir}
+      members_close: {indicator_id: S25, perimeter: group, basis: na, period_type: instant, period_end: 2024-12-31, source_id: sats-ir}
+
+  - id: DRV-E03-BASICFIT-2025
+    rule_version: "1.0.0"
+    description: >
+      Energia por aluno: E01 (MWh) ÷ média das memberships Basic-Fit (4,25 mi em 31/12/2024; 4,82 mi em
+      31/12/2025, sem Clever Fit) × 1000 -> kWh/membership.
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: E03); matriz v0.3 (denominador = média de alunos)"
+    output: &e03_bf
+      entity_id: basic-fit
+      indicator_id: E03
+      perimeter: group
+      basis: energy_over_average_members
+      period_type: fiscal_year
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      unit: kWh/aluno
+      nature: calculated
+      comparability_flags:
+        - "contexto (E03 não pontua; evita dupla contagem com E02)"
+        - "energia inclui os 39 Clever Fit sob controle desde 10/11/2025; as memberships não (viés para cima, < 1%)"
+        - "denominador em memberships, não pessoas únicas"
+    formula: "energy / ((members_open + members_close) / 2) * 1000"
+    inputs:
+      energy: {indicator_id: E01, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2025-12-31,
+               source_id: basic-fit-investors, unit: MWh}
+      members_open: {indicator_id: S25, perimeter: group, basis: na, period_type: instant, period_end: 2024-12-31,
+                     source_id: basic-fit-investors}
+      members_close: {indicator_id: S25, perimeter: "partial:Basic-Fit owned clubs excluding Clever Fit", basis: na,
+                      period_type: instant, period_end: 2025-12-31, source_id: basic-fit-investors}
+
+  - id: DRV-E03-BASICFIT-2024
+    rule_version: "1.0.0"
+    description: "Energia por aluno: E01 (MWh) ÷ média das memberships em 31/12/2023 e 31/12/2024 × 1000."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: E03); matriz v0.3 (denominador = média de alunos)"
+    output:
+      <<: *e03_bf
+      period_start: 2024-01-01
+      period_end: 2024-12-31
+      comparability_flags:
+        - "contexto (E03 não pontua; evita dupla contagem com E02)"
+        - "denominador em memberships, não pessoas únicas"
+        - "E01 inclui carros da empresa e escritórios"
+    formula: "energy / ((members_open + members_close) / 2) * 1000"
+    inputs:
+      energy: {indicator_id: E01, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2024-12-31,
+               source_id: basic-fit-investors, unit: MWh}
+      members_open: {indicator_id: S25, perimeter: group, basis: na, period_type: instant, period_end: 2023-12-31,
+                     source_id: basic-fit-investors}
+      members_close: {indicator_id: S25, perimeter: group, basis: na, period_type: instant, period_end: 2024-12-31,
+                      source_id: basic-fit-investors}
+
+  # ------------------------------------------------------------------ 14. PX-E03-DENS Smart Fit (proxy, estimated)
+  # Substitui, com outro id de regra e outra métrica de saída, o esboço desabilitado DRV-PX-E03-DENS-SMARTFIT-2025
+  # (que fica intacto). Definição do proxy: config/scoring/proxy_metrics_v0.4.yaml#PX-E03-DENS.
+  - id: DRV-CTX-PX-E03-DENS-SMARTFIT-2025
+    rule_version: "1.0.0"
+    description: >
+      Proxy PX-E03-DENS (não é E03): energia por academia medida (E02 derivado, só eletricidade, 1.206 academias)
+      × academias próprias (1.683, todas as marcas) ÷ clientes das academias próprias (4.222 mil) × 1000 -> kWh/aluno.
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: PX-E03-DENS definido de verdade)"
+    output: &pxe03
+      entity_id: smartfit
+      indicator_id: CTX-PX-E03-DENS
+      perimeter: owned_ops
+      basis: e02_measured_times_owned_clubs_over_owned_clients
+      period_type: fiscal_year
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      unit: kWh/aluno
+      nature: estimated
+      source_id: smartfit-relatorio-sustentabilidade
+      comparability_flags:
+        - "PROXY ESTIMADO: supõe que as academias próprias sem fatura medida consomem como as medidas"
+        - "só eletricidade (combustíveis não controlados pela empresa): tende a SUBESTIMAR"
+        - "academias e clientes de fim de período, todas as marcas próprias; sem usuários TotalPass"
+      notes: "Energia do relatório de sustentabilidade; academias e clientes do release 4T25 (smartfit-ri)."
+    formula: "energy_per_club * owned_clubs / owned_clients * 1000"
+    inputs:
+      energy_per_club: {indicator_id: E02, perimeter: "partial:unidades proprias com fatura de energia (1.206 academias em 2025; exclui Peru)",
+                        basis: na, period_type: fiscal_year, period_end: 2025-12-31, nature: calculated,
+                        source_id: smartfit-relatorio-sustentabilidade, unit: MWh/academia}
+      owned_clubs: {indicator_id: CTX-CLUBS-OWNED, perimeter: owned_ops, basis: na, period_type: instant,
+                    period_end: 2025-12-31, source_id: smartfit-ri}
+      owned_clients: {indicator_id: S25, perimeter: "segment:owned clubs (all brands)", basis: clients_in_clubs_excl_totalpass,
+                      period_type: instant, period_end: 2025-12-31, source_id: smartfit-ri}
+
+  - id: DRV-CTX-PX-E03-DENS-SMARTFIT-2024
+    rule_version: "1.0.0"
+    description: >
+      Proxy PX-E03-DENS 2024: E02 derivado 2024 (993 academias) × academias próprias (1.407) ÷ clientes das
+      academias próprias (3.894 mil) × 1000 -> kWh/aluno.
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: PX-E03-DENS definido de verdade)"
+    output:
+      <<: *pxe03
+      period_start: 2024-01-01
+      period_end: 2024-12-31
+      notes: "Energia do relatório de sustentabilidade 2024; academias e clientes do release 4T24 (smartfit-ri)."
+    formula: "energy_per_club * owned_clubs / owned_clients * 1000"
+    inputs:
+      energy_per_club: {indicator_id: E02, perimeter: "partial:unidades com medidor proprio de energia (993 academias em 2024; AR, BR, CL, CO, CR, HN, MX, PA, PY, PE, UY)",
+                        basis: na, period_type: fiscal_year, period_end: 2024-12-31, nature: calculated,
+                        source_id: smartfit-relatorio-sustentabilidade, unit: MWh/academia}
+      owned_clubs: {indicator_id: CTX-CLUBS-OWNED, perimeter: owned_ops, basis: na, period_type: instant,
+                    period_end: 2024-12-31, source_id: smartfit-ri}
+      owned_clients: {indicator_id: S25, perimeter: "segment:owned clubs (all brands)", basis: clients_in_clubs_excl_totalpass,
+                      period_type: instant, period_end: 2024-12-31, source_id: smartfit-ri}
+
+  # ------------------------------------------------------------------ 15. E10 variação a/a do consumo de energia (not_scored)
+  # (E01_t ÷ E01_t-1 − 1) × 100. A matriz pede série same-store; nenhuma empresa publica: todas levam a marca.
+  - id: DRV-E10-TGG-2025
+    rule_version: "1.0.0"
+    description: "Variação a/a da energia total do grupo: (E01 2025 ÷ E01 2024 − 1) × 100."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: E10/E17)"
+    output: &e10_tgg
+      entity_id: the-gym-group
+      indicator_id: E10
+      perimeter: group
+      basis: yoy_change_total_energy
+      period_type: fiscal_year
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      unit: "%"
+      nature: calculated
+      comparability_flags:
+        - "não é same-store: o número de academias mudou (245 -> 260)"
+        - "not_scored na matriz v0.3: só exibição"
+    formula: "(current / previous - 1) * 100"
+    inputs:
+      current: {indicator_id: E01, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2025-12-31,
+                source_id: the-gym-group-investors, unit: MWh}
+      previous: {indicator_id: E01, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2024-12-31,
+                 source_id: the-gym-group-investors, unit: MWh}
+
+  - id: DRV-E10-TGG-2024
+    rule_version: "1.0.0"
+    description: "Variação a/a da energia total do grupo: (E01 2024 ÷ E01 2023 − 1) × 100."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: E10/E17)"
+    output:
+      <<: *e10_tgg
+      period_start: 2024-01-01
+      period_end: 2024-12-31
+      comparability_flags:
+        - "não é same-store: o número de academias mudou (233 -> 245)"
+        - "not_scored na matriz v0.3: só exibição"
+    formula: "(current / previous - 1) * 100"
+    inputs:
+      current: {indicator_id: E01, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2024-12-31,
+                source_id: the-gym-group-investors, unit: MWh}
+      previous: {indicator_id: E01, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2023-12-31,
+                 source_id: the-gym-group-investors, unit: MWh}
+
+  - id: DRV-E10-SATS-2025
+    rule_version: "1.0.0"
+    description: "Variação a/a da energia total do grupo: (E01 2025 ÷ E01 2024 − 1) × 100."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: E10/E17)"
+    output: &e10_sats
+      entity_id: sats
+      indicator_id: E10
+      perimeter: group
+      basis: yoy_change_total_energy
+      period_type: fiscal_year
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      unit: "%"
+      nature: calculated
+      comparability_flags:
+        - "não é same-store: o número de academias mudou (272 -> 273)"
+        - "not_scored na matriz v0.3: só exibição"
+    formula: "(current / previous - 1) * 100"
+    inputs:
+      current: {indicator_id: E01, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2025-12-31,
+                source_id: sats-ir, unit: MWh}
+      previous: {indicator_id: E01, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2024-12-31,
+                 source_id: sats-ir, unit: MWh}
+
+  - id: DRV-E10-SATS-2024
+    rule_version: "1.0.0"
+    description: "Variação a/a da energia total do grupo: (E01 2024 ÷ E01 2023 − 1) × 100."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: E10/E17)"
+    output:
+      <<: *e10_sats
+      period_start: 2024-01-01
+      period_end: 2024-12-31
+      comparability_flags:
+        - "não é same-store: o número de academias mudou (276 -> 272)"
+        - "not_scored na matriz v0.3: só exibição"
+    formula: "(current / previous - 1) * 100"
+    inputs:
+      current: {indicator_id: E01, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2024-12-31,
+                source_id: sats-ir, unit: MWh}
+      previous: {indicator_id: E01, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2023-12-31,
+                 source_id: sats-ir, unit: MWh}
+
+  - id: DRV-E10-BASICFIT-2025
+    rule_version: "1.0.0"
+    description: "Variação a/a da energia total do grupo: (E01 2025 ÷ E01 2024 − 1) × 100."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: E10/E17)"
+    output:
+      entity_id: basic-fit
+      indicator_id: E10
+      perimeter: group
+      basis: yoy_change_total_energy
+      period_type: fiscal_year
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      unit: "%"
+      nature: calculated
+      comparability_flags:
+        - "não é same-store: clubes próprios 1.575 -> 1.716 e 39 Clever Fit desde 10/11/2025"
+        - "not_scored na matriz v0.3: só exibição"
+    formula: "(current / previous - 1) * 100"
+    inputs:
+      current: {indicator_id: E01, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2025-12-31,
+                source_id: basic-fit-investors, unit: MWh}
+      previous: {indicator_id: E01, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2024-12-31,
+                 source_id: basic-fit-investors, unit: MWh}
+
+  - id: DRV-E10-PLANETFITNESS-2025
+    rule_version: "1.0.0"
+    description: "Variação a/a da energia dos clubes próprios (sem CSC/HQ): (E01 2025 ÷ E01 2024 − 1) × 100."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: E10/E17)"
+    output: &e10_pf
+      entity_id: planet-fitness
+      indicator_id: E10
+      perimeter: "partial:corporate-owned clubs only (excludes CSC/HQ)"
+      basis: yoy_change_total_energy
+      period_type: fiscal_year
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      unit: "%"
+      nature: calculated
+      comparability_flags:
+        - "não é same-store: clubes próprios 277 -> 292"
+        - "not_scored na matriz v0.3: só exibição"
+    formula: "(current / previous - 1) * 100"
+    inputs:
+      current: {indicator_id: E01, perimeter: "partial:corporate-owned clubs only (excludes CSC/HQ)", basis: corporate_clubs_only,
+                period_type: fiscal_year, period_end: 2025-12-31, source_id: planet-fitness-esg}
+      previous: {indicator_id: E01, perimeter: "partial:corporate-owned clubs only (excludes CSC/HQ)", basis: corporate_clubs_only,
+                 period_type: fiscal_year, period_end: 2024-12-31, source_id: planet-fitness-esg}
+
+  - id: DRV-E10-PLANETFITNESS-2024
+    rule_version: "1.0.0"
+    description: "Variação a/a da energia dos clubes próprios (sem CSC/HQ): (E01 2024 ÷ E01 2023 − 1) × 100."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: E10/E17)"
+    output:
+      <<: *e10_pf
+      period_start: 2024-01-01
+      period_end: 2024-12-31
+      comparability_flags:
+        - "não é same-store: clubes próprios 256 -> 277"
+        - "not_scored na matriz v0.3: só exibição"
+    formula: "(current / previous - 1) * 100"
+    inputs:
+      current: {indicator_id: E01, perimeter: "partial:corporate-owned clubs only (excludes CSC/HQ)", basis: corporate_clubs_only,
+                period_type: fiscal_year, period_end: 2024-12-31, source_id: planet-fitness-esg}
+      previous: {indicator_id: E01, perimeter: "partial:corporate-owned clubs only (excludes CSC/HQ)", basis: corporate_clubs_only,
+                 period_type: fiscal_year, period_end: 2023-12-31, source_id: planet-fitness-esg}
+
+  - id: DRV-E10-SMARTFIT-2025
+    rule_version: "1.0.0"
+    description: "Variação a/a da energia medida: (E01 2025, 1.206 academias ÷ E01 2024, 993 academias − 1) × 100."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: E10/E17)"
+    output: &e10_sf
+      entity_id: smartfit
+      indicator_id: E10
+      perimeter: "partial:unidades com energia medida, perimetro variavel (993 academias em 2024; 1.206 em 2025)"
+      basis: yoy_change_measured_electricity
+      period_type: fiscal_year
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      unit: "%"
+      nature: calculated
+      comparability_flags:
+        - "PERÍMETRO MUDOU (993 -> 1.206 unidades medidas; critério 'medidor próprio' -> 'fatura'): variação mistura crescimento e consumo"
+        - "só eletricidade"
+        - "not_scored na matriz v0.3: só exibição"
+    formula: "(current / previous - 1) * 100"
+    inputs:
+      current: {indicator_id: E01, perimeter: "partial:unidades proprias com fatura de energia (1.206 academias em 2025; exclui Peru)",
+                basis: total_gj, period_type: fiscal_year, period_end: 2025-12-31,
+                source_id: smartfit-relatorio-sustentabilidade, unit: MWh}
+      previous: {indicator_id: E01, perimeter: "partial:unidades com medidor proprio de energia (993 academias em 2024; AR, BR, CL, CO, CR, HN, MX, PA, PY, PE, UY)",
+                 basis: total_gj, period_type: fiscal_year, period_end: 2024-12-31,
+                 source_id: smartfit-relatorio-sustentabilidade, unit: MWh}
+
+  - id: DRV-E10-SMARTFIT-2024
+    rule_version: "1.0.0"
+    description: "Variação a/a da energia medida: (E01 2024, 993 academias ÷ E01 2023, 836 academias − 1) × 100."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: E10/E17)"
+    output:
+      <<: *e10_sf
+      perimeter: "partial:unidades com energia medida, perimetro variavel (836 academias em 2023; 993 em 2024)"
+      period_start: 2024-01-01
+      period_end: 2024-12-31
+      comparability_flags:
+        - "PERÍMETRO MUDOU (836 -> 993 unidades com medidor próprio): variação mistura crescimento e consumo"
+        - "só eletricidade"
+        - "not_scored na matriz v0.3: só exibição"
+    formula: "(current / previous - 1) * 100"
+    inputs:
+      current: {indicator_id: E01, perimeter: "partial:unidades com medidor proprio de energia (993 academias em 2024; AR, BR, CL, CO, CR, HN, MX, PA, PY, PE, UY)",
+                basis: total_gj, period_type: fiscal_year, period_end: 2024-12-31,
+                source_id: smartfit-relatorio-sustentabilidade, unit: MWh}
+      previous: {indicator_id: E01, perimeter: "partial:unidades com medidor proprio de energia (836 academias em 2023; BR, MX, CO, PA, CR, PE, CL, HN, AR, PY, UY)",
+                 basis: total_gj, period_type: fiscal_year, period_end: 2023-12-31,
+                 source_id: smartfit-relatorio-sustentabilidade, unit: MWh}
+
+  # ------------------------------------------------------------------ 16. E17 variação a/a das emissões (Escopo 1 + 2 location; not_scored)
+  - id: DRV-E17-TGG-2025
+    rule_version: "1.0.0"
+    description: "((E11 + E12 loc.) 2025 ÷ (E11 + E12 loc.) 2024 − 1) × 100."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: E10/E17)"
+    output: &e17_tgg
+      entity_id: the-gym-group
+      indicator_id: E17
+      perimeter: group
+      basis: location_based
+      period_type: fiscal_year
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      unit: "%"
+      nature: calculated
+      comparability_flags:
+        - "não é perímetro constante: 245 -> 260 academias"
+        - "not_scored na matriz v0.3: só exibição"
+    formula: "((s1 + s2) / (p1 + p2) - 1) * 100"
+    inputs:
+      s1: {indicator_id: E11, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2025-12-31, source_id: the-gym-group-investors, unit: tCO2e}
+      s2: {indicator_id: E12, perimeter: group, basis: location_based, period_type: fiscal_year, period_end: 2025-12-31, source_id: the-gym-group-investors, unit: tCO2e}
+      p1: {indicator_id: E11, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2024-12-31, source_id: the-gym-group-investors, unit: tCO2e}
+      p2: {indicator_id: E12, perimeter: group, basis: location_based, period_type: fiscal_year, period_end: 2024-12-31, source_id: the-gym-group-investors, unit: tCO2e}
+
+  - id: DRV-E17-TGG-2024
+    rule_version: "1.0.0"
+    description: "((E11 + E12 loc.) 2024 ÷ (E11 + E12 loc.) 2023 − 1) × 100."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: E10/E17)"
+    output:
+      <<: *e17_tgg
+      period_start: 2024-01-01
+      period_end: 2024-12-31
+      comparability_flags:
+        - "não é perímetro constante: 233 -> 245 academias"
+        - "not_scored na matriz v0.3: só exibição"
+    formula: "((s1 + s2) / (p1 + p2) - 1) * 100"
+    inputs:
+      s1: {indicator_id: E11, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2024-12-31, source_id: the-gym-group-investors, unit: tCO2e}
+      s2: {indicator_id: E12, perimeter: group, basis: location_based, period_type: fiscal_year, period_end: 2024-12-31, source_id: the-gym-group-investors, unit: tCO2e}
+      p1: {indicator_id: E11, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2023-12-31, source_id: the-gym-group-investors, unit: tCO2e}
+      p2: {indicator_id: E12, perimeter: group, basis: location_based, period_type: fiscal_year, period_end: 2023-12-31, source_id: the-gym-group-investors, unit: tCO2e}
+
+  - id: DRV-E17-SATS-2025
+    rule_version: "1.0.0"
+    description: "((E11 + E12 loc.) 2025 ÷ (E11 + E12 loc.) 2024 − 1) × 100; Escopo 2 de 2025 fixado na tabela ESRS (3.287)."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: E10/E17); conflito decidido como em DRV-E16-SATS-2025"
+    output: &e17_sats
+      entity_id: sats
+      indicator_id: E17
+      perimeter: group
+      basis: location_based
+      period_type: fiscal_year
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      unit: "%"
+      nature: calculated
+      comparability_flags:
+        - "Escopo 2 de 2025 fixado na tabela ESRS E1-6 (3.287) após conflito com o texto (3.274)"
+        - "not_scored na matriz v0.3: só exibição"
+    formula: "((s1 + s2) / (p1 + p2) - 1) * 100"
+    inputs:
+      s1: {indicator_id: E11, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2025-12-31, source_id: sats-ir, unit: tCO2e}
+      s2:
+        version_id: 2983190d-fe4a-52b5-b61d-e1c12715b12c
+        reason: >
+          conflito 3.274 (texto) × 3.287 (tabela) decidido pelo architect a favor da tabela oficial, que fecha com
+          o total publicado (mesma fixação de DRV-E16-SATS-2025)
+        indicator_id: E12
+        basis: location_based
+        period_end: 2025-12-31
+        unit: tCO2e
+      p1: {indicator_id: E11, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2024-12-31, source_id: sats-ir, unit: tCO2e}
+      p2: {indicator_id: E12, perimeter: group, basis: location_based, period_type: fiscal_year, period_end: 2024-12-31, source_id: sats-ir, unit: tCO2e}
+
+  - id: DRV-E17-SATS-2024
+    rule_version: "1.0.0"
+    description: "((E11 + E12 loc.) 2024 ÷ (E11 + E12 loc.) 2023 − 1) × 100."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: E10/E17)"
+    output:
+      <<: *e17_sats
+      period_start: 2024-01-01
+      period_end: 2024-12-31
+      comparability_flags:
+        - "not_scored na matriz v0.3: só exibição"
+    formula: "((s1 + s2) / (p1 + p2) - 1) * 100"
+    inputs:
+      s1: {indicator_id: E11, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2024-12-31, source_id: sats-ir, unit: tCO2e}
+      s2: {indicator_id: E12, perimeter: group, basis: location_based, period_type: fiscal_year, period_end: 2024-12-31, source_id: sats-ir, unit: tCO2e}
+      p1: {indicator_id: E11, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2023-12-31, source_id: sats-ir, unit: tCO2e}
+      p2: {indicator_id: E12, perimeter: group, basis: location_based, period_type: fiscal_year, period_end: 2023-12-31, source_id: sats-ir, unit: tCO2e}
+
+  - id: DRV-E17-BASICFIT-2025
+    rule_version: "1.0.0"
+    description: "((E11 + E12 loc.) 2025 ÷ (E11 + E12 loc.) 2024 − 1) × 100."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: E10/E17)"
+    output:
+      entity_id: basic-fit
+      indicator_id: E17
+      perimeter: group
+      basis: location_based
+      period_type: fiscal_year
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      unit: "%"
+      nature: calculated
+      comparability_flags:
+        - "não é perímetro constante: 39 Clever Fit desde 10/11/2025 e clubes 1.575 -> 1.716"
+        - "Escopo 2 location-based conforme rótulo da tabela (gravado com basis 'na' na Silver)"
+        - "not_scored na matriz v0.3: só exibição"
+    formula: "((s1 + s2) / (p1 + p2) - 1) * 100"
+    inputs:
+      s1: {indicator_id: E11, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2025-12-31, source_id: basic-fit-investors, unit: tCO2e}
+      s2: {indicator_id: E12, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2025-12-31, source_id: basic-fit-investors, unit: tCO2e}
+      p1: {indicator_id: E11, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2024-12-31, source_id: basic-fit-investors, unit: tCO2e}
+      p2: {indicator_id: E12, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2024-12-31, source_id: basic-fit-investors, unit: tCO2e}
+
+  - id: DRV-E17-PLANETFITNESS-2025
+    rule_version: "1.0.0"
+    description: "((E11 + E12 loc.) 2025 ÷ (E11 + E12 loc.) 2024 − 1) × 100, clubes próprios sem CSC/HQ."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: E10/E17)"
+    output: &e17_pf
+      entity_id: planet-fitness
+      indicator_id: E17
+      perimeter: "partial:corporate-owned clubs only (excludes CSC/HQ)"
+      basis: location_based
+      period_type: fiscal_year
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      unit: "%"
+      nature: calculated
+      comparability_flags:
+        - "não é perímetro constante: clubes próprios 277 -> 292"
+        - "not_scored na matriz v0.3: só exibição"
+    formula: "((s1 + s2) / (p1 + p2) - 1) * 100"
+    inputs:
+      s1: {indicator_id: E11, perimeter: "partial:corporate-owned clubs only (excludes CSC/HQ)", basis: scope1_corporate_clubs,
+           period_type: fiscal_year, period_end: 2025-12-31, source_id: planet-fitness-esg}
+      s2: {indicator_id: E12, perimeter: "partial:corporate-owned clubs only (excludes CSC/HQ)", basis: scope2_location_based_corporate_clubs,
+           period_type: fiscal_year, period_end: 2025-12-31, source_id: planet-fitness-esg}
+      p1: {indicator_id: E11, perimeter: "partial:corporate-owned clubs only (excludes CSC/HQ)", basis: scope1_corporate_clubs,
+           period_type: fiscal_year, period_end: 2024-12-31, source_id: planet-fitness-esg}
+      p2: {indicator_id: E12, perimeter: "partial:corporate-owned clubs only (excludes CSC/HQ)", basis: scope2_location_based_corporate_clubs,
+           period_type: fiscal_year, period_end: 2024-12-31, source_id: planet-fitness-esg}
+
+  - id: DRV-E17-PLANETFITNESS-2024
+    rule_version: "1.0.0"
+    description: "((E11 + E12 loc.) 2024 ÷ (E11 + E12 loc.) 2023 − 1) × 100, clubes próprios sem CSC/HQ."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: E10/E17)"
+    output:
+      <<: *e17_pf
+      period_start: 2024-01-01
+      period_end: 2024-12-31
+      comparability_flags:
+        - "não é perímetro constante: clubes próprios 256 -> 277"
+        - "not_scored na matriz v0.3: só exibição"
+    formula: "((s1 + s2) / (p1 + p2) - 1) * 100"
+    inputs:
+      s1: {indicator_id: E11, perimeter: "partial:corporate-owned clubs only (excludes CSC/HQ)", basis: scope1_corporate_clubs,
+           period_type: fiscal_year, period_end: 2024-12-31, source_id: planet-fitness-esg}
+      s2: {indicator_id: E12, perimeter: "partial:corporate-owned clubs only (excludes CSC/HQ)", basis: scope2_location_based_corporate_clubs,
+           period_type: fiscal_year, period_end: 2024-12-31, source_id: planet-fitness-esg}
+      p1: {indicator_id: E11, perimeter: "partial:corporate-owned clubs only (excludes CSC/HQ)", basis: scope1_corporate_clubs,
+           period_type: fiscal_year, period_end: 2023-12-31, source_id: planet-fitness-esg}
+      p2: {indicator_id: E12, perimeter: "partial:corporate-owned clubs only (excludes CSC/HQ)", basis: scope2_location_based_corporate_clubs,
+           period_type: fiscal_year, period_end: 2023-12-31, source_id: planet-fitness-esg}
+
+  # ------------------------------------------------------------------ 17. E15 emissões por receita (contexto, moeda própria)
+  # Unidades monetárias diferentes (GBP, USD): só contexto dentro da própria empresa; nunca comparação entre empresas.
+  - id: DRV-E15-TGG-2025
+    rule_version: "1.0.0"
+    description: "(E11 + E12 loc.) ÷ receita do grupo (GBP) × 1.000.000 -> tCO2e por milhão de GBP."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: E15 sem conversão de moeda; contexto)"
+    output: &e15_tgg
+      entity_id: the-gym-group
+      indicator_id: E15
+      perimeter: group
+      basis: location_based
+      period_type: fiscal_year
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      unit: "tCO2e/milhão GBP"
+      nature: calculated
+      comparability_flags:
+        - "unidade monetária própria (GBP, nominal): não comparável entre empresas; só contexto"
+    formula: "(s1 + s2) / revenue * 1000000"
+    inputs:
+      s1: {indicator_id: E11, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2025-12-31, source_id: the-gym-group-investors, unit: tCO2e}
+      s2: {indicator_id: E12, perimeter: group, basis: location_based, period_type: fiscal_year, period_end: 2025-12-31, source_id: the-gym-group-investors, unit: tCO2e}
+      revenue: {indicator_id: FIN-REVENUE, perimeter: group, basis: as_reported, period_type: fiscal_year, period_end: 2025-12-31, source_id: the-gym-group-investors}
+
+  - id: DRV-E15-TGG-2024
+    rule_version: "1.0.0"
+    description: "(E11 + E12 loc.) ÷ receita do grupo (GBP) × 1.000.000 -> tCO2e por milhão de GBP."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: E15 sem conversão de moeda; contexto)"
+    output:
+      <<: *e15_tgg
+      period_start: 2024-01-01
+      period_end: 2024-12-31
+    formula: "(s1 + s2) / revenue * 1000000"
+    inputs:
+      s1: {indicator_id: E11, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2024-12-31, source_id: the-gym-group-investors, unit: tCO2e}
+      s2: {indicator_id: E12, perimeter: group, basis: location_based, period_type: fiscal_year, period_end: 2024-12-31, source_id: the-gym-group-investors, unit: tCO2e}
+      revenue: {indicator_id: FIN-REVENUE, perimeter: group, basis: as_reported, period_type: fiscal_year, period_end: 2024-12-31, source_id: the-gym-group-investors}
+
+  - id: DRV-E15-PLANETFITNESS-2025
+    rule_version: "1.0.0"
+    description: "(E11 + E12 loc. dos clubes próprios) ÷ receita do segmento Corporate-owned clubs (USD) × 1.000.000."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: E15 sem conversão de moeda; contexto)"
+    output: &e15_pf
+      entity_id: planet-fitness
+      indicator_id: E15
+      perimeter: "partial:corporate-owned clubs only (excludes CSC/HQ)"
+      basis: location_based
+      period_type: fiscal_year
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      unit: "tCO2e/milhão USD"
+      nature: calculated
+      source_id: planet-fitness-esg
+      comparability_flags:
+        - "unidade monetária própria (USD, nominal): não comparável entre empresas; só contexto"
+        - "receita do segmento (10-K) e emissões dos clubes próprios sem CSC/HQ (relatório ESG): fontes diferentes"
+      notes: "Emissões do relatório ESG; receita do segmento Corporate-owned clubs no 10-K (sec-edgar-apis)."
+    formula: "(s1 + s2) / revenue * 1000000"
+    inputs:
+      s1: {indicator_id: E11, perimeter: "partial:corporate-owned clubs only (excludes CSC/HQ)", basis: scope1_corporate_clubs,
+           period_type: fiscal_year, period_end: 2025-12-31, source_id: planet-fitness-esg}
+      s2: {indicator_id: E12, perimeter: "partial:corporate-owned clubs only (excludes CSC/HQ)", basis: scope2_location_based_corporate_clubs,
+           period_type: fiscal_year, period_end: 2025-12-31, source_id: planet-fitness-esg}
+      revenue: {indicator_id: FIN-REVENUE, perimeter: "segment:corporate-owned clubs", basis: na, period_type: fiscal_year,
+                period_end: 2025-12-31, source_id: sec-edgar-apis}
+
+  - id: DRV-E15-PLANETFITNESS-2024
+    rule_version: "1.0.0"
+    description: "(E11 + E12 loc. dos clubes próprios) ÷ receita do segmento Corporate-owned clubs (USD) × 1.000.000."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: E15 sem conversão de moeda; contexto)"
+    output:
+      <<: *e15_pf
+      period_start: 2024-01-01
+      period_end: 2024-12-31
+    formula: "(s1 + s2) / revenue * 1000000"
+    inputs:
+      s1: {indicator_id: E11, perimeter: "partial:corporate-owned clubs only (excludes CSC/HQ)", basis: scope1_corporate_clubs,
+           period_type: fiscal_year, period_end: 2024-12-31, source_id: planet-fitness-esg}
+      s2: {indicator_id: E12, perimeter: "partial:corporate-owned clubs only (excludes CSC/HQ)", basis: scope2_location_based_corporate_clubs,
+           period_type: fiscal_year, period_end: 2024-12-31, source_id: planet-fitness-esg}
+      revenue: {indicator_id: FIN-REVENUE, perimeter: "segment:corporate-owned clubs", basis: na, period_type: fiscal_year,
+                period_end: 2024-12-31, source_id: sec-edgar-apis}
+
+  # ------------------------------------------------------------------ 18. PX-E16-PERCLUB (proxy de E16, calculated)
+  # (E11 + E12 loc.) ÷ média das academias do perímetro (fim do ano anterior + fim do ano) -> tCO2e/academia.
+  - id: DRV-CTX-PX-E16-PERCLUB-PLANETFITNESS-2025
+    rule_version: "1.0.0"
+    description: "Proxy PX-E16-PERCLUB: (E11 + E12 loc.) dos clubes próprios ÷ média dos clubes próprios (277; 292)."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: E16 da Planet Fitness só como proxy)"
+    output: &pxpc_pf
+      entity_id: planet-fitness
+      indicator_id: CTX-PX-E16-PERCLUB
+      perimeter: "partial:corporate-owned clubs only (excludes CSC/HQ)"
+      basis: location_based
+      period_type: fiscal_year
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      unit: tCO2e/academia
+      nature: calculated
+      comparability_flags:
+        - "PROXY de E16 (denominador academia, não aluno): exibido à parte, sem posto nem nota"
+    formula: "(s1 + s2) / ((clubs_open + clubs_close) / 2)"
+    inputs:
+      s1: {indicator_id: E11, perimeter: "partial:corporate-owned clubs only (excludes CSC/HQ)", basis: scope1_corporate_clubs,
+           period_type: fiscal_year, period_end: 2025-12-31, source_id: planet-fitness-esg}
+      s2: {indicator_id: E12, perimeter: "partial:corporate-owned clubs only (excludes CSC/HQ)", basis: scope2_location_based_corporate_clubs,
+           period_type: fiscal_year, period_end: 2025-12-31, source_id: planet-fitness-esg}
+      clubs_open: {indicator_id: CTX-CLUBS-OWNED, perimeter: "partial:corporate-owned clubs only (excludes CSC/HQ)", basis: corporate_clubs_only,
+                   period_type: instant, period_end: 2024-12-31, source_id: planet-fitness-esg}
+      clubs_close: {indicator_id: CTX-CLUBS-OWNED, perimeter: "partial:corporate-owned clubs only (excludes CSC/HQ)", basis: corporate_clubs_only,
+                    period_type: instant, period_end: 2025-12-31, source_id: planet-fitness-esg}
+
+  - id: DRV-CTX-PX-E16-PERCLUB-PLANETFITNESS-2024
+    rule_version: "1.0.0"
+    description: "Proxy PX-E16-PERCLUB: (E11 + E12 loc.) dos clubes próprios ÷ média dos clubes próprios (256; 277)."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: E16 da Planet Fitness só como proxy)"
+    output:
+      <<: *pxpc_pf
+      period_start: 2024-01-01
+      period_end: 2024-12-31
+    formula: "(s1 + s2) / ((clubs_open + clubs_close) / 2)"
+    inputs:
+      s1: {indicator_id: E11, perimeter: "partial:corporate-owned clubs only (excludes CSC/HQ)", basis: scope1_corporate_clubs,
+           period_type: fiscal_year, period_end: 2024-12-31, source_id: planet-fitness-esg}
+      s2: {indicator_id: E12, perimeter: "partial:corporate-owned clubs only (excludes CSC/HQ)", basis: scope2_location_based_corporate_clubs,
+           period_type: fiscal_year, period_end: 2024-12-31, source_id: planet-fitness-esg}
+      clubs_open: {indicator_id: CTX-CLUBS-OWNED, perimeter: "partial:corporate-owned clubs only (excludes CSC/HQ)", basis: corporate_clubs_only,
+                   period_type: instant, period_end: 2023-12-31, source_id: planet-fitness-esg}
+      clubs_close: {indicator_id: CTX-CLUBS-OWNED, perimeter: "partial:corporate-owned clubs only (excludes CSC/HQ)", basis: corporate_clubs_only,
+                    period_type: instant, period_end: 2024-12-31, source_id: planet-fitness-esg}
+
+  - id: DRV-CTX-PX-E16-PERCLUB-SATS-2025
+    rule_version: "1.0.0"
+    description: "Proxy PX-E16-PERCLUB: (E11 + E12 loc.) ÷ média dos clubes (272; 273); Escopo 2 fixado na tabela ESRS."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: proxies lado a lado)"
+    output: &pxpc_sats
+      entity_id: sats
+      indicator_id: CTX-PX-E16-PERCLUB
+      perimeter: group
+      basis: location_based
+      period_type: fiscal_year
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      unit: tCO2e/academia
+      nature: calculated
+      comparability_flags:
+        - "PROXY de E16 (denominador academia, não aluno): exibido à parte, sem posto nem nota"
+        - "Escopo 2 de 2025 fixado na tabela ESRS E1-6 (3.287)"
+    formula: "(s1 + s2) / ((clubs_open + clubs_close) / 2)"
+    inputs:
+      s1: {indicator_id: E11, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2025-12-31, source_id: sats-ir, unit: tCO2e}
+      s2:
+        version_id: 2983190d-fe4a-52b5-b61d-e1c12715b12c
+        reason: "conflito 3.274 × 3.287 decidido pelo architect a favor da tabela oficial (mesma fixação de DRV-E16-SATS-2025)"
+        indicator_id: E12
+        basis: location_based
+        period_end: 2025-12-31
+        unit: tCO2e
+      clubs_open: {indicator_id: CTX-CLUBS-TOTAL, perimeter: group, basis: na, period_type: instant, period_end: 2024-12-31, source_id: sats-ir}
+      clubs_close: {indicator_id: CTX-CLUBS-TOTAL, perimeter: group, basis: na, period_type: instant, period_end: 2025-12-31, source_id: sats-ir}
+
+  - id: DRV-CTX-PX-E16-PERCLUB-SATS-2024
+    rule_version: "1.0.0"
+    description: "Proxy PX-E16-PERCLUB: (E11 + E12 loc.) ÷ média dos clubes (276; 272)."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: proxies lado a lado)"
+    output:
+      <<: *pxpc_sats
+      period_start: 2024-01-01
+      period_end: 2024-12-31
+      comparability_flags:
+        - "PROXY de E16 (denominador academia, não aluno): exibido à parte, sem posto nem nota"
+    formula: "(s1 + s2) / ((clubs_open + clubs_close) / 2)"
+    inputs:
+      s1: {indicator_id: E11, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2024-12-31, source_id: sats-ir, unit: tCO2e}
+      s2: {indicator_id: E12, perimeter: group, basis: location_based, period_type: fiscal_year, period_end: 2024-12-31, source_id: sats-ir, unit: tCO2e}
+      clubs_open: {indicator_id: CTX-CLUBS-TOTAL, perimeter: group, basis: na, period_type: instant, period_end: 2023-12-31, source_id: sats-ir}
+      clubs_close: {indicator_id: CTX-CLUBS-TOTAL, perimeter: group, basis: na, period_type: instant, period_end: 2024-12-31, source_id: sats-ir}
+
+  - id: DRV-CTX-PX-E16-PERCLUB-TGG-2025
+    rule_version: "1.0.0"
+    description: "Proxy PX-E16-PERCLUB: (E11 + E12 loc.) ÷ média das academias (245; 260)."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: proxies lado a lado)"
+    output: &pxpc_tgg
+      entity_id: the-gym-group
+      indicator_id: CTX-PX-E16-PERCLUB
+      perimeter: group
+      basis: location_based
+      period_type: fiscal_year
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      unit: tCO2e/academia
+      nature: calculated
+      comparability_flags:
+        - "PROXY de E16 (denominador academia, não aluno): exibido à parte, sem posto nem nota"
+    formula: "(s1 + s2) / ((clubs_open + clubs_close) / 2)"
+    inputs:
+      s1: {indicator_id: E11, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2025-12-31, source_id: the-gym-group-investors, unit: tCO2e}
+      s2: {indicator_id: E12, perimeter: group, basis: location_based, period_type: fiscal_year, period_end: 2025-12-31, source_id: the-gym-group-investors, unit: tCO2e}
+      clubs_open: {indicator_id: CTX-CLUBS-TOTAL, perimeter: group, basis: na, period_type: instant, period_end: 2024-12-31, source_id: the-gym-group-investors}
+      clubs_close: {indicator_id: CTX-CLUBS-TOTAL, perimeter: group, basis: na, period_type: instant, period_end: 2025-12-31, source_id: the-gym-group-investors}
+
+  - id: DRV-CTX-PX-E16-PERCLUB-TGG-2024
+    rule_version: "1.0.0"
+    description: "Proxy PX-E16-PERCLUB: (E11 + E12 loc.) ÷ média das academias (233; 245)."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: proxies lado a lado)"
+    output:
+      <<: *pxpc_tgg
+      period_start: 2024-01-01
+      period_end: 2024-12-31
+    formula: "(s1 + s2) / ((clubs_open + clubs_close) / 2)"
+    inputs:
+      s1: {indicator_id: E11, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2024-12-31, source_id: the-gym-group-investors, unit: tCO2e}
+      s2: {indicator_id: E12, perimeter: group, basis: location_based, period_type: fiscal_year, period_end: 2024-12-31, source_id: the-gym-group-investors, unit: tCO2e}
+      clubs_open: {indicator_id: CTX-CLUBS-TOTAL, perimeter: group, basis: na, period_type: instant, period_end: 2023-12-31, source_id: the-gym-group-investors}
+      clubs_close: {indicator_id: CTX-CLUBS-TOTAL, perimeter: group, basis: na, period_type: instant, period_end: 2024-12-31, source_id: the-gym-group-investors}
+
+  - id: DRV-CTX-PX-E16-PERCLUB-BASICFIT-2025
+    rule_version: "1.0.0"
+    description: "Proxy PX-E16-PERCLUB: (E11 + E12 loc.) ÷ média dos clubes próprios (1.575; 1.716)."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: proxies lado a lado)"
+    output: &pxpc_bf
+      entity_id: basic-fit
+      indicator_id: CTX-PX-E16-PERCLUB
+      perimeter: group
+      basis: location_based
+      period_type: fiscal_year
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      unit: tCO2e/academia
+      nature: calculated
+      comparability_flags:
+        - "PROXY de E16 (denominador academia, não aluno): exibido à parte, sem posto nem nota"
+        - "W-9: emissões com 39 Clever Fit só desde 10/11/2025; contagem de fim com 56 Clever Fit próprios"
+    formula: "(s1 + s2) / ((clubs_open + clubs_close) / 2)"
+    inputs:
+      s1: {indicator_id: E11, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2025-12-31, source_id: basic-fit-investors, unit: tCO2e}
+      s2: {indicator_id: E12, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2025-12-31, source_id: basic-fit-investors, unit: tCO2e}
+      clubs_open: {indicator_id: CTX-CLUBS-TOTAL, perimeter: group, basis: na, period_type: instant, period_end: 2024-12-31, source_id: basic-fit-investors}
+      clubs_close: {indicator_id: CTX-CLUBS-OWNED, perimeter: group, basis: na, period_type: instant, period_end: 2025-12-31, source_id: basic-fit-investors}
+
+  - id: DRV-CTX-PX-E16-PERCLUB-BASICFIT-2024
+    rule_version: "1.0.0"
+    description: "Proxy PX-E16-PERCLUB: (E11 + E12 loc.) ÷ média dos clubes (1.402; 1.575)."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: proxies lado a lado)"
+    output:
+      <<: *pxpc_bf
+      period_start: 2024-01-01
+      period_end: 2024-12-31
+      comparability_flags:
+        - "PROXY de E16 (denominador academia, não aluno): exibido à parte, sem posto nem nota"
+    formula: "(s1 + s2) / ((clubs_open + clubs_close) / 2)"
+    inputs:
+      s1: {indicator_id: E11, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2024-12-31, source_id: basic-fit-investors, unit: tCO2e}
+      s2: {indicator_id: E12, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2024-12-31, source_id: basic-fit-investors, unit: tCO2e}
+      clubs_open: {indicator_id: CTX-CLUBS-TOTAL, perimeter: group, basis: na, period_type: instant, period_end: 2023-12-31, source_id: basic-fit-investors}
+      clubs_close: {indicator_id: CTX-CLUBS-TOTAL, perimeter: group, basis: na, period_type: instant, period_end: 2024-12-31, source_id: basic-fit-investors}
+
+  # ------------------------------------------------------------------ 19. PX-E16-MEMBEST Planet Fitness (proxy, estimated)
+  - id: DRV-CTX-PX-E16-MEMBEST-PLANETFITNESS-2025
+    rule_version: "1.0.0"
+    description: >
+      Proxy PX-E16-MEMBEST: (E11 + E12 loc.) dos clubes próprios ÷ alunos das próprias ESTIMADOS (membros do
+      sistema × clubes próprios ÷ clubes do sistema) × 1000 -> kgCO2e/aluno.
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: E16 da Planet Fitness só como proxy)"
+    output: &pxme_pf
+      entity_id: planet-fitness
+      indicator_id: CTX-PX-E16-MEMBEST
+      perimeter: "partial:corporate-owned clubs only (excludes CSC/HQ)"
+      basis: location_based
+      period_type: fiscal_year
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      unit: kgCO2e/aluno
+      nature: estimated
+      source_id: planet-fitness-esg
+      comparability_flags:
+        - "PROXY ESTIMADO de E16: supõe o mesmo número de membros por clube em próprias e franquias"
+        - "membros do sistema de fim de período (10-K); clubes próprios sem CSC/HQ (relatório ESG); clubes do sistema (10-K)"
+      notes: "Emissões e clubes próprios do relatório ESG; membros e clubes do sistema do 10-K (sec-edgar-apis)."
+    formula: "(s1 + s2) / (system_members * owned_clubs / system_clubs) * 1000"
+    inputs:
+      s1: {indicator_id: E11, perimeter: "partial:corporate-owned clubs only (excludes CSC/HQ)", basis: scope1_corporate_clubs,
+           period_type: fiscal_year, period_end: 2025-12-31, source_id: planet-fitness-esg}
+      s2: {indicator_id: E12, perimeter: "partial:corporate-owned clubs only (excludes CSC/HQ)", basis: scope2_location_based_corporate_clubs,
+           period_type: fiscal_year, period_end: 2025-12-31, source_id: planet-fitness-esg}
+      system_members: {indicator_id: S25, perimeter: group, basis: na, period_type: instant, period_end: 2025-12-31, source_id: sec-edgar-apis}
+      owned_clubs: {indicator_id: CTX-CLUBS-OWNED, perimeter: "partial:corporate-owned clubs only (excludes CSC/HQ)", basis: corporate_clubs_only,
+                    period_type: instant, period_end: 2025-12-31, source_id: planet-fitness-esg}
+      system_clubs: {indicator_id: CTX-CLUBS-TOTAL, perimeter: group, basis: na, period_type: instant, period_end: 2025-12-31, source_id: sec-edgar-apis}
+
+  - id: DRV-CTX-PX-E16-MEMBEST-PLANETFITNESS-2024
+    rule_version: "1.0.0"
+    description: "Proxy PX-E16-MEMBEST 2024 (mesma fórmula; 19,7 mi membros; 277 de 2.722 clubes)."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: E16 da Planet Fitness só como proxy)"
+    output:
+      <<: *pxme_pf
+      period_start: 2024-01-01
+      period_end: 2024-12-31
+    formula: "(s1 + s2) / (system_members * owned_clubs / system_clubs) * 1000"
+    inputs:
+      s1: {indicator_id: E11, perimeter: "partial:corporate-owned clubs only (excludes CSC/HQ)", basis: scope1_corporate_clubs,
+           period_type: fiscal_year, period_end: 2024-12-31, source_id: planet-fitness-esg}
+      s2: {indicator_id: E12, perimeter: "partial:corporate-owned clubs only (excludes CSC/HQ)", basis: scope2_location_based_corporate_clubs,
+           period_type: fiscal_year, period_end: 2024-12-31, source_id: planet-fitness-esg}
+      system_members: {indicator_id: S25, perimeter: group, basis: na, period_type: instant, period_end: 2024-12-31, source_id: sec-edgar-apis}
+      owned_clubs: {indicator_id: CTX-CLUBS-OWNED, perimeter: "partial:corporate-owned clubs only (excludes CSC/HQ)", basis: corporate_clubs_only,
+                    period_type: instant, period_end: 2024-12-31, source_id: planet-fitness-esg}
+      system_clubs: {indicator_id: CTX-CLUBS-TOTAL, perimeter: group, basis: na, period_type: instant, period_end: 2024-12-31, source_id: sec-edgar-apis}
+
+  # ------------------------------------------------------------------ 20. S07 mulheres no quadro (contexto)
+  # Regra única: mulheres ÷ quadro total (headcount) da MESMA fonte e perímetro × 100; sem quadro total publicado,
+  # mulheres ÷ (mulheres + homens), com marca.
+  - id: DRV-S07-SMARTFIT-2024
+    rule_version: "1.0.0"
+    description: "Mulheres ÷ quadro Brasil em 31/12/2024 × 100 (RS 2024: 4.190 ÷ 9.748)."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: S07 onde houver contagens)"
+    output: &s07_sf
+      entity_id: smartfit
+      indicator_id: S07
+      perimeter: country:BR
+      basis: women_over_headcount
+      period_type: instant
+      period_start: 2024-12-31
+      period_end: 2024-12-31
+      unit: "% da força de trabalho"
+      nature: calculated
+      comparability_flags:
+        - "contexto (S07 não pontua)"
+        - "perímetro Brasil"
+    formula: "women / headcount * 100"
+    inputs:
+      women: {indicator_id: S07, perimeter: "country:BR", basis: count_women, period_type: instant, period_end: 2024-12-31,
+              source_id: smartfit-relatorio-sustentabilidade}
+      headcount: {indicator_id: S01, perimeter: "country:BR", basis: headcount, period_type: instant, period_end: 2024-12-31,
+                  source_id: smartfit-relatorio-sustentabilidade}
+
+  - id: DRV-S07-SMARTFIT-2025
+    rule_version: "1.0.0"
+    description: "Mulheres ÷ quadro Brasil em 31/12/2025 × 100 (FRE 2026: 4.639 ÷ 10.652)."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: S07 onde houver contagens)"
+    output:
+      <<: *s07_sf
+      period_start: 2025-12-31
+      period_end: 2025-12-31
+      comparability_flags:
+        - "contexto (S07 não pontua)"
+        - "perímetro Brasil; fonte FRE (o RS 2025 informa quadro de 11.754)"
+    formula: "women / headcount * 100"
+    inputs:
+      women: {indicator_id: S07, perimeter: "country:BR", basis: count_women, period_type: instant, period_end: 2025-12-31, source_id: cvm-fre}
+      headcount: {indicator_id: S01, perimeter: "country:BR", basis: headcount, period_type: instant, period_end: 2025-12-31, source_id: cvm-fre}
+
+  - id: DRV-S07-BASICFIT-2024
+    rule_version: "1.0.0"
+    description: "Mulheres ÷ quadro do grupo em 31/12/2024 × 100 (4.358 ÷ 8.937)."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: S07 onde houver contagens)"
+    output: &s07_bf
+      entity_id: basic-fit
+      indicator_id: S07
+      perimeter: group
+      basis: women_over_headcount
+      period_type: instant
+      period_start: 2024-12-31
+      period_end: 2024-12-31
+      unit: "% da força de trabalho"
+      nature: calculated
+      comparability_flags:
+        - "contexto (S07 não pontua)"
+    formula: "women / headcount * 100"
+    inputs:
+      women: {indicator_id: S07, perimeter: group, basis: count_female, period_type: instant, period_end: 2024-12-31, source_id: basic-fit-investors}
+      headcount: {indicator_id: S01, perimeter: group, basis: na, period_type: instant, period_end: 2024-12-31, source_id: basic-fit-investors}
+
+  - id: DRV-S07-BASICFIT-2025
+    rule_version: "1.0.0"
+    description: "Mulheres ÷ quadro do grupo em 31/12/2025 × 100 (4.565 ÷ 9.432, inclui Clever Fit)."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: S07 onde houver contagens)"
+    output:
+      <<: *s07_bf
+      period_start: 2025-12-31
+      period_end: 2025-12-31
+      comparability_flags:
+        - "contexto (S07 não pontua)"
+        - "quadro do grupo inclui 348 empregados Clever Fit"
+    formula: "women / headcount * 100"
+    inputs:
+      women: {indicator_id: S07, perimeter: group, basis: count_female, period_type: instant, period_end: 2025-12-31, source_id: basic-fit-investors}
+      headcount: {indicator_id: S01, perimeter: group, basis: na, period_type: instant, period_end: 2025-12-31, source_id: basic-fit-investors}
+
+  - id: DRV-S07-TGG-2025
+    rule_version: "1.0.0"
+    description: "Mulheres ÷ quadro total GRI 2-7 em 31/12/2025 × 100 (662 ÷ 2.003)."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: S07 onde houver contagens)"
+    output: &s07_tgg
+      entity_id: the-gym-group
+      indicator_id: S07
+      perimeter: group
+      basis: women_over_headcount
+      period_type: instant
+      period_start: 2025-12-31
+      period_end: 2025-12-31
+      unit: "% da força de trabalho"
+      nature: calculated
+      comparability_flags:
+        - "contexto (S07 não pontua)"
+        - "a empresa publica também 31,4% (KPI de equilíbrio de gênero, outra base)"
+    formula: "women / headcount * 100"
+    inputs:
+      women: {indicator_id: S07, perimeter: group, basis: count_female, period_type: instant, period_end: 2025-12-31, source_id: the-gym-group-investors}
+      headcount: {indicator_id: S01, perimeter: group, basis: headcount_total_gri_2_7, period_type: instant, period_end: 2025-12-31, source_id: the-gym-group-investors}
+
+  - id: DRV-S07-TGG-2024
+    rule_version: "1.0.0"
+    description: "Mulheres ÷ (mulheres + homens) em 31/12/2024 × 100 (582 ÷ 1.851); quadro total não publicado."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: S07 onde houver contagens)"
+    output:
+      <<: *s07_tgg
+      basis: women_over_women_plus_men
+      period_start: 2024-12-31
+      period_end: 2024-12-31
+      comparability_flags:
+        - "contexto (S07 não pontua)"
+        - "denominador = mulheres + homens (quadro total de fim de ano não publicado; exclui outros gêneros e não declarados)"
+    formula: "women / (women + men) * 100"
+    inputs:
+      women: {indicator_id: S07, perimeter: group, basis: count_female, period_type: instant, period_end: 2024-12-31, source_id: the-gym-group-investors}
+      men: {indicator_id: S07, perimeter: group, basis: count_male, period_type: instant, period_end: 2024-12-31, source_id: the-gym-group-investors}
+
+  - id: DRV-S07-SATS-2025
+    rule_version: "1.0.0"
+    description: "Mulheres ÷ quadro (papéis) em 31/12/2025 × 100 (7.241 ÷ 10.291)."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: S07 onde houver contagens)"
+    output: &s07_sats
+      entity_id: sats
+      indicator_id: S07
+      perimeter: group
+      basis: women_over_headcount
+      period_type: instant
+      period_start: 2025-12-31
+      period_end: 2025-12-31
+      unit: "% da força de trabalho"
+      nature: calculated
+      comparability_flags:
+        - "contexto (S07 não pontua)"
+        - "contagem por papéis (roles), não por pessoas"
+        - "inconsistência interna da página (lista de abertura inverte M/F); o percentual publicado de 70% confirma 7.241 mulheres"
+    formula: "women / headcount * 100"
+    inputs:
+      women: {indicator_id: S07, perimeter: group, basis: count_female, period_type: instant, period_end: 2025-12-31, source_id: sats-ir}
+      headcount: {indicator_id: S01, perimeter: group, basis: na, period_type: instant, period_end: 2025-12-31, source_id: sats-ir}
+
+  - id: DRV-S07-SATS-2024
+    rule_version: "1.0.0"
+    description: "Mulheres ÷ quadro (papéis) em 31/12/2024 × 100 (6.941 ÷ 9.885)."
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: S07 onde houver contagens)"
+    output:
+      <<: *s07_sats
+      period_start: 2024-12-31
+      period_end: 2024-12-31
+      comparability_flags:
+        - "contexto (S07 não pontua)"
+        - "contagem por papéis (roles), não por pessoas"
+    formula: "women / headcount * 100"
+    inputs:
+      women: {indicator_id: S07, perimeter: group, basis: count_female, period_type: instant, period_end: 2024-12-31, source_id: sats-ir}
+      headcount: {indicator_id: S01, perimeter: group, basis: na, period_type: instant, period_end: 2024-12-31, source_id: sats-ir}
+
+  # ------------------------------------------------------------------ 21. S03 Viva Leisure (desligamentos voluntários; id próprio)
+  # S03 (dicionário) = desligamentos voluntários ÷ headcount. NÃO é S02: é LIMITE INFERIOR do turnover total da Viva.
+  - id: DRV-S03-VIVA-WGEA-2026
+    rule_version: "1.0.0"
+    description: >
+      Taxa de desligamentos voluntários (WGEA 2025-26, Viva Leisure People Pty Ltd): (72 + 21 + 544) ÷ 2.256
+      empregados × 100.
+    decided_by: esg-specialist
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: S02 Viva só como limite inferior, id próprio)"
+    output:
+      entity_id: viva-leisure
+      indicator_id: S03
+      perimeter: "partial:Viva Leisure People Pty Ltd (WGEA corporate group, 2.256 empregados)"
+      basis: voluntary_leavers_over_snapshot_headcount
+      period_type: fiscal_year
+      period_start: 2025-04-01
+      period_end: 2026-03-31
+      unit: "% ao ano"
+      nature: calculated
+      comparability_flags:
+        - "S03 (só pedidos de demissão): LIMITE INFERIOR do turnover total (S02); nunca substitui S02"
+        - "denominador = contagem WGEA (inclui casuais) em data não declarada, não média do período"
+        - "entidade empregadora australiana (WGEA), não o grupo listado consolidado"
+        - "período WGEA 2025-26 pela convenção (1/4/2025 a 31/3/2026), datas não lidas no documento"
+    formula: "(full_time + part_time + casual) / headcount * 100"
+    inputs:
+      full_time: {indicator_id: S03, perimeter: "partial:Viva Leisure People Pty Ltd (WGEA corporate group, 2.256 empregados)",
+                  basis: "voluntarily_resigned:full_time_permanent", period_type: fiscal_year, period_end: 2026-03-31,
+                  source_id: viva-leisure-investors}
+      part_time: {indicator_id: S03, perimeter: "partial:Viva Leisure People Pty Ltd (WGEA corporate group, 2.256 empregados)",
+                  basis: "voluntarily_resigned:part_time_permanent", period_type: fiscal_year, period_end: 2026-03-31,
+                  source_id: viva-leisure-investors}
+      casual: {indicator_id: S03, perimeter: "partial:Viva Leisure People Pty Ltd (WGEA corporate group, 2.256 empregados)",
+               basis: "voluntarily_resigned:casual", period_type: fiscal_year, period_end: 2026-03-31,
+               source_id: viva-leisure-investors}
+      headcount: {indicator_id: S01, perimeter: "partial:Viva Leisure People Pty Ltd corporate group (WGEA)", basis: wgea_group_count,
+                  period_type: instant, period_end: 2026-05-20, source_id: viva-leisure-investors}
+
+  # ------------------------------------------------------------------ 22. G01 SATS: contagem coberta pela declaração "todos independentes"
+  # PROVISÓRIO (decisão do usuário 2026-11-17: "pode usar 7/7 provisoriamente"). A declaração textual (AR2025 p.25;
+  # AR2024 p.22) diz que todos os membros, inclusive os 2 representantes de empregados, são não executivos e
+  # independentes; o numerador é, portanto, o próprio tamanho do conselho. Definição estrita daria 5 de 7.
+  - id: DRV-G01-SATS-2025-ALLDECL
+    rule_version: "1.0.0"
+    description: >
+      Conselheiros cobertos pela declaração 'All members of the Board are non-executive and independent'
+      (AR2025 p.25; observação textual c4105376) = tamanho do conselho (CTX-BOARD-SIZE = 7).
+    decided_by: "usuário (2026-11-17), aplicado pelo esg-specialist"
+    decision_ref: "decisão do usuário 2026-11-17 ('pode usar 7/7 provisoriamente'), repassada pelo architect (Ciclo 2.1, Parte B, decisão 3)"
+    output: &g01_sats
+      entity_id: sats
+      indicator_id: G01
+      perimeter: group
+      basis: count_covered_by_all_independent_statement
+      period_type: instant
+      period_start: 2025-12-31
+      period_end: 2025-12-31
+      unit: members
+      nature: calculated
+      comparability_flags:
+        - "PROVISÓRIO — decisão do usuário; definição estrita daria 5 de 7"
+        - "declaração textual da empresa (Código norueguês) cobre os 7 membros, inclusive 2 representantes de empregados"
+        - "valor = tamanho do conselho porque a declaração diz 'todos'; não é contagem de rótulos individuais"
+    formula: "board_size"
+    inputs:
+      board_size: {indicator_id: CTX-BOARD-SIZE, perimeter: group, basis: na, period_type: instant, period_end: 2025-12-31, source_id: sats-ir}
+
+  - id: DRV-G01-SATS-2024-ALLDECL
+    rule_version: "1.0.0"
+    description: >
+      Conselheiros cobertos pela declaração de que todos os membros são não executivos e independentes
+      (AR2024 p.22; observação textual 26e6d0f2) = tamanho do conselho (CTX-BOARD-SIZE = 7).
+    decided_by: "usuário (2026-11-17), aplicado pelo esg-specialist"
+    decision_ref: "decisão do usuário 2026-11-17 ('pode usar 7/7 provisoriamente'), repassada pelo architect (Ciclo 2.1, Parte B, decisão 3)"
+    output:
+      <<: *g01_sats
+      period_start: 2024-12-31
+      period_end: 2024-12-31
+    formula: "board_size"
+    inputs:
+      board_size: {indicator_id: CTX-BOARD-SIZE, perimeter: group, basis: na, period_type: instant, period_end: 2024-12-31, source_id: sats-ir}
+
+  # ------------------------------------------------------------------ 23. S06 Smart Fit: valor único estimado (média ponderada)
+  - id: DRV-S06-SMARTFIT-2025-WAVG
+    rule_version: "1.0.0"
+    description: >
+      Gap médio ponderado pelos vínculos ativos dos dois estabelecimentos com relatório MTE: (4,3 × 944 + 7,2 ×
+      1.264) ÷ (944 + 1.264).
+    decided_by: architect
+    decision_ref: "instrução do architect 2026-11-17 (Ciclo 2.1, Parte A: S06 Smart Fit valor único estimated)"
+    output:
+      entity_id: smartfit
+      indicator_id: S06
+      perimeter: "partial:2 estabelecimentos com relatorio MTE (CNPJ 07.594.978/0026-26 e 58.410.341/0003-87), ~21% do quadro BR"
+      basis: gap_mean_monthly_remuneration_weighted_by_active_workers
+      period_type: fiscal_year
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      unit: "%"
+      nature: estimated
+      source_id: mte-pdet-painel-transparencia-salarial
+      comparability_flags:
+        - "cobertura parcial: 2 estabelecimentos, ~21 % do quadro no Brasil (2.208 de 10.652 empregados, FRE 2026 p.299)"
+        - "média ponderada de razões não equivale à razão das folhas somadas"
+        - "os dois valores ficam entre os pares vizinhos"
+        - "relação societária da raiz 58.410.341 (Biomorum) com a Smart Fit não conferida"
+      notes: "Gaps do relatório MTE de transparência salarial; pesos = vínculos ativos em 31/12/2025 do mesmo relatório."
+    formula: "(gap_a * workers_a + gap_b * workers_b) / (workers_a + workers_b)"
+    inputs:
+      gap_a: {indicator_id: S06, perimeter: "partial:estabelecimento CNPJ 07.594.978/0026-26 (BR)", basis: gap_mean_monthly_remuneration_pct,
+              period_type: fiscal_year, period_end: 2025-12-31, nature: calculated, source_id: mte-pdet-painel-transparencia-salarial}
+      gap_b: {indicator_id: S06, perimeter: "partial:estabelecimento CNPJ 58.410.341/0003-87 (BR)", basis: gap_mean_monthly_remuneration_pct,
+              period_type: fiscal_year, period_end: 2025-12-31, nature: calculated, source_id: mte-pdet-painel-transparencia-salarial}
+      workers_a: {indicator_id: S01, perimeter: "partial:estabelecimento CNPJ 07.594.978/0026-26", basis: active_workers_mte,
+                  period_type: instant, period_end: 2025-12-31}
+      workers_b: {indicator_id: S01, perimeter: "partial:estabelecimento CNPJ 58.410.341/0003-87", basis: active_workers_mte,
+                  period_type: instant, period_end: 2025-12-31}
+
+  # ------------------------------------------------------------------ 24. E16 harmonizado (auditoria da v0.7, X-01)
+  # Decisão do architect (2026-11-17): E16 = (Escopo 1 RELACIONADO A ENERGIA, isto é, combustão estacionária e móvel,
+  # + Escopo 2 location-based) ÷ membros. Emissões fugitivas/refrigerantes ficam fora do conceito porque só parte dos
+  # pares as reporta (Smart Fit separa: 13.758,37 tCO2e; Basic-Fit inclui sem separar; SATS e The Gym Group não as
+  # reportam). As regras 4 a 6 (Escopo 1 completo) ficam intactas: os valores delas viram o proxy PX-E16-S1FULL.
+  - id: DRV-E16H-SMARTFIT-2025
+    rule_version: "1.0.0"
+    description: >
+      (combustão estacionária 4.952,27 + combustão móvel 3,77 + Escopo 2 5.634,25 tCO2e, inventário Dados do
+      Brasil, RS 2025 p.37) ÷ 1.595 mil clientes das academias próprias Smart Fit no Brasil em 31/12/2025
+      (release 4T25 p.11) × 1000. Fugitivas (13.758,37 tCO2e) fora do conceito harmonizado.
+    decided_by: architect
+    decision_ref: "decisão do architect 2026-11-17 sobre os achados X-01 e X-08 da auditoria da v0.7 (E16 = Escopo 1 de energia + Escopo 2 location)"
+    output:
+      entity_id: smartfit
+      indicator_id: E16
+      perimeter: country:BR
+      basis: scope1_energy_plus_scope2_location
+      period_type: fiscal_year
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      unit: kgCO2e/aluno
+      nature: calculated
+      source_id: smartfit-relatorio-sustentabilidade
+      comparability_flags:
+        - "Escopo 1 de energia (combustão estacionária + móvel) + Escopo 2; fugitivas (13.758,37 tCO2e, 56,5 % do Escopo 1+2) excluídas do conceito harmonizado"
+        - "método do Escopo 2 não declarado (location/market)"
+        - "denominador exclui alunos das academias próprias de outras marcas no Brasil (Bio Ritmo/Nation): LIMITE SUPERIOR"
+        - "alunos de fim de período"
+      notes: >
+        Numerador do relatório de sustentabilidade (componentes do Escopo 1 gravados em Silver); denominador do
+        release de resultados 4T25 (fonte smartfit-ri). source_id da saída = fonte das emissões.
+    formula: "(stationary + mobile + scope2) / clients * 1000"
+    inputs:
+      stationary:
+        indicator_id: E11
+        perimeter: country:BR
+        basis: component:stationary_combustion
+        period_type: fiscal_year
+        period_end: 2025-12-31
+        source_id: smartfit-relatorio-sustentabilidade
+        unit: tCO2e
+      mobile:
+        indicator_id: E11
+        perimeter: country:BR
+        basis: component:mobile_combustion
+        period_type: fiscal_year
+        period_end: 2025-12-31
+        source_id: smartfit-relatorio-sustentabilidade
+        unit: tCO2e
+      scope2:
+        indicator_id: E12
+        perimeter: country:BR
+        basis: unstated_method
+        period_type: fiscal_year
+        period_end: 2025-12-31
+        source_id: smartfit-relatorio-sustentabilidade
+        unit: tCO2e
+      clients:
+        indicator_id: E16
+        perimeter: "partial:Brasil, academias proprias da marca Smart Fit (exclui franquias, Bio Ritmo, Studios e usuarios TotalPass)"
+        basis: denominator_clients_br_smartfit_own_end_period
+        period_type: instant
+        period_end: 2025-12-31
+        source_id: smartfit-ri
+        unit: "clientes (milhares)"   # rótulo herdado; o valor normalizado já está em unidades (1.595.000)
+
+  - id: DRV-E16H-BASICFIT-2025-UPPER
+    rule_version: "1.0.0"
+    description: >
+      TETO do E16 harmonizado: (Escopo 1 6.851 + Escopo 2 location 23.216 tCO2e, AR2025 pp.43-44) ÷ 4,82 mi
+      memberships Basic-Fit sem Clever Fit × 1000. O Escopo 1 inclui fluidos refrigerantes sem separá-los
+      (AR2025 p.43), logo excede o Escopo 1 de energia.
+    decided_by: architect
+    decision_ref: "decisão do architect 2026-11-17 sobre o achado X-01 da auditoria da v0.7 (Basic-Fit: teto e piso)"
+    output:
+      entity_id: basic-fit
+      indicator_id: E16
+      perimeter: group
+      basis: "scope1_energy_plus_scope2_location:upper_bound_scope1_incl_refrigerants"
+      period_type: fiscal_year
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      unit: kgCO2e/aluno
+      nature: calculated
+      comparability_flags:
+        - "LIMITE SUPERIOR do conceito harmonizado: Escopo 1 publicado inclui refrigerantes (parcela não publicada)"
+        - "emissões incluem ~7 semanas de 39 clubes Clever Fit sem os respectivos membros (efeito estimado < 1 %)"
+        - "denominador em memberships (não pessoas únicas), fim de período (31/12)"
+    formula: "(scope1 + scope2) / members * 1000"
+    inputs:
+      scope1: {indicator_id: E11, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2025-12-31,
+               source_id: basic-fit-investors, unit: tCO2e}
+      scope2: {indicator_id: E12, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2025-12-31,
+               source_id: basic-fit-investors, unit: tCO2e}
+      members: {indicator_id: S25, perimeter: "partial:Basic-Fit owned clubs excluding Clever Fit", basis: na,
+                period_type: instant, period_end: 2025-12-31, source_id: basic-fit-investors, unit: memberships}
+
+  - id: DRV-E16H-BASICFIT-2025-LOWER
+    rule_version: "1.0.0"
+    description: >
+      PISO do E16 harmonizado: só Escopo 2 location 23.216 tCO2e (AR2025 p.44) ÷ 4,82 mi memberships Basic-Fit
+      sem Clever Fit × 1000 (supõe Escopo 1 de energia = 0, extremo impossível por construção).
+    decided_by: architect
+    decision_ref: "decisão do architect 2026-11-17 sobre o achado X-01 da auditoria da v0.7 (Basic-Fit: teto e piso)"
+    output:
+      entity_id: basic-fit
+      indicator_id: E16
+      perimeter: group
+      basis: "scope1_energy_plus_scope2_location:lower_bound_scope2_only"
+      period_type: fiscal_year
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      unit: kgCO2e/aluno
+      nature: calculated
+      comparability_flags:
+        - "LIMITE INFERIOR do conceito harmonizado: só Escopo 2 (gás e veículos do Escopo 1 não separados dos refrigerantes)"
+        - "denominador em memberships (não pessoas únicas), fim de período (31/12)"
+    formula: "scope2 / members * 1000"
+    inputs:
+      scope2: {indicator_id: E12, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2025-12-31,
+               source_id: basic-fit-investors, unit: tCO2e}
+      members: {indicator_id: S25, perimeter: "partial:Basic-Fit owned clubs excluding Clever Fit", basis: na,
+                period_type: instant, period_end: 2025-12-31, source_id: basic-fit-investors, unit: memberships}
+
+  - id: DRV-E16H-SATS-2025
+    rule_version: "1.0.0"
+    description: >
+      (Escopo 1 139 tCO2e, só frota de carros não elétricos, + Escopo 2 location 3.287 tCO2e, tabela ESRS E1-6,
+      AR2025 p.53) ÷ 755.000 membros em 31/12 × 1000. O Escopo 1 publicado já é só energia.
+    decided_by: architect
+    decision_ref: "decisão do architect 2026-11-17 sobre o achado X-01 da auditoria da v0.7; conflito 3.287 × 3.274 resolvido em Silver (verificações 20261117T204135302421Z-verify-ac0977 e 20261117T204142868460Z-verify-8ed8b7)"
+    output:
+      entity_id: sats
+      indicator_id: E16
+      perimeter: group
+      basis: scope1_energy_plus_scope2_location
+      period_type: fiscal_year
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      unit: kgCO2e/aluno
+      nature: calculated
+      comparability_flags:
+        - "Escopo 1 publicado = só frota de carros (energia); refrigerantes não reportados"
+        - "membros de fim de período (31/12), sem média do ano"
+    formula: "(scope1 + scope2) / members * 1000"
+    inputs:
+      scope1: {indicator_id: E11, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2025-12-31,
+               source_id: sats-ir, unit: tCO2e}
+      scope2: {indicator_id: E12, perimeter: group, basis: location_based, period_type: fiscal_year, period_end: 2025-12-31,
+               source_id: sats-ir, unit: tCO2e}
+      members: {indicator_id: S25, perimeter: group, basis: na, period_type: instant, period_end: 2025-12-31,
+                source_id: sats-ir, unit: members}
+
+  - id: DRV-E16H-TGG-2025
+    rule_version: "1.0.0"
+    description: >
+      (Escopo 1 publicado como Scope 1 (Gas), 1.554, + Escopo 2 location 8.040 tCO2e, AR2025 p.20) ÷ 923 mil
+      memberships em 31/12 × 1000. O Escopo 1 publicado é gás (energia); a exclusão de refrigerantes não é declarada.
+    decided_by: architect
+    decision_ref: "decisão do architect 2026-11-17 sobre o achado X-01 da auditoria da v0.7"
+    output:
+      entity_id: the-gym-group
+      indicator_id: E16
+      perimeter: group
+      basis: scope1_energy_plus_scope2_location
+      period_type: fiscal_year
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      unit: kgCO2e/aluno
+      nature: calculated
+      comparability_flags:
+        - "Escopo 1 publicado como Scope 1 (Gas); exclusão de refrigerantes não declarada (hipótese)"
+        - "denominador em memberships pagas, fim de período (31/12)"
+    formula: "(scope1 + scope2) / members * 1000"
+    inputs:
+      scope1: {indicator_id: E11, perimeter: group, basis: na, period_type: fiscal_year, period_end: 2025-12-31,
+               source_id: the-gym-group-investors, unit: tCO2e}
+      scope2: {indicator_id: E12, perimeter: group, basis: location_based, period_type: fiscal_year, period_end: 2025-12-31,
+               source_id: the-gym-group-investors, unit: tCO2e}
+      members: {indicator_id: S25, perimeter: group, basis: na, period_type: instant, period_end: 2025-12-31,
+                source_id: the-gym-group-investors, unit: members}

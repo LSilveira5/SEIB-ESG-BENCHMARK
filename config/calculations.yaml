@@ -1,0 +1,19 @@
+# Regras de cálculo de métricas derivadas (seib.pipeline.calculate).
+# Versionado no git. Mudar uma regra exige subir `rule_version`: o resultado anterior é
+# preservado e a nova conta vira nova versão (`version_reason: recalculation`).
+#
+# kind: ratio -> output = numerator / denominator * multiplier, usando valores normalizados.
+# Pareamento: mesma entidade, perímetro, período (tipo, início, fim) e fonte; mesma moeda e
+# unidade normalizadas. Base: a do numerador; o denominador precisa ter a mesma base ou uma
+# base "neutra" listada em `denominator_neutral_bases`. Faltou insumo -> não calcula.
+version: 1
+rules:
+  - id: FIN-EBITDA-MARGIN
+    rule_version: "1.0.0"
+    kind: ratio
+    output_indicator: FIN-EBITDA-MARGIN
+    numerator: FIN-EBITDA
+    denominator: FIN-REVENUE
+    multiplier: 1.0
+    output_unit: ratio
+    denominator_neutral_bases: [na, as_reported]

@@ -1,0 +1,130 @@
+# Fontes de relatórios de sustentabilidade das empresas de serviços recorrentes em rede física (cogna-educacao, yduqs, fleury, diagnosticos-da-america). Permissões não verificadas = unknown; documentos baixados individualmente em 2026-11-16 para uso interno.
+entries:
+  - id: cogna-esg-site
+    name: "Cogna — Site ESG (Relatórios e Documentos ESG)"
+    entry_type: data_source
+    category: corporate_disclosure
+    provider: "Cogna Educação"
+    url: "https://www.esgcogna.com.br/relatorios-e-documentos-esg/"
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: "Companhia e subsidiárias conforme perímetro de cada relatório"
+    historical_coverage: "ver página (relatórios anuais anteriores listados)"
+    update_frequency: "anual"
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: "https://www.esgcogna.com.br/relatorios-e-documentos-esg/"
+        note: "Página lida no navegador do painel: lista Relato Integrado/Relatório de Sustentabilidade 2025 e anteriores com PDFs em filemanager mziq."
+        accessed: 2026-11-16
+    limitations: "Termos de uso e licença dos PDFs não verificados; data de publicação dos relatórios não exibida na página. O site de RI (ri.cogna.com.br) respondeu 403 a requisição simples e só abriu no navegador do painel."
+    notes: "Fonte usada para o Relato Integrado 2025 e 2024."
+  - id: yduqs-ri
+    name: "YDUQS — RI, Relatório Integrado e Relatórios Anteriores"
+    entry_type: data_source
+    category: corporate_disclosure
+    provider: "YDUQS Participações"
+    url: "https://www.yduqs.com.br/show.aspx?idCanal=BGCZtMNJpYSA8g7Attj9Yw==&linguagem=pt"
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: "Companhia e subsidiárias conforme perímetro de cada relatório"
+    historical_coverage: "ver página (relatórios anuais anteriores listados)"
+    update_frequency: "anual"
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: "https://www.yduqs.com.br/show.aspx?idCanal=BGCZtMNJpYSA8g7Attj9Yw==&linguagem=pt"
+        note: "Página Relatórios Anteriores lista Relatório Integrado 2025 (30/04/2026) e 2024 (28/04/2025) com Base de Preparação; downloads por Download.aspx."
+        accessed: 2026-11-16
+    limitations: "Termos de uso não verificados; Base de Preparação do relatório (PDF) disponível mas não usada como origem."
+    notes: "Fonte usada para o Relatório Integrado 2025 e 2024."
+  - id: fleury-ri-esg
+    name: "Grupo Fleury — RI, página ESG (Relatórios de Sustentabilidade)"
+    entry_type: data_source
+    category: corporate_disclosure
+    provider: "Grupo Fleury"
+    url: "https://ri.fleury.com.br/esg/"
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: "Companhia e subsidiárias conforme perímetro de cada relatório"
+    historical_coverage: "ver página (relatórios anuais anteriores listados)"
+    update_frequency: "anual"
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: "https://ri.fleury.com.br/esg/"
+        note: "Página lista Relatório de Sustentabilidade 2025 (26/06/2026) e, filtrando 2024, Relatório de Sustentabilidade 2024 e Caderno Suplementar de Indicadores 2024 (18/06/2025)."
+        accessed: 2026-11-16
+    limitations: "Termos de uso não verificados; Caderno Suplementar 2024 baixado e não usado como origem de observação."
+    notes: "Fonte usada para os relatórios 2025 e 2024."
+  - id: dasa-ri-sustentabilidade
+    name: "Dasa — RI, Relatório de Sustentabilidade"
+    entry_type: data_source
+    category: corporate_disclosure
+    provider: "Diagnósticos da América (Dasa)"
+    url: "https://www.dasa3.com.br/en/sustainability-report/"
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: "Companhia e subsidiárias conforme perímetro de cada relatório"
+    historical_coverage: "ver página (relatórios anuais anteriores listados)"
+    update_frequency: "anual"
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: "https://www.dasa3.com.br/en/sustainability-report/"
+        note: "Página lista Relatório de Sustentabilidade 2025 (30/06/2026; versões completa, curta e acessível em PT/EN) e 2024 (versão completa PT em 29/07/2025)."
+        accessed: 2026-11-16
+    limitations: "Termos de uso não verificados; o domínio ri.dasa.com.br não resolveu e o site de RI está em dasa3.com.br."
+    notes: "Fonte usada para as versões completas em português de 2025 e 2024."

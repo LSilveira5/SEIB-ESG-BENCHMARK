@@ -1,0 +1,61 @@
+# b3_fre_rules v0.2 (2026-11-17) - responde a reauditoria (R-1, R-3, R-13).
+# - Atribuicao: G01/G03/G07 usam a ultima versao do FRE de cada ano-ref e sao rotulados
+#   pelo ANO-REF do formulario ("FRE ano-ref Y"), nao como exercicio. S08: ano-ref - 1.
+# - R-3: orgao com composicao completa e nenhuma pessoa na categoria do numerador = 0%.
+# - R-13: "Sem resposta" sai do denominador em G03 e em S08, com marca quando > 20%.
+# Os comentarios herdados da v0.1 valem so no que nao contrariar estas linhas.
+# Regras determinísticas de insumos do grupo b3_adjusted a partir do FRE estruturado (CVM).
+# PRELIMINAR, não validado. Autor: data-engineer, 2026-11-16, a pedido do architect: enquanto não
+# houver tabela harmonizada para a B3, os insumos do grupo vêm SÓ destas regras, aplicadas
+# igualmente às 48 companhias B3 + Smart Fit. Nenhum número é escrito aqui.
+# Saída para a B3: notas por indicador e um pilar "Governança (conselho) — parcial", rotulado,
+# sem ESG Performance consolidado.
+version: "0.2.0"
+status: preliminary
+group: b3_adjusted
+source_id: cvm-fre
+basis: na
+# Exercício de comparação: ano do period_end; fotografia (instant) com data-base até 6 meses após
+# 31/12 vai para o exercício anterior (H6.3b, com flag). Mais de uma fotografia no mesmo
+# exercício -> a de period_end mais recente (versão mais nova do FRE), com flag.
+# Atualização (architect, 2026-11-17): o motor atribui o exercício pelo ANO DE REFERÊNCIA
+# do FRE (ano-ref Y retrata o exercício Y-1) e usa a versão mais recente do mesmo ano-ref;
+# a regra por data de recebimento abaixo só vale como reserva, com aviso explícito.
+year_attribution: {instant_max_months_after_year_end: 6, pick: latest_period_end}
+partial_pillar:
+  pillar: G
+  label: "Governança (conselho) — parcial"
+  indicators: [G01, G03]          # G07 fica fora: o FRE só registra separação (ver regra)
+rules:
+  G01:   # % de conselheiros independentes (efetivos)
+    derivation: percent_of_count
+    observation_indicator: G01
+    perimeter_stem: "partial:Conselho de Administração"
+    category_key: cargo
+    numerator_regex: "Independente"
+    denominator_exclude_regex: "Suplente|^29 |^39 "
+    unit: "% do conselho"
+    flags: ["independência = código de cargo declarado no FRE; presidente independente pode constar como código 20"]
+  G03:   # % de mulheres no conselho (efetivos); teto de 50 vem de pilot_v0.1.yaml
+    derivation: percent_of_count
+    observation_indicator: G03
+    perimeter_stem: "partial:Conselho de Administração - Efetivos"
+    category_key: genero
+    numerator_regex: "^Feminino$"
+    denominator_exclude_regex: null
+    unit: "% de assentos"
+  S08:   # % de mulheres na liderança; teto de 50; "Sem resposta" fora do denominador
+    derivation: percent_of_count
+    observation_indicator: S08
+    perimeter_stem: "partial:Liderança"
+    category_key: genero
+    numerator_regex: "^Feminino$"
+    denominator_exclude_regex: "^Sem resposta$"
+    flag_if_excluded_share_above: 0.20
+    unit: "% da liderança"
+  G07:   # separação CEO × presidente do conselho
+    derivation: fixed_map
+    observation_indicator: G07
+    text_contains: "pessoas distintas"
+    mapped_category: separated
+    # ausência de observação NÃO vira "combined": a entidade fica sem valor

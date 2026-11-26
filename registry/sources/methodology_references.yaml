@@ -1,0 +1,109 @@
+# Source Registry — referências metodológicas de integração ESG–valuation.
+# Responsável pela escrita: research. Estas três entradas foram criadas pelo
+# financial-analyst por delegação explícita (2026-11-16). Verificação: 2026-11-16.
+#
+# São PUBLICAÇÕES de terceiros (consultorias e gestora), não fontes de dados de empresas.
+# Os campos de abertura e permissão descrevem os termos de uso do TEXTO. `unknown` =
+# termos não localizados no próprio documento nem confirmados em fonte primária.
+# Os PDFs fornecidos pelo usuário ficam em data/restricted/user-provided/inbox/
+# 2026-11-17_metodologia_esg_valuation/ (nunca versionados nem redistribuídos).
+# Análise correspondente: docs/methodology/ESG_VALUATION_REFERENCES.md.
+entries:
+  - id: ref-mckinsey-five-ways-esg-value
+    name: "McKinsey Quarterly — Five ways that ESG creates value (Henisz, Koller, Nuttall, 2019)"
+    entry_type: official_documentation
+    category: sustainable_finance
+    provider: McKinsey & Company (McKinsey Quarterly)
+    url: https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/five-ways-that-esg-creates-value
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: restricted
+    data_license: "Copyright McKinsey & Company. Aviso na p.10 da cópia EBSCO: proibido copiar, enviar a múltiplos destinos ou publicar sem permissão escrita; impressão, download e envio permitidos para uso individual."
+    access_type: web_document
+    authentication: unknown
+    cost: unknown
+    geographic_coverage: Global (exemplos de EUA, Europa, China e Austrália)
+    historical_coverage: "Artigo único: McKinsey Quarterly 2019, número 4 (ISSN 0047-5394). Cópia do usuário impressa em 19/09/2020 a partir da base Business Source Complete (EBSCO)."
+    update_frequency: "Não se aplica (publicação única)"
+    related_indicators: []
+    storage_permission: internal_only
+    redistribution_permission: prohibited
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/five-ways-that-esg-creates-value
+        note: "Metadados e termos conferidos no PDF fornecido pelo usuário (p.1: autores, periódico, ISSN, 2019 n.4; p.10: aviso de copyright e uso individual). Este endereço veio de busca na web; a leitura direta da página expirou por tempo e o endereço segue pendente de confirmação pelo research."
+        accessed: 2026-11-16
+    limitations: "Texto de opinião de consultoria. A maior parte dos números é de pesquisas internas da McKinsey sem método publicado no artigo; a evidência acadêmica citada (Friede et al. 2015, Khan et al. 2016, Edmans 2011/2012, Chava 2014) é de associação, não de causalidade. Cópia do usuário vem de proxy institucional, não do site da editora."
+    notes: "Usado como taxonomia de canais (receita, custo, regulação, produtividade, investimento), não como evidência de magnitude."
+
+  - id: ref-kpmg-esg-lens-business-valuations
+    name: "KPMG — Incorporating an ESG lens in business valuations (2020)"
+    entry_type: official_documentation
+    category: sustainable_finance
+    provider: KPMG Advisory N.V. (Países Baixos); republicado em 2021 pela KPMG Advisory (Hong Kong) Limited
+    url: https://assets.kpmg.com/content/dam/kpmg/cn/pdf/en/2021/06/incorporating-an-esg-lens-in-business-valuations.pdf
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: restricted
+    data_license: "© 2020 KPMG Advisory N.V. All rights reserved (p.4 do PDF do usuário). Republicação de 2021: © 2021 KPMG Advisory (Hong Kong) Limited."
+    access_type: web_document
+    authentication: unknown
+    cost: unknown
+    geographic_coverage: Global (exemplos da Europa)
+    historical_coverage: "Artigo único de 4 páginas; edição do usuário com metadados de criação de 29/09/2020 e © 2020 KPMG Advisory N.V."
+    update_frequency: "Não se aplica (publicação única)"
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: prohibited
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://assets.kpmg.com/content/dam/kpmg/cn/pdf/en/2021/06/incorporating-an-esg-lens-in-business-valuations.pdf
+        note: "PDF lido em 2026-11-16: mesmo título, 4 páginas, mesmo conteúdo (caso Dieselgate, ajuste explícito no fluxo, cenários ponderados), com © 2021 KPMG Advisory (Hong Kong) Limited. É a republicação, não a edição neerlandesa de 2020 entregue pelo usuário."
+        accessed: 2026-11-16
+    limitations: "Nota de marketing de consultoria (p.4 oferece o serviço), sem evidência empírica nem fontes acadêmicas; exemplo numérico declaradamente ilustrativo. Não trata de múltiplos nem de valor terminal de forma explícita. O endereço da edição de 2020 (assets.kpmg.com/.../nl/pdf/2020/services/incorporating-esg-lens-in-business-valuations-final.pdf, obtido por busca) não respondeu na verificação."
+    notes: "Referência principal para a regra de dupla contagem fluxo × taxa do módulo Financial Transmission."
+
+  - id: ref-itau-asset-climate-scenarios
+    name: "Itaú Asset Management — Integração de Cenários Climáticos nos Investimentos da Itaú Asset (white paper)"
+    entry_type: official_documentation
+    category: climate
+    provider: Itaú Asset Management (Itaú Unibanco)
+    url: https://www.itauasset.com.br
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: unknown
+    cost: unknown
+    geographic_coverage: "Brasil (carteira Ibovespa de abril de 2021); contexto global"
+    historical_coverage: "Publicação única de 48 páginas, sem data na capa; conteúdo refere-se a 2021 (IPCC AR6 de agosto de 2021, carteira de abril de 2021) e o PDF foi criado em 19/11/2021. Horizonte de modelagem 2021–2050."
+    update_frequency: "Não se aplica (publicação única)"
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.itauasset.com.br
+        note: "Endereço institucional impresso na p.48 do PDF fornecido pelo usuário; autoria, conteúdo e ausência de termos de uso conferidos no próprio PDF. O endereço do PDF no site não foi confirmado."
+        accessed: 2026-11-16
+    limitations: "Material institucional de gestora (inclui promoção da própria abordagem). Metodologia proprietária: parâmetros por empresa, probabilidades e taxa de desconto não são divulgados; o gráfico de EBITDA do Ibovespa (p.13) não informa unidade do eixo. Cenários NGFS aparecem só na lista de referências, não na modelagem."
+    notes: "Referência para desenho de cenários climáticos (1,5 °C, 2 °C e BAU) e para a estrutura receita perdida × incidência de eventos extremos."

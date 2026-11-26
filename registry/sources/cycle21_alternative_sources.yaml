@@ -1,0 +1,459 @@
+# Ciclo 2.1 — fontes alternativas orientadas por indicador (research, 2026-11-17).
+# Só entram fontes NOVAS em relação ao registry (uk-gender-pay-gap-service, sbti-target-dashboard,
+# consumidor-gov-br*, reclame-aqui, smartlab-mpt-oit, cdp-corporate-scores etc. já existem).
+# O que foi testado e descartado sem entrada: docs/phase-2.1/02_FONTES_ALTERNATIVAS.md (seção 4).
+# Ferramenta de acesso usada: WebFetch/WebSearch e curl simples, sem login, sem contornar controles.
+entries:
+  - id: wgea-employer-data-explorer
+    name: WGEA Data Explorer — Employer (gender pay gap por empregador, Austrália)
+    entry_type: data_source
+    category: social_labor
+    provider: Workplace Gender Equality Agency (WGEA), Governo da Austrália
+    url: https://www.wgea.gov.au/Data-Explorer/Employer
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: "Austrália; empregadores com 100 ou mais empregados (WGEA Employer Census)"
+    historical_coverage: "2024-25 (atual); arquivos 2023 e pré-2023 listados na própria página"
+    update_frequency: anual
+    related_indicators: [S-DIVERSITY, S-WORKFORCE]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P1
+    last_verified: 2026-11-17
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.wgea.gov.au/Data-Explorer/Employer
+        note: >-
+          Página oficial acessada em 2026-11-17. Descreve resultados por empregador (gender pay gap
+          médio e mediano de remuneração total, composição por ocupação), para empregadores com 100+
+          empregados. O corpo renderizado não traz formulário de busca nem link de download
+          (aplicação dinâmica); a busca por Viva Leisure NÃO pôde ser executada pela ferramenta.
+        accessed: 2026-11-17
+      - url: https://wgea.gov.au/pay-and-gender/gender-pay-gap-data
+        note: >-
+          Confirma gaps de 2024-25 por empregador publicados no Data Explorer. Não declara licença
+          nem formato de download.
+        accessed: 2026-11-17
+    limitations: >-
+      Valor para Viva Leisure Limited (ou subsidiárias, por ABN) NÃO verificado: exige consulta
+      manual do usuário no navegador. Licença/termos de reuso não localizados (página de copyright
+      não lida). A unidade de relato é o empregador/grupo corporativo australiano: não cobre a
+      operação de Viva fora da Austrália (se houver). Gap de remuneração mediana, não é pay gap
+      ajustado por função.
+    notes: "Ação do usuário: buscar 'Viva Leisure' (ou ABN) no Employer Data Explorer e anotar GPG mediano de remuneração total e base salarial, ano 2024-25."
+
+  - id: cer-nger-corporate-emissions-energy-2024-25
+    name: CER — Greenhouse and energy information by registered corporation 2024-25 (NGER)
+    entry_type: dataset
+    category: environmental
+    provider: Clean Energy Regulator (CER), Governo da Austrália
+    url: https://cer.gov.au/markets/reports-and-data/nger-reporting-data-and-registers/corporate-emissions-and-energy-data-2024-25
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: public_download
+    authentication: none
+    cost: free
+    geographic_coverage: "Austrália; apenas corporações que atingiram limiar de publicação do NGER (limiares numéricos não lidos)"
+    historical_coverage: "2024-25 (publicado em 2026-02-27); anos anteriores não verificados"
+    update_frequency: anual
+    related_indicators: [E-GHG, E-ENERGY]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P3
+    last_verified: 2026-11-17
+    verification_status: partially_verified
+    evidence:
+      - url: https://cer.gov.au/markets/reports-and-data/nger-reporting-data-and-registers/corporate-emissions-and-energy-data-2024-25
+        note: >-
+          Página oficial com três tabelas (corporação, titular de certificado de transferência,
+          Escopo 2 market-based) em XLSX e CSV, posição em 2026-02-27. Rodapé apenas com copyright
+          do CER; licença não declarada no texto.
+        accessed: 2026-11-17
+      - url: https://cer.gov.au/document/greenhouse-and-energy-information-registered-corporation-2024-25-0
+        note: >-
+          CSV de 31.535 bytes baixado e lido em 2026-11-17: 400 corporações com Escopo 1, Escopo 2
+          e energia líquida. Nenhuma linha contém Viva Leisure, fitness, gym ou leisure; a única
+          linha com 'Viva' é Viva Energy Group Limited (outra empresa).
+        accessed: 2026-11-17
+    limitations: >-
+      Verificado que Viva Leisure NÃO consta na tabela 2024-25 (provavelmente abaixo dos limiares
+      de publicação; não confirmado em documento). Útil só como evidência negativa e para o
+      benchmark de setores de grande porte. Licença e termos de reuso não localizados.
+    notes: null
+
+  - id: mte-pdet-painel-transparencia-salarial
+    name: MTE/PDET — Painel do Relatório de Transparência Salarial (Lei 14.611/2023), dados agregados
+    entry_type: data_source
+    category: social_labor
+    provider: Ministério do Trabalho e Emprego (MTE) / PDET
+    url: https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/estatisticas-trabalho/relatorio-igualdade
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: open_with_conditions
+    data_license: "CC BY-ND 3.0 (declaração geral do site gov.br; não específica ao painel)"
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: "Brasil; agregação nacional, por UF, grupamento de atividade, divisão CNAE e faixa de tamanho. NÃO por empresa."
+    historical_coverage: "painéis do 1º semestre de 2024 ao 1º semestre de 2026 (Power BI)"
+    update_frequency: semestral (março e setembro, segundo fontes secundárias)
+    related_indicators: [S-DIVERSITY]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P2
+    last_verified: 2026-11-17
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/estatisticas-trabalho/relatorio-igualdade
+        note: >-
+          Página oficial acessada em 2026-11-17: lista cinco painéis Power BI semestrais com dados
+          agregados (razão de remuneração e salário mulheres/homens por sexo, raça/cor e CBO) e
+          declara licença CC BY-ND 3.0 para o conteúdo do site. Não descreve consulta por CNPJ nem
+          microdados.
+        accessed: 2026-11-17
+      - url: https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/igualdade-salarial
+        note: >-
+          Página do tema: relatórios publicados semestralmente; sem ferramenta de consulta por
+          empresa nem datas de publicação.
+        accessed: 2026-11-17
+    limitations: >-
+      Não traz o dado da Smart Fit (agregado). A obrigação legal de publicar o relatório recai
+      sobre cada empresa com 100+ empregados (IN MTE/GM 6/2024, segundo fontes secundárias); o
+      relatório por CNPJ da Smartfit Escola de Ginástica e Dança S.A. NÃO foi localizado em busca
+      pública em 2026-11-17. Consulta por CNPJ no Portal Emprega Brasil citada por fonte
+      secundária, não verificada em fonte primária. Painel Power BI não é extraível sem raspagem.
+    notes: "Ação do usuário: consultar o relatório por CNPJ (Smart Fit) no Portal Emprega Brasil/site da companhia e fornecer o PDF."
+
+  - id: osha-ita-establishment-injury-data
+    name: OSHA Injury Tracking Application (ITA) — dados públicos por estabelecimento (Forms 300A, 300, 301)
+    entry_type: dataset
+    category: social_labor
+    provider: Occupational Safety and Health Administration (OSHA), Departamento do Trabalho dos EUA
+    url: https://www.osha.gov/Establishment-Specific-Injury-and-Illness-Data
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: public_download
+    authentication: none
+    cost: free
+    geographic_coverage: "EUA; estabelecimentos com 250+ empregados (fora de indústrias isentas) e 20-249 empregados em indústrias listadas"
+    historical_coverage: "Resumo 300A desde 2016 (arquivos ZIP 2016-2024; 2025 em coleta de 2026-01-01 a 2026-08-31); detalhe 300/301 desde 2023"
+    update_frequency: anual
+    related_indicators: [S-HEALTH-SAFETY]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P2
+    last_verified: 2026-11-17
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.osha.gov/Establishment-Specific-Injury-and-Illness-Data
+        note: >-
+          Página oficial acessada em 2026-11-17: descreve o conjunto, anos, CSV/ZIP, ligação
+          establishment_id e avisos (não ranquear estabelecimentos; dados não validados pela OSHA;
+          não representativos). Não declara licença formal. Não confirmou campo de nome da
+          empresa nem de horas trabalhadas (consta nos dicionários de dados, não lidos).
+        accessed: 2026-11-17
+    limitations: >-
+      Não verificado se os clubes próprios da Planet Fitness (NAICS 713940) estão entre as
+      indústrias de reporte obrigatório; a página de indústrias cobertas retornou 404 e o dataset
+      não foi baixado (arquivo grande). Busca web retornou apenas agregadores terceiros
+      (FastDOL, pagos/contraditórios), descartados. Mesmo se houver registros, o perímetro é o
+      estabelecimento corporativo, não o sistema franqueado. Franqueados não são do emissor.
+    notes: "Ação do usuário/architect: baixar o CSV de resumo 300A mais recente e filtrar por nome 'Planet Fitness' (decisão de download é do architect)."
+
+  - id: ember-yearly-electricity-data
+    name: Ember — Yearly Electricity Data (geração, emissões e intensidade por país)
+    entry_type: dataset
+    category: climate
+    provider: Ember
+    url: https://ember-energy.org/data/yearly-electricity-data/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: open_with_conditions
+    data_license: "CC-BY-4.0"
+    access_type: public_download
+    authentication: none
+    cost: free
+    geographic_coverage: "Mais de 200 geografias (o card de dados) ; 215 países segundo a página geral; 2025 cobre 91 países"
+    historical_coverage: "série anual (início não verificado); atualizado em 2026-11-11"
+    update_frequency: "duas vezes por mês (segundo a página)"
+    related_indicators: [E-GHG, E-ENERGY]
+    storage_permission: allowed_with_conditions
+    redistribution_permission: allowed_with_conditions
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P1
+    last_verified: 2026-11-17
+    verification_status: partially_verified
+    evidence:
+      - url: https://ember-energy.org/data/yearly-electricity-data/
+        note: >-
+          Página oficial acessada em 2026-11-17: declara CC-BY-4.0, CSV global
+          (release_generation_yearly_global.csv), colunas incluindo Emissions intensity
+          (gCO2e/kWh) por fonte e agregados. Atualização em 2026-11-11.
+        accessed: 2026-11-17
+      - url: https://ember-energy.org/data/electricity-data-explorer/
+        note: "Reitera licença CC BY 4.0 e cobertura de 215 países (91 em 2025)."
+        accessed: 2026-11-17
+    limitations: >-
+      O CSV NÃO foi baixado nem lido: existência de linha de intensidade agregada (total gerado)
+      para BR, MX, CO, CL, PE, NL, FR, ES, BE, LU, DE, NO, SE, DK, FI, GB, US, AU, SA, JP e o
+      ano mais recente por país NÃO verificados. Intensidade de geração (location-based), não
+      residual mix nem fator de fornecedor.
+    notes: null
+
+  - id: gov-uk-ghg-conversion-factors
+    name: UK Government GHG Conversion Factors for Company Reporting (DESNZ/Defra) — 2026
+    entry_type: dataset
+    category: climate
+    provider: DESNZ / Defra (Governo do Reino Unido)
+    url: https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: open
+    data_license: "Open Government Licence v3.0 (rodapé do gov.uk, 'exceto onde indicado')"
+    access_type: public_download
+    authentication: none
+    cost: free
+    geographic_coverage: "Reino Unido (fatores de eletricidade do Reino Unido, consumo de combustível etc.)"
+    historical_coverage: "edições anuais; a mais recente é 2026"
+    update_frequency: anual
+    related_indicators: [E-GHG, E-ENERGY]
+    storage_permission: allowed_with_conditions
+    redistribution_permission: allowed_with_conditions
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P2
+    last_verified: 2026-11-17
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting
+        note: >-
+          Coleção oficial acessada em 2026-11-17: lista a edição 2026 (datas 11/06 e 31/07 de 2026
+          divergem na própria página) e declara OGL v3.0 no rodapé. Formato de download e as linhas
+          de eletricidade não constam no texto lido.
+        accessed: 2026-11-17
+    limitations: >-
+      Fator de eletricidade do Reino Unido (geração e T&D) e formato do arquivo NÃO verificados;
+      a planilha da edição 2026 não foi aberta. Serve só ao Reino Unido (The Gym Group).
+    notes: null
+
+  - id: epa-egrid-summary-data
+    name: EPA eGRID — Summary Data (taxa de emissão de CO2 por sub-região e nacional, EUA)
+    entry_type: dataset
+    category: climate
+    provider: U.S. Environmental Protection Agency (EPA)
+    url: https://www.epa.gov/egrid/summary-data
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: public_download
+    authentication: none
+    cost: free
+    geographic_coverage: "EUA, nacional e sub-regiões eGRID"
+    historical_coverage: "dado mais recente 2023 (liberado em 2025-01-15; revisão 2 em 2025-06-12)"
+    update_frequency: anual (com defasagem de ~2 anos)
+    related_indicators: [E-GHG, E-ENERGY]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P2
+    last_verified: 2026-11-17
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.epa.gov/egrid/summary-data
+        note: >-
+          Página oficial acessada em 2026-11-17: dado 2023, tabelas-resumo em XLSX e PDF, taxa
+          nacional de CO2 informada na página; não traz licença nem termos.
+        accessed: 2026-11-17
+    limitations: >-
+      Defasagem de dois anos (2023 é o mais recente). Termos de reuso não localizados (dados do
+      governo federal dos EUA costumam ser de domínio público, mas isso NÃO foi verificado aqui).
+      Só serve aos EUA (Planet Fitness, Life Time, Xponential).
+    notes: null
+
+  - id: aib-european-residual-mix
+    name: AIB — European Residual Mixes (mix residual de eletricidade por país)
+    entry_type: dataset
+    category: climate
+    provider: Association of Issuing Bodies (AIB)
+    url: https://www.aib-net.org/facts/european-residual-mix
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: public_download
+    authentication: none
+    cost: free
+    geographic_coverage: "Países europeus membros do AIB; a página informa que NÃO foi calculado para Áustria, Países Baixos e Suíça"
+    historical_coverage: "edição 2025 publicada em 2026-05-28; anteriores não verificadas"
+    update_frequency: anual
+    related_indicators: [E-GHG]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P2
+    last_verified: 2026-11-17
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.aib-net.org/facts/european-residual-mix
+        note: >-
+          Página oficial acessada em 2026-11-17: edição 2025, relatório PDF e Excel com 'valores
+          numéricos (dados a seguir)'; declara que não há mix residual para Áustria, Países Baixos
+          e Suíça. Não traz termos de uso.
+        accessed: 2026-11-17
+    limitations: >-
+      Sem valor para os Países Baixos (sede da Basic-Fit). A planilha de valores pode ainda não
+      estar publicada ('data to follow'); gCO2/kWh por país não lidos. Termos não localizados.
+      Útil só para Escopo 2 market-based.
+    notes: null
+
+  - id: eea-electricity-ghg-intensity-indicator
+    name: EEA — Greenhouse gas emission intensity of electricity generation in Europe
+    entry_type: dataset
+    category: climate
+    provider: European Environment Agency (EEA)
+    url: https://www.eea.europa.eu/en/analysis/indicators/greenhouse-gas-emission-intensity-of-1
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: "UE-27 e países do EEE (Islândia, Noruega, Türkiye, segundo a página)"
+    historical_coverage: "inclui estimativa para 2025; série anterior não verificada"
+    update_frequency: anual
+    related_indicators: [E-GHG]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P3
+    last_verified: 2026-11-17
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.eea.europa.eu/en/analysis/indicators/greenhouse-gas-emission-intensity-of-1
+        note: >-
+          Indicador oficial acessado em 2026-11-17: figuras com estimativa 2025 e cobertura
+          UE-27/EEE. Link de download e licença não apareceram no texto lido (página truncada).
+        accessed: 2026-11-17
+    limitations: >-
+      Download e licença não verificados. Redundante com Ember para os mesmos países; vale como
+      fonte primária de conferência.
+    notes: null
+
+  - id: cibse-tm46-energy-benchmarks
+    name: CIBSE TM46 — Energy Benchmarks (inclui categoria fitness and health centre)
+    entry_type: official_documentation
+    category: sector_fitness
+    provider: Chartered Institution of Building Services Engineers (CIBSE)
+    url: https://cibse.org/knowledge-research/knowledge-portal/tm46-energy-benchmarks/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: proprietary
+    data_license: "Publicação CIBSE sob acesso pago (segundo busca); termos não lidos"
+    access_type: web_document
+    authentication: unknown
+    cost: paid
+    geographic_coverage: "Reino Unido (tabela de benchmarks de edifícios)"
+    historical_coverage: "TM46:2008; segundo resumo de terceiros, a tabela não foi revisada desde a publicação"
+    update_frequency: unknown
+    related_indicators: [E-ENERGY]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: deferred
+    priority: P3
+    last_verified: 2026-11-17
+    verification_status: partially_verified
+    evidence:
+      - url: https://assets.publishing.service.gov.uk/media/5a7e1520e5274a2e8ab45b9e/EED_regs_-_benchmark_heat_demand_paper_-_261114_.pdf
+        note: >-
+          Documento do governo do Reino Unido que reproduz a tabela do TM46 (2008) e traz, segundo
+          o resultado de busca, benchmark típico de combustível térmico fóssil de 440 kWh/m2 para
+          fitness e health centres (40% ajustado por graus-dia). Não aberto integralmente por mim.
+        accessed: 2026-11-17
+      - url: https://cibse.org/knowledge-research/knowledge-portal/tm46-energy-benchmarks/
+        note: "Página do CIBSE indicada pela busca; conteúdo completo atrás de acesso pago (não lido)."
+        accessed: 2026-11-17
+    limitations: >-
+      Valor de eletricidade da categoria NÃO verificado em fonte confiável (um painel de terceiros
+      cita 385 kWh/m2 para 'fitness suite', sem citação à tabela: descartado). Benchmarks de
+      2008 e do Reino Unido, não representam clima tropical nem academias low-cost.
+    notes: null
+
+  - id: mhlw-women-advancement-database-jp
+    name: MHLW — Banco de dados de empresas com promoção da atividade feminina (Japão)
+    entry_type: data_source
+    category: social_labor
+    provider: Ministry of Health, Labour and Welfare (MHLW), Japão
+    url: https://positive-ryouritsu.mhlw.go.jp/positivedb/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: unknown
+    authentication: unknown
+    cost: unknown
+    geographic_coverage: unknown
+    historical_coverage: unknown
+    update_frequency: unknown
+    related_indicators: [S-DIVERSITY]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P3
+    last_verified: 2026-11-17
+    verification_status: unverified
+    evidence:
+      - url: https://positive-ryouritsu.mhlw.go.jp/positivedb/
+        note: "Acesso por WebFetch em 2026-11-17 retornou HTTP 403; nada sobre conteúdo, termos ou cobertura foi comprovado."
+        accessed: 2026-11-17
+    limitations: >-
+      Nome e função da base vêm do conhecimento prévio do pesquisador, não de leitura desta
+      sessão: tratar como hipótese. Para Fast Fitness Japan, a diferença salarial por gênero
+      deve estar no relatório de valores mobiliários (EDINET, fonte já registrada: edinet-fsa).
+    notes: "Exige consulta manual do usuário no navegador (acesso automatizado bloqueado com 403; não contornar)."

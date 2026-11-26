@@ -1,0 +1,104 @@
+# Comparáveis domésticas do universo estendido (Bluefit, Bodytech, Selfit). Verificado em 2026-11-16.
+# Páginas lidas por WebFetch; nenhum arquivo foi baixado dos sites. Permissões não verificadas = unknown.
+entries:
+  - id: bluefit-ri
+    name: Bluefit — Relações com Investidores
+    entry_type: data_source
+    category: corporate_disclosure
+    provider: Bluefit Academias de Ginástica e Participações S.A.
+    url: https://ri.bluefit.com.br/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: "Rodapé: © 2026 Todos Direitos Reservados; há links para Política de Privacidade e Termos de uso (não inspecionados)"
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: "Bluefit (consolidado, Brasil)"
+    historical_coverage: "não verificado"
+    update_frequency: "trimestral (resultados) e eventual"
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://ri.bluefit.com.br/
+        note: Menu com Governança Corporativa (Diretoria, Conselhos e Comitês; Estatuto, Códigos e Políticas), Informações Financeiras (Central de Resultados), Documentos CVM, Comunicados e Fatos Relevantes; nenhum relatório ESG/anual listado na página inicial.
+        accessed: 2026-11-16
+    limitations: "Companhia registrada na CVM (FRE e DFs existem); para documentos CVM reutilizar cvm-dfp, cvm-itr e cvm-fre. Documentos analisados nesta rodada vieram de material fornecido pelo usuário (restricted), não deste site."
+    notes: "FRE 2026 v.5 (seção 1.9) declara que a companhia não publica relatório ASG."
+
+  - id: bodytech-site
+    name: Bodytech — site institucional
+    entry_type: data_source
+    category: corporate_disclosure
+    provider: A!Bodytech Participações S.A.
+    url: https://www.bodytech.com.br/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: "Rodapé: Bodytech Company 2025; sem termos de uso localizados"
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: "Bodytech (consolidado, Brasil)"
+    historical_coverage: "não verificado"
+    update_frequency: unknown
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P3
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.bodytech.com.br/
+        note: Navegação e rodapé sem página de RI, sustentabilidade/ESG ou relatório anual.
+        accessed: 2026-11-16
+    limitations: "Sociedade anônima de capital fechado (nota 1 das DFs); registro na CVM não evidenciado. Fonte usada como identificador dos balanços fornecidos pelo usuário (origem de publicação dos PDFs desconhecida)."
+    notes: "Auditor BDO RCS; parágrafo de incerteza relevante sobre continuidade operacional em 2020-2025."
+
+  - id: selfit-site
+    name: Selfit — site institucional (Investidores, Relatório de Transparência Salarial)
+    entry_type: data_source
+    category: corporate_disclosure
+    provider: Self It Academias Holding S.A.
+    url: https://www.selfitacademias.com.br/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: "Rodapé: 2026 Selfit © Todos os direitos reservados; página Termos e regulamentos (/politica) não inspecionada"
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: "Selfit (consolidado, Brasil)"
+    historical_coverage: "Relatórios de transparência salarial: 2S2025 e 1S2026 listados"
+    update_frequency: "semestral (transparência salarial)"
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.selfitacademias.com.br/relatorio-transparencia-salarial
+        note: Página lista dois relatórios semestrais (1º Semestre 2026 e 2º Semestre 2025) com links para PDF; os valores não estão no corpo da página.
+        accessed: 2026-11-16
+      - url: https://www.selfitacademias.com.br/
+        note: Rodapé com Investidores (/investidores), Termos e regulamentos e Relatório de Transparência Salarial; sem página ESG/sustentabilidade.
+        accessed: 2026-11-16
+    limitations: "S.A. de capital fechado. Página /investidores não inspecionada. PDFs de transparência salarial não baixados."
+    notes: "Possível fonte de S01, S05-S08 (relatório de igualdade salarial)."

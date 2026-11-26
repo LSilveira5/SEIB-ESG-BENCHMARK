@@ -1,0 +1,327 @@
+# Fontes usadas na primeira base de eventos de controvérsia (data/staging/_controversies/).
+# Coleta de 2026-11-16, somente leitura. Permissões de armazenamento/redistribuição não verificadas
+# (`unknown`); o evento guarda URL, veículo, data, título e trecho curto, sem cópia da matéria.
+# O Formulário de Referência da Smart Fit já está catalogado em `cvm-fre`.
+entries:
+  - id: ctrv-ministerios-publicos-br-noticias
+    name: Notícias institucionais dos Ministérios Públicos estaduais (MPCE/Decon, MPRJ, MPMG)
+    entry_type: data_source
+    category: regulatory
+    provider: Ministérios Públicos dos Estados do Ceará, Rio de Janeiro e Minas Gerais
+    url: https://www.mpce.mp.br/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: "Estados de CE, RJ e MG (amostra); demais MPs estaduais não pesquisados"
+    historical_coverage: unknown
+    update_frequency: "irregular (notícias avulsas)"
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://mpce.mp.br/decon-autua-academias-em-fortaleza-por-violacao-do-codigo-de-defesa-do-consumidor/
+        note: Nota do Decon-CE (18/11/2019) descreve autuação de academias, incluindo Smart Fit e Selfit.
+        accessed: 2026-11-16
+      - url: https://www.mpmg.mp.br/portal/menu/comunicacao/noticias/em-acordo-firmado-com-o-mpmg-academias-end-fit-e-smart-fit-de-caratinga-se-comprometem-a-respeitar-direitos-dos-consumidores.shtml
+        note: Nota do MPMG (20/02/2024) sobre TAC com a Smart Fit de Caratinga.
+        accessed: 2026-11-16
+    limitations: >-
+      Termos de uso e licença das páginas não verificados. Notícias institucionais cobrem só os
+      casos que cada MP decide divulgar; ausência de nota não indica ausência de caso.
+      Não há API nem base estruturada; a busca foi manual por consulta web.
+    notes: null
+
+  - id: ctrv-tribunais-br-noticias
+    name: Notícias institucionais de tribunais brasileiros (TJMG e demais)
+    entry_type: data_source
+    category: regulatory
+    provider: Tribunal de Justiça de Minas Gerais (amostra)
+    url: https://tjmg.jus.br/portal-tjmg/noticias/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: "Minas Gerais (amostra)"
+    historical_coverage: unknown
+    update_frequency: "irregular"
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://tjmg.jus.br/portal-tjmg/noticias/smartfit-e-condenada-a-indenizar-aluno-ferido-durante-exercicio-em-aparelho.htm
+        note: Notícia do TJMG sobre acórdão da 21ª Câmara Cível contra a Smart Fit.
+        accessed: 2026-11-16
+    limitations: >-
+      Notícias de tribunal cobrem uma fração mínima das decisões. A cobertura sistemática exige
+      DataJud/CNJ e consulta aos tribunais (já catalogado em `cnj-datajud-api-publica`). Termos de
+      uso das páginas não verificados.
+    notes: null
+
+  - id: ctrv-procon-estaduais-br
+    name: Páginas de Procons estaduais (Procon Goiás e outros)
+    entry_type: data_source
+    category: regulatory
+    provider: Procon Goiás (governo do Estado de Goiás), amostra
+    url: https://goias.gov.br/procon/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: "Goiás (amostra)"
+    historical_coverage: unknown
+    update_frequency: "irregular"
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://goias.gov.br/procon/procon-goias-autua-4-academias-em-goiania/
+        note: Página oficial descreve autuação de 4 academias em Goiânia sem nomear as empresas.
+        accessed: 2026-11-16
+    limitations: >-
+      A página não nomeia as autuadas, o que impede atribuição a uma empresa sem outra fonte.
+      Procon-SP, Procon-MG e Senacon/SINDEC não foram consultados em fonte primária (consulta
+      apenas via imprensa). Termos de uso não verificados.
+    notes: null
+
+  - id: ctrv-datatilsynet-decisoes
+    name: Decisões públicas da autoridade norueguesa de proteção de dados (Datatilsynet) via EDPB
+    entry_type: data_source
+    category: regulatory
+    provider: Datatilsynet (Noruega) e European Data Protection Board
+    url: https://www.edpb.europa.eu/our-work-tools/consistency-findings/register-for-decisions_en
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: public_download
+    authentication: none
+    cost: free
+    geographic_coverage: "Noruega e demais países do EEE (decisões com relevância transfronteiriça)"
+    historical_coverage: unknown
+    update_frequency: "por decisão"
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.edpb.europa.eu/system/files/2023-07/no_2023-02_decisionpublic.pdf
+        note: Decisão pública em inglês, multa de NOK 10 milhões à SATS ASA, lida em 2026-11-16.
+        accessed: 2026-11-16
+    limitations: >-
+      Licença e termos de reutilização do PDF não verificados. Cobre apenas decisões publicadas no
+      registro do EDPB; não substitui consulta aos sites de cada autoridade (AP, ICO, CNIL, ANPD).
+    notes: null
+
+  - id: ctrv-ftc-comunicados
+    name: Comunicados à imprensa da Federal Trade Commission (EUA)
+    entry_type: data_source
+    category: regulatory
+    provider: Federal Trade Commission
+    url: https://www.ftc.gov/news-events/news/press-releases
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: "Estados Unidos"
+    historical_coverage: unknown
+    update_frequency: "por comunicado"
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.ftc.gov/node/329913
+        note: Comunicado de 18/03/2026 sobre acordo proposto com a Xponential Fitness (Franchise Rule).
+        accessed: 2026-11-16
+    limitations: >-
+      Termos de reutilização não verificados. Procuradorias estaduais (NY, AZ, IL) não foram
+      lidas em fonte primária: a carta do procurador do Arizona retornou 404.
+    notes: null
+
+  - id: ctrv-sats-comunicados
+    name: Comunicados corporativos da SATS ASA (Mynewsdesk)
+    entry_type: data_source
+    category: corporate_disclosure
+    provider: SATS ASA
+    url: https://www.mynewsdesk.com/se/sats-sverige/pressreleases/sats-asa-cyber-incident-3439232
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: "Noruega, Suécia, Dinamarca, Finlândia"
+    historical_coverage: unknown
+    update_frequency: "por comunicado"
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.mynewsdesk.com/se/sats-sverige/pressreleases/sats-asa-cyber-incident-3439232
+        note: Comunicado da própria SATS (24/03/2026) sobre incidente cibernético.
+        accessed: 2026-11-16
+    limitations: >-
+      Comunicado de empresa, fonte primária só do que a empresa admite. Notificação de bolsa
+      (Oslo Børs) não foi consultada. Termos de uso não verificados.
+    notes: null
+
+  - id: ctrv-imprensa-brasil
+    name: Imprensa brasileira consultada (A Gazeta, Hoje em Dia, Metrópoles, Diário do Pará, Diário do Nordeste, Lex, Jornal Opção, Mais Goiás)
+    entry_type: data_source
+    category: controversies
+    provider: Veículos jornalísticos brasileiros (vários)
+    url: https://www.metropoles.com/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: unknown
+    cost: unknown
+    geographic_coverage: "Brasil (viés de cobertura para grandes cidades e casos com repercussão)"
+    historical_coverage: unknown
+    update_frequency: "contínua"
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: unverified
+    evidence:
+      - url: https://www.hojeemdia.com.br/minas/academia-smart-fit-e-multada-em-mais-de-r-3-3-milh-es-por-clausulas-abusivas-em-contrato-1.966299
+        note: Matéria lida; ilustra uso como fonte secundária. Termos do veículo não foram localizados nem lidos.
+        accessed: 2026-11-16
+    limitations: >-
+      Fonte secundária: evento só com ela fica como alegação ou investigação. Jornal Opção e Mais
+      Goiás retornaram HTTP 403; nenhum paywall foi contornado. Armazenar apenas URL, veículo, data,
+      título e trecho de até 25 palavras. Direitos autorais e termos de cada veículo não verificados.
+    notes: null
+
+  - id: ctrv-imprensa-mexico
+    name: Imprensa mexicana consultada (El Imparcial e outros)
+    entry_type: data_source
+    category: controversies
+    provider: Veículos jornalísticos mexicanos (vários)
+    url: https://www.elimparcial.com/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: unknown
+    cost: unknown
+    geographic_coverage: "México (CDMX em especial)"
+    historical_coverage: unknown
+    update_frequency: "contínua"
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: unverified
+    evidence:
+      - url: https://www.elimparcial.com/mexico/2025/05/23/muerte-en-smart-fit-tlatelolco-entrenadores-investigados-quedan-en-libertad-tras-fallecimiento-de-reina-sabas/
+        note: Matéria lida sobre investigação da Fiscalía CDMX; termos do veículo não localizados.
+        accessed: 2026-11-16
+    limitations: >-
+      Fonte secundária; contagens de mortes divergem entre veículos. A fonte primária (Fiscalía
+      General de Justicia CDMX, Profeco) não foi consultada. Termos de uso não verificados.
+    notes: null
+
+  - id: ctrv-imprensa-europa-eua-setor
+    name: Imprensa europeia, norte-americana e setorial consultada (Kassa/BNNVARA, Help Net Security, NHPR, Athletech News, Fitt Insider, Barchart)
+    entry_type: data_source
+    category: controversies
+    provider: Veículos jornalísticos e de setor (vários)
+    url: https://athletechnews.com/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: unknown
+    cost: unknown
+    geographic_coverage: "Países Baixos, EUA e cobertura global do setor fitness"
+    historical_coverage: unknown
+    update_frequency: "contínua"
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: unverified
+    evidence:
+      - url: https://www.bnnvara.nl/kassa/artikelen/rechter-basic-fit-misleidde-klant-voorwaarden-deugen-niet
+        note: Matéria lida sobre decisão judicial envolvendo a Basic-Fit; termos do veículo não localizados.
+        accessed: 2026-11-16
+    limitations: >-
+      Fonte secundária. Athletech News tem conteúdo parcialmente pago (leitura só do trecho gratuito);
+      avisos de escritórios de advocacia (Barchart) são peças de captação de clientes e trazem
+      alegações da parte autora. Nenhum paywall contornado. Termos não verificados.
+    notes: null

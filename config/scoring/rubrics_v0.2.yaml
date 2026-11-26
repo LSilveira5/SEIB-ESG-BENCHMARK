@@ -1,0 +1,494 @@
+# ==========================================================================================
+# SEIB — RUBRICAS DE PONTUAÇÃO v0.2 — APROVADAS POR MANDATO DO USUÁRIO (Ciclo 3)
+# ==========================================================================================
+# Autor: esg-specialist, 2026-11-17, delegação do architect (Ciclo 3, opção 2.6 do rascunho
+# docs/phase-2.1/07_PROMPT_PROXIMO_CICLO.md, autorizada pelo usuário com as opções
+# recomendadas). Método: docs/methodology/SCORING_METHOD_V0.3.md §3. Especificação do motor:
+# docs/phase-3/01_ESPECIFICACAO_MOTOR_V08.md.
+#
+# Arquivo novo. NÃO substitui rubrics_v0.1_proposal.yaml (preservado como registro da
+# proposta). Diferenças em relação à v0.1 estão em `changes_from_v0_1`.
+#
+# Para os COLETORES: este arquivo é a lista fechada do que coletar. Cada nível só é atribuído
+# com evidência que satisfaça `evidence_rule` e o campo `evidence` do nível, depois da
+# "passada de rubrica" uniforme nas seções indicadas em `collection_sections` para as SEIS
+# empresas (smartfit, basic-fit, planet-fitness, the-gym-group, sats, viva-leisure), exercícios
+# 2024 e 2025. O resultado da coleta são OBSERVAÇÕES DE CRITÉRIO em Silver
+# (basis = "rubric_criterion:<slug>", vocabulário em docs/phase-3/rubric_criteria_slugs.md);
+# o coletor não atribui nível. O nível é derivado por `level_rules` (ver `criteria_input` e
+# docs/phase-3/01_ESPECIFICACAO_MOTOR_V08.md §4.3). Nada da coleta é gravado neste arquivo.
+#
+# Escopo exclusivamente ESG. IDs, nomes e definições do dicionário são imutáveis; a rubrica
+# operacionaliza o conceito, não o redefine. Resultado PRELIMINAR até auditoria independente.
+#
+# Pisos legais: os textos legais citados são de conhecimento do especialista e NÃO foram
+# relidos nesta tarefa (mesma ressalva da v0.1). Cada `legal_floor_by_jurisdiction` tem
+# `verification: a_confirmar_research`. Um piso confirmado que contradiga um critério obriga
+# a retirar o critério (nova versão do arquivo), nunca a reinterpretá-lo.
+version: 0.2.0
+status: approved_by_user_mandate
+approved_scope: >-
+  Mandato do usuário (Ciclo 3): aprovar o lote A (G27, G39) e estender rubricas a indicadores
+  de gestão sociais e ambientais em que as seis têm evidência, com regra única e piso legal.
+  As decisões D1–D4 da proposta v0.1 são tomadas aqui pelas opções recomendadas: (D1) rubrica
+  entra na nota do pilar como unidade própria do tema, nunca substituindo resultado;
+  (D2) mapa fixo 0/33,3/66,7/100; (D3) nível 0 por declaração de ausência, com a assimetria
+  ESRS registrada; (D4) regra do piso legal como regra metodológica.
+read_by_engine: true          # a partir do motor 0.8.0 com method_v03.enabled = true
+jurisdictions: {smartfit: BR, basic-fit: NL, planet-fitness: US, the-gym-group: UK, sats: NO, viva-leisure: AU}
+
+scale:
+  levels: [0, 1, 2, 3]
+  cumulative: true            # nível N exige todos os critérios dos níveis < N
+  fixed_map: {0: 0.0, 1: 33.3, 2: 66.7, 3: 100.0}
+  absence: no_level_no_score  # silêncio = "não divulgado"; sem nota, sem zero
+  publication:
+    full_min_peers: 4         # >= 4 empresas do universo principal com nível -> nota plena
+    indicative_peers: 3       # exatamente 3 -> nota indicativa
+                              # < 3 -> só dado (níveis exibidos, sem nota; tema pode ficar não avaliado)
+  all_tied: withdraw          # todas as empresas com nível no mesmo nível -> indicador retirado do
+                              # exercício (sem nota, sem cobertura, peso fora da base); exibido
+  low_discrimination_flag: >-
+    Quando todas as empresas com nível menos uma estão no mesmo nível, a unidade recebe a marca
+    "baixa discriminação" (não muda a nota).
+
+evidence_rule:
+  required_fields: [document_id, page, evidence_excerpt, fiscal_year, rubric_version, rater, assessed_at]
+  excerpt_max_words: 40       # trecho literal curto, só o necessário para o critério
+  official_company_document_for_fiscal_year: true
+  governance_snapshot_window_months: 6     # H6.3b
+  forward_looking_counts: false            # "will", "planeja", "em desenvolvimento" nunca sustentam nível >= 1
+  adjectives_without_verifiable_element_count: false
+  third_party_sources_allowed_only_where_named: true   # ex.: painel público da SBTi no E19
+  second_reader_required_from_level: 2     # sem segunda leitura registrada -> nível marcado PROVISÓRIO
+  uniform_pass_required: true              # nível de coleta parcial é limite inferior e NÃO pontua (W-1)
+  level_zero_requires_positive_evidence: true
+  not_verifiable_when: "documento cita o elemento sem permitir afirmar nem negar o critério (ex.: 'objetivos individuais' sem conteúdo)"
+  nature_of_assessment: >-
+    Julgamento do analista sobre observações com evidência. Exibido como classe de suporte
+    "rubrica"; nunca como dado reportado pela empresa. Pode ser ingerido em Silver como
+    natureza `calculated` com `derivation: rubric` e as observações-insumo (decisão do
+    data-engineer; ver especificação §4.3).
+
+criteria_input:
+  # Os coletores NÃO atribuem nível. Gravam observações de critério em Silver com
+  # basis = "rubric_criterion:<slug>" (vocabulário: docs/phase-3/rubric_criteria_slugs.md,
+  # mantido pelo document-intelligence), value_bool (true = presente; false = ausência DECLARADA)
+  # ou value_num, com documento, página e trecho. Silêncio = coverage_note not_available.
+  # O nível é derivado pela plataforma com `level_rules` (abaixo), de forma determinística: o
+  # nível é o MAIOR N cujas condições de 0..N (cumulativas) estão satisfeitas; nível 0 exige a
+  # condição `level_0`. Sufixo "#<qualificador>" agrupa pelo slug antes do "#".
+  slug_vocabulary: docs/phase-3/rubric_criteria_slugs.md
+  legal_floor_flag_token: "legal_floor:"     # em comparability_flags: observação cobre piso legal e NÃO conta (proposto; coordenar com document-intelligence)
+  slugs_requested_to_vocabulary:             # a acrescentar pelo dono do vocabulário (pedido via architect)
+    - "supplier_social_findings_remediation_disclosed#findings (value_num = nº de fornecedores com impacto negativo ou de auditorias com não conformidade)"
+    - "supplier_social_findings_remediation_disclosed#remediation (value_num = nº de ações corretivas concluídas ou contratos encerrados)"
+    - "supplier_social_capacity_programme_coverage (value_num = % de fornecedores)"
+    - "ethics_training_coverage_quantified: preencher `perimeter` da observação (group | country:XX | brand:...)"
+    - "whistleblowing_channel_operator_internal (value_bool true = canal declarado como operado internamente)"
+  second_reading: "nível >= 2 exige verification_status confirmed nas observações que sustentam os critérios do nível; senão a nota sai PROVISÓRIA"
+
+weighting_rules:
+  unit_per_overlap_group: true
+  at_most_one_management_unit_per_topic: true
+  never_replaces_outcome_indicator: true
+  rubric_weight_cap_share_of_pillar: 0.50  # SCORING_METHOD_V0.3 §5.3
+  plena_requires_non_rubric_unit: true     # SCORING_METHOD_V0.3 §4.2
+
+rubrics:
+
+# ------------------------------------------------------------------ AMBIENTAL ------------
+- indicator_id: E19
+  name_original: Existência de metas climáticas validadas
+  pillar: E
+  theme: Clima e emissões
+  overlap_group: climate_target           # sai de esg_targets (matriz v0.3); G24 exclui clima
+  preferred_in_group: true
+  replaces_current_eligibility: context_only
+  status: approved_by_user_mandate
+  dictionary_tension: >-
+    O dicionário propõe "Score qualitativo de estratégia; separado de desempenho". O mandato do
+    usuário (2.6, "metas climáticas") autoriza a entrada no pilar; o peso fica limitado pelo
+    teto de rubricas e o tema Clima mantém o E16 de resultado ao lado.
+  legal_floor_by_jurisdiction:
+    BR: "Sem obrigação de ter meta (CVM 193: adoção ISSB voluntária até 2025)."
+    NL: "ESRS E1-4 obriga a DIVULGAR metas ou a ausência delas, não a tê-las."
+    US: "Sem obrigação federal em vigor para os exercícios 2024-2025."
+    UK: "Sem obrigação de ter meta; planos de transição não obrigatórios em 2024-2025."
+    NO: "ESRS E1-4 (divulgar metas ou ausência)."
+    AU: "Sem obrigação de ter meta (AASB S2 escalonado; divulgação, não meta)."
+    verification: a_confirmar_research
+    consequence: "Nenhum critério de nível é ditado pela lei. Assimetria: quem reporta sob ESRS declara ausência e recebe nível 0 com mais frequência."
+  levels:
+    0:
+      criterion: >-
+        Declaração de que não há meta, de que está "em desenvolvimento"/"a definir", meta sem
+        redução quantificada, sem ano-base ou sem prazo, só "net zero 2050" sem marco
+        intermediário quantificado, ou meta vencida sem substituta.
+      evidence: trecho com a declaração ou com a meta incompleta (página).
+    1:
+      criterion: >-
+        Meta quantificada de redução de GEE (absoluta ou de intensidade) com ano-base, ano-alvo
+        e escopos (ao menos 1 e 2) divulgados, definida pela empresa, sem validação externa.
+      evidence: trecho com redução, ano-base, ano-alvo e escopos (página).
+    2:
+      criterion: >-
+        Nível 1 + compromisso registrado na SBTi (committed ou submetida), citado pela empresa
+        ou constante do painel público da SBTi na data de coleta.
+      evidence: trecho + registro do painel da SBTi (fonte a cadastrar no Source Registry, com data de acesso).
+    3:
+      criterion: >-
+        Meta de curto prazo validada pela SBTi cobrindo escopos 1 e 2 (e 3 quando exigido pelos
+        critérios da SBTi), confirmada no painel da SBTi.
+      evidence: trecho + registro do painel da SBTi.
+  level_rules:
+    level_0: "declares_no_climate_target = true"
+    level_1: "ghg_target_quantified (true ou value_num) AND ghg_target_base_year AND ghg_target_target_year AND ghg_target_scope12_covered = true"
+    level_2: "level_1 AND (sbti_committed_or_submitted = true OR sbti_dashboard_status in [committed, targets_set])"
+    level_3: "level_1 AND (sbti_near_term_validated = true OR sbti_dashboard_status = targets_set) AND ghg_target_scope12_covered = true"
+    conflict: "declares_no_climate_target = true e level_1 satisfeito no mesmo exercício -> célula in_conflict, sem nível"
+  collection_sections: "seção de clima/metas do relatório anual ou de sustentabilidade; plano de transição; painel público da SBTi"
+  jurisdiction_traps:
+    - "Ausência no painel da SBTi não prova nível 0 (só exclui níveis 2-3)."
+    - "Meta por clube (intensidade) vale como intensidade, desde que escopos e ano-base estejam declarados."
+  frameworks: ["ESRS E1-4", "IFRS S2, metas relacionadas ao clima (parágrafos a confirmar)", "TCFD Métricas e Metas (c)", "SBTi (versão dos critérios a confirmar)"]
+
+# ------------------------------------------------------------------ SOCIAL ---------------
+- indicator_id: S23
+  name_original: Cobertura do canal de denúncias
+  pillar: S
+  theme: Saúde, segurança e direitos
+  overlap_group: whistleblowing           # S23 preferido; S24 e G15 só como evidência do nível 3
+  preferred_in_group: true
+  replaces_current_eligibility: context_only
+  status: approved_by_user_mandate
+  dictionary_tension: >-
+    A fórmula do dicionário é % de trabalhadores cobertos; como a existência do canal é piso
+    legal em quase todo o universo, o % tenderia a 100% por lei. A rubrica pontua só atributos
+    de canal efetivo acima do piso.
+  legal_floor_by_jurisdiction:
+    BR: "Canal para denúncias de assédio em empresas com CIPA (Lei 14.457/2022)."
+    NL: "Canal interno (Diretiva UE 2019/1937 transposta); pessoas em contexto de trabalho, inclusive prestadores e fornecedores."
+    US: "SOX 301: procedimento do comitê de auditoria, inclusive anônimo, para temas contábeis."
+    UK: "Proteção ao denunciante (PIDA); canal não obrigatório por lei, mas recomendado pelo UK Corporate Governance Code."
+    NO: "Canal interno obrigatório (Arbeidsmiljøloven, empresas com 5+ empregados)."
+    AU: "Política de whistleblower para companhias abertas (Corporations Act); denunciantes elegíveis incluem fornecedores e seus empregados."
+    verification: a_confirmar_research
+    consequence: >-
+      Existência do canal, anonimato, não retaliação, abertura a empregados e a FORNECEDORES e
+      contagem de denúncias (ESRS S1-17 para BF e SATS) NÃO são critério de nível. Abertura a
+      CLIENTES/ALUNOS e operação por terceiro independente não são exigidas em nenhuma das seis.
+  changes_from_v0_1: "Atributo (b) restrito a clientes/alunos: abertura a fornecedores é piso legal na UE e na AU."
+  levels:
+    0:
+      criterion: >-
+        Canal descrito apenas com elementos do piso legal: operado internamente e restrito a
+        empregados e/ou fornecedores (com ou sem anonimato e não retaliação).
+      evidence: trecho descrevendo operador e públicos do canal.
+    1:
+      criterion: >-
+        Um dos atributos: (a) canal operado por terceiro independente nomeado ou descrito como
+        externo/independente; (b) canal aberto a clientes/alunos (não só a trabalhadores e
+        fornecedores).
+      evidence: trecho com o atributo.
+    2:
+      criterion: Ambos os atributos (a) e (b).
+      evidence: trecho(s) com os dois atributos.
+    3:
+      criterion: >-
+        Nível 2 + estatística de desfecho do exercício além da contagem: % procedentes, % encerradas
+        no exercício, prazo médio de tratamento ou medidas disciplinares/corretivas contadas.
+      evidence: tabela ou trecho com o desfecho (página).
+  level_rules:
+    attr_a: "whistleblowing_third_party_operated = true"
+    attr_b: "whistleblowing_open_external#customers = true   (#suppliers NÃO conta: piso legal)"
+    level_0: "whistleblowing_channel_described = true AND NOT attr_a AND NOT attr_b (marca 'atributos não mencionados' quando não houver whistleblowing_channel_operator_internal = true)"
+    level_1: "attr_a OR attr_b"
+    level_2: "attr_a AND attr_b"
+    level_3: "level_2 AND whistleblowing_outcome_statistics = true"
+  collection_sections: "código de conduta/ética; política de whistleblower; seção de ética e compliance do relatório; Corporate Governance Statement (AU)"
+  jurisdiction_traps:
+    - "Plataforma de feedback de clientes (avaliação de unidade) não é canal de denúncia, salvo declaração da empresa."
+    - "% de clubes com canal (PX-S23-CLUBCHANNEL, PF) é evidência de abrangência, não atributo."
+  frameworks: ["GRI 2-26", "ESRS S1-3 e G1-1"]
+
+- indicator_id: S38
+  name_original: Fornecedores submetidos a critérios sociais
+  pillar: S
+  theme: Consumidores, fornecedores e comunidades
+  overlap_group: supplier_assessment_social   # S38 preferido; S20, S37, G14, G35 não pontuam
+  preferred_in_group: true
+  replaces_current_eligibility: context_only
+  status: approved_by_user_mandate
+  legal_floor_by_jurisdiction:
+    BR: "Sem obrigação geral de diligência em fornecedores."
+    NL: "Divulgação ESRS S2/G1-2 quando material; sem obrigação de diligência em 2024-2025 (CSDDD não aplicável)."
+    US: "Sem obrigação geral (regras setoriais não aplicáveis a academias)."
+    UK: "Modern Slavery Act 2015 s.54: declaração anual acima do limiar de receita; o conteúdo é recomendado, não obrigatório."
+    NO: "Lei de Transparência (Åpenhetsloven): diligência conforme OCDE, com relato público de riscos e impactos identificados e medidas, para empresas grandes."
+    AU: "Modern Slavery Act 2018: declaração para entidades acima do limiar de receita consolidada (a confirmar para a Viva)."
+    verification: a_confirmar_research
+    consequence: >-
+      Política, código de conduta de fornecedores, cláusulas contratuais e declaração genérica de
+      diligência são piso na NO e conteúdo de declaração no UK/AU: NÃO são critério de nível.
+      Só pontua o que é QUANTIFICADO (cobertura, achados, remediação). Se o research confirmar
+      que a lei norueguesa obriga a publicar números de cobertura ou de achados, o nível
+      correspondente sai da rubrica.
+  changes_from_v0_1: "Nível 1 da v0.1 (cláusulas sociais em contrato) virou piso legal (NO); escala deslocada para o que é quantificado."
+  levels:
+    0:
+      criterion: >-
+        Declaração de que critérios sociais não são aplicados a fornecedores, OU divulgação
+        restrita ao piso: política/código/declaração de diligência sem nenhuma cobertura
+        quantificada no exercício.
+      evidence: trecho (relatório anual, declaração MSA ou relato da Lei de Transparência).
+    1:
+      criterion: >-
+        Triagem ou avaliação social/de direitos humanos executada no exercício com cobertura
+        quantificada (% de fornecedores, % do gasto ou % dos novos fornecedores).
+      evidence: número e base (página).
+    2:
+      criterion: >-
+        Nível 1 + resultados quantificados: número de fornecedores avaliados com impacto negativo
+        identificado, ou de auditorias com não conformidades.
+      evidence: número e página.
+    3:
+      criterion: >-
+        Nível 2 + remediação quantificada (ações corretivas concluídas, contratos encerrados) ou
+        programa de capacitação de fornecedores com cobertura medida.
+      evidence: número e página.
+  level_rules:
+    level_0: "declares_no_social_supplier_criteria = true OR (supplier_social_requirements_in_contracts = true AND sem supplier_social_assessment_coverage_quantified com value_num)"
+    level_1: "supplier_social_assessment_coverage_quantified com value_num"
+    level_2: "level_1 AND supplier_social_findings_remediation_disclosed#findings com value_num"
+    level_3: "level_2 AND (supplier_social_findings_remediation_disclosed#remediation com value_num OR supplier_social_capacity_programme_coverage com value_num)"
+    transitional: >-
+      Enquanto os qualificadores #findings/#remediation não existirem no vocabulário,
+      supplier_social_findings_remediation_disclosed = true COM value_num sustenta no máximo o
+      nível 2; sem value_num não sustenta nível >= 2.
+  collection_sections: "seção de cadeia de suprimentos do relatório; declaração MSA (UK, AU) e relato da Lei de Transparência (NO) — fontes separadas, a cadastrar no Source Registry"
+  jurisdiction_traps:
+    - "Declaração MSA/Transparência é documento separado do relatório anual."
+    - "Percentual de fornecedores com metas SBT (PX-E37-SBTSPEND) é atributo ambiental do fornecedor, não avaliação social."
+  frameworks: ["GRI 414-1 e 414-2", "ESRS S2"]
+
+# ------------------------------------------------------------------ GOVERNANÇA -----------
+- indicator_id: G13
+  name_original: Treinamento em ética e integridade
+  pillar: G
+  theme: Compliance e integridade
+  overlap_group: ethics_training
+  preferred_in_group: true
+  replaces_current_eligibility: context_only
+  status: approved_by_user_mandate
+  legal_floor_by_jurisdiction:
+    BR: "Decreto 11.129/2022: treinamento é parâmetro de avaliação do programa de integridade, não obrigação."
+    NL: "Sem obrigação legal de treinamento para toda a força de trabalho."
+    US: "Sem obrigação geral (FCPA não obriga treinamento)."
+    UK: "Bribery Act: 'procedimentos adequados' como defesa, não obrigação."
+    NO: "Sem obrigação geral."
+    AU: "Sem obrigação geral (lei de 2024 sobre falha em prevenir suborno estrangeiro: a confirmar se cria dever)."
+    verification: a_confirmar_research
+    consequence: "Nenhum critério é ditado pela lei."
+  levels:
+    0:
+      criterion: Declaração de que não há programa de treinamento em ética/anticorrupção.
+      evidence: trecho.
+    1:
+      criterion: Treinamento em ética/anticorrupção descrito; cobertura não quantificada.
+      evidence: trecho.
+    2:
+      criterion: Cobertura de empregados quantificada para o exercício, com perímetro declarado (qualquer perímetro).
+      evidence: número, base e perímetro.
+    3:
+      criterion: >-
+        Cobertura >= 90% dos empregados de um perímetro que abranja o grupo (ou >= 90% do quadro
+        total) E periodicidade de reciclagem declarada.
+      evidence: número, perímetro e periodicidade.
+  threshold_note: "90% é escolha metodológica (não norma), aplicada igualmente às seis; alternativa (posto do %) testada na sensibilidade."
+  level_rules:
+    level_0: "declares_no_ethics_training = true"
+    level_1: "ethics_training_described = true OR ethics_training_coverage_quantified presente"
+    level_2: "ethics_training_coverage_quantified com value_num AND perimeter declarado (não nulo, não 'unstated')"
+    level_3: "level_2 AND value_num >= 90 AND perimeter = group (ou nota de cobertura >= 90% do quadro total) AND ethics_training_periodicity_declared = true"
+  collection_sections: "seção de ética/compliance/anticorrupção; código de conduta; GRI 205-2"
+  jurisdiction_traps:
+    - "% só do país-sede ou de parte das marcas: nível máximo 2, com marca de perímetro."
+  frameworks: ["GRI 205-2", "ESRS G1-3"]
+
+- indicator_id: G24
+  name_original: Metas ESG com baseline e prazo
+  pillar: G
+  theme: Transparência e remuneração
+  overlap_group: esg_targets              # G24 preferido; G25 não pontua; clima fica no E19
+  preferred_in_group: true
+  replaces_current_eligibility: context_only
+  status: approved_by_user_mandate
+  reference_themes: [Energia e eficiência, Água, Resíduos e circularidade, Trabalhadores, "Saúde, segurança e direitos", Clientes e impacto social, "Consumidores, fornecedores e comunidades"]
+  legal_floor_by_jurisdiction:
+    BR: "Sem metas obrigatórias aplicáveis."
+    NL: "Lei de diversidade (2022): metas 'apropriadas e ambiciosas' de equilíbrio de gênero na alta administração de grandes empresas."
+    US: "Sem metas obrigatórias."
+    UK: "Sem metas obrigatórias (alvos de diversidade das Listing Rules são comply-or-explain)."
+    NO: "Cota de gênero em conselhos (lei societária)."
+    AU: "Objetivos mensuráveis de gênero recomendados pelo código ASX (comply-or-explain, não lei)."
+    verification: a_confirmar_research
+    consequence: >-
+      Metas que respondem a obrigação legal ou a recomendação de código sobre metas de gênero em
+      conselho/alta administração NÃO contam. ESRS MDR-T obriga a divulgar metas ou ausência
+      (assimetria).
+  levels:
+    0:
+      criterion: Declaração de que não há metas, ou só metas não quantificadas ou de atividade.
+      evidence: trecho.
+    1:
+      criterion: 1 tema de referência com meta de RESULTADO quantificada, ano-base, prazo e perímetro.
+      evidence: trecho por meta.
+    2:
+      criterion: 2 a 3 temas de referência nessas condições.
+      evidence: trecho por meta.
+    3:
+      criterion: 4 ou mais temas de referência nessas condições.
+      evidence: trecho por meta.
+  level_rules:
+    count: "k = nº de qualificadores distintos de esg_target_outcome_baseline_deadline_perimeter#<tema> com value_bool true (ou value_num), excluídas as observações com comparability_flags contendo legal_floor_flag_token"
+    qualifiers: ["#energy", "#water", "#waste", "#workforce", "#health_safety_rights", "#customers_social_impact", "#suppliers_communities"]
+    level_0: "declares_no_esg_targets = true AND k = 0"
+    level_1: "k = 1"
+    level_2: "k in [2, 3]"
+    level_3: "k >= 4"
+  collection_sections: "seção de metas/objetivos ESG; tabela de KPIs; índice GRI/SASB"
+  jurisdiction_traps:
+    - "Meta de atividade (nº de unidades com telemetria, LED instalado) não é meta de resultado."
+    - "Meta de clima não conta aqui (E19)."
+  frameworks: ["ESRS MDR-T", "GRI 3-3"]
+
+- indicator_id: G27
+  name_original: Remuneração variável vinculada a metas ESG
+  pillar: G
+  theme: Transparência e remuneração
+  overlap_group: esg_incentives
+  preferred_in_group: true
+  replaces_current_eligibility: context_only
+  status: approved_by_user_mandate
+  batch: A
+  legal_floor_by_jurisdiction:
+    BR: "FRE item 8: divulgar o desenho; não obriga métrica ESG."
+    NL: "ESRS 2 GOV-3: divulgar a integração; não obriga."
+    US: "Reg. S-K Item 402: divulgar o desenho; não obriga."
+    UK: "Relatório de remuneração; divulgação ex-post de atingimento obrigatória (por isso não é critério)."
+    NO: "ESRS 2 GOV-3 e relatório de remuneração; não obriga."
+    AU: "Relatório de remuneração (Corporations Act); não obriga."
+    verification: a_confirmar_research
+    consequence: "Só a divulgação é obrigatória; ter métrica ESG é escolha da empresa nas seis."
+  levels:
+    0:
+      criterion: >-
+        Declaração de que nenhum indicador ESG foi considerado na remuneração variável do
+        exercício, OU lista completa das métricas de TODOS os componentes variáveis (curto e
+        longo prazo) sem métrica ESG.
+      evidence: trecho com a declaração, ou tabelas de métricas de STI e LTI (páginas).
+    1:
+      criterion: >-
+        Elemento ESG presente que não atende ao nível 2: modificador discricionário, objetivo
+        individual descrito como ESG sem métrica ou peso, KPI de processo/relato, ou métrica ESG
+        com peso divulgado e meta não localizada.
+      evidence: trecho que nomeia o elemento e mostra o que falta (métrica, peso ou meta).
+    2:
+      criterion: >-
+        Ao menos uma métrica ESG quantitativa de resultado ou de exposição, ligada a tema material
+        do SEIB, com peso e meta divulgados, no plano de curto OU de longo prazo do CEO/diretoria.
+      evidence: tabela do plano com métrica, peso e meta (página).
+    3:
+      criterion: Critério do nível 2 atendido no plano de LONGO prazo (métrica plurianual).
+      evidence: tabela do LTI/PSP com métrica ESG, peso e meta (página).
+  level_rules:
+    level_0: "(declares_no_esg_in_variable_pay = true OR metrics_listed_no_esg = true) AND nenhum slug de nível >= 1 verdadeiro"
+    level_1: "esg_element_unmeasurable = true OR esg_metric_lti_weight_only presente"
+    level_2: "esg_metric_sti_weight_target com value_num > 0 OR esg_metric_lti_weight_target com value_num > 0"
+    level_3: "esg_metric_lti_weight_target com value_num > 0"
+    note: "métrica precisa ser de tema material do SEIB; o coletor registra o tema no qualificador (#<tema>) e o motor rejeita qualificador fora da lista de temas de G24 + clima"
+  collection_sections: "relatório/política de remuneração; proxy statement (US); FRE item 8 (BR)"
+  jurisdiction_traps:
+    - "UK/NL/AU podem divulgar metas de bônus só retroativamente: avaliar no relatório do exercício seguinte, com marca."
+    - "Peso mínimo NÃO é critério."
+  frameworks: ["ESRS 2 GOV-3", "IFRS S2, remuneração ligada a clima (parágrafo a confirmar)", "GRI 2-19"]
+
+- indicator_id: G39
+  name_original: Supervisão ESG pelo conselho
+  pillar: G
+  theme: Cibersegurança, franquias e estratégia
+  overlap_group: board_esg_oversight      # aspectos ESG de G08 viram evidência
+  preferred_in_group: true
+  replaces_current_eligibility: not_scored
+  status: approved_by_user_mandate
+  batch: A
+  legal_floor_by_jurisdiction:
+    BR: "Sem obrigação de supervisão ESG pelo conselho."
+    NL: "ESRS 2 GOV-1/GOV-2: descrever, não ter."
+    US: "Sem obrigação."
+    UK: "Divulgação climática (TCFD/CFD) descreve governança; não obriga a tê-la. UK Code recomenda."
+    NO: "ESRS 2 GOV-1/GOV-2: descrever."
+    AU: "Código ASX recomenda (7.1, 7.4); não é lei."
+    verification: a_confirmar_research
+    consequence: "Nenhum critério é ditado pela lei. Comitê sem mandato ESG não é critério."
+  levels:
+    0:
+      criterion: >-
+        Declaração de que conselho/comitês não têm responsabilidade atribuída por ESG, ou de que
+        ESG é gerido só pela administração sem reporte ao conselho.
+      evidence: trecho.
+    1:
+      criterion: >-
+        Atribuição formal da supervisão de sustentabilidade/ESG (ao menos clima ou a estratégia
+        ESG) ao conselho ou a comitê do conselho nomeado, com ESG/sustentabilidade nomeado.
+      evidence: trecho do mandato/regimento ou declaração de governança.
+    2:
+      criterion: >-
+        Nível 1 + periodicidade definida do reporte ESG ao conselho/comitê ("periódico",
+        "regular" ou "sempre que necessário" não bastam) + cargo executivo nomeado responsável.
+      evidence: trecho com periodicidade e cargo.
+    3:
+      criterion: >-
+        Nível 2 + atuação no exercício: reunião(ões) com pauta ESG contadas ou datadas E ao menos
+        um tema examinado ou decisão tomada descritos.
+      evidence: trecho do relatório do conselho/comitê do exercício.
+  level_rules:
+    level_0: "declares_no_board_esg_responsibility = true"
+    level_1: "board_esg_oversight_assigned = true"
+    level_2: "level_1 AND esg_reporting_frequency_defined = true AND esg_reporting_executive_named = true"
+    level_3: "level_2 AND esg_meetings_counted_or_dated = true AND esg_topic_or_decision_described = true"
+  collection_sections: "relatório de governança; regimentos de comitês; seção de governança de sustentabilidade (ESRS GOV-1/2)"
+  jurisdiction_traps:
+    - "Conselho de dois níveis (NL): o órgão é o Supervisory Board e seus comitês."
+    - "Comitê executivo de sustentabilidade (SATS) só vale com mandato do conselho e reporte com cadência."
+    - "Comitê de riscos com mandato genérico só atende ao nível 1 se ESG/sustentabilidade estiver nomeado."
+  frameworks: ["ESRS 2 GOV-1 e GOV-2", "GRI 2-12, 2-13, 2-14", "TCFD Governança (a)(b)"]
+
+# ------------------------------------------------------------------ FORA DA v0.2 ---------
+not_adopted:
+  - indicator_id: G38
+    reason: >-
+      Piso legal: avaliação de riscos climáticos, cenários e resiliência são exigidos por regra de
+      divulgação para três das seis em 2024-2025 (ESRS E1 para BF e SATS; regime CFD/TCFD no UK
+      para TGG, a confirmar). O nível mediria sobretudo o regime. Reavaliar quando BR (CVM 193) e
+      AU (AASB S2) tornarem o piso comum.
+  - indicator_id: G31
+    reason: >-
+      Controles básicos são lei (LGPD, GDPR, UK GDPR, Privacy Act); o checklist acima do piso
+      depende de certificações raramente divulgadas; evidência parcial em 4 das 6; tratamento de
+      dado biométrico não diferenciado. Peso ficaria no tema de G39, diluindo-o.
+  - indicator_id: E37
+    reason: >-
+      Evidência para 2 a 3 das seis; seria a única unidade do tema "Exposição e resiliência" e
+      ganharia um tema inteiro do pilar E com materialidade baixa/média; % do gasto com
+      fornecedores com SBT (TGG) é atributo do fornecedor (PX-E37-SBTSPEND).
+
+changes_from_v0_1:
+  - "status proposed -> approved_by_user_mandate para E19, S23, S38, G13, G24, G27, G39."
+  - "S23: atributo de abertura restrito a clientes/alunos (abertura a fornecedores é piso na UE e na AU)."
+  - "S38: escala deslocada para o que é quantificado (cláusulas contratuais viraram piso na NO)."
+  - "G13: nível 3 exige perímetro do grupo; % de parte do grupo para no nível 2."
+  - "G24: metas de gênero exigidas por lei (NL, NO) ou por código (ASX) excluídas da contagem."
+  - "G38, G31 e E37 não adotados (motivos em not_adopted)."
+  - "Teto de 50% para a soma dos pesos de rubrica no pilar e exigência de unidade não-rubrica para nota plena (método v0.3)."

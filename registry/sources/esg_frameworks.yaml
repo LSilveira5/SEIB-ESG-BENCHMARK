@@ -1,0 +1,733 @@
+# Source Registry — frameworks ESG e documentação normativa.
+# Responsável: esg-specialist. Verificação: 2026-11-16.
+#
+# Este arquivo cataloga DOCUMENTOS NORMATIVOS (texto de normas, padrões e regulamentos),
+# não fontes de dados de empresas. Os campos data_openness / data_license /
+# storage_permission / redistribution_permission descrevem os termos de uso do TEXTO
+# do documento. `unknown` = termos não localizados em fonte primária nesta verificação.
+# Análise metodológica correspondente: docs/methodology/FRAMEWORK_REVIEW.md.
+entries:
+  # ------------------------------------------------------------------ GRI
+  - id: fw-gri-standards
+    name: GRI Standards (Universal, Topic e Sector Standards)
+    entry_type: official_documentation
+    category: esg_frameworks
+    provider: Global Reporting Initiative (GRI) / Global Sustainability Standards Board (GSSB)
+    url: https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: restricted
+    data_license: "Copyright GRI. Página Copyright: uso de material protegido (inclui os GRI Standards e traduções) somente com permissão escrita prévia; traduções não autorizadas violam o copyright."
+    access_type: web_document
+    authentication: unknown
+    cost: unknown
+    geographic_coverage: Global
+    historical_coverage: "Universal Standards 2021 (GRI 1, 2, 3, publicados em 05/10/2021); GRI 101 Biodiversity 2024; GRI 102 Climate Change 2025 e GRI 103 Energy 2025 (publicados em 26/06/2025, vigência 01/01/2027); demais Topic Standards 2016-2020."
+    update_frequency: "Irregular, por projeto do GSSB"
+    related_indicators: [E-GHG, E-ENERGY, E-WATER, E-WASTE, E-CLIMATE-TRANS, S-WORKFORCE, S-HEALTH-SAFETY, S-DIVERSITY, S-LABOR, S-TRAINING, S-CUSTOMER, S-PRIVACY, S-ACCESS, G-BOARD, G-COMPENSATION, G-ETHICS, G-DISCLOSURE]
+    storage_permission: unknown
+    redistribution_permission: prohibited
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P0
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/
+        note: "Lista dos Standards vigentes com datas de publicação (Universal 2021; GRI 101 2024; GRI 102 e 103 em 26/06/2025; Sector Standards 11-18). Nenhum Sector Standard para serviços de lazer/academias."
+        accessed: 2026-11-16
+      - url: https://www.globalreporting.org/copyright/
+        note: "Material protegido por copyright do GRI (inclui os Standards) só pode ser usado com permissão escrita prévia; reprodução/distribuição proibida sem permissão."
+        accessed: 2026-11-16
+      - url: https://globalreporting.org/pdf.ashx?id=29514
+        note: "Capa do GRI 102 Climate Change 2025 indica EFFECTIVE DATE 1 JANUARY 2027."
+        accessed: 2026-11-16
+    limitations: "Não foi confirmado se o download exige cadastro nem se é gratuito (página de download não declara). GRI 102 substitui as divulgações 305-1 a 305-5 e 201-2; GRI 305-6/305-7 permanecem (fonte secundária). Perspectiva de materialidade de impacto: não equivale a materialidade financeira."
+    notes: "Não existe GRI Sector Standard aplicável a academias; tópicos materiais dependem da avaliação de impactos da própria empresa (GRI 3)."
+
+  # ------------------------------------------------------------------ SASB
+  - id: fw-sasb-leisure-facilities
+    name: SASB Standards — Leisure Facilities (SV-LF), setor Services
+    entry_type: official_documentation
+    category: esg_frameworks
+    provider: IFRS Foundation / International Sustainability Standards Board (ISSB)
+    url: https://navigator.sasb.ifrs.org/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: restricted
+    data_license: "Copyright IFRS Foundation (All rights reserved). Volume B53 do ED/2022/S2 declara que direitos de reprodução e uso são estritamente limitados (contato permissions@ifrs.org)."
+    access_type: unknown
+    authentication: unknown
+    cost: unknown
+    geographic_coverage: Global
+    historical_coverage: "Padrão de 2018 (codificação SV-LF); versão vigente no Navigator não datada na página. ED de julho/2025 propõe emendas pontuais a SV-LF-130a.1 e SV-LF-320a.1; não localizada versão final."
+    update_frequency: "Irregular (projetos Enhancing the SASB Standards do ISSB)"
+    related_indicators: [E-ENERGY, E-GHG, S-HEALTH-SAFETY, S-CUSTOMER, S-WORKFORCE, G-DISCLOSURE, X-BENCH-INTL]
+    storage_permission: unknown
+    redistribution_permission: prohibited
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P0
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.ifrs.org/content/dam/ifrs/project/climate-related-disclosures/industry/services/issb-exposure-draft-2022-2-b53-leisure-facilities.pdf
+        note: "Descrição da indústria Leisure Facilities inclui expressamente athletic clubs; métricas SV-LF-130a.1 (energia), SV-LF-000.A (attendance) e SV-LF-000.B (customer-days); aviso de copyright e uso limitado."
+        accessed: 2026-11-16
+      - url: https://sasb.ifrs.org/wp-content/uploads/2025/10/SICS-Industry-List-10102025.pdf
+        note: "Lista SICS (10/10/2025) posiciona Leisure Facilities no setor SERVICES."
+        accessed: 2026-11-16
+      - url: https://www.ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/sasb-ed-2025-1-proposed-amends.pdf
+        note: "ED 2025 propõe emendas a SV-LF-130a.1 e a SV-LF-320a.1 (TRIR e NMFR de empregados diretos e contratados) — confirma a existência da métrica de saúde e segurança do trabalhador no padrão."
+        accessed: 2026-11-16
+      - url: https://www.tggplc.com/media/wcdabg33/2025-sasb-submission-final.pdf
+        note: "Evidência secundária (relato de operador de academias, The Gym Group 2025) usando o padrão Leisure Facilities com os tópicos Energy Management (130a.1), Customer Safety (250a.1 e 250a.2) e Workforce (320a.1)."
+        accessed: 2026-11-16
+      - url: https://navigator.sasb.ifrs.org/
+        note: "Navigator exige Sign in/Register para alguns recursos; Materiality Map e Licensing Downloads listados como Premium Features; Copyright IFRS Foundation."
+        accessed: 2026-11-16
+    limitations: "Texto integral vigente do padrão Leisure Facilities não foi lido nesta verificação (PDF de 2018 retornou 404; Navigator não acessível sem cadastro). Lista de tópicos derivada do ED 2022 (apenas clima), do ED 2025 e de relato de terceiro."
+    notes: "Hipótese a validar: a indústria SICS primária de uma rede de academias é Leisure Facilities (descrição cita athletic clubs). A classificação SICS da empresa não foi verificada."
+
+  # ------------------------------------------------------------------ ISSB
+  - id: fw-ifrs-s1
+    name: IFRS S1 — General Requirements for Disclosure of Sustainability-related Financial Information
+    entry_type: official_documentation
+    category: esg_frameworks
+    provider: IFRS Foundation / International Sustainability Standards Board (ISSB)
+    url: https://www.ifrs.org/issued-standards/ifrs-sustainability-standards-navigator/ifrs-s1-general-requirements/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: restricted
+    data_license: "Copyright IFRS Foundation. HTML/PDF gratuitos mediante registro; uso não comercial (p.ex. divulgação corporativa) gratuito; outros usos, inclusive integração em produtos e serviços, exigem licença da IFRS Foundation."
+    access_type: registration_required
+    authentication: account_login
+    cost: free
+    geographic_coverage: Global (adoção por jurisdição)
+    historical_coverage: "Emitida em 26/06/2023; vigente para períodos anuais iniciados em ou após 01/01/2024."
+    update_frequency: "Irregular (emendas do ISSB)"
+    related_indicators: [G-DISCLOSURE, G-RISK-AUDIT, X-FIN]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P0
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.ifrs.org/issued-standards/ifrs-sustainability-standards-navigator/ifrs-s1-general-requirements/
+        note: "Vigência para períodos anuais iniciados em ou após 01/01/2024; aplicação antecipada só com IFRS S2."
+        accessed: 2026-11-16
+      - url: https://www.ifrs.org/issued-standards/ifrs-sustainability-standards-navigator/
+        note: "Registro necessário para HTML/PDF gratuitos; uso não comercial gratuito; demais usos exigem licença."
+        accessed: 2026-11-16
+      - url: https://www.ifrs.org/news-and-events/news/2023/06/issb-issues-ifrs-s1-ifrs-s2/
+        note: "ISSB emitiu IFRS S1 e S2 em 26/06/2023; ambas incorporam integralmente as recomendações da TCFD."
+        accessed: 2026-11-16
+    limitations: "Texto integral não lido (exige registro). A exigência de considerar os SASB Standards na identificação de riscos e oportunidades não foi confirmada nesta verificação no texto da norma."
+    notes: "Materialidade financeira (informação útil a investidores). No Brasil, internalizada como CBPS 01 (ver fw-cbps-pronunciamentos)."
+
+  - id: fw-ifrs-s2
+    name: IFRS S2 — Climate-related Disclosures (inclui Industry-based Guidance)
+    entry_type: official_documentation
+    category: esg_frameworks
+    provider: IFRS Foundation / International Sustainability Standards Board (ISSB)
+    url: https://www.ifrs.org/projects/completed-projects/2025/amendments-to-disclosure-of-greenhouse-gas-emissions-s2/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: restricted
+    data_license: "Copyright IFRS Foundation. HTML/PDF gratuitos mediante registro; uso não comercial gratuito; outros usos exigem licença."
+    access_type: registration_required
+    authentication: account_login
+    cost: free
+    geographic_coverage: Global (adoção por jurisdição)
+    historical_coverage: "Emitida em 26/06/2023 (vigência 01/01/2024). Emendas de dezembro/2025 (Amendments to Greenhouse Gas Emissions Disclosures) vigentes para períodos iniciados em ou após 01/01/2027, aplicação antecipada permitida."
+    update_frequency: "Irregular (emendas do ISSB)"
+    related_indicators: [E-GHG, E-ENERGY, E-CLIMATE-PHYS, E-CLIMATE-TRANS, G-RISK-AUDIT, G-DISCLOSURE]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P0
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.ifrs.org/news-and-events/news/2023/06/issb-issues-ifrs-s1-ifrs-s2/
+        note: "Emissão em 26/06/2023; IFRS S2 trata de divulgações climáticas e é usada com IFRS S1."
+        accessed: 2026-11-16
+      - url: https://www.ifrs.org/projects/completed-projects/2025/amendments-to-disclosure-of-greenhouse-gas-emissions-s2/
+        note: "Emendas de dezembro/2025 (Escopo 3 categoria 15, alívios jurisdicionais de método e GWP), vigentes a partir de 01/01/2027."
+        accessed: 2026-11-16
+      - url: https://www.ifrs.org/sustainability/tcfd/
+        note: "IFRS S1 e S2 incorporam integralmente as recomendações da TCFD; S2 acrescenta métricas setoriais e uso planejado de créditos de carbono."
+        accessed: 2026-11-16
+    limitations: "Texto integral não lido (exige registro). Industry-based Guidance derivada dos SASB Standards; para Leisure Facilities, apenas SV-LF-130a.1 aparece no volume climático (ED 2022, B53)."
+    notes: "No Brasil, internalizada como CBPS 02 (Resolução CVM 218/2024)."
+
+  # ------------------------------------------------------------------ ESRS
+  - id: fw-esrs
+    name: European Sustainability Reporting Standards (ESRS) — Regulamento Delegado (UE) 2023/2772 e revisão de 2026
+    entry_type: official_documentation
+    category: regulatory
+    provider: Comissão Europeia (atos delegados) / EFRAG (assessoria técnica)
+    url: https://eur-lex.europa.eu/eli/reg_del/2023/2772/oj
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: open_with_conditions
+    data_license: "Textos legais no EUR-Lex reutilizáveis para fins comerciais ou não (Decisão 2011/833/UE); textos consolidados sob CC BY 4.0 com atribuição. Minutas e publicações da EFRAG têm aviso de copyright próprio (exploração exige permissão escrita)."
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: União Europeia (CSRD)
+    historical_coverage: "ESRS originais publicados no Jornal Oficial em 22/12/2023; minutas simplificadas da EFRAG publicadas em 03/12/2025; Comissão adotou o ato delegado revisado em 03/07/2026 (sujeito a escrutínio do Parlamento e do Conselho de 2+2 meses)."
+    update_frequency: "Irregular (atos delegados)"
+    related_indicators: [E-GHG, E-ENERGY, E-WATER, E-WASTE, E-CLIMATE-PHYS, E-CLIMATE-TRANS, S-WORKFORCE, S-HEALTH-SAFETY, S-DIVERSITY, S-LABOR, S-TRAINING, S-CUSTOMER, S-PRIVACY, S-ACCESS, G-ETHICS, G-DISCLOSURE]
+    storage_permission: allowed_with_conditions
+    redistribution_permission: allowed_with_conditions
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.efrag.org/en/amended-esrs
+        note: "EFRAG publicou as minutas de ESRS simplificados em 03/12/2025 (ESRS 1, 2, E1-E5, S1-S4, G1); ESRS originais adotados como Ato Delegado (JO de 22/12/2023)."
+        accessed: 2026-11-16
+      - url: https://finance.ec.europa.eu/news/commission-adopts-revised-sustainability-reporting-standards-reduce-administrative-burdens-eu-2026-07-03_en
+        note: "Comissão adotou os ESRS revisados em 03/07/2026; redução de mais de 60% dos datapoints obrigatórios; escrutínio de 2 meses prorrogável por mais 2."
+        accessed: 2026-11-16
+      - url: https://eur-lex.europa.eu/content/legal-notice/legal-notice.html
+        note: "Política de reutilização do EUR-Lex (Decisão 2011/833/UE); consolidados sob CC BY 4.0."
+        accessed: 2026-11-16
+      - url: https://www.efrag.org/en/disclaimer
+        note: "Conteúdo do site da EFRAG protegido por copyright; qualquer exploração exige permissão escrita prévia."
+        accessed: 2026-11-16
+    limitations: "Não verificado se o ato delegado revisado já foi publicado no Jornal Oficial nem sua data de aplicação. Não obrigatório para companhias brasileiras sem operação no escopo da CSRD; usado aqui como referência de dupla materialidade."
+    notes: "Único framework do catálogo que exige dupla materialidade de forma regulatória."
+
+  # ------------------------------------------------------------------ GHG Protocol
+  - id: fw-ghg-protocol-corporate
+    name: GHG Protocol Corporate Accounting and Reporting Standard (Revised Edition)
+    entry_type: official_documentation
+    category: esg_frameworks
+    provider: GHG Protocol (WRI / WBCSD)
+    url: https://ghgprotocol.org/corporate-standard
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: restricted
+    data_license: "Termos de uso GHG Protocol (fev/2023): conteúdo de propriedade do GHG Protocol; proibido reproduzir, arquivar, vender ou distribuir e usar para fins públicos ou comerciais, salvo o que os Termos permitirem."
+    access_type: public_download
+    authentication: none
+    cost: free
+    geographic_coverage: Global
+    historical_coverage: "Edição revisada de 2004; emenda de gases e GWP (fev/2013); atualizado pela Scope 2 Guidance (2015). Revisão da suíte corporativa em andamento."
+    update_frequency: "Irregular"
+    related_indicators: [E-GHG, E-ENERGY]
+    storage_permission: unknown
+    redistribution_permission: prohibited
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P0
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://ghgprotocol.org/corporate-standard
+        note: "Edição revisada (2004), download gratuito em PDF; atualizada em 2015 pela Scope 2 Guidance; emenda de GWP de 2013."
+        accessed: 2026-11-16
+      - url: https://ghgprotocol.org/terms-use
+        note: "Termos de uso: proibição de reproduzir, arquivar, distribuir e de uso público/comercial salvo permissão; uso não autorizado proibido."
+        accessed: 2026-11-16
+      - url: https://ghgprotocol.org/standards-and-guidance-under-development
+        note: "Corporate Standard, Scope 2, Scope 3 e Actions and Market Instruments em atualização (sem datas de publicação)."
+        accessed: 2026-11-16
+    limitations: "Base metodológica de IFRS S2, GRI 102, ESRS E1 e CDP. Revisões em andamento podem alterar fronteiras e regras; acompanhar."
+    notes: "storage_permission prohibited reflete a cláusula de não arquivar; recomenda-se referenciar por URL e não manter cópia do PDF no repositório."
+
+  - id: fw-ghg-protocol-scope2
+    name: GHG Protocol Scope 2 Guidance
+    entry_type: official_documentation
+    category: esg_frameworks
+    provider: GHG Protocol (WRI / WBCSD)
+    url: https://ghgprotocol.org/scope-2-guidance
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: restricted
+    data_license: "Termos de uso GHG Protocol (fev/2023): reprodução, arquivamento e distribuição proibidos salvo permissão."
+    access_type: public_download
+    authentication: none
+    cost: unknown
+    geographic_coverage: Global
+    historical_coverage: "Publicada em 2015 (emenda ao Corporate Standard). Consulta pública de revisão de 20/10/2025 a 31/01/2026; resumo do feedback publicado em 29/07/2026; texto revisado ainda não publicado."
+    update_frequency: "Irregular"
+    related_indicators: [E-GHG, E-ENERGY, E-CLIMATE-TRANS]
+    storage_permission: unknown
+    redistribution_permission: prohibited
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P0
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://ghgprotocol.org/scope-2-guidance
+        note: "Scope 2 Guidance (2015), descrita como a emenda mais significativa ao Corporate Standard; PDF disponível; consulta pública 20/10/2025-31/01/2026."
+        accessed: 2026-11-16
+      - url: https://ghgprotocol.org/sites/default/files/2026-07/S2-ExecutiveSummary-PublicConsultation%20ummaryofFeedback-2026.07.29.pdf
+        note: "Resumo executivo do feedback da consulta de Escopo 2 (29/07/2026), indicando baixo apoio ao hourly matching como proposto."
+        accessed: 2026-11-16
+      - url: https://ghgprotocol.org/terms-use
+        note: "Termos de uso restritivos (sem reprodução/arquivamento/distribuição sem permissão)."
+        accessed: 2026-11-16
+    limitations: "Gratuidade do download não declarada explicitamente na página. Regras do método market-based (certificados de energia renovável) estão em revisão — impacto direto em E-GHG e E-ENERGY de redes de academias, intensivas em eletricidade."
+    notes: null
+
+  - id: fw-ghg-protocol-scope3
+    name: GHG Protocol Corporate Value Chain (Scope 3) Standard
+    entry_type: official_documentation
+    category: esg_frameworks
+    provider: GHG Protocol (WRI / WBCSD)
+    url: https://ghgprotocol.org/corporate-value-chain-scope-3-standard
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: restricted
+    data_license: "Termos de uso GHG Protocol (fev/2023): reprodução, arquivamento e distribuição proibidos salvo permissão."
+    access_type: public_download
+    authentication: none
+    cost: unknown
+    geographic_coverage: Global
+    historical_coverage: "Publicado em 2011; correções menores (mai/2013). Em revisão dentro da suíte corporativa."
+    update_frequency: "Irregular"
+    related_indicators: [E-GHG, E-WASTE]
+    storage_permission: unknown
+    redistribution_permission: prohibited
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://ghgprotocol.org/corporate-value-chain-scope-3-standard
+        note: "Lançado em 2011; 15 categorias upstream e downstream; PDF disponível; correções de mai/2013."
+        accessed: 2026-11-16
+      - url: https://ghgprotocol.org/terms-use
+        note: "Termos de uso restritivos."
+        accessed: 2026-11-16
+    limitations: "Gratuidade não declarada explicitamente. Escopo 3 de academias (equipamentos comprados, deslocamento de clientes e funcionários, franquias) depende fortemente de estimativas — natureza estimado, não reportado."
+    notes: null
+
+  # ------------------------------------------------------------------ CDP
+  - id: fw-cdp-questionnaire
+    name: CDP — questionário corporativo, guias e metodologia de pontuação
+    entry_type: official_documentation
+    category: esg_frameworks
+    provider: CDP Worldwide
+    url: https://www.cdp.net/en/disclosure-2026
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: restricted
+    data_license: "Questionários e guias no CDP Portal (acesso mediante registro). Dados e scores exigem Data License Agreement; taxa subsidiada pode se aplicar inclusive a uso acadêmico."
+    access_type: registration_required
+    authentication: account_login
+    cost: unknown
+    geographic_coverage: Global
+    historical_coverage: "Ciclo de divulgação 2026; questionário corporativo integrado declarado alinhado a ISSB, ESRS e TNFD."
+    update_frequency: anual
+    related_indicators: [E-GHG, E-ENERGY, E-WATER, E-CLIMATE-TRANS, G-DISCLOSURE, X-RATINGS, X-BENCH-B3]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.cdp.net/en/disclosure-2026
+        note: "Questionários, guias e metodologias no CDP Portal, acesso por registro; empresas pagam taxa administrativa para divulgar; alinhamento declarado com ISSB, ESRS e TNFD."
+        accessed: 2026-11-16
+      - url: https://www.cdp.net/en/data-licenses
+        note: "Data License Agreement exigido para acessar dados CDP; taxa subsidiada pode se aplicar; apoio a uso acadêmico não comercial."
+        accessed: 2026-11-16
+    limitations: "Termos de uso do texto do questionário não localizados. O Score CDP Climate Change compõe o tema Mudanças Climáticas do ISE B3 (ver fw-ise-b3-metodologia)."
+    notes: "Questionário = instrumento de coleta, não norma; resposta é autodeclarada."
+
+  # ------------------------------------------------------------------ TNFD
+  - id: fw-tnfd
+    name: Recomendações da Taskforce on Nature-related Financial Disclosures (TNFD) e abordagem LEAP
+    entry_type: official_documentation
+    category: esg_frameworks
+    provider: Taskforce on Nature-related Financial Disclosures (TNFD)
+    url: https://tnfd.global/recommendations-of-the-tnfd/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: unknown
+    authentication: unknown
+    cost: unknown
+    geographic_coverage: Global
+    historical_coverage: "Recomendações finais publicadas em setembro/2023 (fonte secundária). ISSB considera os materiais da TNFD em seu projeto de divulgações relacionadas à natureza (Practice Statement proposto; staff paper de junho/2026)."
+    update_frequency: "Irregular; trabalho técnico da TNFD em fase de conclusão (fonte secundária)"
+    related_indicators: [E-WATER, E-WASTE, X-GEO]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P3
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.ifrs.org/content/dam/ifrs/meetings/2026/june/issb/ap3d-consideration-tnfd-framework-standard-setting-nature-related-disclosures.pdf
+        note: "Staff paper do ISSB (jun/2026) descreve como os materiais da TNFD (recomendações, LEAP, métricas) são considerados no proposto IFRS Practice Statement sobre divulgações relacionadas à natureza."
+        accessed: 2026-11-16
+    limitations: "Site tnfd.global retornou HTTP 403; termos de uso, licença e data exata não verificados em fonte da própria TNFD. Relevância para academias provavelmente baixa (hipótese): dependências de natureza limitadas a água e uso do solo urbano."
+    notes: null
+
+  # ------------------------------------------------------------------ TCFD
+  - id: fw-tcfd
+    name: Recomendações da Task Force on Climate-related Financial Disclosures (TCFD) — situação atual
+    entry_type: official_documentation
+    category: esg_frameworks
+    provider: Financial Stability Board (FSB) / TCFD (encerrada)
+    url: https://www.ifrs.org/sustainability/tcfd/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: unknown
+    authentication: unknown
+    cost: unknown
+    geographic_coverage: Global
+    historical_coverage: "Recomendações de 2017; TCFD encerrada em outubro/2023; monitoramento transferido à IFRS Foundation (primeiro relatório em novembro/2024)."
+    update_frequency: "Descontinuado (sem atualizações)"
+    related_indicators: [E-CLIMATE-PHYS, E-CLIMATE-TRANS, E-GHG, G-RISK-AUDIT, G-DISCLOSURE]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P3
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.ifrs.org/sustainability/tcfd/
+        note: "TCFD encerrada em outubro/2023; IFRS S1/S2 incorporam integralmente as recomendações; empresas ainda podem usá-las; monitoramento passou à IFRS Foundation."
+        accessed: 2026-11-16
+      - url: https://www.fsb.org/work-of-the-fsb/financial-innovation-and-structural-change/climate-related-risks/
+        note: "FSB indica que o monitoramento das divulgações climáticas foi assumido pela IFRS Foundation."
+        accessed: 2026-11-16
+    limitations: "Site fsb-tcfd.org retornou HTTP 403; termos de uso do texto não verificados."
+    notes: "Mantida no catálogo porque o item 1.9(g) do Formulário de Referência (Resolução CVM 59) ainda menciona a TCFD."
+
+  # ------------------------------------------------------------------ SBTi
+  - id: fw-sbti-standards
+    name: SBTi Corporate Net-Zero Standard e Corporate Near-Term Criteria
+    entry_type: official_documentation
+    category: esg_frameworks
+    provider: Science Based Targets initiative (SBTi)
+    url: https://sciencebasedtargets.org/standards-and-guidance
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: unknown
+    cost: unknown
+    geographic_coverage: Global
+    historical_coverage: "Net-Zero Standard V1.3.1 vigente para metas definidas em 2026; V2.0 publicada em junho/2026, utilizável para submissões a partir do início de 2027."
+    update_frequency: "Irregular"
+    related_indicators: [E-GHG, E-CLIMATE-TRANS]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://sciencebasedtargets.org/standards-and-guidance
+        note: "V1.3.1 em uso em 2026; V2.0 publicada (jun/2026) para validação a partir de 2027; critérios de Buildings em revisão; sem guia específico para serviços."
+        accessed: 2026-11-16
+    limitations: "Termos de uso e gratuidade não lidos. SBTi valida metas — existência de meta validada é indicador de processo/compromisso, não de resultado."
+    notes: null
+
+  # ------------------------------------------------------------------ Brasil — CVM
+  - id: fw-cvm-res-193
+    name: Resolução CVM 193/2023 — relatório de informações financeiras relacionadas à sustentabilidade (padrão ISSB/CBPS)
+    entry_type: official_documentation
+    category: regulatory
+    provider: Comissão de Valores Mobiliários (CVM)
+    url: https://conteudo.cvm.gov.br/legislacao/resolucoes/resol193.html
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: open
+    data_license: "Ato oficial não protegido por direito autoral (Lei 9.610/1998, art. 8º, IV)."
+    access_type: public_download
+    authentication: none
+    cost: free
+    geographic_coverage: Brasil
+    historical_coverage: "Editada em 20/10/2023; alterada pelas Resoluções CVM 219/24, 227/25 e 244/26 (29/05/2026). Texto consolidado consultado."
+    update_frequency: "Irregular (alterações normativas)"
+    related_indicators: [G-DISCLOSURE, G-RISK-AUDIT, E-GHG, E-CLIMATE-PHYS, E-CLIMATE-TRANS]
+    storage_permission: allowed
+    redistribution_permission: allowed
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P0
+    last_verified: 2026-11-16
+    verification_status: verified
+    evidence:
+      - url: https://conteudo.cvm.gov.br/export/sites/cvm/legislacao/resolucoes/anexos/100/resol193consolid.pdf
+        note: "Texto consolidado: art. 1º adoção voluntária desde 2024; art. 2º (obrigatoriedade a partir de 2026) REVOGADO pela Resolução CVM 244/2026; art. 3º par. único — a partir de 01/01/2027 a companhia que optar por não arquivar relatório deve justificar por comunicado ao mercado; art. 1º §4º — mínimo de três exercícios seguidos; art. 6º asseguração por auditor registrado (limitada até 2025, razoável a partir de 2026)."
+        accessed: 2026-11-16
+      - url: https://www.planalto.gov.br/ccivil_03/leis/l9610.htm
+        note: "Lei 9.610/1998, art. 8º, IV: textos de leis, decretos, regulamentos e demais atos oficiais não são objeto de proteção autoral."
+        accessed: 2026-11-16
+    limitations: "Após a Resolução CVM 244/2026 o relatório ISSB/CBPS deixou de ser obrigatório; regime atual é voluntário com dever de justificar a não adoção a partir de 2027. Ausência do relatório não implica desempenho ruim."
+    notes: "A licença refere-se ao texto da resolução; o conteúdo dos pronunciamentos CBPS tem regime próprio (fw-cbps-pronunciamentos)."
+
+  - id: fw-cbps-pronunciamentos
+    name: Pronunciamentos Técnicos CBPS 01 e CBPS 02 (versões brasileiras de IFRS S1 e IFRS S2)
+    entry_type: official_documentation
+    category: regulatory
+    provider: Comitê Brasileiro de Pronunciamentos de Sustentabilidade (CBPS) / aprovação CVM
+    url: https://conteudo.cvm.gov.br/legislacao/resolucoes/resol217.html
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: public_download
+    authentication: none
+    cost: free
+    geographic_coverage: Brasil
+    historical_coverage: "CBPS 01 aprovado pela Resolução CVM 217 e CBPS 02 pela Resolução CVM 218, ambas de 29/10/2024 (DOU 31/10/2024)."
+    update_frequency: "Irregular"
+    related_indicators: [G-DISCLOSURE, G-RISK-AUDIT, E-GHG, E-CLIMATE-PHYS, E-CLIMATE-TRANS]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P0
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://conteudo.cvm.gov.br/legislacao/resolucoes/resol217.html
+        note: "Resolução CVM 217 (29/10/2024) aprova o CBPS 01 — Requisitos Gerais para Divulgação de Informações Financeiras relacionadas à Sustentabilidade."
+        accessed: 2026-11-16
+      - url: https://conteudo.cvm.gov.br/legislacao/resolucoes/resol218.html
+        note: "Resolução CVM 218 (29/10/2024) aprova o CBPS 02 — Divulgações Relacionadas ao Clima."
+        accessed: 2026-11-16
+      - url: https://cfc.org.br/comite-brasileiro-de-pronunciamentos-de-sustentabilidade-cbps/
+        note: "CBPS formalizado pela Resolução CFC 1.670/2022, por iniciativa da FACPCS; emite pronunciamentos considerando as normas do ISSB."
+        accessed: 2026-11-16
+    limitations: "Regime autoral do texto dos pronunciamentos não confirmado: fonte secundária indica reprodução com permissão da IFRS Foundation, o que impede presumir a isenção de ato oficial. Lista completa de pronunciamentos além de 01 e 02 não localizada."
+    notes: null
+
+  - id: fw-cvm-res-59-fre
+    name: Resolução CVM 59/2021 — Formulário de Referência (itens ASG, diversidade e recursos humanos)
+    entry_type: official_documentation
+    category: regulatory
+    provider: Comissão de Valores Mobiliários (CVM)
+    url: https://conteudo.cvm.gov.br/legislacao/resolucoes/resol059.html
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: open
+    data_license: "Ato oficial não protegido por direito autoral (Lei 9.610/1998, art. 8º, IV)."
+    access_type: public_download
+    authentication: none
+    cost: free
+    geographic_coverage: Brasil
+    historical_coverage: "Editada em 22/12/2021; republicada em 13/05/2022; alterada pela Resolução 168/22; correção do texto consolidado em 14/04/2023. Integra as alterações da Resolução CVM 80/2022 (regime de emissores)."
+    update_frequency: "Irregular (alterações normativas)"
+    related_indicators: [G-DISCLOSURE, S-DIVERSITY, S-WORKFORCE, G-BOARD, G-COMPENSATION, E-GHG, E-CLIMATE-TRANS]
+    storage_permission: allowed
+    redistribution_permission: allowed
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P0
+    last_verified: 2026-11-16
+    verification_status: verified
+    evidence:
+      - url: https://conteudo.cvm.gov.br/export/sites/cvm/legislacao/resolucoes/anexos/001/resol059consolid.pdf
+        note: "Texto consolidado: FRE item 1.9 (ASG — relatório, padrão, asseguração, matriz de materialidade, KPIs, ODS, TCFD, inventário de GEE, com explicação em caso de não adoção); item 7.1 (diversidade de gênero e cor/raça nos órgãos de administração; papel dos órgãos na supervisão de riscos climáticos); item 10.1 (empregados por gênero, cor/raça, faixa etária e nível hierárquico; terceirizados; rotatividade)."
+        accessed: 2026-11-16
+      - url: https://conteudo.cvm.gov.br/legislacao/resolucoes/resol080.html
+        note: "Resolução CVM 80/2022 (registro e informações de emissores) lista a Resolução 59/21 entre as que a alteraram."
+        accessed: 2026-11-16
+      - url: https://www.planalto.gov.br/ccivil_03/leis/l9610.htm
+        note: "Lei 9.610/1998, art. 8º, IV."
+        accessed: 2026-11-16
+    limitations: "Numeração dos itens confirmada no texto consolidado da Resolução 59; versões posteriores do Anexo C da Resolução CVM 80 (alterações 2023-2025) não foram conferidas item a item. O FRE é modelo pratique-ou-explique para vários itens ASG: resposta negativa justificada não é desempenho ruim."
+    notes: null
+
+  # ------------------------------------------------------------------ Brasil — B3
+  - id: fw-b3-novo-mercado
+    name: Regulamento do Novo Mercado (B3)
+    entry_type: official_documentation
+    category: governance
+    provider: B3 S.A. — Brasil, Bolsa, Balcão
+    url: https://www.b3.com.br/data/files/ED/C4/C1/2D/F99068101BBF1068AC094EA8/Regulamento%20do%20Novo%20Mercado%20_Versao%202023_.pdf
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: public_download
+    authentication: none
+    cost: free
+    geographic_coverage: Brasil (companhias listadas no segmento Novo Mercado)
+    historical_coverage: "Regulamento em vigor desde 02/01/2018 (art. 68); arquivo rotulado Versão 2023. Revisão 2024-2025 (audiência restrita 01/2025) rejeitada pelas companhias; regulamento mantido."
+    update_frequency: "Irregular (audiência restrita com as companhias + aprovação CVM)"
+    related_indicators: [G-BOARD, G-OWNERSHIP, G-ETHICS, G-RISK-AUDIT, G-COMPENSATION]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P1
+    last_verified: 2026-11-18
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.b3.com.br/data/files/ED/C4/C1/2D/F99068101BBF1068AC094EA8/Regulamento%20do%20Novo%20Mercado%20_Versao%202023_.pdf
+        note: "Art. 15 (mínimo de 2 conselheiros independentes ou 20%), art. 22 (comitê de auditoria), art. 23 (auditoria interna), art. 24 (compliance, controles internos e riscos), art. 31 (código de conduta, inclui responsabilidade socioambiental e direitos humanos), art. 32 (políticas de remuneração, indicação, riscos, partes relacionadas, negociação), art. 68 (vigência 02/01/2018)."
+        accessed: 2026-11-16
+      - url: https://www.b3.com.br/pt_br/regulacao/regulacao-de-emissores/atuacao-normativa/revisao-dos-regulamentos-dos-segmentos-especiais-de-listagem.htm
+        note: "Revisão 2024-2025: das 190 companhias, 152 votaram e decidiram manter o regulamento vigente."
+        accessed: 2026-11-16
+      - url: https://www.b3.com.br/data/files/ED/C4/C1/2D/F99068101BBF1068AC094EA8/Regulamento%20do%20Novo%20Mercado%20_Versao%202023_.pdf
+        note: "ARQUIVO LOCAL entregue pelo usuário em data/raw/legal/EMI.0011.pdf (a data deste registro é a do recebimento, 2026-11-18, não a de acesso à URL; origem do download não registrada): o arquivo diz no art. 68 que o regulamento entra em vigor em 02/01/2018 e NÃO identifica a data da revisão nem se é a versão 2023; lidos: arts. 22 (p.16-17), 31 (p.21-22), 32-34 (p.22-23) e 68 (p.37)."
+        accessed: 2026-11-18
+    limitations: "Termos de uso/licença do documento não localizados (documento marcado INFORMAÇÃO PÚBLICA; não presumir isenção de ato oficial por ser norma de autorregulador privado). Requisitos são de processo/estrutura, não de resultado. Segunda rodada: o arquivo local EMI.0011.pdf não identifica a versão (só a vigência de 2018 no art. 68); o rótulo Versão 2023 vem da URL, não do texto do arquivo."
+    notes: null
+
+  - id: fw-b3-anexo-asg
+    name: Anexo ASG da B3 (medidas ASG em modelo pratique ou explique)
+    entry_type: official_documentation
+    category: governance
+    provider: B3 S.A. — Brasil, Bolsa, Balcão (aprovado pela CVM)
+    url: https://www.b3.com.br/pt_br/noticias/cvm-aprova-medidas-propostas-pela-b3-para-aumentar-diversidade-em-diretoria-e-conselhos-de-administracao-de-empresas-listadas.htm
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: Brasil (todas as companhias listadas, independentemente do segmento — fonte secundária)
+    historical_coverage: "Aprovado pela CVM em 20/07/2023; reporte no Formulário de Referência a partir de 2025; segunda pessoa de grupo sub-representado até 2026."
+    update_frequency: "Irregular"
+    related_indicators: [S-DIVERSITY, G-BOARD, G-COMPENSATION, G-DISCLOSURE]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.b3.com.br/pt_br/noticias/cvm-aprova-medidas-propostas-pela-b3-para-aumentar-diversidade-em-diretoria-e-conselhos-de-administracao-de-empresas-listadas.htm
+        note: "Notícia B3: CVM aprovou em 20/07/2023; eleição de ao menos uma mulher e um integrante de comunidade sub-representada no conselho ou diretoria estatutária; critérios de diversidade na política de indicação; indicadores ASG na remuneração variável; modelo pratique ou explique sem sanção; prazos 2025/2026."
+        accessed: 2026-11-16
+    limitations: "Texto normativo do anexo não foi lido (somente comunicado da B3). A qual regulamento está vinculado (Regulamento de Emissores) consta apenas de fonte secundária."
+    notes: "Diversidade de liderança e meta ASG na remuneração são medidas de processo/composição, não de resultado."
+
+  - id: fw-cbgc-companhias-abertas
+    name: Código Brasileiro de Governança Corporativa — Companhias Abertas (GT Interagentes, coordenação IBGC)
+    entry_type: official_documentation
+    category: governance
+    provider: GT Interagentes (coordenação do Instituto Brasileiro de Governança Corporativa — IBGC)
+    url: https://www.anbima.com.br/data/files/F8/D2/98/00/02D885104D66888568A80AC2/Codigo-Brasileiro-de-Governanca-Corporativa_1_.pdf
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: public_download
+    authentication: none
+    cost: free
+    geographic_coverage: Brasil
+    historical_coverage: "Publicado em 2016 (São Paulo, IBGC); modelo aplique ou explique."
+    update_frequency: "Não determinado"
+    related_indicators: [G-BOARD, G-OWNERSHIP, G-COMPENSATION, G-ETHICS, G-RISK-AUDIT, G-DISCLOSURE]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.anbima.com.br/data/files/F8/D2/98/00/02D885104D66888568A80AC2/Codigo-Brasileiro-de-Governanca-Corporativa_1_.pdf
+        note: "PDF do Código (IBGC, 2016): elaborado pelo GT Interagentes coordenado pelo IBGC com onze entidades; adota o modelo aplique ou explique do Código ABRASCA e conteúdo do Código de Melhores Práticas do IBGC."
+        accessed: 2026-11-16
+    limitations: "Site do IBGC retornou HTTP 403; termos de uso do texto não localizados. A obrigação de entregar o Informe do Código pela Resolução CVM 80 consta apenas de fontes secundárias nesta verificação. O Código das Melhores Práticas do IBGC (edição vigente) não foi catalogado por falta de acesso à fonte."
+    notes: "Aderência às práticas é medida de processo; não deve ser lida como resultado de governança."
+
+  - id: fw-ise-b3-metodologia
+    name: Metodologia e Diretrizes do Índice de Sustentabilidade Empresarial (ISE B3)
+    entry_type: official_documentation
+    category: esg_frameworks
+    provider: B3 S.A. — Brasil, Bolsa, Balcão
+    url: https://iseb3.com.br/metodologia
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: restricted
+    data_license: "Termos de Uso ISE B3: proibido uso comercial sem autorização escrita da B3; proibido usar informações do site para elaborar índices, dados derivados, benchmarks ou produtos/serviços sem autorização; proibidos robôs e scrapers."
+    access_type: public_download
+    authentication: none
+    cost: free
+    geographic_coverage: Brasil (companhias listadas na B3)
+    historical_coverage: "Metodologia de agosto/2026 e Diretrizes 2026 (atualizadas em 11/08/2026); carteira anual de maio a abril."
+    update_frequency: anual
+    related_indicators: [X-BENCH-B3, X-RATINGS, X-CONTROVERSIES, G-DISCLOSURE]
+    storage_permission: allowed_with_conditions
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://iseb3-site.s3.amazonaws.com/Metodologia_Novo_ISEB3_2026.pdf
+        note: "Metodologia (ago/2026): inclusão exige Score ISE B3 acima da nota de corte e RepRisk RRI-12 meses máximo de 59; ponderação pelo Score com limites de free float e 10% por empresa."
+        accessed: 2026-11-16
+      - url: https://iseb3-site.s3.amazonaws.com/Diretrizes_Novo_ISEB3_2026.pdf
+        note: "Diretrizes 2026: Score ISE B3 = Score Base x Frep x Fic x Fquali; questionário com 30 temas em 3 dimensões; tema Mudanças Climáticas avaliado pelo Score CDP Climate Change; materialidade setorial por segmento B3."
+        accessed: 2026-11-16
+      - url: https://iseb3-site.s3.amazonaws.com/termos-de-uso-iseb3.pdf
+        note: "Termos de Uso: armazenamento por conta e risco do usuário; vedado uso comercial e uso para índices/dados derivados sem autorização da B3; vedados scrapers."
+        accessed: 2026-11-16
+    limitations: "Cláusula de vedação a dados derivados e índices exige consulta jurídica antes de qualquer uso do questionário ou dos resultados do ISE na metodologia SEIB. Respostas ao questionário são autodeclaradas."
+    notes: "Referência útil para materialidade setorial brasileira (segmento B3), não para pesos do SEIB."

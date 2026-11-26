@@ -1,0 +1,185 @@
+# Bases abertas estruturadas pesquisadas em 2026-11-16 (agente research).
+# Observações importadas ficam em data/staging/<entity_id>/*.opendb-research.jsonl.
+# CVM FRE e cadastro já estão em corporate_financial.yaml (cvm-fre, cvm-cadastro-cias-abertas).
+entries:
+  - id: sbti-target-dashboard
+    name: SBTi Target Dashboard - arquivo de empresas (companies-excel.xlsx)
+    entry_type: dataset
+    category: climate
+    provider: Science Based Targets initiative (SBTi)
+    url: https://sciencebasedtargets.org/target-dashboard
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: restricted
+    data_license: "Sem licença aberta declarada; Website Terms of Use do SBTi (direitos reservados; uso para pesquisa/não comercial com atribuição)"
+    access_type: public_download
+    authentication: none
+    cost: free
+    geographic_coverage: Global (empresas que se comprometeram ou tiveram metas validadas)
+    historical_coverage: "Estado atual por empresa (campo date_updated por linha; arquivo continha registros até 2026-11-12)"
+    update_frequency: "contínua (data de atualização por registro)"
+    related_indicators: []
+    storage_permission: allowed_with_conditions
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://sciencebasedtargets.org/target-dashboard
+        note: >-
+          Página do dashboard expõe link direto de download (sem login) para
+          companies-excel.xlsx e targets-excel.xlsx; baixado companies-excel.xlsx (2,4 MB,
+          cerca de 16 mil linhas de dados, abas/colunas incluem sbti_id, company_name, isin, lei,
+          near_term_status, long_term_status, net_zero_status, date_updated).
+        accessed: 2026-11-16
+      - url: https://sciencebasedtargets.org/about-us/website-terms-of-use
+        note: >-
+          Termos do site: direitos reservados; permitem armazenar páginas para pesquisa,
+          uso pessoal ou outro uso não comercial e uso editorial com crédito ao SBTi e link;
+          nenhuma licença aberta é citada e a redistribuição não é expressamente permitida
+          (leitura por WebFetch; os termos não citam o Target Dashboard nominalmente).
+        accessed: 2026-11-16
+    limitations: >-
+      Termos não mencionam o dashboard nem scraping de forma específica. Uso restrito a
+      pesquisa/não comercial com atribuição; redistribuição não autorizada (unknown).
+      Registro identifica empresas por nome/ISIN/LEI; a correspondência por nome exige
+      conferência. Status SBTi não equivale a desempenho climático.
+    notes: >-
+      Usado para E19. Basic-Fit consta como 'Commitment to Set Targets'; The Gym Group com
+      metas validadas (1,5 grau C); as demais entidades do projeto não constam por nome.
+
+  - id: uk-gender-pay-gap-service
+    name: UK Gender Pay Gap Service - dados abertos de relatórios dos empregadores
+    entry_type: dataset
+    category: social_labor
+    provider: UK Government Equalities Office / gov.uk
+    url: https://gender-pay-gap.service.gov.uk/viewing/download
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: open_with_conditions
+    data_license: "Open Government Licence v3.0 (OGL-UK-3.0)"
+    access_type: public_download
+    authentication: none
+    cost: free
+    geographic_coverage: Reino Unido (empregadores com 250+ empregados)
+    historical_coverage: "CSVs anuais dos ciclos 2021/22 a 2026/27 listados na página de download (ciclos anteriores não verificados)"
+    update_frequency: anual (prazo de envio 4/5 de abril)
+    related_indicators: []
+    storage_permission: allowed_with_conditions
+    redistribution_permission: allowed_with_conditions
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: verified
+    evidence:
+      - url: https://gender-pay-gap.service.gov.uk/viewing/download
+        note: >-
+          Página lista um CSV por ciclo (2021 a 2026) para download direto, sem login, e
+          traz no rodapé o link de licença: Open Government Licence v3.0.
+        accessed: 2026-11-16
+      - url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+        note: Texto da OGL v3.0 referenciada no rodapé do serviço (uso, cópia e publicação permitidos com atribuição).
+        accessed: 2026-11-16
+    limitations: >-
+      Cobre apenas entidades legais do Reino Unido (The Gym Group plc entre as entidades do
+      projeto; PureGym e Virgin Active constam como concorrentes não incluídos). Dados
+      autodeclarados; data-base (5 de abril) inferida de DueDate. Lacunas de preenchimento
+      (p. ex. campos de bônus vazios) existem por empregador.
+    notes: Usado para S06 (diferença média e mediana de remuneração horária e de bônus).
+
+  - id: filings-xbrl-org
+    name: filings.xbrl.org - repositório de relatórios Inline XBRL (ESEF/UKSEF)
+    entry_type: data_source
+    category: corporate_disclosure
+    provider: XBRL International
+    url: https://filings.xbrl.org/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: "unknown - nenhuma licença ou termos de uso localizados no site"
+    access_type: public_api
+    authentication: none
+    cost: free
+    geographic_coverage: União Europeia/EEE, Reino Unido e Ucrânia (filings ESEF/UKSEF/UFRS); Basic-Fit (NL) e SATS ASA (NO) confirmados
+    historical_coverage: "Basic-Fit e SATS: exercícios 2021 a 2025 listados na API em 2026-11-16"
+    update_frequency: "contínua, com atraso variável entre arquivamento e inclusão"
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://filings.xbrl.org/docs/about
+        note: >-
+          Página About descreve o repositório, a API JSON-API (/api/filings, /api/entities),
+          e o formato xBRL-JSON dos fatos; não contém licença nem termos de uso. API
+          consultada retornou os filings de Basic-Fit (LEI 724500HUXGTQC07CAZ61) e SATS ASA
+          (LEI 549300UWBMWYM7YQRF97) com URL de xBRL-JSON por exercício.
+        accessed: 2026-11-16
+    limitations: >-
+      Termos/licença do repositório não localizados (about e rotas /terms, /docs/license
+      retornam 404 ou não trazem texto). Os dados são os relatórios públicos das próprias
+      empresas, mas a permissão de armazenamento/redistribuição pela fonte é unknown.
+      ESEF marca as demonstrações primárias; EBITDA e dívida líquida (APMs) não estão
+      marcados. Valores arredondados conforme o atributo decimals de cada fato.
+    notes: >-
+      Usado para FIN-* de Basic-Fit e SATS (nature reported, structured_import). Preferir
+      reconferir com o relatório anual oficial; decisão sobre permissão cabe ao Architect.
+
+  - id: consumidor-gov-br
+    name: Consumidor.gov.br - dados abertos de reclamações e indicadores por empresa
+    entry_type: data_source
+    category: social_labor
+    provider: Secretaria Nacional do Consumidor (Ministério da Justiça e Segurança Pública)
+    url: https://www.consumidor.gov.br/pages/dadosabertos/externo/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: "unknown - Termos de Uso não citam licença de dados abertos"
+    access_type: unknown
+    authentication: unknown
+    cost: free
+    geographic_coverage: Brasil
+    historical_coverage: unknown
+    update_frequency: unknown
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: deferred
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.consumidor.gov.br/pages/conteudo/publico/7
+        note: >-
+          Termos de Uso (lidos por WebFetch): não citam dados abertos nem licença; Seção 3
+          permite consulta de relatórios e estatísticas independentemente da finalidade;
+          dados pessoais são excluídos das consultas públicas; sem condições de reuso
+          declaradas.
+        accessed: 2026-11-16
+      - url: https://www.consumidor.gov.br/pages/dadosabertos/externo/
+        note: >-
+          A página de Dados Abertos carrega a lista de arquivos por AJAX
+          (/pages/publicacao/externo/publicacoes.json?indicadorTipoPublicacao=2). A chamada
+          retornou erro 504 (Gateway Timeout / URL rejeitada pelo WAF) em 2026-11-16; não
+          houve tentativa de contornar. Nenhum arquivo foi baixado.
+        accessed: 2026-11-16
+    limitations: >-
+      Lista de arquivos, formato, cobertura histórica e licença não verificados por falha de
+      acesso. Dados por empresa (Smart Fit, Bluefit, Selfit, Bodytech) não confirmados.
+    notes: Candidata a conector no próximo ciclo (S28/S29); repetir a consulta ou obter os arquivos manualmente.

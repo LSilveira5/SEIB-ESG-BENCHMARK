@@ -1,0 +1,964 @@
+# ==========================================================================================
+# SEIB — RUBRICAS DE PONTUAÇÃO v0.4 — REVISÃO PÓS-AUDITORIA (Ciclo 3, método v0.3.1). PRELIMINAR.
+# ==========================================================================================
+# v0.4 (esg-specialist, 2026-11-18, delegação do architect): cópia da v0.3 (que NÃO foi editada: é o
+# objeto da auditoria docs/audits/2026-11-17-auditoria-v0.8-ciclo-3.md). Aplica as decisões do architect
+# sobre os achados Y-1 a Y-17 (o usuário recusou a consulta ponto a ponto e mandou continuar; valem as
+# recomendações do architect, registradas como tais). Resposta achado por achado:
+# docs/phase-3/04_RESPOSTA_AUDITORIA_V08.md. Mudanças desta versão em `changes_from_v0_3` (fim do arquivo);
+# regra de piso global em `legal_floor_rule_v0_4`; pedidos de código em `code_change_requests_v0_4`.
+# O motor 0.8.0 LÊ `criterion_exclusions` (pedido C-1 implementado; casamento exato de indicador,
+# entidade, exercício e slug completo). As entradas geradas pela regra global vêm do script
+# docs/phase-3/tools/gen_criterion_exclusions_v04.py (reexecutar a cada novo lote de coleta).
+# Cabeçalho da v0.3 a seguir (o trecho "o motor AINDA NÃO LÊ" ficou obsoleto: Y-16).
+# ------------------------------------------------------------------------------------------
+# v0.3 (esg-specialist, 2026-11-17, delegação do architect): cópia da v0.2 (que NÃO foi editada)
+# com (1) as correções de piso legal CONFIRMADAS pelo research (docs/phase-3/02_PISOS_LEGAIS.md;
+# config/scoring/legal_floors_v0.1.yaml); (2) o campo `legal_floor_status` (confirmed | corrected |
+# unverified) em cada rubrica × jurisdição; (3) o regime ESRS por empresa (`esrs_regime`: Basic-Fit
+# VOLUNTÁRIO, SATS obrigatório com vigência norueguesa a confirmar); (4) as decisões do architect
+# sobre as dúvidas dos coletores e do engenheiro (`architect_decisions`), aplicadas com regra única
+# às seis; (5) `criterion_exclusions`: lista fechada, legível por máquina, das observações de
+# critério do lote .c11 que NÃO contam (piso legal, caso de fronteira = contexto, declaração de
+# escopo parcial). [v0.4, Y-16: texto obsoleto — o motor 0.8.0 LÊ este bloco desde a implementação do
+# pedido C-1 (src/seib/scoring/rubrics.py, apply_exclusions).] (6) revisão escrita das leituras do data-engineer (`engine_readings_review`).
+# Mudanças em relação à v0.2: `changes_from_v0_2` (fim do arquivo). Cabeçalho da v0.2 a seguir.
+# ------------------------------------------------------------------------------------------
+# Autor: esg-specialist, 2026-11-17, delegação do architect (Ciclo 3, opção 2.6 do rascunho
+# docs/phase-2.1/07_PROMPT_PROXIMO_CICLO.md, autorizada pelo usuário com as opções
+# recomendadas). Método: docs/methodology/SCORING_METHOD_V0.3.md §3. Especificação do motor:
+# docs/phase-3/01_ESPECIFICACAO_MOTOR_V08.md.
+#
+# Arquivo novo. NÃO substitui rubrics_v0.1_proposal.yaml (preservado como registro da
+# proposta). Diferenças em relação à v0.1 estão em `changes_from_v0_1`.
+#
+# Para os COLETORES: este arquivo é a lista fechada do que coletar. Cada nível só é atribuído
+# com evidência que satisfaça `evidence_rule` e o campo `evidence` do nível, depois da
+# "passada de rubrica" uniforme nas seções indicadas em `collection_sections` para as SEIS
+# empresas (smartfit, basic-fit, planet-fitness, the-gym-group, sats, viva-leisure), exercícios
+# 2024 e 2025. O resultado da coleta são OBSERVAÇÕES DE CRITÉRIO em Silver
+# (basis = "rubric_criterion:<slug>", vocabulário em docs/phase-3/rubric_criteria_slugs.md);
+# o coletor não atribui nível. O nível é derivado por `level_rules` (ver `criteria_input` e
+# docs/phase-3/01_ESPECIFICACAO_MOTOR_V08.md §4.3). Nada da coleta é gravado neste arquivo.
+#
+# Escopo exclusivamente ESG. IDs, nomes e definições do dicionário são imutáveis; a rubrica
+# operacionaliza o conceito, não o redefine. Resultado PRELIMINAR até auditoria independente.
+#
+# Pisos legais: os textos legais citados são de conhecimento do especialista e NÃO foram
+# relidos nesta tarefa (mesma ressalva da v0.1). Cada `legal_floor_by_jurisdiction` tem
+# `verification: a_confirmar_research`. Um piso confirmado que contradiga um critério obriga
+# a retirar o critério (nova versão do arquivo), nunca a reinterpretá-lo.
+version: 0.4.0
+status: approved_by_user_mandate   # mandato do Ciclo 3; revisão v0.4 por decisões do architect (sem consulta ponto a ponto)
+previous_version: config/scoring/rubrics_v0.3.yaml   # objeto auditado; preservado sem edição
+legal_floors_file: config/scoring/legal_floors_v0.1.yaml   # fonte de `legal_floor_status`
+legal_floor_status_counts: {confirmed: 11, corrected: 9, unverified: 22}   # 42 células (7 rubricas × 6 jurisdições)
+
+legal_floor_rule_v0_4:
+  # Y-7 (decisão 1 do architect): piso legal GLOBAL, como o método §3.5 já dizia. Regra única, aplicada às
+  # sete rubricas e às seis empresas. Redação e justificativa: SCORING_METHOD_V0.3.md, "Revisão pós-auditoria
+  # (v0.3.1)", item 1.
+  scope: "obrigação legal ou de listagem em QUALQUER das seis jurisdições (BR, NL, US, UK, NO, AU) com legal_floor_status confirmed ou corrected"
+  P1_conduct_or_existence: >-
+    Quando a norma obriga a empresa a TER ou FAZER o elemento (obrigação de conduta ou de existência; inclui
+    regra de listagem cujo descumprimento é infração, como o Regulamento do Novo Mercado), o elemento deixa de
+    sustentar nível para TODAS as seis empresas, em qualquer exercício. Aplicações nesta versão: S23 abertura do
+    canal a públicos externos/clientes (BR, NM art. 31, corrected); G13 treinamento descrito, obrigatório ou
+    previsto e periodicidade declarada (BR, NM art. 31, corrected); G24 metas de gênero em conselho exigidas por
+    lei (NO, confirmed; já na v0.3); S38 política, cláusulas e declaração genérica de diligência (já nível 0 por
+    desenho).
+  P2_disclosure_only: >-
+    Quando a norma obriga só a DIVULGAR (se existir, descrever; se não existir, declarar a ausência) — ESRS 2
+    GOV-1/GOV-2/GOV-3, ESRS G1-1/G1-3, ESRS E1-4, Reg. S-K Items 402 e 407(h), relato narrativo da
+    Åpenhetsloven, declaração do Modern Slavery Act —, a EXISTÊNCIA ou o DESEMPENHO divulgado continua a
+    pontuar para todas, porque não é exigido em lugar nenhum; o que a obrigação de divulgação cria é só a
+    assimetria de observação já registrada na D3 (quem relata por obrigação declara ausências mais vezes e é
+    visto mais vezes). Nenhum critério das sete rubricas mede o ATO de divulgar; o único que media descrição
+    ("treinamento descrito", G13 nível 1) caiu por P1.
+  why_single_rule: >-
+    Sem a distinção P1/P2, a leitura literal "conteúdo de divulgação obrigatória deixa de pontuar" retiraria
+    os níveis 1 a 3 inteiros do G39 (órgão, mandato, periodicidade, cargo e temas tratados são todos conteúdo
+    do GOV-1/GOV-2) e o G27 (GOV-3), e puniria quem relata sob ESRS por fatos reais de governança. A mesma regra
+    decide o G13: o % de funções em risco treinadas (G1-3 21(b)) é FATO executado e conta como evidência de
+    execução (nível 1), mas é por definição um perímetro estreito e não alcança o nível 2 (Y-8). Com isso a
+    exclusão do G13 da SATS deixa de depender da vigência norueguesa da CSRD (achado Y-7).
+  unverified_cells: "legal_floor_status unverified NÃO retira critério: continua pontuando, com a marca; o motor terá o cenário 'sem as células com piso não verificado' (Y-9)."
+  comply_or_explain: "Recomendação de código de governança com regime pratique-ou-explique (ASX, UK Corporate Governance Code) não é obrigação: não é piso."
+  machine_form: >-
+    O motor 0.8.0 lê a regra só por `criterion_exclusions` (casamento exato de indicador, entidade, exercício e
+    slug completo). As entradas de P1 foram GERADAS por script para todas as observações vigentes das seis
+    (docs/phase-3/tools/gen_criterion_exclusions_v04.py); observação nova de coleta futura exige reexecutar o
+    script. Pedido de código para tornar a regra independente de lote: `code_change_requests_v0_4` R-1.
+esrs_regime:
+  # Decide se uma divulgação ESRS é PISO (obrigação legal) para a empresa. Só obrigação legal é piso.
+  basic-fit:
+    regime: voluntary
+    evidence: "AR2025 p.28 (seção 'basis of preparation'): 'This Sustainability statement is prepared voluntarily applying the ESRS' (observação G21 2025, doc 87cf5b91…). AR2024 p.28: só a afirmação do coletor (.c11); NÃO conferida nesta tarefa (sem biblioteca de PDF no ambiente)."
+    consequence: "Nenhuma divulgação ESRS é piso para a Basic-Fit; declarações de ausência ESRS da BF são voluntárias e valem como nível 0 sem assimetria legal. Fontes secundárias (research) indicam que a lei holandesa de implementação da CSRD não estava em vigor em 2024-2025, o que é coerente."
+  sats:
+    regime: mandatory_to_confirm
+    evidence: "Relato de sustentabilidade sob a lei contábil norueguesa (Regnskapsloven) segundo os coletores; vigência norueguesa da CSRD desde 01/11/2024 só em fonte secundária (Thommessen) e outra busca sugeria data posterior: CONTRADIÇÃO NÃO RESOLVIDA (02_PISOS_LEGAIS §5)."
+    consequence: "Tratada como obrigação (piso) nas divulgações ESRS, com marca 'vigência norueguesa a confirmar'. Se a obrigação não valer para o exercício, o piso cai e a única célula afetada é G13 (níveis 2024 e 2025 voltam de 1 para 2; efeito em §6 do documento 03)."
+    consequence_v0_4: "Pela regra P2 (legal_floor_rule_v0_4), obrigação de DIVULGAÇÃO não retira fato de nenhuma empresa: nenhum nível da SATS depende mais da vigência norueguesa. O regime ESRS só afeta a assimetria de observação (D3)."
+  others: "smartfit, planet-fitness, the-gym-group, viva-leisure: não relatam sob ESRS."
+approved_scope: >-
+  Mandato do usuário (Ciclo 3): aprovar o lote A (G27, G39) e estender rubricas a indicadores
+  de gestão sociais e ambientais em que as seis têm evidência, com regra única e piso legal.
+  As decisões D1–D4 da proposta v0.1 são tomadas aqui pelas opções recomendadas: (D1) rubrica
+  entra na nota do pilar como unidade própria do tema, nunca substituindo resultado;
+  (D2) mapa fixo 0/33,3/66,7/100; (D3) nível 0 por declaração de ausência, com a assimetria
+  ESRS registrada; (D4) regra do piso legal como regra metodológica.
+read_by_engine: true          # a partir do motor 0.8.0 com method_v03.enabled = true
+jurisdictions: {smartfit: BR, basic-fit: NL, planet-fitness: US, the-gym-group: UK, sats: "NO", viva-leisure: AU}   # v0.3: "NO" entre aspas (YAML 1.1 lia NO como false na v0.2)
+
+scale:
+  levels: [0, 1, 2, 3]
+  cumulative: true            # nível N exige todos os critérios dos níveis < N
+  fixed_map: {0: 0.0, 1: 33.3, 2: 66.7, 3: 100.0}
+  absence: no_level_no_score  # silêncio = "não divulgado"; sem nota, sem zero
+  publication:
+    full_min_peers: 4         # >= 4 empresas do universo principal com nível -> nota plena
+    indicative_peers: 3       # exatamente 3 -> nota indicativa
+                              # < 3 -> só dado (níveis exibidos, sem nota; tema pode ficar não avaliado)
+  all_tied: withdraw          # todas as empresas com nível no mesmo nível -> indicador retirado do
+                              # exercício (sem nota, sem cobertura, peso fora da base); exibido
+  low_discrimination_flag: >-
+    Quando todas as empresas com nível menos uma estão no mesmo nível, a unidade recebe a marca
+    "baixa discriminação" (não muda a nota).
+
+evidence_rule:
+  required_fields: [document_id, page, evidence_excerpt, fiscal_year, rubric_version, rater, assessed_at]
+  excerpt_max_words: 40       # trecho literal curto, só o necessário para o critério
+  official_company_document_for_fiscal_year: true
+  governance_snapshot_window_months: 6     # H6.3b
+  forward_looking_counts: false            # "will", "planeja", "em desenvolvimento" nunca sustentam nível >= 1
+  adjectives_without_verifiable_element_count: false
+  third_party_sources_allowed_only_where_named: true   # ex.: painel público da SBTi no E19
+  second_reader_required_from_level: 2     # sem segunda leitura registrada -> nível marcado PROVISÓRIO
+  uniform_pass_required: true              # nível de coleta parcial é limite inferior e NÃO pontua (W-1)
+  level_zero_requires_positive_evidence: true
+  not_verifiable_when: "documento cita o elemento sem permitir afirmar nem negar o critério (ex.: 'objetivos individuais' sem conteúdo)"
+  nature_of_assessment: >-
+    Julgamento do analista sobre observações com evidência. Exibido como classe de suporte
+    "rubrica"; nunca como dado reportado pela empresa. Pode ser ingerido em Silver como
+    natureza `calculated` com `derivation: rubric` e as observações-insumo (decisão do
+    data-engineer; ver especificação §4.3).
+
+criteria_input:
+  # Os coletores NÃO atribuem nível. Gravam observações de critério em Silver com
+  # basis = "rubric_criterion:<slug>" (vocabulário: docs/phase-3/rubric_criteria_slugs.md,
+  # mantido pelo document-intelligence), value_bool (true = presente; false = ausência DECLARADA)
+  # ou value_num, com documento, página e trecho. Silêncio = coverage_note not_available.
+  # O nível é derivado pela plataforma com `level_rules` (abaixo), de forma determinística: o
+  # nível é o MAIOR N cujas condições de 0..N (cumulativas) estão satisfeitas; nível 0 exige a
+  # condição `level_0`. Sufixo "#<qualificador>" agrupa pelo slug antes do "#".
+  slug_vocabulary: docs/phase-3/rubric_criteria_slugs.md
+  legal_floor_flag_token: "legal_floor:"     # em comparability_flags: observação cobre piso legal e NÃO conta (proposto; coordenar com document-intelligence)
+  slugs_requested_to_vocabulary:             # a acrescentar pelo dono do vocabulário (pedido via architect)
+    - "supplier_social_findings_remediation_disclosed#findings (value_num = nº de fornecedores com impacto negativo ou de auditorias com não conformidade)"
+    - "supplier_social_findings_remediation_disclosed#remediation (value_num = nº de ações corretivas concluídas ou contratos encerrados)"
+    - "supplier_social_capacity_programme_coverage (value_num = % de fornecedores)"
+    - "ethics_training_coverage_quantified: preencher `perimeter` da observação (group | country:XX | brand:...)"
+    - "whistleblowing_channel_operator_internal (value_bool true = canal declarado como operado internamente)"
+  second_reading: "nível >= 2 exige verification_status confirmed nas observações que sustentam os critérios do nível; senão a nota sai PROVISÓRIA"
+
+weighting_rules:
+  unit_per_overlap_group: true
+  at_most_one_management_unit_per_topic: true
+  never_replaces_outcome_indicator: true
+  rubric_weight_cap_share_of_pillar: 0.50  # SCORING_METHOD_V0.3 §5.3
+  plena_requires_non_rubric_unit: true     # SCORING_METHOD_V0.3 §4.2
+
+rubrics:
+
+# ------------------------------------------------------------------ AMBIENTAL ------------
+- indicator_id: E19
+  name_original: Existência de metas climáticas validadas
+  pillar: E
+  theme: Clima e emissões
+  overlap_group: climate_target           # sai de esg_targets (matriz v0.3); G24 exclui clima
+  preferred_in_group: true
+  replaces_current_eligibility: context_only
+  status: approved_by_user_mandate
+  dictionary_tension: >-
+    O dicionário propõe "Score qualitativo de estratégia; separado de desempenho". O mandato do
+    usuário (2.6, "metas climáticas") autoriza a entrada no pilar; o peso fica limitado pelo
+    teto de rubricas e o tema Clima mantém o E16 de resultado ao lado.
+  legal_floor_by_jurisdiction:
+    BR: "Sem obrigação de ter meta. Relato ISSB voluntário em 2024-2025; pratique-ou-explique a partir de 2027 (Res. CVM 244/2026, só fonte secundária)."
+    NL: "ESRS E1-4 DEFINE o conteúdo (metas, ano-base, escopos); a Basic-Fit aplica o ESRS voluntariamente (AR2025 p.28) e a lei holandesa de implementação não estava em vigor em 2024-2025 (secundária). Não é piso para a BF."
+    US: "Sem obrigação federal em vigor para os exercícios 2024-2025 (secundária); leis estaduais não examinadas."
+    UK: "Não verificado (legislation.gov.uk e Handbook da FCA inacessíveis ao research)."
+    "NO": "ESRS E1-4 (divulgar metas definidas; conteúdo conferido); vigência norueguesa a confirmar."
+    AU: "Sem obrigação de ter meta (AASB S2 escalonado; grupo da Viva não determinado; secundária)."
+    verification: research_2026-11-17
+    legal_floor_status: {BR: unverified, NL: corrected, US: unverified, UK: unverified, "NO": confirmed, AU: unverified}
+    consequence: "Nenhum critério de nível é ditado pela lei (ter meta não é exigido em nenhuma das seis). Assimetria de nível 0: vale só para quem relata sob ESRS por obrigação (SATS); a declaração de ausência da Basic-Fit é voluntária."
+  levels:
+    0:
+      criterion: >-
+        Declaração de que não há meta, de que está "em desenvolvimento"/"a definir", meta sem
+        redução quantificada, sem ano-base ou sem prazo, só "net zero 2050" sem marco
+        intermediário quantificado, ou meta vencida sem substituta.
+      evidence: trecho com a declaração ou com a meta incompleta (página).
+    1:
+      criterion: >-
+        Meta quantificada de redução de GEE (absoluta ou de intensidade) com ano-base, ano-alvo
+        e escopos (ao menos 1 e 2) divulgados, definida pela empresa, sem validação externa.
+      evidence: trecho com redução, ano-base, ano-alvo e escopos (página).
+    2:
+      criterion: >-
+        Nível 1 + compromisso registrado na SBTi (committed ou submetida), citado pela empresa
+        ou constante do painel público da SBTi na data de coleta.
+      evidence: trecho + registro do painel da SBTi (fonte a cadastrar no Source Registry, com data de acesso).
+    3:
+      criterion: >-
+        Meta de curto prazo validada pela SBTi cobrindo escopos 1 e 2 (e 3 quando exigido pelos
+        critérios da SBTi), confirmada no painel da SBTi.
+      evidence: trecho + registro do painel da SBTi.
+  level_rules:
+    level_0: "declares_no_climate_target = true"
+    level_1: "ghg_target_quantified (true ou value_num) AND ghg_target_base_year AND ghg_target_target_year AND ghg_target_scope12_covered = true"
+    level_2: "level_1 AND (sbti_committed_or_submitted = true OR sbti_dashboard_status in [committed, targets_set])"
+    level_3: "level_1 AND (sbti_near_term_validated = true OR sbti_dashboard_status = targets_set) AND ghg_target_scope12_covered = true"
+    conflict: "declares_no_climate_target = true e level_1 satisfeito no mesmo exercício -> célula in_conflict, sem nível"
+  collection_sections: "seção de clima/metas do relatório anual ou de sustentabilidade; plano de transição; painel público da SBTi"
+  jurisdiction_traps:
+    - "Ausência no painel da SBTi não prova nível 0 (só exclui níveis 2-3)."
+    - "Meta por clube (intensidade) vale como intensidade, desde que escopos e ano-base estejam declarados."
+  frameworks: ["ESRS E1-4", "IFRS S2, metas relacionadas ao clima (parágrafos a confirmar)", "TCFD Métricas e Metas (c)", "SBTi (versão dos critérios a confirmar)"]
+
+# ------------------------------------------------------------------ SOCIAL ---------------
+- indicator_id: S23
+  name_original: Cobertura do canal de denúncias
+  pillar: S
+  theme: Saúde, segurança e direitos
+  overlap_group: whistleblowing           # S23 preferido; S24 e G15 só como evidência do nível 3
+  preferred_in_group: true
+  replaces_current_eligibility: context_only
+  status: approved_by_user_mandate
+  dictionary_tension: >-
+    A fórmula do dicionário é % de trabalhadores cobertos; como a existência do canal é piso
+    legal em quase todo o universo, o % tenderia a 100% por lei. A rubrica pontua só atributos
+    de canal efetivo acima do piso.
+  legal_floor_by_jurisdiction:
+    BR: >-
+      CORRIGIDO: Regulamento do Novo Mercado (versão 2023), art. 31: o código de conduta deve conter
+      canal para denúncias INTERNAS E EXTERNAS, com anonimato e proteção contra retaliação; mais a Lei
+      14.457/2022 art. 23 (assédio, empresas com CIPA). A Smart Fit está no Novo Mercado (FRE 2026 cita a
+      listagem no segmento; versão do Regulamento vigente em 2024-2025 a confirmar).
+    NL: "CORRIGIDO: canal interno para trabalhadores (Wbk art. 2; Diretiva 2019/1937 art. 8); abertura a fornecedores é FACULTATIVA (art. 8(2)), não piso. Proteção ao denunciante alcança fornecedores."
+    US: "SOX 301: procedimento do comitê de auditoria, inclusive anônimo, para queixas contábeis e de auditoria (conferido). NYSE 303A.10 não lido."
+    UK: "Não verificado (PIDA e Provision 6 do Código não lidos)."
+    "NO": "Canal interno obrigatório para empresas com 5+ empregados (Arbeidsmiljøloven §2 A-6, conferido)."
+    AU: "Política de whistleblower obrigatória para companhias abertas (ASIC RG 270, conferido em parte); elegibilidade de fornecedores não localizada."
+    verification: research_2026-11-17
+    legal_floor_status: {BR: corrected, NL: corrected, US: confirmed, UK: unverified, "NO": confirmed, AU: confirmed}
+    consequence: >-
+      Existência do canal, anonimato, não retaliação, abertura a empregados e a fornecedores e
+      contagem de denúncias NÃO são critério de nível. Atributo (a) (operação por terceiro
+      independente) não é exigido em nenhuma das seis. Atributo (b): abertura a CLIENTES/ALUNOS não é
+      exigida na NL, US, NO, AU; para a SMART FIT (Novo Mercado art. 31) o canal para denúncias
+      EXTERNAS é piso, e por isso o atributo (b) NÃO EXCEDE O PISO para a Smart Fit em nenhuma
+      formulação (decisão do architect, Ciclo 3): para a Smart Fit, o nível 1 só se atinge pelo
+      atributo (a) e os níveis 2 e 3 ficam estruturalmente fora de alcance. ASSIMETRIA REGISTRADA
+      (como a D3): teto 1 para a Smart Fit enquanto vigorar a regra do piso; com os dados do lote .c11
+      não há efeito (a Smart Fit não tem observação do atributo (b)).
+    consequence_v0_4: >-
+      PISO GLOBAL (legal_floor_rule_v0_4, P1; decisão 1 do architect, Y-7): a abertura do canal a públicos
+      EXTERNOS (clientes/alunos, fornecedores, terceiros, "o público") é obrigação de listagem no BR (NM art.
+      31, corrected) e por isso deixa de ser critério para TODAS as seis, não só para a Smart Fit. O atributo
+      (b) sai da rubrica. A assimetria "teto 1 só para a Smart Fit" desaparece: o teto 1 passa a valer para
+      as seis. Atributo restante: (a) operação por terceiro independente (não exigida em nenhuma jurisdição).
+  changes_from_v0_1: "Atributo (b) restrito a clientes/alunos: abertura a fornecedores é piso legal na UE e na AU."
+  changes_v0_4: "Atributo (b) RETIRADO para as seis (piso global BR). Nível 1 = atributo (a). Níveis 2 e 3 sem caminho na v0.4 (teto 1 para todas); redesenho da escala é questão aberta ao architect (alternativas em docs/phase-3/04_RESPOSTA_AUDITORIA_V08.md §Y-5)."
+  levels:
+    0:
+      criterion: >-
+        Canal de denúncia DESCRITO pela empresa no documento do exercício (evidência positiva de que o canal
+        existe) sem o atributo (a): operado internamente ou com operador não informado, com quaisquer públicos
+        (empregados, fornecedores, clientes, o público), com ou sem anonimato e não retaliação. v0.4 (Y-5): o
+        nível 0 exige evidência positiva de que o canal existe, NÃO a declaração de cada atributo ausente;
+        quando o operador não é informado, a célula leva a marca "atributos não mencionados".
+      evidence: trecho descrevendo o canal (página).
+    1:
+      criterion: >-
+        Atributo (a): canal operado por terceiro independente nomeado ou descrito como externo/independente.
+        [v0.4: o atributo (b) "aberto a clientes/alunos" foi retirado — piso global BR.]
+      evidence: trecho com o atributo (a).
+    2:
+      criterion: >-
+        SEM CAMINHO NA v0.4. Era "ambos os atributos (a) e (b)"; com (b) retirado pelo piso global, o nível 2
+        não é atingível por nenhuma empresa. Mantido na escala para preservar o mapa fixo 0/33,3/66,7/100.
+      evidence: "—"
+    3:
+      criterion: >-
+        SEM CAMINHO NA v0.4 (exige o nível 2). Conteúdo preservado para o redesenho: estatística de desfecho
+        do exercício além da contagem (% procedentes, % encerradas no exercício, prazo médio de tratamento ou
+        medidas disciplinares/corretivas contadas).
+      evidence: tabela ou trecho com o desfecho (página).
+  level_rules:
+    attr_a: "whistleblowing_third_party_operated = true"
+    attr_b: "RETIRADO na v0.4 (piso global P1). Toda observação whistleblowing_open_external#* das seis está em criterion_exclusions (kind legal_floor); o motor 0.8.0 ainda lê #customers como atributo (b) e por isso a exclusão é necessária (pedido R-1)."
+    level_0: "whistleblowing_channel_described = true AND NOT attr_a (marca 'atributos não mencionados' quando não houver whistleblowing_channel_operator_internal = true)"
+    level_1: "attr_a"
+    level_2: "sem caminho na v0.4"
+    level_3: "sem caminho na v0.4"
+  collection_sections: "código de conduta/ética; política de whistleblower; seção de ética e compliance do relatório; Corporate Governance Statement (AU)"
+  jurisdiction_traps:
+    - "Plataforma de feedback de clientes (avaliação de unidade) não é canal de denúncia, salvo declaração da empresa."
+    - "% de clubes com canal (PX-S23-CLUBCHANNEL, PF) é evidência de abrangência, não atributo."
+    - "v0.4 (Y-5, regra única The Gym Group × Basic-Fit): as duas são lidas pelo RELATÓRIO ANUAL do exercício. Política web sem data (TGG) é contexto (AD-7); política em PDF sem camada de texto (BF: Speak-Up Policy e Code of Conduct) é registrada como fonte não lida na passada (rubric_passes_v0.2), sem bloquear a célula: o atributo (a) só poderia vir dela, e o relatório anual, que descreve o canal, é a fonte comum às duas."
+  frameworks: ["GRI 2-26", "ESRS S1-3 e G1-1"]
+
+- indicator_id: S38
+  name_original: Fornecedores submetidos a critérios sociais
+  pillar: S
+  theme: Consumidores, fornecedores e comunidades
+  overlap_group: supplier_assessment_social   # S38 preferido; S20, S37, G14, G35 não pontuam
+  preferred_in_group: true
+  replaces_current_eligibility: context_only
+  status: approved_by_user_mandate
+  legal_floor_by_jurisdiction:
+    BR: "Sem obrigação geral de diligência em fornecedores (não verificado como ausência; indício do Novo Mercado compatível)."
+    NL: "Sem obrigação de diligência em 2024-2025 (CSDDD só a partir de 2027 no texto original, conferido). ESRS S2/G1-2 não é piso para a BF (voluntário)."
+    US: "Não verificado (UFLPA e leis estaduais não examinadas)."
+    UK: "Não verificado (MSA 2015 s.54 e limiar de GBP 36 mi não lidos em fonte primária)."
+    "NO": >-
+      CORRIGIDO: Åpenhetsloven §5 obriga a publicar, em forma NARRATIVA, impactos negativos reais
+      identificados, riscos significativos, medidas e o resultado (ou o resultado esperado) das
+      medidas. A lei NÃO exige números de cobertura nem de achados.
+    AU: "Modern Slavery Act 2018: declaração obrigatória para receita consolidada >= A$100 mi (s5; conteúdo s16(1)(d)-(e), conferido); receita da Viva e existência da declaração no registro não conferidas."
+    verification: research_2026-11-17
+    legal_floor_status: {BR: unverified, NL: confirmed, US: unverified, UK: unverified, "NO": corrected, AU: confirmed}
+    consequence: >-
+      Política, código de conduta de fornecedores, cláusulas contratuais e declaração genérica de
+      diligência NÃO são critério de nível (piso na NO, conteúdo de declaração no UK/AU). Só pontua o
+      que é QUANTIFICADO. NORUEGA (v0.3, piso conferido): achados, riscos e resultados NARRATIVOS são
+      piso para a SATS e nunca sustentam nível; "nenhum impacto adverso identificado" (zero
+      declarado) é piso narrativo e NÃO é achado medido (decisão do architect); só números de
+      cobertura, de fornecedores com impacto ou de auditorias com não conformidade sustentam nível.
+      A condição da v0.2 ("se a lei norueguesa obrigar a publicar NÚMEROS, o nível sai") NÃO se
+      cumpriu: nenhum nível sai da rubrica. Regra geral v0.3 (todas as jurisdições): #findings com
+      value_num = 0 só conta como achado medido se a mesma fonte declarar a base avaliada (nº de
+      fornecedores avaliados/auditados) no exercício; zero declarado sem base é contexto.
+  changes_from_v0_1: "Nível 1 da v0.1 (cláusulas sociais em contrato) virou piso legal (NO); escala deslocada para o que é quantificado."
+  levels:
+    0:
+      criterion: >-
+        Declaração de que critérios sociais não são aplicados a fornecedores, OU divulgação
+        restrita ao piso: política/código/declaração de diligência sem nenhuma cobertura
+        quantificada no exercício.
+      evidence: trecho (relatório anual, declaração MSA ou relato da Lei de Transparência).
+    1:
+      criterion: >-
+        Triagem ou avaliação social/de direitos humanos executada no exercício com cobertura
+        quantificada (% de fornecedores, % do gasto ou % dos novos fornecedores).
+      evidence: número e base (página).
+    2:
+      criterion: >-
+        Nível 1 + resultados quantificados: número de fornecedores avaliados com impacto negativo
+        identificado, ou de auditorias com não conformidades.
+      evidence: número e página.
+    3:
+      criterion: >-
+        Nível 2 + remediação quantificada (ações corretivas concluídas, contratos encerrados) ou
+        programa de capacitação de fornecedores com cobertura medida.
+      evidence: número e página.
+  level_rules:
+    level_0: "declares_no_social_supplier_criteria = true OR (supplier_social_requirements_in_contracts = true AND sem supplier_social_assessment_coverage_quantified com value_num)"
+    level_1: "supplier_social_assessment_coverage_quantified com value_num"
+    level_2: "level_1 AND supplier_social_findings_remediation_disclosed#findings com value_num"
+    level_3: "level_2 AND (supplier_social_findings_remediation_disclosed#remediation com value_num OR supplier_social_capacity_programme_coverage com value_num)"
+    transitional: >-
+      Enquanto os qualificadores #findings/#remediation não existirem no vocabulário,
+      supplier_social_findings_remediation_disclosed = true COM value_num sustenta no máximo o
+      nível 2; sem value_num não sustenta nível >= 2.
+  collection_sections: "seção de cadeia de suprimentos do relatório; declaração MSA (UK, AU) e relato da Lei de Transparência (NO) — fontes separadas, a cadastrar no Source Registry"
+  jurisdiction_traps:
+    - "Declaração MSA/Transparência é documento separado do relatório anual."
+    - "Percentual de fornecedores com metas SBT (PX-E37-SBTSPEND) é atributo ambiental do fornecedor, não avaliação social."
+  frameworks: ["GRI 414-1 e 414-2", "ESRS S2"]
+
+# ------------------------------------------------------------------ GOVERNANÇA -----------
+- indicator_id: G13
+  name_original: Treinamento em ética e integridade
+  pillar: G
+  theme: Compliance e integridade
+  overlap_group: ethics_training
+  preferred_in_group: true
+  replaces_current_eligibility: context_only
+  status: approved_by_user_mandate
+  legal_floor_by_jurisdiction:
+    BR: >-
+      CORRIGIDO: Regulamento do Novo Mercado art. 31: o código de conduta deve PREVER treinamentos
+      periódicos aos empregados; Lei 14.457 art. 23 IV: capacitação anual sobre assédio (CIPA); Decreto
+      11.129/2022: treinamento como parâmetro de avaliação do programa de integridade.
+    NL: "CORRIGIDO (conteúdo): ESRS G1-1 10(g) (política de treinamento: público, frequência, profundidade) e G1-3 21(b) (% de funções em risco cobertas) são conteúdo de divulgação ESRS; a BF aplica o ESRS voluntariamente, logo NÃO é piso para a BF."
+    US: "Não verificado."
+    UK: "Não verificado (Bribery Act: 'procedimentos adequados' como defesa, segundo a v0.2)."
+    "NO": "CORRIGIDO: ESRS G1-1 10(g) e G1-3 21(b) são conteúdo de divulgação obrigatório para a SATS (vigência norueguesa a confirmar)."
+    AU: "Não verificado."
+    verification: research_2026-11-17
+    legal_floor_status: {BR: corrected, NL: corrected, US: unverified, UK: unverified, "NO": corrected, AU: unverified}
+    consequence: >-
+      v0.3: (i) SMART FIT: "treinamento descrito" repete a previsão obrigatória do código (Novo
+      Mercado art. 31); o nível 1 da Smart Fit exige EVIDÊNCIA DE EXECUÇÃO NO EXERCÍCIO (cobertura,
+      nº de concluintes, turmas realizadas); descrição de obrigatoriedade ou previsão no código/FRE 5.4
+      não basta. Níveis 2 e 3 seguem acima do piso. (ii) EMPRESAS SOB ESRS POR OBRIGAÇÃO (SATS): a
+      frequência do treinamento (G1-1 10(g)) e o % de FUNÇÕES EM RISCO cobertas (G1-3 21(b)) são
+      conteúdo de divulgação obrigatório; um % restrito a funções em risco NÃO sustenta o nível 2 da
+      SATS (só % sobre um perímetro de empregados mais amplo que as funções em risco), e a
+      periodicidade declarada não acrescenta nada além do piso; o limiar de >= 90% do grupo (nível 3)
+      continua acima do piso. Basic-Fit: voluntária, sem piso.
+    consequence_v0_4: >-
+      PISO GLOBAL (legal_floor_rule_v0_4; decisão 1 do architect, Y-7). P1 (BR, NM art. 31, corrected: o
+      código deve PREVER treinamentos periódicos): "treinamento descrito, obrigatório ou previsto" e
+      "periodicidade declarada" deixam de sustentar nível para TODAS as seis — o que na v0.3 valia só para a
+      Smart Fit vira regra de todos: o nível 1 exige EXECUÇÃO QUANTIFICADA no exercício. P2 (ESRS G1-1 10(g) e
+      G1-3 21(b), NL/NO corrected): obrigação só de DIVULGAR; o fato executado continua a contar para todas. O
+      % de funções em risco treinadas da SATS volta a contar como evidência de execução (nível 1), mas é
+      perímetro estreito por definição e não alcança o nível 2 (Y-8). A exclusão do G13 da SATS da v0.3 sai, e
+      com ela a dependência da vigência norueguesa (Y-7). Lei 14.457 art. 23 IV (capacitação anual sobre
+      ASSÉDIO) é piso para conteúdo de assédio, não para ética/anticorrupção; Decreto 11.129 é parâmetro de
+      avaliação, não obrigação.
+  changes_v0_4: "Nível 1 = execução quantificada (P1 global). Nível 2 = cobertura com perímetro majoritário (Y-8, decisão 2). Nível 3 sem periodicidade declarada (P1). Exige mudança de código para os níveis 2 e 3 (code_change_requests_v0_4 R-2, R-3)."
+  levels:
+    0:
+      criterion: Declaração de que não há programa de treinamento em ética/anticorrupção.
+      evidence: trecho.
+    1:
+      criterion: >-
+        Evidência QUANTIFICADA de execução no exercício: cobertura (% de concluintes, qualquer perímetro,
+        inclusive não declarado), nº de concluintes ou nº de turmas realizadas. v0.4: descrição do programa,
+        obrigatoriedade, previsão no código/FRE e periodicidade declarada NÃO bastam para nenhuma empresa
+        (piso global BR, P1). Alternativa considerada e rejeitada: aceitar execução qualitativa ("issued in
+        2025", "implemented as of 2025") — exige julgamento texto a texto, reabre o risco de leitura assimétrica
+        apontado pela auditoria e não muda nenhum nível com os dados atuais (o indicador sai por empate nos dois
+        exercícios de qualquer forma).
+      evidence: número, base e exercício.
+    2:
+      criterion: >-
+        Cobertura de empregados quantificada para o exercício com perímetro que cubra a MAIORIA do quadro:
+        perímetro `group`, ou parcela declarada pela empresa > 50% dos empregados do grupo. v0.4 (Y-8, decisão 2
+        do architect): "100% da sede" (Planet Fitness, CSC), "65% dos líderes no Brasil" (Smart Fit) e "100% das
+        funções de alto risco" (SATS) NÃO atingem o nível 2.
+      evidence: número, base, perímetro e (se parcial) parcela do quadro que o perímetro representa.
+    3:
+      criterion: >-
+        Cobertura >= 90% dos empregados com perímetro `group` no exercício. v0.4: a exigência de
+        "periodicidade de reciclagem declarada" saiu (é a previsão de treinamento periódico do NM art. 31, P1).
+        Alternativa considerada e rejeitada: exigir >= 90% em dois exercícios seguidos (recorrência executada) —
+        cria dependência entre exercícios e pune quem passa a divulgar.
+      evidence: número e perímetro.
+  threshold_note: "90% e 50% são escolhas metodológicas (não norma), aplicadas igualmente às seis; alternativa (posto do %) testada na sensibilidade."
+  level_rules:
+    level_0: "declares_no_ethics_training = true"
+    level_1: "ethics_training_coverage_quantified com value_num > 0 (qualquer perímetro). [motor 0.8.0: ainda aceita ethics_training_described; neutralizado por criterion_exclusions geradas (P1) — pedido R-1/R-2]"
+    level_2: "ethics_training_coverage_quantified com value_num > 0 AND (perimeter = group OR ethics_training_perimeter_workforce_share com value_num > 50). [motor 0.8.0: aceita qualquer perímetro declarado — pedido R-2; o slug de parcela do quadro é pedido ao dono do vocabulário]"
+    level_3: "ethics_training_coverage_quantified com value_num >= 90 AND perimeter = group. [motor 0.8.0: exige também ethics_training_periodicity_declared, excluída por P1; sem efeito hoje — pedido R-3]"
+  collection_sections: "seção de ética/compliance/anticorrupção; código de conduta; GRI 205-2"
+  jurisdiction_traps:
+    - "% só do país-sede ou de parte das marcas: nível máximo 2, com marca de perímetro. [v0.4: substituída pela regra do perímetro majoritário — % de parte do grupo sem parcela declarada > 50% do quadro fica no nível 1]"
+    - "v0.4: perímetro gravado como 'unstated' (ex.: Planet Fitness 2024, '100% of team members') fica no nível 1; o coletor não infere perímetro do grupo a partir de 'team members'."
+  frameworks: ["GRI 205-2", "ESRS G1-3"]
+
+- indicator_id: G24
+  name_original: Metas ESG com baseline e prazo
+  pillar: G
+  theme: Transparência e remuneração
+  overlap_group: esg_targets              # G24 preferido; G25 não pontua; clima fica no E19
+  preferred_in_group: true
+  replaces_current_eligibility: context_only
+  status: approved_by_user_mandate
+  reference_themes: [Energia e eficiência, Água, Resíduos e circularidade, Trabalhadores, "Saúde, segurança e direitos", Clientes e impacto social, "Consumidores, fornecedores e comunidades"]
+  legal_floor_by_jurisdiction:
+    BR: "Sem metas obrigatórias aplicáveis (não verificado como ausência)."
+    NL: "Lei de diversidade (Stb. 2022, 182): metas de equilíbrio de gênero na alta administração (só secundária). ESRS MDR-T (baseline, ano-base, prazo de metas definidas) não é piso para a BF (voluntário)."
+    US: "Sem metas obrigatórias (Item 407(c)(2)(vi) só pede descrever a consideração de diversidade; não verificado como ausência)."
+    UK: "Sem metas obrigatórias; alvos de diversidade das Listing Rules são comply-or-explain (secundária)."
+    "NO": "Cota de gênero em conselhos (asal. §6-11a: no máximo 60% do mesmo gênero para 9+ membros; conferido)."
+    AU: "Objetivos mensuráveis de gênero recomendados pelo código ASX (comply-or-explain, não lei; secundária)."
+    verification: research_2026-11-17
+    legal_floor_status: {BR: unverified, NL: unverified, US: unverified, UK: unverified, "NO": confirmed, AU: unverified}
+    consequence_v0_3: "Para a SATS (ESRS por obrigação), baseline e prazo de METAS DEFINIDAS são conteúdo MDR-T (assimetria de divulgação, como a D3); ter metas não é exigido. Sem efeito de nível no lote .c11 (a SATS não tem meta de resultado quantificada)."
+    consequence: >-
+      Metas que respondem a obrigação legal ou a recomendação de código sobre metas de gênero em
+      conselho/alta administração NÃO contam. ESRS MDR-T obriga a divulgar metas ou ausência
+      (assimetria).
+  levels:
+    0:
+      criterion: Declaração de que não há metas, ou só metas não quantificadas ou de atividade.
+      evidence: trecho.
+    1:
+      criterion: 1 tema de referência com meta de RESULTADO quantificada, ano-base, prazo e perímetro.
+      evidence: trecho por meta.
+    2:
+      criterion: 2 a 3 temas de referência nessas condições.
+      evidence: trecho por meta.
+    3:
+      criterion: 4 ou mais temas de referência nessas condições.
+      evidence: trecho por meta.
+  level_rules:
+    count: "k = nº de qualificadores distintos de esg_target_outcome_baseline_deadline_perimeter#<tema> com value_bool true (ou value_num), excluídas as observações com comparability_flags contendo legal_floor_flag_token"
+    qualifiers: ["#energy", "#water", "#waste", "#workforce", "#health_safety_rights", "#customers_social_impact", "#suppliers_communities"]
+    level_0: "declares_no_esg_targets = true AND k = 0"
+    level_1: "k = 1"
+    level_2: "k in [2, 3]"
+    level_3: "k >= 4"
+  collection_sections: "seção de metas/objetivos ESG; tabela de KPIs; índice GRI/SASB"
+  jurisdiction_traps:
+    - "Meta de atividade (nº de unidades com telemetria, LED instalado) não é meta de resultado."
+    - "Meta de clima não conta aqui (E19)."
+    - "v0.3 (confirmado pelo architect): meta sem ano-base declarado NÃO conta (slug esg_target_outcome_deadline_perimeter_no_baseline é contexto). Vale igualmente para E19: o ano-base tem de estar declarado PARA A META; ano-base do inventário em outra seção, sem vínculo explícito com a meta, é caso de fronteira (contexto)."
+  frameworks: ["ESRS MDR-T", "GRI 3-3"]
+
+- indicator_id: G27
+  name_original: Remuneração variável vinculada a metas ESG
+  pillar: G
+  theme: Transparência e remuneração
+  overlap_group: esg_incentives
+  preferred_in_group: true
+  replaces_current_eligibility: context_only
+  status: approved_by_user_mandate
+  batch: A
+  legal_floor_by_jurisdiction:
+    BR: "FRE item 8: divulgar o desenho; não obriga métrica ESG (não verificado: Anexo C da Res. CVM 80 não lido)."
+    NL: "ESRS 2 GOV-3: se o esquema existe, métricas e proporção são conteúdo; o VALOR da meta não é listado (conferido). Não é piso para a BF (voluntário)."
+    US: "Reg. S-K Item 402: CD&A descreve os itens de desempenho; níveis de meta NÃO são obrigatórios (conferido) — 'meta divulgada' excede o piso."
+    UK: "Não verificado."
+    "NO": "ESRS 2 GOV-3 (conferido; vigência a confirmar); relatório de remuneração norueguês não verificado."
+    AU: "Não verificado."
+    verification: research_2026-11-17
+    legal_floor_status: {BR: unverified, NL: confirmed, US: confirmed, UK: unverified, "NO": confirmed, AU: unverified}
+    consequence: "Só a divulgação é obrigatória; ter métrica ESG é escolha da empresa nas seis. 'Meta divulgada' (nível 2) excede o piso nas jurisdições conferidas."
+  levels:
+    0:
+      criterion: >-
+        Declaração de que nenhum indicador ESG foi considerado na remuneração variável do
+        exercício, OU lista completa das métricas de TODOS os componentes variáveis (curto e
+        longo prazo) sem métrica ESG.
+      evidence: trecho com a declaração, ou tabelas de métricas de STI e LTI (páginas).
+    1:
+      criterion: >-
+        Elemento ESG presente que não atende ao nível 2: modificador discricionário, objetivo
+        individual descrito como ESG sem métrica ou peso, KPI de processo/relato, ou métrica ESG
+        com peso divulgado e meta não localizada.
+      evidence: trecho que nomeia o elemento e mostra o que falta (métrica, peso ou meta).
+    2:
+      criterion: >-
+        Ao menos uma métrica ESG quantitativa de resultado ou de exposição, ligada a tema material
+        do SEIB, com peso e meta divulgados, no plano de curto OU de longo prazo do CEO/diretoria.
+      evidence: tabela do plano com métrica, peso e meta (página).
+    3:
+      criterion: Critério do nível 2 atendido no plano de LONGO prazo (métrica plurianual).
+      evidence: tabela do LTI/PSP com métrica ESG, peso e meta (página).
+  level_rules:
+    level_0: "(declares_no_esg_in_variable_pay = true OR metrics_listed_no_esg = true) AND nenhum slug de nível >= 1 verdadeiro"
+    level_1: "esg_element_unmeasurable = true OR esg_metric_lti_weight_only presente"
+    level_2: "esg_metric_sti_weight_target com value_num > 0 OR esg_metric_lti_weight_target com value_num > 0"
+    level_3: "esg_metric_lti_weight_target com value_num > 0"
+    note: "métrica precisa ser de tema material do SEIB; o coletor registra o tema no qualificador (#<tema>) e o motor rejeita qualificador fora da lista de temas de G24 + clima"
+  collection_sections: "relatório/política de remuneração; proxy statement (US); FRE item 8 (BR)"
+  jurisdiction_traps:
+    - "UK/NL/AU podem divulgar metas de bônus só retroativamente: avaliar no relatório do exercício seguinte, com marca."
+    - "Peso mínimo NÃO é critério."
+    - "v0.3 (decisão do architect): métrica ESG de LTI medida sobre UM ÚNICO exercício (ex.: Social Value FY2025 no PSP 2023 da The Gym Group) NÃO é métrica plurianual: sustenta no máximo o nível 2."
+    - "v0.3 (decisão do architect): elemento ESG não mensurável cuja única fonte é uma POLÍTICA (ex.: Diversity Policy da Viva prevendo objetivos nos KPIs) sem confirmação no relatório de remuneração do exercício é caso de fronteira: CONTEXTO, não critério."
+    - "v0.3 [SUBSTITUÍDA na v0.4 pela AD-11]: métricas de engajamento de clientes (% de membros com 4+ visitas/mês, tema Clientes e impacto social) e de engajamento de empregados (tema Trabalhadores) são aceitas como métricas ESG de resultado ligadas a tema material do SEIB, com marca 'classificação ESG por decisão do especialista'."
+    - >-
+      v0.4 (AD-11; decisão 4 do architect, Y-4): métrica de CLIENTES — satisfação, NPS, frequência ou engajamento
+      de visitas de membros — NÃO é métrica ESG de remuneração para NENHUMA empresa. Motivo de regra única: a
+      Smart Fit declara não considerar indicadores ASG e tem o NPS nas metas das diretorias (FRE 2026 p.259);
+      aceitar a métrica de clientes da The Gym Group e recusar o NPS da Smart Fit é a assimetria do Y-4, e
+      aceitar o NPS para a Smart Fit contradiria a própria declaração da empresa. Efeito: The Gym Group perde o
+      "% de membros com 4+ visitas" (fica o engajamento de empregados, #workforce, com peso e meta: nível 2);
+      Smart Fit permanece no nível 0. Social Value (TGG, LTI) não é satisfação nem frequência de clientes: a
+      AD-11 não o alcança; segue limitado pela AD-5 (um único exercício). Engajamento de EMPREGADOS continua
+      aceito (tema Trabalhadores), com a marca 'classificação ESG por decisão do especialista'.
+  frameworks: ["ESRS 2 GOV-3", "IFRS S2, remuneração ligada a clima (parágrafo a confirmar)", "GRI 2-19"]
+
+- indicator_id: G39
+  name_original: Supervisão ESG pelo conselho
+  pillar: G
+  theme: Cibersegurança, franquias e estratégia
+  overlap_group: board_esg_oversight      # aspectos ESG de G08 viram evidência
+  preferred_in_group: true
+  replaces_current_eligibility: not_scored
+  status: approved_by_user_mandate
+  batch: A
+  legal_floor_by_jurisdiction:
+    BR: "Sem obrigação de supervisão ESG pelo conselho (não verificado como ausência; o Novo Mercado exige política de risco com risco ambiental e comitê de auditoria, não supervisão ESG)."
+    NL: "CORRIGIDO: ESRS 2 GOV-1 22 e GOV-2 26 exigem DIVULGAR órgão, mandatos, cargo executivo, periodicidade com que o órgão é informado e temas tratados no exercício; a EXISTÊNCIA do arranjo não é exigida. Não é piso para a BF (voluntário)."
+    US: "Item 407(h): descrever o papel do conselho na supervisão de risco, sem referência a ESG (conferido)."
+    UK: "Não verificado."
+    "NO": "CORRIGIDO: igual à NL, obrigatório para a SATS (vigência a confirmar)."
+    AU: "Código ASX recomenda (7.1, 7.4); comply-or-explain, não lei (secundária)."
+    verification: research_2026-11-17
+    legal_floor_status: {BR: unverified, NL: corrected, US: confirmed, UK: unverified, "NO": corrected, AU: unverified}
+    consequence: >-
+      Nenhum critério é retirado: o ESRS obriga a DIVULGAR o arranjo, não a TÊ-LO. ASSIMETRIA DE
+      DIVULGAÇÃO REGISTRADA (como a D3): para a SATS (obrigatória), os elementos dos níveis 1 a 3
+      são divulgados por obrigação quando existem, e a ausência deve ser declarada; para as outras
+      cinco (BF voluntária), o silêncio NÃO é nível 0. Efeito: a SATS tem mais chance de ver
+      reconhecidos os elementos que tem e de declarar os que não tem; não há efeito de nível no
+      lote .c11 (nenhuma declaração de ausência de G39 nas seis). Comitê sem mandato ESG não é
+      critério.
+    consequence_v0_4: >-
+      Regra P2 (legal_floor_rule_v0_4; decisão 1 do architect): GOV-1/GOV-2 (NL, NO corrected) e Item 407(h)
+      (US confirmed) obrigam a DIVULGAR; a EXISTÊNCIA do arranjo de supervisão ESG não é exigida em nenhuma
+      das seis. Por isso nenhum critério do G39 sai: órgão e mandato (nível 1), periodicidade e cargo (nível 2)
+      e atuação no exercício (nível 3) continuam a pontuar para as seis. Retirá-los por serem "conteúdo de
+      divulgação" eliminaria o G39 inteiro e puniria quem relata sob ESRS por fatos reais de governança.
+  levels:
+    0:
+      criterion: >-
+        Declaração de que conselho/comitês não têm responsabilidade atribuída por ESG, ou de que
+        ESG é gerido só pela administração sem reporte ao conselho.
+      evidence: trecho.
+    1:
+      criterion: >-
+        Supervisão de matéria ESG NOMEADA atribuída ao conselho ou a comitê do conselho nomeado (REGRA ÚNICA
+        v0.4, R-G39-1), por QUALQUER uma das duas vias: (i) mandato formal (regimento, charter, declaração de
+        governança) que inclua a supervisão de sustentabilidade/ESG, clima, ou riscos/impactos ambientais e
+        sociais (inclusive o relato de sustentabilidade); ou (ii) arranjo de supervisão descrito no documento do
+        exercício em que o conselho ou o comitê RECEBE reporte sobre a matéria ESG nomeada (atualizações,
+        apresentações, relatórios) ou APROVA/VALIDA o relato, a estratégia ou os temas materiais de
+        sustentabilidade. "Matéria ESG nomeada" inclui o termo definido "impactos" do GRI (impactos na
+        economia, no meio ambiente e nas pessoas) quando o documento declara relatar conforme o GRI. NÃO atende:
+        mandato sobre riscos em geral ou sobre "riscos que possam afetar a sustentabilidade da Companhia"
+        (continuidade do negócio); gestão só pela diretoria sem reporte ao conselho.
+      evidence: trecho do mandato/regimento ou do arranjo de reporte ao conselho.
+    2:
+      criterion: >-
+        Nível 1 + periodicidade definida do reporte ESG ao conselho/comitê ("periódico",
+        "regular" ou "sempre que necessário" não bastam) + cargo executivo nomeado responsável.
+      evidence: trecho com periodicidade e cargo.
+    3:
+      criterion: >-
+        Nível 2 + atuação no exercício: reunião(ões) com pauta ESG contadas ou datadas E ao menos
+        um tema examinado ou decisão tomada descritos.
+      evidence: trecho do relatório do conselho/comitê do exercício.
+  level_rules:
+    level_0: "declares_no_board_esg_responsibility = true"
+    level_1: "board_esg_oversight_assigned = true"
+    level_2: "level_1 AND esg_reporting_frequency_defined = true AND esg_reporting_executive_named = true"
+    level_3: "level_2 AND esg_meetings_counted_or_dated = true AND esg_topic_or_decision_described = true"
+  collection_sections: "relatório de governança; regimentos de comitês; seção de governança de sustentabilidade (ESRS GOV-1/2)"
+  jurisdiction_traps:
+    - "Conselho de dois níveis (NL): o órgão é o Supervisory Board e seus comitês."
+    - "Comitê executivo de sustentabilidade (SATS) só vale com mandato do conselho e reporte com cadência."
+    - "Comitê de riscos com mandato genérico só atende ao nível 1 se ESG/sustentabilidade estiver nomeado."
+    - >-
+      REGRA ÚNICA v0.3 (decisão do architect sobre mandato de comitê de auditoria): o nível 1 exige texto
+      que ATRIBUA ao conselho ou a comitê do conselho nomeado a SUPERVISÃO de matéria ESG nomeada como
+      objeto (sustentabilidade/ESG, clima, ou riscos ambientais e sociais, inclusive o relato de
+      sustentabilidade). Mandato sobre "riscos que possam afetar a sustentabilidade da Companhia"
+      (continuidade do negócio) ou sobre riscos em geral NÃO atribui supervisão ESG: é contexto.
+      Aplicação às seis no lote .c11: PF (NCGC: ESG policies and practices) conta; TGG (Sustainability
+      Committee) conta; BF (regimentos do Supervisory Board cobrem a supervisão de sustentabilidade)
+      conta; SATS (Audit Committee: sustainability reporting e ESG commitments; Sustainability Committee
+      por mandato do conselho) conta; Viva (ARC Charter 3.3(b)(iv): economic, environmental and social
+      sustainability risks) conta; SMART FIT (Comitê de Auditoria: "riscos que possam afetar a sua
+      sustentabilidade") NÃO conta. O mandato do conselho da Smart Fit de "validar políticas e objetivos
+      estratégicos (incluindo este relato)" e "examinar temas materiais" (RS2025 p.66) é caso de
+      fronteira (ESG não nomeado) e conta como CONTEXTO (regra do architect para casos de fronteira).
+      [v0.4: SUBSTITUÍDA pela R-G39-1 abaixo — Y-3, leitura simétrica.]
+    - >-
+      REGRA ÚNICA v0.4 R-G39-1 (decisão 3 do architect, Y-3), aplicada às seis com a mesma régua (tabela dos
+      textos em docs/phase-3/04_RESPOSTA_AUDITORIA_V08.md §Y-3). Via (i) mandato: PF 2024/2025 (NCGC:
+      "oversight of the Company's ESG/sustainability policies and practices"); TGG 2024/2025 (Sustainability
+      Committee: "overseeing ... climate, sustainability"); BF 2025 (Supervisory Board rules cobrem
+      "supervision addressing sustainability"); SATS 2024/2025 (Sustainability Committee por mandato do
+      conselho; Audit Committee supervisiona o relato de sustentabilidade); Viva 2025 (ARC Charter:
+      "environmental and social sustainability risks"). Via (ii) arranjo de reporte: SMART FIT 2025 (RS2025
+      p.66: Conselho e Comitê de Auditoria "recebem atualizações periódicas sobre os resultados ESG"; o Conselho
+      valida o relato e examina os temas materiais) e SMART FIT 2024 (RS2024 p.75: "a gestão dos impactos é
+      reportada ao Conselho de Administração por apresentações executivas, relatórios específicos e reuniões
+      anuais"; mesmo parágrafo: conselheiros recebem "materiais e resultados das iniciativas ESG"; p.74: o
+      Conselho analisa e aprova os temas materiais). Os dois textos da Smart Fit estão gravados em Silver como
+      board_esg_oversight_assigned#board (lote .c12, source smartfit-relatorio-sustentabilidade, versions
+      6694e9d4… e d4a5ff5d…); as duas versões homônimas com source cvm-fre estão REJEITADAS e não contam. O
+      trecho do FRE sobre o Comitê de Auditoria ("riscos que possam afetar a sua sustentabilidade") continua
+      sem atender (AD-2 mantida para aquele trecho). BF 2024: excerto gravado só diz que não há comitê
+      dedicado; o nível 1 de 2024 foi mantido como na v0.3 (conferência do trecho completo de 2024 pendente).
+    - "Cadência geral de comitê ('meets quarterly') sem pauta ESG discriminada NÃO é periodicidade ESG definida (decisão do architect); contagem de reuniões de todas as pautas NÃO é reunião com pauta ESG."
+    - "Documento que declara o exercício a que se refere fica nesse exercício (Climate Resilience Summary 2025 da Planet Fitness = FY2024, decisão do architect)."
+  frameworks: ["ESRS 2 GOV-1 e GOV-2", "GRI 2-12, 2-13, 2-14", "TCFD Governança (a)(b)"]
+
+# ------------------------------------------------------------------ FORA DA v0.2 ---------
+not_adopted:
+  - indicator_id: G38
+    reason: >-
+      Piso legal: avaliação de riscos climáticos, cenários e resiliência são exigidos por regra de
+      divulgação para três das seis em 2024-2025 (ESRS E1 para BF e SATS; regime CFD/TCFD no UK
+      para TGG, a confirmar). O nível mediria sobretudo o regime. Reavaliar quando BR (CVM 193) e
+      AU (AASB S2) tornarem o piso comum.
+  - indicator_id: G31
+    reason: >-
+      Controles básicos são lei (LGPD, GDPR, UK GDPR, Privacy Act); o checklist acima do piso
+      depende de certificações raramente divulgadas; evidência parcial em 4 das 6; tratamento de
+      dado biométrico não diferenciado. Peso ficaria no tema de G39, diluindo-o.
+  - indicator_id: E37
+    reason: >-
+      Evidência para 2 a 3 das seis; seria a única unidade do tema "Exposição e resiliência" e
+      ganharia um tema inteiro do pilar E com materialidade baixa/média; % do gasto com
+      fornecedores com SBT (TGG) é atributo do fornecedor (PX-E37-SBTSPEND).
+
+changes_from_v0_1:
+  - "status proposed -> approved_by_user_mandate para E19, S23, S38, G13, G24, G27, G39."
+  - "S23: atributo de abertura restrito a clientes/alunos (abertura a fornecedores é piso na UE e na AU)."
+  - "S38: escala deslocada para o que é quantificado (cláusulas contratuais viraram piso na NO)."
+  - "G13: nível 3 exige perímetro do grupo; % de parte do grupo para no nível 2."
+  - "G24: metas de gênero exigidas por lei (NL, NO) ou por código (ASX) excluídas da contagem."
+  - "G38, G31 e E37 não adotados (motivos em not_adopted)."
+  - "Teto de 50% para a soma dos pesos de rubrica no pilar e exigência de unidade não-rubrica para nota plena (método v0.3)."
+
+# ------------------------------------------------------------------ v0.3: DECISÕES ---------
+architect_decisions:
+  # Decisões do architect (Ciclo 3) sobre as dúvidas dos coletores e do data-engineer, aplicadas com
+  # regra única às seis empresas. Quando mudam o que conta, têm entrada em criterion_exclusions.
+  - id: AD-1
+    rule: "Casos de fronteira contam como CONTEXTO, não como critério."
+    applied_to: "Viva G27 2025 (esg_element_unmeasurable vindo da Diversity Policy); Smart Fit G39 2025 (mandato do conselho sobre 'este relato' e 'temas materiais', já gravado como ctx_ pelo coletor); SATS E19 2024 (ano-base do inventário, não da meta)."
+  - id: AD-2
+    rule: "Mandato genérico de comitê de auditoria sobre 'riscos de sustentabilidade' só vale para o nível 1 de G39 se o texto atribuir ao órgão a supervisão de matéria ESG nomeada (regra única em G39.jurisdiction_traps)."
+    applied_to: "Smart Fit G39 2024 e 2025 NÃO conta; Viva G39 2025 conta (riscos ambientais e sociais nomeados); SATS G39 2025 conta (relato de sustentabilidade e compromissos ESG nomeados)."
+    v0_4: "Mantida só para o TRECHO do FRE (#audit_committee). Deixou de decidir a célula: pela R-G39-1 (via ii), os textos do RS (#board, lote .c12) dão nível 1 à Smart Fit em 2024 e 2025 (Y-3)."
+  - id: AD-3
+    rule: "Plataforma de feedback de clientes (Listen360, Planet Fitness) NÃO é canal de denúncia aberto a clientes."
+    applied_to: "Planet Fitness S23 2024 e 2025."
+  - id: AD-4
+    rule: "Cadência trimestral de comitê sem pauta ESG discriminada não é frequência ESG definida."
+    applied_to: "Viva G39 2025 (já gravada como ctx_ pelo coletor; sem efeito). NÃO se aplica à Planet Fitness: 'quarterly updates on the ESG program' do CCAO é reporte ESG com cadência própria."
+  - id: AD-5
+    rule: "LTI com métrica ESG medida em um único exercício NÃO é métrica plurianual (teto nível 2)."
+    applied_to: "The Gym Group G27 2025."
+  - id: AD-6
+    rule: "S38: cobertura em número de fornecedores avaliados (72 de ~3.000; top 80% das categorias de risco) conta como cobertura quantificada, com marca; 'zero impactos adversos' declarado não é achado medido."
+    applied_to: "SATS S38 2024 (nível 1 com marca); The Gym Group S38 2024 e 2025 e SATS S38 2025 (zero declarado = contexto)."
+  - id: AD-7
+    rule: "Política web sem data de versão só vale como contexto para 2024/2025."
+    applied_to: "Automático no lote .c11: os coletores gravaram essas políticas com period_end 2026 (fotografia de 2026-11-17), fora das células 2024/2025. Políticas com data de revisão dentro do exercício (Viva, revisadas em 18/06/2025; FY2025 encerrado em 30/06/2025) valem para o exercício."
+  - id: AD-8
+    rule: "G24: metas sem ano-base não contam. Estendido ao E19 por coerência (o nível 1 do E19 já exige ano-base)."
+    applied_to: "The Gym Group G24 2024 e 2025 (o slug _no_baseline já é contexto para o motor); SATS E19 2024."
+  - id: AD-9
+    rule: "Documento fica no exercício que ele declara."
+    applied_to: "Planet Fitness, Climate Resilience Summary Report 2025 (dados do FY2024): a observação esg_reporting_frequency_defined#climate gravada em 2025 sai da célula 2025 (contexto); NÃO pode ser reatribuída a 2024 sem correção em Silver (document-intelligence). Sem efeito de nível: a PF tem reporte trimestral ao NCGC em 2024 e 2025."
+  - id: AD-10
+    rule: "S08 com nota sempre INDICATIVA (method_v03.force_indicative), adendo do architect ao pilot v0.8."
+    applied_to: "Registrado só como contexto do pilar S; não é rubrica."
+    v0_4: "Mantida por decisão do architect (Y-1, decisão 10), com o cenário 'S08 só descritivo' publicado lado a lado e em destaque. Objeção da auditoria registrada em SCORING_METHOD_V0.3.md, Revisão pós-auditoria (v0.3.1), item 10."
+  # ---- v0.4 (decisões do architect sobre a auditoria da v0.8; o usuário mandou continuar sem consulta ponto a ponto)
+  - id: AD-11
+    rule: "Métrica de CLIENTES (satisfação/NPS, frequência ou engajamento de visitas) não é métrica ESG de remuneração (G27) para nenhuma empresa (decisão 4, Y-4)."
+    applied_to: "The Gym Group G27 2024 e 2025: '% de membros com 4+ visitas/mês' excluída (fica o engajamento de empregados, nível 2). Smart Fit G27: NPS nas metas não é ESG; declaração de ausência mantida (nível 0)."
+  - id: AD-12
+    rule: "Piso legal GLOBAL (legal_floor_rule_v0_4): P1 retira o elemento para as seis; P2 (só divulgação) não retira fato (decisão 1, Y-7)."
+    applied_to: "S23 atributo (b) e G13 'descrito/previsto' e periodicidade (P1, entradas geradas em criterion_exclusions); G39, G27, E19 e o % de funções em risco do G13 (P2, nada retirado). Exclusão G13 da SATS da v0.3 retirada."
+  - id: AD-13
+    rule: "G13 nível 2 exige perímetro que cubra a maioria do quadro: `group` ou parcela declarada > 50% dos empregados (decisão 2, Y-8)."
+    applied_to: "Planet Fitness 2025 (100% do CSC) e Smart Fit 2024/2025 (líderes) e SATS (funções de alto risco): nível 1. Exige mudança de código (R-2); com o motor 0.8.0 sem a mudança, essas células saem no nível 2."
+  - id: AD-14
+    rule: "S23: nível 0 exige evidência positiva de que o canal existe (o relatório descreve o canal), não de cada atributo ausente; The Gym Group e Basic-Fit lidas pelo relatório anual (decisão 5, Y-5)."
+    applied_to: "Basic-Fit S23 2024 e 2025 passam a ter passada registrada (rubric_passes_v0.2, com a ressalva 'Speak-Up Policy e Code of Conduct sem camada de texto, não lidos'): nível 0. The Gym Group: nível 0 mantido."
+  - id: AD-15
+    rule: "E19 SATS 2024 continua excluída (a frase da meta não declara ano-base), marcada como DECISÃO DE FRONTEIRA; o motor terá cenário com a célula aceita (decisão 6, Y-13)."
+    applied_to: "SATS E19 2024."
+  - id: AD-16
+    rule: "Nível 0 por declaração de ausência continua (regra D3), marcado; o motor terá o cenário 'declaração de ausência tratada como silêncio' (decisão 7, Y-14)."
+    applied_to: "Basic-Fit E19 2024 e 2025 e todas as demais células de nível 0 apoiadas só em declares_no_*."
+
+# ------------------------------------------------------------------ v0.4: EXCLUSÕES ---------
+criterion_exclusions:
+  # Observações de critério (Silver, lotes .c11 e .c12, basis = rubric_criterion:<slug>) que NÃO contam
+  # para o nível. kind: legal_floor (piso global P1) | context (caso de fronteira ou decisão do architect)
+  # | partial_declaration (declaração de ausência com escopo restrito pelo qualificador).
+  # O motor 0.8.0 LÊ este bloco (C-1; Y-16): igualdade exata de indicator_id, entity_id, fiscal_year e slug
+  # COMPLETO (com qualificador); exclusão sem observação correspondente gera aviso, não erro.
+  # v0.4: as entradas marcadas "gerada (P1)" foram produzidas por docs/phase-3/tools/gen_criterion_exclusions_v04.py
+  # a partir das observações vigentes em Silver (2026-11-18, até o lote .c12); o script retira toda observação
+  # presente dos slugs-base whistleblowing_open_external (S23), ethics_training_described e
+  # ethics_training_periodicity_declared (G13), de qualquer das seis, nos exercícios 2024 e 2025.
+  # Removidas em relação à v0.3: G13 sats ethics_training_coverage_quantified (P2: fato executado conta).
+  # Reclassificada: S38 sats 2025 #findings (legal_floor -> context AD-6).
+  # Acrescentada: G27 the-gym-group #customers_social_impact no STI (AD-11).
+  # Mantida com novo motivo: G39 smartfit #audit_committee (o nível 1 vem agora do #board, lote .c12).
+  # ---- INÍCIO DO BLOCO GERADO ----
+  # 17 entradas geradas pela regra PISO-GLOBAL (P1) + 11 de decisao = 28
+  - {indicator_id: G13, entity_id: smartfit, fiscal_years: [2024, 2025], slug: "ethics_training_described", kind: legal_floor, decision: "PISO-GLOBAL P1: G13 BR (corrected)",   # gerada (P1)
+     reason: "treinamento descrito, obrigatorio ou previsto repete a obrigacao de listagem do BR (Novo Mercado art. 31: o codigo deve prever treinamentos periodicos); nivel 1 exige execucao quantificada no exercicio", effect: "ver tabela de niveis (docs/phase-3/04_RESPOSTA_AUDITORIA_V08.md)"}
+  - {indicator_id: G13, entity_id: smartfit, fiscal_years: [2024, 2025], slug: "ethics_training_described#fre", kind: legal_floor, decision: "PISO-GLOBAL P1: G13 BR (corrected)",   # gerada (P1)
+     reason: "treinamento descrito, obrigatorio ou previsto repete a obrigacao de listagem do BR (Novo Mercado art. 31: o codigo deve prever treinamentos periodicos); nivel 1 exige execucao quantificada no exercicio", effect: "ver tabela de niveis (docs/phase-3/04_RESPOSTA_AUDITORIA_V08.md)"}
+  - {indicator_id: G13, entity_id: basic-fit, fiscal_years: [2025], slug: "ethics_training_described", kind: legal_floor, decision: "PISO-GLOBAL P1: G13 BR (corrected)",   # gerada (P1)
+     reason: "treinamento descrito, obrigatorio ou previsto repete a obrigacao de listagem do BR (Novo Mercado art. 31: o codigo deve prever treinamentos periodicos); nivel 1 exige execucao quantificada no exercicio", effect: "ver tabela de niveis (docs/phase-3/04_RESPOSTA_AUDITORIA_V08.md)"}
+  - {indicator_id: G13, entity_id: planet-fitness, fiscal_years: [2024, 2025], slug: "ethics_training_described", kind: legal_floor, decision: "PISO-GLOBAL P1: G13 BR (corrected)",   # gerada (P1)
+     reason: "treinamento descrito, obrigatorio ou previsto repete a obrigacao de listagem do BR (Novo Mercado art. 31: o codigo deve prever treinamentos periodicos); nivel 1 exige execucao quantificada no exercicio", effect: "ver tabela de niveis (docs/phase-3/04_RESPOSTA_AUDITORIA_V08.md)"}
+  - {indicator_id: G13, entity_id: the-gym-group, fiscal_years: [2024, 2025], slug: "ethics_training_described", kind: legal_floor, decision: "PISO-GLOBAL P1: G13 BR (corrected)",   # gerada (P1)
+     reason: "treinamento descrito, obrigatorio ou previsto repete a obrigacao de listagem do BR (Novo Mercado art. 31: o codigo deve prever treinamentos periodicos); nivel 1 exige execucao quantificada no exercicio", effect: "ver tabela de niveis (docs/phase-3/04_RESPOSTA_AUDITORIA_V08.md)"}
+  - {indicator_id: G13, entity_id: sats, fiscal_years: [2024, 2025], slug: "ethics_training_described", kind: legal_floor, decision: "PISO-GLOBAL P1: G13 BR (corrected)",   # gerada (P1)
+     reason: "treinamento descrito, obrigatorio ou previsto repete a obrigacao de listagem do BR (Novo Mercado art. 31: o codigo deve prever treinamentos periodicos); nivel 1 exige execucao quantificada no exercicio", effect: "ver tabela de niveis (docs/phase-3/04_RESPOSTA_AUDITORIA_V08.md)"}
+  - {indicator_id: G13, entity_id: viva-leisure, fiscal_years: [2025], slug: "ethics_training_described#anti_bribery", kind: legal_floor, decision: "PISO-GLOBAL P1: G13 BR (corrected)",   # gerada (P1)
+     reason: "treinamento descrito, obrigatorio ou previsto repete a obrigacao de listagem do BR (Novo Mercado art. 31: o codigo deve prever treinamentos periodicos); nivel 1 exige execucao quantificada no exercicio", effect: "ver tabela de niveis (docs/phase-3/04_RESPOSTA_AUDITORIA_V08.md)"}
+  - {indicator_id: G13, entity_id: viva-leisure, fiscal_years: [2025], slug: "ethics_training_described#code_of_conduct", kind: legal_floor, decision: "PISO-GLOBAL P1: G13 BR (corrected)",   # gerada (P1)
+     reason: "treinamento descrito, obrigatorio ou previsto repete a obrigacao de listagem do BR (Novo Mercado art. 31: o codigo deve prever treinamentos periodicos); nivel 1 exige execucao quantificada no exercicio", effect: "ver tabela de niveis (docs/phase-3/04_RESPOSTA_AUDITORIA_V08.md)"}
+  - {indicator_id: G13, entity_id: basic-fit, fiscal_years: [2025], slug: "ethics_training_periodicity_declared", kind: legal_floor, decision: "PISO-GLOBAL P1: G13 BR (corrected)",   # gerada (P1)
+     reason: "periodicidade declarada do treinamento = 'treinamentos periodicos' que o codigo deve prever (Novo Mercado art. 31); nao e criterio para nenhuma", effect: "ver tabela de niveis (docs/phase-3/04_RESPOSTA_AUDITORIA_V08.md)"}
+  - {indicator_id: G13, entity_id: planet-fitness, fiscal_years: [2024, 2025], slug: "ethics_training_periodicity_declared", kind: legal_floor, decision: "PISO-GLOBAL P1: G13 BR (corrected)",   # gerada (P1)
+     reason: "periodicidade declarada do treinamento = 'treinamentos periodicos' que o codigo deve prever (Novo Mercado art. 31); nao e criterio para nenhuma", effect: "ver tabela de niveis (docs/phase-3/04_RESPOSTA_AUDITORIA_V08.md)"}
+  - {indicator_id: G13, entity_id: the-gym-group, fiscal_years: [2025], slug: "ethics_training_periodicity_declared", kind: legal_floor, decision: "PISO-GLOBAL P1: G13 BR (corrected)",   # gerada (P1)
+     reason: "periodicidade declarada do treinamento = 'treinamentos periodicos' que o codigo deve prever (Novo Mercado art. 31); nao e criterio para nenhuma", effect: "ver tabela de niveis (docs/phase-3/04_RESPOSTA_AUDITORIA_V08.md)"}
+  - {indicator_id: G13, entity_id: sats, fiscal_years: [2024, 2025], slug: "ethics_training_periodicity_declared", kind: legal_floor, decision: "PISO-GLOBAL P1: G13 BR (corrected)",   # gerada (P1)
+     reason: "periodicidade declarada do treinamento = 'treinamentos periodicos' que o codigo deve prever (Novo Mercado art. 31); nao e criterio para nenhuma", effect: "ver tabela de niveis (docs/phase-3/04_RESPOSTA_AUDITORIA_V08.md)"}
+  - {indicator_id: S23, entity_id: smartfit, fiscal_years: [2024, 2025], slug: "whistleblowing_open_external#suppliers", kind: legal_floor, decision: "PISO-GLOBAL P1: S23 BR (corrected)",   # gerada (P1)
+     reason: "abertura do canal a publicos externos (clientes, fornecedores, terceiros) e obrigacao de listagem no BR (Regulamento do Novo Mercado art. 31: canal para denuncias internas e externas); piso em uma das seis = nao e criterio para nenhuma", effect: "ver tabela de niveis (docs/phase-3/04_RESPOSTA_AUDITORIA_V08.md)"}
+  - {indicator_id: S23, entity_id: basic-fit, fiscal_years: [2024, 2025], slug: "whistleblowing_open_external#suppliers_contractors", kind: legal_floor, decision: "PISO-GLOBAL P1: S23 BR (corrected)",   # gerada (P1)
+     reason: "abertura do canal a publicos externos (clientes, fornecedores, terceiros) e obrigacao de listagem no BR (Regulamento do Novo Mercado art. 31: canal para denuncias internas e externas); piso em uma das seis = nao e criterio para nenhuma", effect: "ver tabela de niveis (docs/phase-3/04_RESPOSTA_AUDITORIA_V08.md)"}
+  - {indicator_id: S23, entity_id: sats, fiscal_years: [2024, 2025], slug: "whistleblowing_open_external#customers", kind: legal_floor, decision: "PISO-GLOBAL P1: S23 BR (corrected)",   # gerada (P1)
+     reason: "abertura do canal a publicos externos (clientes, fornecedores, terceiros) e obrigacao de listagem no BR (Regulamento do Novo Mercado art. 31: canal para denuncias internas e externas); piso em uma das seis = nao e criterio para nenhuma", effect: "ver tabela de niveis (docs/phase-3/04_RESPOSTA_AUDITORIA_V08.md)"}
+  - {indicator_id: S23, entity_id: sats, fiscal_years: [2025], slug: "whistleblowing_open_external#stakeholders", kind: legal_floor, decision: "PISO-GLOBAL P1: S23 BR (corrected)",   # gerada (P1)
+     reason: "abertura do canal a publicos externos (clientes, fornecedores, terceiros) e obrigacao de listagem no BR (Regulamento do Novo Mercado art. 31: canal para denuncias internas e externas); piso em uma das seis = nao e criterio para nenhuma", effect: "ver tabela de niveis (docs/phase-3/04_RESPOSTA_AUDITORIA_V08.md)"}
+  - {indicator_id: S23, entity_id: viva-leisure, fiscal_years: [2025], slug: "whistleblowing_open_external#suppliers", kind: legal_floor, decision: "PISO-GLOBAL P1: S23 BR (corrected)",   # gerada (P1)
+     reason: "abertura do canal a publicos externos (clientes, fornecedores, terceiros) e obrigacao de listagem no BR (Regulamento do Novo Mercado art. 31: canal para denuncias internas e externas); piso em uma das seis = nao e criterio para nenhuma", effect: "ver tabela de niveis (docs/phase-3/04_RESPOSTA_AUDITORIA_V08.md)"}
+  - {indicator_id: S23, entity_id: planet-fitness, fiscal_years: [2024, 2025], slug: "whistleblowing_open_external#customers", kind: legal_floor, decision: "PISO-GLOBAL P1: S23 BR (corrected) + AD-3",   # decisao
+     reason: "Listen360 e plataforma de feedback de clientes, nao canal de denuncia (AD-3); mesmo que fosse, a abertura a externos e piso global (P1)", effect: "PF S23 nivel 2 -> 1 (2024 e 2025), igual a v0.3"}
+  - {indicator_id: G13, entity_id: basic-fit, fiscal_years: [2024, 2025], slug: "declares_no_ethics_training#insider_instruments", kind: partial_declaration, decision: "leitura 4 corrigida",   # decisao
+     reason: "declaracao restrita a 'these instruments' (politica de insiders); o mesmo trecho diz que os principios de conduta estao no onboarding e em outros treinamentos", effect: "sem conflito e sem nivel 0 por declaracao parcial"}
+  - {indicator_id: G27, entity_id: basic-fit, fiscal_years: [2025], slug: "declares_no_esg_in_variable_pay#climate", kind: partial_declaration, decision: "leitura 4 corrigida",   # decisao
+     reason: "declaracao restrita a clima/GEE; o mesmo texto cita a meta de relato de sustentabilidade do CFO", effect: "BF G27 2025 em conflito -> nivel 1"}
+  - {indicator_id: G27, entity_id: the-gym-group, fiscal_years: [2025], slug: "esg_metric_lti_weight_target#customers_social_impact", kind: context, decision: "AD-5",   # decisao
+     reason: "Social Value medido sobre um unico exercicio (FY2025) no PSP 2023; nao e metrica plurianual (a AD-11 nao o alcanca: Social Value nao e satisfacao nem frequencia de clientes)", effect: "TGG G27 2025 nivel 3 -> 2"}
+  - {indicator_id: G27, entity_id: the-gym-group, fiscal_years: [2024, 2025], slug: "esg_metric_sti_weight_target#customers_social_impact", kind: context, decision: "AD-11 (Y-4)",   # decisao
+     reason: "'% de membros com 4+ visitas por mes' e metrica de clientes (frequencia de visitas); metrica de clientes nao conta como metrica ESG de remuneracao para nenhuma empresa", effect: "nenhum no nivel (o engajamento de empregados #workforce sustenta o nivel 2); sai do suporte do nivel"}
+  - {indicator_id: G27, entity_id: viva-leisure, fiscal_years: [2025], slug: "esg_element_unmeasurable", kind: context, decision: "AD-1",   # decisao
+     reason: "unica fonte e a Diversity Policy; o Remuneration Report FY2025 nao confirma conteudo nem peso", effect: "Viva G27 2025 nivel 1 -> sem nivel (not_verifiable)"}
+  - {indicator_id: G39, entity_id: smartfit, fiscal_years: [2024, 2025], slug: "board_esg_oversight_assigned#audit_committee", kind: context, decision: "AD-2 (mantida para este trecho)",   # decisao
+     reason: "FRE: 'riscos que possam afetar a sua sustentabilidade' = continuidade do negocio; ESG nao nomeado. O nivel 1 da Smart Fit vem do RS (observacao #board, lote .c12), nao deste trecho", effect: "nenhum no nivel desde o lote .c12 (SF G39 = 1 pelo #board)"}
+  - {indicator_id: G39, entity_id: planet-fitness, fiscal_years: [2025], slug: "esg_reporting_frequency_defined#climate", kind: context, decision: "AD-9",   # decisao
+     reason: "Climate Resilience Summary 2025 declara dados do FY2024", effect: "nenhum"}
+  - {indicator_id: E19, entity_id: sats, fiscal_years: [2024], slug: "ghg_target_base_year", kind: context, decision: "AD-1 e AD-8 (decisao de fronteira, Y-13)",   # decisao
+     reason: "ano-base 2022 e o das contas de GEE (p.51); a frase da meta (p.36) nao declara ano-base; no AR2025 a meta passa a citar 2022. Cenario com a celula aceita no motor", effect: "SATS E19 2024 nivel 1 -> sem nivel (not_verifiable)"}
+  - {indicator_id: S38, entity_id: the-gym-group, fiscal_years: [2024, 2025], slug: "supplier_social_findings_remediation_disclosed#findings", kind: context, decision: "AD-6",   # decisao
+     reason: "zero declarado sem base avaliada", effect: "nenhum (sem cobertura quantificada)"}
+  - {indicator_id: S38, entity_id: sats, fiscal_years: [2025], slug: "supplier_social_findings_remediation_disclosed#findings", kind: context, decision: "AD-6 (reclassificada: na v0.3 era legal_floor)",   # decisao
+     reason: "'nao identificamos impactos adversos' sem base avaliada nao e achado medido (AD-6); o relato da Apenhetsloven e obrigacao de DIVULGACAO (P2), que nao retira fato", effect: "nenhum (celula sem passada registrada)"}
+  # ---- FIM DO BLOCO GERADO ----
+
+not_excluded_on_purpose:
+  # Observações discutidas e MANTIDAS como critério.
+  - "G24 declares_no_esg_targets#activity_only (PF 2024), #energy_activity e #water_activity (SF 2024), #non_quantified_targets_only (SATS 2024 e 2025): o qualificador descreve exatamente o conteúdo do nível 0 ('só metas não quantificadas ou de atividade'); não é declaração de escopo parcial."
+  - "[v0.4: SUPERADA pela AD-11 — a métrica de visitas de membros passou a criterion_exclusions] G27 The Gym Group: % de membros com 4+ visitas/mês (#customers_social_impact) e escore de engajamento de empregados (#workforce) no STI, com peso e meta: métricas ESG de resultado (nível 2), com marca."
+  - "v0.4: G27 The Gym Group 2024 esg_metric_lti_weight_only#customers_social_impact (Social Value, peso 20%, meta não localizada): Social Value não é satisfação nem frequência de clientes; a AD-11 não o alcança. Sem efeito de nível (o #workforce dá o nível 2)."
+  - "v0.4: G13 SATS ethics_training_coverage_quantified (100% das funções de alto risco): P2 — fato executado, conta como evidência de execução (nível 1); não alcança o nível 2 (perímetro estreito, AD-13)."
+  - "v0.4: G39 Smart Fit board_esg_oversight_assigned#board 2024 e 2025 (RS, lote .c12): atende à R-G39-1 via (ii); as versões homônimas com source cvm-fre estão rejeitadas em Silver e o motor já as ignora."
+  - "v0.4: S23 whistleblowing_third_party_operated (atributo a) de Smart Fit e Planet Fitness: não é exigido em nenhuma jurisdição; continua critério."
+  - "v0.4: G39 ctx_esg_executive_title_includes_esg (Smart Fit: diretora estatutária 'Jurídica, Compliance, Proteção de Dados e ESG'; Basic-Fit: 'Director of Treasury, IR and Sustainability') e ctx_esg_reporting_annual_governance_meetings (Smart Fit 2024, 'reuniões anuais'): gravados como contexto pelos coletores e NÃO lidos pelo motor; a simetria deles com o 'informed annually' da Basic-Fit (lido como periodicidade) e com o cargo aceito da The Gym Group é QUESTÃO ABERTA ao architect (pode levar Basic-Fit e Smart Fit ao nível 2 ou 3 em 2024): não decidida nesta versão."
+  - "G39 The Gym Group 2025: Chief Property Officer com responsabilidade diária por riscos climáticos atende 'cargo executivo nomeado responsável' (o critério não exige que ele faça o reporte)."
+  - "G39 Basic-Fit: 'Director of Treasury, IR and Sustainability' só no diagrama (gravado como ctx_ pelo coletor): não é cargo nomeado responsável; a BF fica no nível 1 apesar da periodicidade anual."
+  - "S38 SATS 2024: #high_risk_suppliers (3 fornecedores de alto risco) é identificação de risco, não impacto adverso encontrado; o motor já não o lê como #findings."
+  - "E19 Basic-Fit 2025: compromisso com a SBTi sem meta quantificada não atinge o nível 1 (o nível 2 exige o 1): nível 0."
+
+# ------------------------------------------------------------------ v0.3: LEITURAS DO MOTOR --
+engine_readings_review:
+  # Revisão escrita das leituras adotadas pelo data-engineer (src/seib/scoring/rubrics.py). A lista
+  # numerada citada pelo architect não está em tests/ nem em src/; a numeração abaixo segue a ordem do
+  # docstring (1 a 5) e dos comentários do código (6 a 11). Se a numeração do relatório do
+  # data-engineer for outra, vale o conteúdo.
+  - n: 1
+    reading: "nível = maior N cuja regra level_N é satisfeita; níveis inferiores não exigidos literalmente"
+    verdict: CONFIRMADA
+    note: "As regras que exigem cumulatividade já a escrevem (E19, S23, S38, G39). G27: níveis 1 e 2 mutuamente exclusivos por desenho. E19: nível 3 sem o 2 literal é correto (meta validada pressupõe compromisso)."
+  - n: 2
+    reading: "'presente' = value_bool true ou value_num (qualquer valor); false = ausência declarada"
+    verdict: CORRIGIDA_EM_PARTE
+    note: "value_num = 0 não pode satisfazer critério positivo de magnitude. Pedido C-2: para supplier_social_assessment_coverage_quantified, supplier_social_findings_remediation_disclosed#*, supplier_social_capacity_programme_coverage e ethics_training_coverage_quantified, exigir value_num > 0; #findings = 0 só conta com base avaliada declarada. Sem efeito no lote .c11 depois das exclusões."
+  - n: 3
+    reading: "observação com 'legal_floor:' em comparability_flags não conta, em qualquer rubrica"
+    verdict: CONFIRMADA
+    note: "Os coletores usaram o token nas aberturas a fornecedores (S23: SF, TGG, Viva). Para os pisos desta versão o token não está em Silver: daí criterion_exclusions."
+  - n: 4
+    reading: "conflito genérico: qualquer declares_no_* com nível >= 1 no mesmo exercício -> in_conflict"
+    verdict: CORRIGIDA
+    note: "Declaração com qualificador que RESTRINGE o escopo (BF G13 #insider_instruments, BF G27 #climate) não é declaração de ausência do critério inteiro: não gera conflito nem nível 0. O casamento por slug-base também faz a declaração parcial disparar o nível 0 (BF G13 2024). Conflito restrito a (a) regra explícita do E19 e (b) declares_no_* sem qualificador, ou com qualificador de conteúdo do nível 0 (G24), junto com nível >= 1. C-1 (exclusões) resolve os casos atuais; C-3 (regra) evita recorrência."
+  - n: 5
+    reading: "nível >= 2 com QUALQUER observação da célula sem verification_status confirmed -> PROVISÓRIO"
+    verdict: CORRIGIDA_SEM_EFEITO
+    note: "Especificação §3 Passo 2.3 e criteria_input.second_reading: 'observações que sustentam os critérios do nível'. Usar as observações efetivamente usadas pelos critérios do nível disparado. Sem efeito hoje (todas as observações .c11 são ai_extracted sem verificação). Pedido C-4, baixa prioridade."
+  - n: 6
+    reading: "G27: métrica com qualificador fora de G24 + 'climate' (ou sem qualificador) é rejeitada"
+    verdict: CONFIRMADA
+    note: "Token de clima fixado como 'climate'. Os coletores usaram energy, workforce e customers_social_impact (admitidos)."
+  - n: 7
+    reading: "G13 nível 3: variante 'nota de cobertura >= 90% do quadro total' não é lida"
+    verdict: CONFIRMADA
+    note: "Leitura conservadora mantida (só perimeter = group). Nenhum caso no lote .c11."
+  - n: 8
+    reading: "S38 transitório: slug sem qualificador com value_num sustenta até o nível 2"
+    verdict: CONFIRMADA
+    note: "Qualificadores usados: #findings; #high_risk_suppliers (não é achado: correto não ler); #suppliers_assessed_count no slug de cobertura (lido como cobertura: correto pela AD-6)."
+  - n: 9
+    reading: "S23 nível 0 com marca 'atributos não mencionados' sem whistleblowing_channel_operator_internal"
+    verdict: CONFIRMADA
+  - n: 10
+    reading: "nível 0 só sem nenhum nível >= 1"
+    verdict: CONFIRMADA
+  - n: 11
+    reading: "célula com passada e sem observação de critério: not_disclosed se coverage_note not_available, senão not_collected"
+    verdict: CORRIGIDA_SEM_EFEITO_NA_NOTA
+    note: "Com passada registrada, as seções foram lidas: silêncio é not_disclosed, nunca not_collected (pedido C-5). Só muda o rótulo de ausência."
+
+changes_from_v0_2:
+  - "version 0.2.0 -> 0.3.0; legal_floor_status por rubrica × jurisdição (11 confirmed, 9 corrected, 22 unverified), lidos de legal_floors_v0.1.yaml."
+  - "esrs_regime: Basic-Fit voluntária (AR2025 p.28 conferida; AR2024 p.28 não conferida); SATS obrigatória com vigência a confirmar."
+  - "S23 BR: Novo Mercado art. 31 -> atributo (b) nunca conta para a Smart Fit (teto estrutural 1, assimetria registrada). S23 NL: abertura a fornecedores não é piso (sem efeito)."
+  - "G13 BR: nível 1 da Smart Fit exige execução no exercício. G13 sob ESRS obrigatório (SATS): % de funções em risco e frequência são piso; nível 2 exige perímetro mais amplo."
+  - "G39 NL/NO: assimetria de divulgação GOV-1/GOV-2 registrada; nenhum critério retirado; regra única para mandato de comitê de auditoria."
+  - "S38 NO: narrativa e 'zero impactos' são piso; regra geral para #findings = 0."
+  - "G24/E19: meta sem ano-base declarado para a meta não conta."
+  - "G27: LTI com métrica de um único exercício tem teto 2; elemento só de política é contexto; métricas de engajamento aceitas com marca."
+  - "Novos blocos: esrs_regime, architect_decisions, criterion_exclusions, not_excluded_on_purpose, engine_readings_review."
+  - "Escala, mapa fixo (0/33,3/66,7/100), level_rules e collection_sections inalterados."
+
+# ------------------------------------------------------------------ v0.4: PEDIDOS DE CÓDIGO --
+code_change_requests_v0_4:
+  # Regras novas de nível que criterion_exclusions NÃO expressa (ou só expressa para o lote atual). Destino:
+  # data-engineer, via architect. Arquivo: src/seib/scoring/rubrics.py. O esg-specialist não altera src/.
+  - id: R-1
+    rule: "Piso global P1 independente de lote (S23 atributo b; G13 descrito/periodicidade)."
+    change: >-
+      _s23: retirar o atributo (b) — `b = []` (deixar de ler whistleblowing_open_external#customers); level_0 passa
+      a `whistleblowing_channel_described AND NOT a`; level_2/level_3 sem caminho. _g13: level_1 deixa de aceitar
+      ethics_training_described (só ethics_training_coverage_quantified com value_num > 0).
+    today: "Expresso por criterion_exclusions geradas (17 entradas). Sem a mudança, observação nova desses slugs em lote futuro voltaria a contar até o script ser reexecutado."
+    effect_on_current_data: nenhum (as exclusões geradas já produzem o mesmo resultado)
+  - id: R-2
+    rule: "G13 nível 2 com perímetro majoritário (Y-8, AD-13)."
+    change: >-
+      _g13: `declared = [r for r in q if perimeter(r) == "group" or share(r) > 50]`, onde share(r) é o value_num de
+      uma observação ethics_training_perimeter_workforce_share na célula (slug a criar pelo dono do vocabulário;
+      enquanto não existir, só perimeter = "group" atinge o nível 2).
+    today: "NÃO expressável por criterion_exclusions: excluir a observação de cobertura retira também o nível 1 (a única evidência de execução). Sem a mudança, Planet Fitness 2025, Smart Fit 2024/2025 e SATS 2024/2025 saem no nível 2."
+    effect_on_current_data: "Com a mudança (simulada em memória, docs/phase-3/04 §Simulação): 2025 PF, SF e SATS no nível 1 (as três empresas com nível no mesmo nível -> G13 retirado por empate; TGG, BF e Viva sem nível); 2024 idem -> retirado. Sem a mudança (motor 0.8.1 + exclusões): 2025 PF, SF, SATS no nível 2 (empate -> retirado, mesma nota final); 2024 PF 1, SF 2, SATS 2 -> G13 pontua como indicativo (3 pares), e a nota ESG 2024 muda (SATS 50,83 em vez de 47,49; SF 20,65 em vez de 15,88)."
+  - id: R-3
+    rule: "G13 nível 3 sem periodicidade declarada (P1)."
+    change: "_g13: level_3 = `top` (value_num >= 90 e perimeter = group), sem exigir ethics_training_periodicity_declared."
+    today: "Sem a mudança o nível 3 fica inatingível (periodicidade excluída por P1)."
+    effect_on_current_data: nenhum (nenhuma empresa tem >= 90% com perímetro group)
+  - id: R-4
+    rule: "G27: métrica de clientes nunca é ESG (AD-11), independente de lote."
+    change: "Opcional: criar qualificador distinto para métrica de clientes (ex.: #customers_engagement) e rejeitá-lo em _g27, mantendo #customers_social_impact para impacto social. Pedido ao dono do vocabulário."
+    today: "Expresso por criterion_exclusions (TGG #customers_social_impact no STI)."
+    effect_on_current_data: nenhum
+
+changes_from_v0_3:
+  - "version 0.3.0 -> 0.4.0; previous_version = rubrics_v0.3.yaml (objeto auditado, sem edição)."
+  - "legal_floor_rule_v0_4 (Y-7, decisão 1): piso legal GLOBAL. P1 (obrigação de ter/fazer) retira o elemento para as seis; P2 (só divulgar) não retira fato. Células unverified continuam pontuando, com marca."
+  - "S23: atributo (b) retirado para as seis (P1, BR); nível 1 = atributo (a); níveis 2 e 3 sem caminho (teto 1 para todas); nível 0 por evidência positiva de canal (Y-5, AD-14)."
+  - "G13: nível 1 = execução quantificada (P1 global); nível 2 = perímetro majoritário (Y-8, AD-13); nível 3 sem periodicidade (P1); exclusão da SATS (G1-3 21(b)) retirada (P2)."
+  - "G27: métrica de clientes não é ESG para ninguém (Y-4, AD-11); TGG fica com o engajamento de empregados."
+  - "G39: nível 1 reescrito como regra única R-G39-1 com duas vias (mandato ou arranjo de reporte/aprovação); Smart Fit 2024 e 2025 no nível 1 pelos textos do RS (lote .c12) (Y-3); GOV-1/GOV-2 tratados por P2."
+  - "E19 SATS 2024: exclusão mantida como decisão de fronteira (Y-13, AD-15). D3 mantida com marca (Y-14, AD-16)."
+  - "criterion_exclusions: 14 -> 28 entradas (17 geradas por P1 + 11 de decisão); comentários obsoletos sobre o motor não ler o bloco corrigidos (Y-16)."
+  - "Novos blocos: legal_floor_rule_v0_4, code_change_requests_v0_4; AD-11 a AD-16."
+  - "Escala, mapa fixo (0/33,3/66,7/100) e collection_sections inalterados; level_rules do S23 e do G13 reescritas (o motor 0.8.0 ainda aplica as antigas: ver R-1 a R-3)."

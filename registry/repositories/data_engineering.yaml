@@ -1,0 +1,298 @@
+entries:
+  - id: duckdb
+    name: DuckDB
+    entry_type: library
+    category: data_engineering
+    provider: DuckDB Foundation / DuckDB Labs
+    url: https://github.com/duckdb/duckdb
+    repository: https://github.com/duckdb/duckdb
+    code_openness: open_source
+    code_license: MIT
+    data_openness: not_applicable
+    data_license: null
+    access_type: local_library
+    authentication: none
+    cost: free
+    geographic_coverage: não se aplica (ferramenta)
+    historical_coverage: não se aplica (ferramenta)
+    update_frequency: releases periódicos
+    related_indicators: []
+    storage_permission: not_applicable
+    redistribution_permission: not_applicable
+    repo_activity: active
+    repo_activity_note: "API do GitHub em 2026-11-16: pushed_at 2026-11-16, último release v2.0.0 (2026-10-21), archived=false, 43104 estrelas, C++."
+    integration_status: under_evaluation
+    priority: P0
+    last_verified: 2026-11-16
+    verification_status: verified
+    evidence:
+      - url: https://api.github.com/repos/duckdb/duckdb
+        note: Licença MIT, archived=false, pushed_at 2026-11-16.
+        accessed: 2026-11-16
+      - url: https://api.github.com/repos/duckdb/duckdb/releases/latest
+        note: Último release v2.0.0 em 2026-10-21.
+        accessed: 2026-11-16
+    limitations: >-
+      Release principal v2.0.0 recente (2026-10-21): verificar compatibilidade de formato
+      de banco e extensões antes de fixar versão. Suporte a Windows e comportamento com
+      Parquet não foram testados nesta pesquisa (não instalado).
+    notes: >-
+      Adotar como motor analítico local nas Fases 2/3 (consulta sobre Parquet, camadas
+      Silver/Gold), sujeito à decisão do Architect e a ADR de dependência. Candidato
+      central da arquitetura de armazenamento.
+
+  - id: polars
+    name: Polars
+    entry_type: library
+    category: data_engineering
+    provider: Polars (pola-rs)
+    url: https://github.com/pola-rs/polars
+    repository: https://github.com/pola-rs/polars
+    code_openness: open_source
+    code_license: MIT
+    data_openness: not_applicable
+    data_license: null
+    access_type: local_library
+    authentication: none
+    cost: free
+    geographic_coverage: não se aplica (ferramenta)
+    historical_coverage: não se aplica (ferramenta)
+    update_frequency: releases periódicos
+    related_indicators: []
+    storage_permission: not_applicable
+    redistribution_permission: not_applicable
+    repo_activity: active
+    repo_activity_note: "API do GitHub em 2026-11-16: pushed_at 2026-11-16, último release py-2.1.0 (2026-10-25), archived=false, 40350 estrelas, Rust (bindings Python)."
+    integration_status: under_evaluation
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: verified
+    evidence:
+      - url: https://api.github.com/repos/pola-rs/polars
+        note: Licença MIT, archived=false, pushed_at 2026-11-16.
+        accessed: 2026-11-16
+      - url: https://api.github.com/repos/pola-rs/polars/releases/latest
+        note: Último release py-2.1.0 em 2026-10-25.
+        accessed: 2026-11-16
+    limitations: >-
+      Versão major 2.x recente: possíveis quebras de API. Sobreposição funcional com
+      DuckDB e pandas; adotar vários aumenta a superfície de dependências. Suporte a
+      Windows e peso de instalação não testados (não instalado).
+    notes: >-
+      Avaliar na Fase 3 como DataFrame para transformações quando SQL/DuckDB não for
+      adequado. Não adotar por padrão: começar só com DuckDB e acrescentar Polars se
+      houver necessidade demonstrada.
+
+  - id: pandera
+    name: Pandera
+    entry_type: library
+    category: data_engineering
+    provider: Union.ai (unionai-oss)
+    url: https://github.com/unionai-oss/pandera
+    repository: https://github.com/unionai-oss/pandera
+    code_openness: open_source
+    code_license: MIT
+    data_openness: not_applicable
+    data_license: null
+    access_type: local_library
+    authentication: none
+    cost: free
+    geographic_coverage: não se aplica (ferramenta)
+    historical_coverage: não se aplica (ferramenta)
+    update_frequency: releases periódicos
+    related_indicators: []
+    storage_permission: not_applicable
+    redistribution_permission: not_applicable
+    repo_activity: active
+    repo_activity_note: "API do GitHub em 2026-11-16: pushed_at 2026-11-14, último release v0.36.0 (2026-11-10), archived=false, 4526 estrelas, Python."
+    integration_status: under_evaluation
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: verified
+    evidence:
+      - url: https://api.github.com/repos/unionai-oss/pandera
+        note: Licença MIT, archived=false, pushed_at 2026-11-14.
+        accessed: 2026-11-16
+      - url: https://api.github.com/repos/unionai-oss/pandera/releases/latest
+        note: Último release v0.36.0 em 2026-11-10.
+        accessed: 2026-11-16
+    limitations: >-
+      Versão 0.x (API ainda pode mudar). Suporte a backends (pandas/polars) e validação
+      direta sobre DuckDB não foram verificados. Sobreposição parcial com validações do
+      Pydantic e com testes do dbt.
+    notes: >-
+      Avaliar na Fase 3 para contratos de dados (validação de DataFrames Silver). Decidir
+      após definir o DataFrame padrão (pandas ou Polars).
+
+  - id: dagster
+    name: Dagster
+    entry_type: library
+    category: data_engineering
+    provider: Dagster Labs
+    url: https://github.com/dagster-io/dagster
+    repository: https://github.com/dagster-io/dagster
+    code_openness: open_source
+    code_license: Apache-2.0
+    data_openness: not_applicable
+    data_license: null
+    access_type: local_library
+    authentication: none
+    cost: free
+    geographic_coverage: não se aplica (ferramenta)
+    historical_coverage: não se aplica (ferramenta)
+    update_frequency: releases frequentes
+    related_indicators: []
+    storage_permission: not_applicable
+    redistribution_permission: not_applicable
+    repo_activity: active
+    repo_activity_note: "API do GitHub em 2026-11-16: pushed_at 2026-11-13, último release 1.13.30 (2026-11-12), archived=false, 16428 estrelas, Python."
+    integration_status: deferred
+    priority: P3
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://api.github.com/repos/dagster-io/dagster
+        note: Licença Apache-2.0, archived=false, pushed_at 2026-11-13.
+        accessed: 2026-11-16
+      - url: https://api.github.com/repos/dagster-io/dagster/releases/latest
+        note: Último release 1.13.30 em 2026-11-12.
+        accessed: 2026-11-16
+    limitations: >-
+      Peso das dependências, suporte a Windows e necessidade de serviços (daemon, UI) não
+      foram verificados (não instalado); hipótese: orquestrador completo é excessivo para
+      plataforma local-first em fase inicial.
+    notes: >-
+      Adiar. Reavaliar apenas se pipelines recorrentes com dependências complexas se
+      tornarem necessários (pós-Fase 3). Até lá, scripts versionados e CLI bastam.
+
+  - id: dbt-core
+    name: dbt (antigo dbt-core)
+    entry_type: library
+    category: data_engineering
+    provider: dbt Labs
+    url: https://github.com/dbt-labs/dbt
+    repository: https://github.com/dbt-labs/dbt
+    code_openness: open_source
+    code_license: Apache-2.0
+    data_openness: not_applicable
+    data_license: null
+    access_type: local_library
+    authentication: none
+    cost: free
+    geographic_coverage: não se aplica (ferramenta)
+    historical_coverage: não se aplica (ferramenta)
+    update_frequency: releases frequentes
+    related_indicators: []
+    storage_permission: not_applicable
+    redistribution_permission: not_applicable
+    repo_activity: active
+    repo_activity_note: "dbt-labs/dbt-core redireciona (HTTP 301) para dbt-labs/dbt. Em 2026-11-16: pushed_at 2026-11-16, archived=false, 14175 estrelas, linguagem Rust (main); release latest v1.12.7 (2026-11-12, página de releases)."
+    integration_status: deferred
+    priority: P3
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://github.com/dbt-labs/dbt-core/releases/latest
+        note: Redireciona (301) para https://github.com/dbt-labs/dbt/releases/latest, confirmando a mudança do repositório; release latest v1.12.7 em 2026-11-12.
+        accessed: 2026-11-16
+      - url: https://raw.githubusercontent.com/dbt-labs/dbt/HEAD/README.md
+        note: A branch main contém o código Apache-2.0 do dbt v2.0 (reescrita em Rust); a implementação Python v1 está na branch 1.latest; Windows x86-64 suportado, ARM não; a distribuição dbt tem licença de produto própria.
+        accessed: 2026-11-16
+      - url: https://raw.githubusercontent.com/dbt-labs/dbt/HEAD/LICENSE
+        note: Arquivo LICENSE do repositório atual é Apache License 2.0 (a API de busca do GitHub também reporta Apache-2.0).
+        accessed: 2026-11-16
+    limitations: >-
+      Dados de repositório vieram da API de busca e das páginas do GitHub (limite anônimo
+      da API de repositório esgotado). Repositório em transição: main agora é dbt v2.0 em
+      Rust e o v1 Python vive na branch 1.latest; a distribuição oficial dbt é regida por
+      licença de produto separada (README). Compatibilidade do v1/v2 com DuckDB não foi
+      verificada. Windows ARM não suportado.
+    notes: >-
+      Adiar. A camada de transformação SQL poderia usar dbt com DuckDB nas Fases 3/4, mas
+      a transição v1/v2 e o aviso de licença de distribuição exigem avaliação própria
+      (ADR) antes de adotar. Pode-se começar com SQL versionado puro.
+
+  - id: dlt
+    name: dlt (data load tool)
+    entry_type: library
+    category: data_engineering
+    provider: dltHub
+    url: https://github.com/dlt-hub/dlt
+    repository: https://github.com/dlt-hub/dlt
+    code_openness: open_source
+    code_license: Apache-2.0
+    data_openness: not_applicable
+    data_license: null
+    access_type: local_library
+    authentication: none
+    cost: free
+    geographic_coverage: não se aplica (ferramenta)
+    historical_coverage: não se aplica (ferramenta)
+    update_frequency: releases periódicos
+    related_indicators: []
+    storage_permission: not_applicable
+    redistribution_permission: not_applicable
+    repo_activity: active
+    repo_activity_note: "API do GitHub em 2026-11-16: pushed_at 2026-11-16, último release 1.32.0 (2026-10-29), archived=false, 6097 estrelas, Python."
+    integration_status: under_evaluation
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://api.github.com/repos/dlt-hub/dlt
+        note: Licença Apache-2.0, archived=false, pushed_at 2026-11-16.
+        accessed: 2026-11-16
+      - url: https://api.github.com/repos/dlt-hub/dlt/releases/latest
+        note: Último release 1.32.0 em 2026-10-29.
+        accessed: 2026-11-16
+      - url: https://raw.githubusercontent.com/dlt-hub/dlt/HEAD/README.md
+        note: Biblioteca Python para carga de dados; suporta Python 3.10 a 3.14 (3.14 experimental para alguns extras).
+        accessed: 2026-11-16
+    limitations: >-
+      Telemetria, destinos suportados (incluindo DuckDB) e comportamento no Windows não
+      foram verificados (não instalado). Esquema e metadados gerados pelo dlt precisam ser
+      conciliados com a exigência de proveniência do projeto.
+    notes: >-
+      Avaliar na Fase 3 como mecanismo de ingestão incremental para a camada Bronze,
+      comparando com scripts próprios e com o brasa. Verificar telemetria antes de adotar.
+
+  - id: pydantic
+    name: Pydantic
+    entry_type: library
+    category: data_engineering
+    provider: Pydantic
+    url: https://github.com/pydantic/pydantic
+    repository: https://github.com/pydantic/pydantic
+    code_openness: open_source
+    code_license: MIT
+    data_openness: not_applicable
+    data_license: null
+    access_type: local_library
+    authentication: none
+    cost: free
+    geographic_coverage: não se aplica (ferramenta)
+    historical_coverage: não se aplica (ferramenta)
+    update_frequency: releases frequentes
+    related_indicators: []
+    storage_permission: not_applicable
+    redistribution_permission: not_applicable
+    repo_activity: active
+    repo_activity_note: "API do GitHub em 2026-11-16: pushed_at 2026-11-16, último release v2.14.3 (2026-11-05), archived=false, 29523 estrelas, Python."
+    integration_status: under_evaluation
+    priority: P0
+    last_verified: 2026-11-16
+    verification_status: verified
+    evidence:
+      - url: https://api.github.com/repos/pydantic/pydantic
+        note: Licença MIT, archived=false, pushed_at 2026-11-16.
+        accessed: 2026-11-16
+      - url: https://api.github.com/repos/pydantic/pydantic/releases/latest
+        note: Último release v2.14.3 em 2026-11-05.
+        accessed: 2026-11-16
+    limitations: >-
+      Já usado pelo schema do registry (src/seib/registry/models.py); under_evaluation
+      reflete apenas a decisão formal de adoção para as demais camadas (contratos
+      Bronze/Silver/Gold). Nenhum risco de licença identificado (MIT).
+    notes: >-
+      Já é dependência do projeto (registry). Adotar como padrão de modelos e validação de
+      contratos nas Fases 2/3, formalizando a justificativa em ADR/pyproject.

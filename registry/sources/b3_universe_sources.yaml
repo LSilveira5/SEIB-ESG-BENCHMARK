@@ -1,0 +1,340 @@
+# Fontes do universo B3 ajustado (docs/phase-2/05_B3_UNIVERSE.md). Verificado em 2026-11-16; permissões não verificadas = unknown.
+entries:
+  - id: cvm-fca
+    name: "CVM — Dados Abertos — Cias Abertas, FCA (Formulário Cadastral)"
+    entry_type: dataset
+    category: regulatory
+    provider: "CVM (Comissão de Valores Mobiliários)"
+    url: "https://dados.cvm.gov.br/dataset/cia_aberta-doc-fca"
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: open_with_conditions
+    data_license: "ODbL-1.0"
+    access_type: public_download
+    authentication: none
+    cost: free
+    geographic_coverage: "Brasil (companhias abertas registradas na CVM)"
+    historical_coverage: "ZIPs anuais 2021-2026 (últimos cinco anos)"
+    update_frequency: "semanal (inclui reapresentações)"
+    related_indicators: []
+    storage_permission: allowed_with_conditions
+    redistribution_permission: allowed_with_conditions
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: "https://dados.cvm.gov.br/dataset/cia_aberta-doc-fca"
+        note: "Página do dataset declara ODbL, atualização semanal, nove tabelas temáticas e ZIPs anuais 2021-2026 com dicionário de dados."
+        accessed: 2026-11-16
+      - url: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/FCA/DADOS/fca_cia_aberta_2026.zip"
+        note: "ZIP 2026 lido: tabela valor_mobiliario traz Codigo_Negociacao, Mercado, Segmento e datas de negociação por CNPJ."
+        accessed: 2026-11-16
+    limitations: "Usado só para confirmar tickers e segmento de listagem do universo B3 ajustado; nenhuma observação ESG vem dele. Dado autodeclarado; alguns códigos vêm malformados (ex.: Marisa Lojas). Condições da ODbL (atribuição, share-alike) a tratar em decisão de armazenamento."
+    notes: "ZIP 2026 baixado em 2026-11-16 para o piloto; origem de tickers do universo (docs/phase-2/05_B3_UNIVERSE.md)."
+
+  - id: b3-listed-companies
+    name: "B3 — Empresas Listadas (página e serviço de dados da página)"
+    entry_type: data_source
+    category: financial_market
+    provider: "B3 S.A. — Brasil, Bolsa, Balcão"
+    url: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesPage/"
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: "Companhias listadas na B3"
+    historical_coverage: "posição corrente"
+    update_frequency: "contínua (não verificada)"
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/"
+        note: "Serviço consultado em 2026-11-16, um código CVM por vez (48 empresas + referências): devolve ticker, ISIN, classificação setorial B3 (setor/subsetor/segmento), atividade, segmento de listagem e hasQuotation. Serviço não documentado publicamente."
+        accessed: 2026-11-16
+    limitations: "Endpoint interno da página, sem documentação nem termos de uso localizados: NÃO é API documentada. Permissões de armazenamento/redistribuição desconhecidas; uso restrito a conferência pontual de tickers e classificação setorial, sem coleta em massa. Descrição de atividade às vezes truncada ou vazia. Sem robots.txt (HTTP 404) e sem termos de uso localizados."
+    notes: "Fonte da classificação setorial B3 usada no universo B3 ajustado."
+
+  - id: b3-ico2
+    name: "B3 — Índice Carbono Eficiente (ICO2 B3)"
+    entry_type: data_source
+    category: sustainable_finance
+    provider: "B3 S.A. — Brasil, Bolsa, Balcão"
+    url: "https://www.b3.com.br/pt_br/market-data-e-indices/indices/indices-de-sustentabilidade/indice-carbono-eficiente-ico2-b3.htm"
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: "Companhias do IBrA B3 que aderem e reportam inventário de GEE"
+    historical_coverage: "carteiras anuais; 2026 com 65 companhias"
+    update_frequency: "carteira anual, rebalanceamento quadrimestral"
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: "https://www.b3.com.br/pt_br/market-data-e-indices/indices/indices-de-sustentabilidade/indice-carbono-eficiente-ico2-b3.htm"
+        note: "Página lida: descreve o índice e remete a 'Composição da carteira' em página separada; não lista empresas nem notas; sem termos de uso na página."
+        accessed: 2026-11-16
+      - url: "https://www.b3.com.br/pt_br/noticias/companhias-listadas-avancam-em-eficiencia-climatica-aponta-nova-carteira-do-indice-carbono-eficiente-ico2-b3-para-2026.htm"
+        note: "Release 2026 lido: 65 companhias; cita nominalmente só destaques (14 que cumprem as 10 práticas, incluindo Lojas Renner; 10 melhores coeficientes emissões/receita); lista completa e pesos não aparecem; sem termos de uso."
+        accessed: 2026-11-16
+    limitations: "A composição completa não foi vista em primeira mão (a página de composição devolveu erro HTTP 500 numa tentativa por URL deduzida; link do menu não seguido). Notas por empresa não localizadas (coeficiente emissão/receita só para o top 10). Termos de uso e permissões desconhecidos. Pendência D-14 (conteúdo do ISE) segue com o usuário."
+    notes: "Só registro; nada coletado."
+
+  - id: b3-ise-carteira-e-esg-workspace
+    name: "B3 — Carteira ISE B3 e plataforma ESG Workspace (notas por empresa)"
+    entry_type: data_source
+    category: sustainable_finance
+    provider: "B3 S.A. — Brasil, Bolsa, Balcão"
+    url: "https://borainvestir.b3.com.br/noticias/esg/b3-divulga-nova-carteira-do-indice-de-sustentabilidade-empresarial-ise-b3-para-2026/"
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: unknown
+    cost: free
+    geographic_coverage: "Companhias listadas participantes do questionário ISE"
+    historical_coverage: "carteira 2026 (divulgada em 2026-05-04): 69 de 89 participantes"
+    update_frequency: "carteira anual (maio a abril)"
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: "https://www.b3.com.br/pt_br/market-data-e-indices/indices/indices-de-sustentabilidade/indice-de-sustentabilidade-empresarial-ise-b3.htm"
+        note: "Página lida: descreve a metodologia, remete a 'Composição da carteira' em página separada e diz que scores e dados ficam na plataforma ESG Workspace, que exige cadastro; sem termos de uso."
+        accessed: 2026-11-16
+      - url: "https://borainvestir.b3.com.br/noticias/esg/b3-divulga-nova-carteira-do-indice-de-sustentabilidade-empresarial-ise-b3-para-2026/"
+        note: "Release 2026 lido: 69 companhias, nota de corte 65,66; sem lista nominal nem notas por empresa; resultados de todos os participantes só no ESG Workspace (esgworkspace.b3.com.br, não acessado)."
+        accessed: 2026-11-16
+    limitations: "Lista nominal da carteira não vista em primeira mão; notas por empresa só em plataforma com cadastro (não acessada; criação de conta fora do escopo). Termos de uso desconhecidos. Complementa b3-ise-b3 e fw-ise-b3-metodologia já no registry."
+    notes: "Só registro; D-14 continua com o usuário. A URL catalogada é o release da carteira 2026 (lido); a página institucional do índice, que também descreve o ESG Workspace, é a mesma de b3-ise-b3 e não é duplicada aqui."
+
+  - id: renner-ri-sustentabilidade
+    name: "Lojas Renner — Relatório Anual 2025 (site corporativo)"
+    entry_type: data_source
+    category: corporate_disclosure
+    provider: "Lojas Renner"
+    url: "https://www.lojasrennersa.com.br/relatorio-anual-2025/"
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: "Companhia e subsidiárias (escopo do relatório não verificado)"
+    historical_coverage: "ver página"
+    update_frequency: "anual"
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: "https://www.lojasrennersa.com.br/relatorio-anual-2025/"
+        note: "Página lida: lista PDF do Relatório Anual 2025 em português (17 MB) e inglês (18 MB), menciona publicação alinhada ao IFRS S2 e nota A no CDP; a página não menciona inventário de GEE nem asseguração e não traz data. PDF não aberto: WebFetch recusa arquivos acima de 10 MB. Resultados de busca (secundários, não verificados em primeira mão) sugerem seção de relatórios de asseguração (p. 147) e inventário com asseguração limitada na edição 2024."
+        accessed: 2026-11-16
+    limitations: "Existência de inventário GEE e asseguração NÃO confirmada em primeira mão; abrir o PDF (coleta manual)."
+    notes: "Mapa de fontes ambientais para o próximo ciclo; nada coletado."
+
+  - id: cea-sustentabilidade
+    name: "C&A Brasil — site de sustentabilidade e relatórios"
+    entry_type: data_source
+    category: corporate_disclosure
+    provider: "C&A Brasil"
+    url: "http://sustentabilidade.cea.com.br/pt-br/Paginas/relatoriosustentabilidade.aspx"
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: "Companhia e subsidiárias (escopo do relatório não verificado)"
+    historical_coverage: "ver página"
+    update_frequency: "anual"
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: "http://sustentabilidade.cea.com.br/pt-br/Paginas/relatoriosustentabilidade.aspx"
+        note: "Página lida: relatórios anuais desde 2009; o mais recente citado na página é 2022, que traz dados 'auditados por terceira parte' sem nomear auditor. Não menciona inventário de GEE. Busca (secundária) aponta PDF C&A_RS25_VF.pdf no mesmo domínio (não aberto, acima de 10 MB)."
+        accessed: 2026-11-16
+    limitations: "Página desatualizada em relação ao PDF 2025 visto só em busca; inventário e asseguração não confirmados."
+    notes: "Mapa de fontes ambientais para o próximo ciclo; nada coletado."
+
+  - id: localiza-ri-sustentabilidade
+    name: "Localiza — RI, Sustentabilidade (relatórios e inventário de GEE)"
+    entry_type: data_source
+    category: corporate_disclosure
+    provider: "Localiza"
+    url: "https://ri.localiza.com/sustentabilidade/"
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: "Companhia e subsidiárias (escopo do relatório não verificado)"
+    historical_coverage: "ver página"
+    update_frequency: "anual"
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: "https://ri.localiza.com/sustentabilidade/"
+        note: "Página lida: relatórios anuais de sustentabilidade 2017 a 2025 (2025 em PT e ES) e seção de inventário de GEE com quatro apresentações; cita compensação de 358 t e nota B no CDP. Não menciona asseguração/verificação do inventário nem do relatório."
+        accessed: 2026-11-16
+    limitations: "Inventário presente como slides; asseguração não mencionada na página (relatórios não abertos)."
+    notes: "Mapa de fontes ambientais para o próximo ciclo; nada coletado."
+
+  - id: rdsaude-sustentabilidade
+    name: "RD Saúde (Raia Drogasil) — Relatório Anual de Sustentabilidade 2025"
+    entry_type: data_source
+    category: corporate_disclosure
+    provider: "RD Saúde (Raia Drogasil)"
+    url: "https://rdsaude.com.br/relatorio-anual-sustentabilidade-2025/en.html"
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: "Companhia e subsidiárias (escopo do relatório não verificado)"
+    historical_coverage: "ver página"
+    update_frequency: "anual"
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: "https://rdsaude.com.br/relatorio-anual-sustentabilidade-2025/en.html"
+        note: "Página lida: confirma relatório 2025 (PDF em inglês em rdsaude.com.br/wp-content/uploads/2026/07/RD_Saude_RS2025_EN04-00.pdf, data não informada); cita redução de 48% de escopos 1 e 2 vs 2021; não menciona asseguração."
+        accessed: 2026-11-16
+    limitations: "Asseguração e escopo 3 próprio não confirmados; PDF não aberto."
+    notes: "Mapa de fontes ambientais para o próximo ciclo; nada coletado."
+
+  - id: hapvida-ri-sustentabilidade
+    name: "Hapvida — RI, Governança, Sustentabilidade"
+    entry_type: data_source
+    category: corporate_disclosure
+    provider: "Hapvida"
+    url: "https://ri.hapvida.com.br/en/corporate-governance/sustainability/"
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: "Companhia e subsidiárias (escopo do relatório não verificado)"
+    historical_coverage: "ver página"
+    update_frequency: "anual"
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: "https://ri.hapvida.com.br/en/corporate-governance/sustainability/"
+        note: "Página lida: lista o 7º Relatório Anual de Sustentabilidade, ano-base 2025, GRI, sem link visível no texto; não menciona inventário de GEE nem asseguração."
+        accessed: 2026-11-16
+    limitations: "Inventário e asseguração não confirmados; link do PDF não obtido."
+    notes: "Mapa de fontes ambientais para o próximo ciclo; nada coletado."
+
+  - id: cogna-ri
+    name: "Cogna — RI (Relato Integrado)"
+    entry_type: data_source
+    category: corporate_disclosure
+    provider: "Cogna"
+    url: "https://ri.cogna.com.br/"
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: "Companhia e subsidiárias (escopo do relatório não verificado)"
+    historical_coverage: "ver página"
+    update_frequency: "anual"
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: "https://ri.cogna.com.br/"
+        note: "Página inicial lida só como título (conteúdo não renderizado); nada confirmado. Busca secundária cita Relato Integrado 2025 com relatório de asseguração limitada pela KPMG (p. 147), não verificado em primeira mão."
+        accessed: 2026-11-16
+    limitations: "Nenhuma afirmação confirmada em primeira mão."
+    notes: "Mapa de fontes ambientais para o próximo ciclo; nada coletado."

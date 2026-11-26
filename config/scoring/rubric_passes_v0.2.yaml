@@ -1,0 +1,188 @@
+# SEIB — REGISTRO DE PASSADAS DE RUBRICA v0.2 (revisao pos-auditoria da v0.8). PRELIMINAR.
+# v0.2 (esg-specialist, 2026-11-18, delegacao do architect): copia da v0.1 (que NAO foi editada: objeto da
+# auditoria docs/audits/2026-11-17-auditoria-v0.8-ciclo-3.md). Mudancas (detalhe em changes_from_v0_1, no fim):
+#  1. Y-5 / decisao 5 do architect: basic-fit REGISTRADA no S23 2024 e 2025, com a ressalva "Speak-Up Policy e
+#     Code of Conduct sem camada de texto, nao lidos"; The Gym Group e Basic-Fit tratadas pela mesma regra
+#     (relatorio anual). Com o atributo (b) retirado pelo piso global (rubrics_v0.4), a unica coisa que a politica
+#     nao lida poderia trazer e o atributo (a); o mesmo limite vale para a politica web sem data da The Gym Group,
+#     que ja estava registrada. Tratar as duas de modo diferente era a assimetria do Y-5. A regra unica de passada
+#     nao uniforme (abaixo) continua valendo; o que mudou foi a decisao do architect de que a celula e lida pelo
+#     relatorio anual para as duas, com a fonte nao lida declarada como ressalva.
+#  2. G39 2024 e 2025: lote .c12 (Silver 20261118T054243515344Z-ingest-7d6c32; observacoes #board da Smart Fit,
+#     fonte smartfit-relatorio-sustentabilidade) acrescentado em `batches`.
+#  3. rubrics_file -> config/scoring/rubrics_v0.4.yaml; ressalvas do G13 atualizadas para o piso global.
+# Cabecalho da v0.1 a seguir.
+# SEIB — REGISTRO DE PASSADAS DE RUBRICA v0.1 (licao W-1; especificacao do motor 0.8 §2.4). PRELIMINAR.
+# Criado pelo data-engineer (2026-11-17) VAZIO; mantido pelo architect. Uma passada so e registrada aqui
+# quando a leitura uniforme das secoes de `collection_sections` (rubrics_v0.2.yaml) foi concluida para TODAS
+# as entidades listadas no exercicio. Sem registro, o motor nao atribui nivel (celula `not_collected`,
+# status `rubric_pass_incomplete`), mesmo que existam observacoes de criterio em Silver.
+# O motor le o nivel SO das observacoes de criterio em Silver; nunca de arquivo editado a mao.
+#
+# PREENCHIDO pelo esg-specialist (2026-11-17, delegacao do architect, Ciclo 3) com o lote .c11 (Silver
+# 20261117T220920197224Z-ingest-9cf23f; 287 observacoes de criterio; staging data/staging/<entidade>/
+# observations.c11.jsonl e coverage_notes.c11.jsonl). Arquivo novo do Ciclo 3, nunca commitado.
+# Secoes lidas: as de `collection_sections` de config/scoring/rubrics_v0.3.yaml (iguais as da v0.2).
+#
+# REGRA UNICA PARA PASSADA NAO UNIFORME (aplicada igual as seis empresas, aos dois exercicios e as sete
+# rubricas):
+#   Uma celula (rubrica x entidade x exercicio) e REGISTRADA quando todas as fontes de `collection_sections`
+#   foram lidas para ela, OU quando a fonte nao lida NAO PODE, pelo desenho da rubrica, mudar o resultado da
+#   celula (nivel ou ausencia de nivel) — porque os criterios que ela poderia conter sao piso legal para a
+#   empresa, ou so podem vir de outra fonte que foi lida (ex.: cobertura do exercicio nunca esta num codigo
+#   de conduta), ou porque a fonte lida traz declaracao explicita e abrangente sobre o criterio.
+#   Quando a fonte nao lida PODERIA mudar o resultado, a celula NAO e registrada: o nivel obtido seria um
+#   limite inferior (W-1), e limite inferior de rubrica nao pontua. A entidade sai de `entities` e o motivo
+#   fica em `not_registered`. Toda celula registrada com fonte faltante leva a ressalva em `caveats`.
+#   Alternativa considerada e rejeitada: registrar tudo com ressalva (pontuaria limites inferiores, contra
+#   W-1) ou nao registrar nenhuma celula com fonte faltante (descartaria celulas que a fonte faltante nao
+#   pode alterar, sem ganho de rigor).
+#
+# Celulas NAO registradas (10, v0.1): basic-fit S23 2024/2025; planet-fitness S38 2024/2025; viva-leisure S38
+# 2024/2025; sats S38 2025; viva-leisure S23, G13 e G39 2024. [v0.2: 8 — basic-fit S23 registrada (Y-5)]
+version: 0.2.0
+previous_version: config/scoring/rubric_passes_v0.1.yaml
+lote: ".c11"   # + .c12 (G39 Smart Fit)
+silver_commit: 20261117T220920197224Z-ingest-9cf23f
+silver_commits_extra: [20261118T054243515344Z-ingest-7d6c32]
+rubrics_file: config/scoring/rubrics_v0.4.yaml
+passes:
+- indicator_id: E19
+  fiscal_year: 2025
+  entities: [smartfit, basic-fit, planet-fitness, the-gym-group, sats, viva-leisure]
+  sections_read: "secao de clima/metas do relatorio anual ou de sustentabilidade; plano de transicao; painel publico da SBTi (xlsx baixado em 2026-11-16)"
+  batches: [".c11"]
+  completed_at: 2026-11-17
+  caveats: []
+- indicator_id: E19
+  fiscal_year: 2024
+  entities: [smartfit, basic-fit, planet-fitness, the-gym-group, sats, viva-leisure]
+  sections_read: "secao de clima/metas do relatorio anual ou de sustentabilidade; painel publico da SBTi"
+  batches: [".c11"]
+  completed_at: 2026-11-17
+  caveats:
+    - "painel da SBTi: estado de 2026-11-16 (atualizacao da linha da TGG em 2023-12-14, anterior ao exercicio); serve aos dois exercicios"
+- indicator_id: S23
+  fiscal_year: 2025
+  entities: [smartfit, basic-fit, planet-fitness, the-gym-group, sats, viva-leisure]   # v0.2: + basic-fit (Y-5)
+  sections_read: "codigo de conduta/etica; politica de whistleblower; secao de etica e compliance do relatorio; Corporate Governance Statement (AU); FRE 5.4 (BR)"
+  batches: [".c11"]
+  completed_at: 2026-11-17
+  caveats:
+    - "smartfit: codigo de etica nao localizado como documento; FRE 2026 5.4(b) e RS2025 lidos. Nao pode mudar a celula: o atributo (b) e piso para a Smart Fit (Novo Mercado art. 31) e o (a) ja consta"
+    - "the-gym-group: Whistleblowing Policy so como pagina web sem data (period_end 2026): contexto para 2025 (AD-7); celula lida pelo relatorio anual (AR25 p.39)"
+    - "basic-fit (v0.2, Y-5): Speak-Up Policy e Code of Conduct sem camada de texto, NAO LIDOS. Celula lida pelo relatorio anual (AR2025 p.70), como a da The Gym Group. Com o atributo (b) retirado pelo piso global (rubrics_v0.4), a politica so poderia acrescentar o atributo (a); o mesmo limite vale para a TGG. Nivel 0 = canal descrito no relatorio (evidencia positiva de que o canal existe), marca 'atributos nao mencionados'"
+  not_registered_v0_1:   # historico (v0.1); nao lido pelo motor
+    - {entity_id: basic-fit, reason: "Speak-Up Policy e Code of Conduct em PDF sem camada de texto (OCR pendente); a politica pode declarar operador externo (atributo a) ou abertura a clientes (b): o nivel 0 obtido seria limite inferior"}
+- indicator_id: S23
+  fiscal_year: 2024
+  entities: [smartfit, basic-fit, planet-fitness, the-gym-group, sats]   # v0.2: + basic-fit (Y-5)
+  sections_read: "codigo de conduta/etica; politica de whistleblower; secao de etica e compliance do relatorio; FRE 5.4 (BR)"
+  batches: [".c11"]
+  completed_at: 2026-11-17
+  caveats:
+    - "smartfit: idem 2025 (FRE 2025 5.4(b) e RS2024 lidos)"
+    - "basic-fit (v0.2, Y-5): idem 2025 — Speak-Up Policy e Code of Conduct sem camada de texto, NAO LIDOS; celula lida pelo relatorio anual (AR2024 p.71)"
+  not_registered:
+    - {entity_id: viva-leisure, reason: "Whistleblower Policy e codigo vigentes no FY2024 nao coletados (so as versoes revisadas em 18/06/2025, do FY2025)"}
+- indicator_id: S38
+  fiscal_year: 2025
+  entities: [smartfit, basic-fit, the-gym-group]
+  sections_read: "secao de cadeia de suprimentos do relatorio; declaracao MSA (UK); relato da Lei de Transparencia (NO); codigo de fornecedores"
+  batches: [".c11"]
+  completed_at: 2026-11-17
+  caveats:
+    - "smartfit: politica/codigo de fornecedores nao localizado; nao pode mudar a celula (cobertura quantificada do exercicio viria do relatorio, lido; a politica so traria clausulas, ja registradas)"
+    - "basic-fit e the-gym-group: codigos de fornecedores so como fotografia sem data (period_end 2026): contexto (AD-7)"
+  not_registered:
+    - {entity_id: planet-fitness, reason: "Global Vendor Code of Conduct nao lido (desafio anti-bot nao contornado); poderia trazer a evidencia do nivel 0"}
+    - {entity_id: sats, reason: "relato da Lei de Transparencia do FY2025 (publicacao ate 30/06/2026) nao coletado; o do FY2024 trazia cobertura quantificada"}
+    - {entity_id: viva-leisure, reason: "Modern Slavery Statement nao coletado (entregue ao registro do governo australiano)"}
+- indicator_id: S38
+  fiscal_year: 2024
+  entities: [smartfit, basic-fit, the-gym-group, sats]
+  sections_read: "secao de cadeia de suprimentos do relatorio; declaracao MSA (UK, FY2024); Report on Human Rights and Due Diligence 2025 (SATS, FY2024)"
+  batches: [".c11"]
+  completed_at: 2026-11-17
+  caveats:
+    - "smartfit: idem 2025"
+    - "sats: cobertura em numero de fornecedores avaliados (72 de ~3.000), aceita pela AD-6 com marca"
+  not_registered:
+    - {entity_id: planet-fitness, reason: "idem 2025"}
+    - {entity_id: viva-leisure, reason: "idem 2025"}
+- indicator_id: G13
+  fiscal_year: 2025
+  entities: [smartfit, basic-fit, planet-fitness, the-gym-group, sats, viva-leisure]
+  sections_read: "secao de etica/compliance/anticorrupcao; codigo de conduta; GRI 205-2; FRE 5.4 (BR)"
+  batches: [".c11"]
+  completed_at: 2026-11-17
+  caveats:
+    - "smartfit: codigo de etica nao localizado; nao pode mudar a celula (o codigo so traria a previsao de treinamento, que e piso; cobertura vem do RS, lido)"
+    - "basic-fit: Code of Conduct em PDF sem texto; nao pode mudar a celula (codigo nao traz cobertura do exercicio; nivel 1 e periodicidade ja constam)"
+    - "v0.2: com o piso global (rubrics_v0.4, P1), descricao/previsao e periodicidade nao sustentam nivel para ninguem; codigo de conduta nunca traz execucao quantificada do exercicio, logo as duas ressalvas acima continuam validas"
+- indicator_id: G13
+  fiscal_year: 2024
+  entities: [smartfit, basic-fit, planet-fitness, the-gym-group, sats]
+  sections_read: "secao de etica/compliance/anticorrupcao; codigo de conduta; GRI 205-2; FRE 5.4 (BR)"
+  batches: [".c11"]
+  completed_at: 2026-11-17
+  caveats:
+    - "smartfit e basic-fit: idem 2025"
+  not_registered:
+    - {entity_id: viva-leisure, reason: "codigo de conduta e politica anticorrupcao vigentes no FY2024 nao coletados (so as versoes revisadas em 18/06/2025, do FY2025)"}
+- indicator_id: G24
+  fiscal_year: 2025
+  entities: [smartfit, basic-fit, planet-fitness, the-gym-group, sats, viva-leisure]
+  sections_read: "secao de metas/objetivos ESG; tabela de KPIs; indice GRI/SASB"
+  batches: [".c11"]
+  completed_at: 2026-11-17
+  caveats: []
+- indicator_id: G24
+  fiscal_year: 2024
+  entities: [smartfit, basic-fit, planet-fitness, the-gym-group, sats, viva-leisure]
+  sections_read: "secao de metas/objetivos ESG; tabela de KPIs; indice GRI/SASB"
+  batches: [".c11"]
+  completed_at: 2026-11-17
+  caveats: []
+- indicator_id: G27
+  fiscal_year: 2025
+  entities: [smartfit, basic-fit, planet-fitness, the-gym-group, sats, viva-leisure]
+  sections_read: "relatorio/politica de remuneracao; proxy statement (US); FRE item 8 (BR); ESRS 2 GOV-3"
+  batches: [".c11"]
+  completed_at: 2026-11-17
+  caveats:
+    - "sats: sem relatorio de remuneracao separado lido; registrada porque o relato ESRS GOV-3 traz declaracao explicita e abrangente ('no integration of sustainability matters into performance-based incentive schemes'), que cobre STI e LTI"
+- indicator_id: G27
+  fiscal_year: 2024
+  entities: [smartfit, basic-fit, planet-fitness, the-gym-group, sats, viva-leisure]
+  sections_read: "relatorio/politica de remuneracao; proxy statement (US); FRE item 8 (BR); ESRS 2 GOV-3"
+  batches: [".c11"]
+  completed_at: 2026-11-17
+  caveats:
+    - "sats: idem 2025"
+- indicator_id: G39
+  fiscal_year: 2025
+  entities: [smartfit, basic-fit, planet-fitness, the-gym-group, sats, viva-leisure]
+  sections_read: "relatorio de governanca; regimentos de comites; secao de governanca de sustentabilidade (ESRS GOV-1/2); proxy (US); FRE 7 (BR)"
+  batches: [".c11", ".c12"]
+  completed_at: 2026-11-18
+  caveats:
+    - "smartfit (v0.2): RS2025 p.66 regravado no lote .c12 como board_esg_oversight_assigned#board (source smartfit-relatorio-sustentabilidade, version 6694e9d4...). A versao homonima com source cvm-fre (818d1b53...) esta REJEITADA e nao conta"
+- indicator_id: G39
+  fiscal_year: 2024
+  entities: [smartfit, basic-fit, planet-fitness, the-gym-group, sats]
+  sections_read: "relatorio de governanca; regimentos de comites; secao de governanca de sustentabilidade; proxy (US); FRE 7 (BR)"
+  batches: [".c11", ".c12"]
+  completed_at: 2026-11-18
+  caveats:
+    - "smartfit (v0.2): RS2024 p.75 regravado no lote .c12 como board_esg_oversight_assigned#board (source smartfit-relatorio-sustentabilidade, version d4a5ff5d...). A versao homonima com source cvm-fre (f794724a...) esta REJEITADA e nao conta"
+    - "planet-fitness: o Climate Resilience Summary 2025 declara dados do FY2024 (AD-9); a observacao esta gravada em 2025 e nao pode ser reatribuida sem correcao em Silver (sem efeito de nivel)"
+  not_registered:
+    - {entity_id: viva-leisure, reason: "regimentos de comites (ARC Charter) e Corporate Governance Statement vigentes no FY2024 nao coletados"}
+
+changes_from_v0_1:
+  - "version 0.1.0 -> 0.2.0; rubrics_file -> rubrics_v0.4.yaml."
+  - "S23 2025 e 2024: basic-fit registrada (Y-5, decisao 5 do architect), com a ressalva 'Speak-Up Policy e Code of Conduct sem camada de texto, nao lidos'; o motivo de nao registro da v0.1 preservado em not_registered_v0_1 (campo extra, nao lido pelo motor)."
+  - "G39 2025 e 2024: lote .c12 em batches (observacoes #board da Smart Fit); completed_at 2026-11-18."
+  - "G13 2025: ressalva sobre o piso global acrescentada; nenhuma entidade mudou."
+  - "Celulas NAO registradas passam de 10 para 8: planet-fitness S38 2024/2025; viva-leisure S38 2024/2025; sats S38 2025; viva-leisure S23, G13 e G39 2024."

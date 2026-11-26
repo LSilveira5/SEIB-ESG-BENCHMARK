@@ -1,0 +1,40 @@
+# TAXONOMIA PROVISÓRIA DE TEMAS — NÃO é a lista oficial dos 120 indicadores do SEIB.
+#
+# Os 120 indicadores candidatos ainda não foram fornecidos ao repositório (ver
+# docs/LIMITATIONS_AND_PENDING_DECISIONS.md, item D-01). Até a importação (Fase 2),
+# o registry e a coverage matrix referenciam estes temas. Quando os indicadores
+# forem importados, cada um será associado a um tema e as relações de cobertura
+# serão refinadas para o nível de indicador.
+themes:
+  # --- Ambiental ---
+  - {id: E-GHG, pillar: E, name: Emissões de GEE, description: "Emissões de Escopo 1, 2 e 3, intensidade de emissões, gases refrigerantes e metas de redução."}
+  - {id: E-ENERGY, pillar: E, name: Energia, description: "Consumo de energia, intensidade energética por unidade/m², participação de fontes renováveis."}
+  - {id: E-WATER, pillar: E, name: Água, description: "Consumo e intensidade hídrica, exposição das unidades a estresse hídrico."}
+  - {id: E-WASTE, pillar: E, name: Resíduos e materiais, description: "Geração e destinação de resíduos, ciclo de vida e descarte de equipamentos."}
+  - {id: E-CLIMATE-PHYS, pillar: E, name: Risco climático físico, description: "Exposição das unidades a calor extremo, enchentes, deslizamentos e outros perigos físicos."}
+  - {id: E-CLIMATE-TRANS, pillar: E, name: Risco climático de transição, description: "Exposição a precificação de carbono, regulação, custo de energia e metas climáticas."}
+  # --- Social ---
+  - {id: S-WORKFORCE, pillar: S, name: Força de trabalho, description: "Quadro de pessoal, rotatividade, vínculos, remuneração e terceirização."}
+  - {id: S-HEALTH-SAFETY, pillar: S, name: Saúde e segurança, description: "Acidentes e doenças ocupacionais; segurança de colaboradores e de clientes nas unidades."}
+  - {id: S-DIVERSITY, pillar: S, name: Diversidade e inclusão, description: "Composição por gênero, raça e idade no quadro, na liderança e no conselho; equidade salarial."}
+  - {id: S-LABOR, pillar: S, name: Práticas e contencioso trabalhista, description: "Processos trabalhistas, autuações, conformidade com a legislação e relações sindicais."}
+  - {id: S-TRAINING, pillar: S, name: Capacitação, description: "Treinamento, qualificação e desenvolvimento de profissionais."}
+  - {id: S-CUSTOMER, pillar: S, name: Clientes e consumidor, description: "Reclamações, práticas de cobrança e cancelamento, satisfação e retenção."}
+  - {id: S-PRIVACY, pillar: S, name: Privacidade e segurança de dados, description: "Proteção de dados pessoais e biométricos, incidentes e conformidade com LGPD."}
+  - {id: S-ACCESS, pillar: S, name: "Acesso, saúde e comunidade", description: "Acessibilidade física e de preço, capilaridade territorial, contribuição à saúde pública."}
+  # --- Governança ---
+  - {id: G-BOARD, pillar: G, name: Conselho e comitês, description: "Composição, independência, comitês e avaliação do conselho de administração."}
+  - {id: G-OWNERSHIP, pillar: G, name: Estrutura de controle e direitos dos acionistas, description: "Controle, acordos de acionistas, free float, classes de ações e partes relacionadas."}
+  - {id: G-COMPENSATION, pillar: G, name: Remuneração da administração, description: "Remuneração de administradores e vínculo com metas, inclusive metas ESG."}
+  - {id: G-ETHICS, pillar: G, name: Ética e compliance, description: "Programa de integridade, anticorrupção, canal de denúncias, sanções e processos administrativos."}
+  - {id: G-RISK-AUDIT, pillar: G, name: "Riscos, controles e auditoria", description: "Gestão de riscos, controles internos, auditoria independente e ressalvas."}
+  - {id: G-DISCLOSURE, pillar: G, name: Transparência e qualidade da divulgação, description: "Aderência a frameworks, asseguração externa, tempestividade e completude dos relatos."}
+  # --- Transversal ---
+  - {id: X-CONTROVERSIES, pillar: X, name: Riscos e controvérsias, description: "Eventos adversos, litígios, sanções e cobertura de mídia com relevância ESG."}
+  - {id: X-RATINGS, pillar: X, name: Ratings institucionais, description: "Scores e ratings ESG de agências e provedores institucionais."}
+  - {id: X-BENCH-B3, pillar: X, name: Benchmark B3, description: "Dados comparáveis de companhias listadas na B3 e índices de sustentabilidade."}
+  - {id: X-BENCH-INTL, pillar: X, name: Benchmark internacional, description: "Dados comparáveis de operadores internacionais de academias e pares de consumo/serviços."}
+  - {id: X-FIN, pillar: X, name: Fundamentos financeiros, description: "Demonstrações financeiras, métricas operacionais e dados para integração ESG–valuation."}
+  - {id: X-MARKET, pillar: X, name: Mercado e custo de capital, description: "Cotações, retornos, taxas de juros, prêmios de risco e insumos de custo de capital."}
+  - {id: X-MACRO, pillar: X, name: Macroeconomia e contexto setorial, description: "Indicadores macroeconômicos, demográficos e setoriais que contextualizam os indicadores."}
+  - {id: X-GEO, pillar: X, name: Localização de unidades, description: "Endereços e coordenadas das unidades e bases territoriais para análise espacial."}

@@ -1,0 +1,73 @@
+# SEIB — SUBSTITUIÇÃO POR PROXY NA NOTA v0.1 (método SCORING_METHOD_V0.3 §6, opção 2.4(a)). PRELIMINAR.
+# Autor: esg-specialist, 2026-11-17, delegação do architect. Arquivo novo. Não altera
+# proxy_metrics_v0.4.yaml (definições e observações dos proxies continuam lá).
+# Lido pelo motor 0.8.0 quando pilot.method_v03.enabled = true e method_v03.proxies.enabled = true.
+#
+# Regras fixas (o motor deve impor):
+#  R1 o proxy substitui o indicador original SÓ para a empresa sem valor direto comparável no
+#     grupo-ano (linha do original ausente ou excluída). Com valor direto, o proxy é ignorado.
+#  R2 o proxy nunca cria unidade nem tema: só substitui se o ORIGINAL tiver ranking (pleno ou
+#     indicativo) no grupo-ano formado só por valores diretos.
+#  R3 o proxy nunca altera a nota de outra empresa (modo positioned: interpolação, como as redes
+#     posicionadas; modo own_ranking: ranking próprio do proxy, cuja nota só é usada pela empresa
+#     sem dado direto).
+#  R4 peso efetivo = peso da unidade × weight_factor (0,5). A cobertura conta o peso efetivo.
+#  R5 toda linha substituída leva marca "PROXY <id> — desconto ×0,5" e classe de suporte `proxy`
+#     (ou `estimated`, se a natureza do proxy for estimated: prevalece a mais fraca).
+#  R6 no máximo um proxy por (indicador, empresa, ano), pela ordem de `priority`.
+#  R7 a unidade substituída por proxy NÃO conta como tema da empresa para a nota plena.
+#  R8 o proxy só é admissível com teste de robustez registrado (campo robustness): a posição da
+#     empresa no ranking não pode depender da imprecisão conhecida do proxy.
+version: 0.1.0
+status: approved_by_user_mandate
+default_weight_factor: 0.5
+substitutions:
+- original: E16
+  priority: 1
+  proxy_id: PX-E16-PERCLUB
+  mode: own_ranking            # unidade diferente (tCO2e/academia): não ordena junto com kgCO2e/aluno
+  min_proxy_peers: 3           # 3 -> a unidade substituída conta como INDICATIVA para a empresa
+  polarity: lower_is_better
+  weight_factor: 0.5
+  nature: calculated
+  beneficiaries_known: {2025: [planet-fitness], 2024: []}   # 2024: E16 direto tem 2 pares (R2 bloqueia)
+  robustness: >-
+    2025: PF 143,15 tCO2e/academia contra 37,99 (TGG), 18,27 (BF) e 12,57 (SATS): último lugar com
+    folga de 3,8 vezes sobre o penúltimo. Nenhuma imprecisão plausível do denominador (clubes
+    próprios) altera a posição. Conferir na harmonizada v0.8 antes de usar.
+  why_admissible: >-
+    Mesmo numerador do E16 (Escopo 1 + Escopo 2 location dos clubes próprios), denominador
+    disponível no mesmo perímetro; não usa estimativa. Não ajusta ocupação (por isso o desconto).
+- original: E16
+  priority: 2
+  proxy_id: PX-E16-MEMBEST
+  mode: positioned             # mesma unidade (kgCO2e/aluno): interpolação contra os valores diretos
+  polarity: lower_is_better
+  weight_factor: 0.5
+  nature: estimated
+  beneficiaries_known: {2025: [planet-fitness]}
+  robustness: >-
+    2025: 19,42 kgCO2e/aluno estimado contra 10,39 (pior valor direto, TGG): fica abaixo do pior
+    mesmo com erro de 45% no denominador estimado. Só usado se o priority 1 não estiver disponível.
+  why_admissible: "Mesmo conceito do E16; denominador estimado (alunos das próprias pela participação nos clubes)."
+
+rejected:   # proxies de proxy_metrics_v0.4 examinados e NÃO admitidos na nota
+- {proxy_id: PX-E05-ELEC, reason: "% da eletricidade ≠ % da energia; os dois beneficiários possíveis (SF, TGG) já têm E05 direto (R1)."}
+- {proxy_id: PX-E16-S1FULL, reason: "Proxy de contexto do achado X-01; as empresas com valor já têm E16 direto."}
+- {proxy_id: PX-E22-WDLPERCLUB, reason: "E22 sem ranking direto (R2); retirada ≠ consumo."}
+- {proxy_id: PX-E34-REVLOGMASS, reason: "Massa absoluta sem denominador; E34 sem ranking direto (R2)."}
+- {proxy_id: PX-E37-SBTSPEND, reason: "E37 fora do conjunto pontuável."}
+- {proxy_id: PX-E03-DENS, reason: "E03 não pontua (contexto); estimativa."}
+- {proxy_id: PX-E06-UNITCOUNT, reason: "E06 não pontua; contagem absoluta."}
+- {proxy_id: PX-E32-DIVERSION, reason: "E32 não pontua; inverso não verificado."}
+- {proxy_id: PX-S04-SICKLEAVE, reason: "S04 não pontua (regime nacional)."}
+- {proxy_id: PX-S06-FMRATIO, reason: "S06 sem ranking direto (2 pares, R2); razões por categoria não se agregam sem pesos."}
+- {proxy_id: PX-S16-HCI1M, reason: "S16 não pontua; subconjunto (lesões graves)."}
+- {proxy_id: PX-S17-ALLACC1M, reason: "S17 sem ranking direto (1 par, R2); conceito mais amplo (qualquer gravidade)."}
+- {proxy_id: PX-S17-REPORT1M, reason: "S17 sem ranking direto; critério legal local."}
+- {proxy_id: PX-S17-PER1000EMP, reason: "S17 sem ranking direto; por empregado depende da jornada."}
+- {proxy_id: PX-S18-ABSDAYS, reason: "Absoluto; S18 sem ranking direto."}
+- {proxy_id: PX-S23-CLUBCHANNEL, reason: "S23 passa a rubrica; o % de clubes é evidência de abrangência, não proxy."}
+- {proxy_id: PX-S35-CFATRATE, reason: "S35 é painel de risco."}
+- {proxy_id: PX-S35-CFATCOUNT, reason: "S35 é painel de risco; em conflito."}
+- {proxy_id: PX-G05-FLOOR75, reason: "Piso declarado (>= 75%), não taxa: a posição real da PF entre 97% e 100% (pares) é indeterminada; falha em R8."}

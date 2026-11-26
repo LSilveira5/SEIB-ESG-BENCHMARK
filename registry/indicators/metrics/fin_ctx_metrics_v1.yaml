@@ -1,0 +1,66 @@
+# Catálogo de métricas financeiras e de contexto (fora dos 120 indicadores SEIB).
+# Origem: docs/phase-2/02_COLLECTION_PROTOCOL.md §2. Validação: seib.registry.catalog.Metric.
+# `period_type`: fiscal_year para fluxos; instant para saldos e contagens em data.
+metrics:
+  - {id: FIN-REVENUE, name: Receita líquida, unit_kind: monetary, period_type: fiscal_year, collection: collected, version: "1.0.0", status: candidate}
+  - {id: FIN-EBITDA, name: EBITDA, unit_kind: monetary, period_type: fiscal_year, collection: collected, version: "1.0.0", status: candidate,
+     notes: "basis obrigatório: as_reported, adjusted, pre_ifrs16 ou post_ifrs16."}
+  - {id: FIN-EBIT, name: Resultado operacional (EBIT), unit_kind: monetary, period_type: fiscal_year, collection: collected, version: "1.0.0", status: candidate}
+  - {id: FIN-NET-INCOME, name: Lucro líquido, unit_kind: monetary, period_type: fiscal_year, collection: collected, version: "1.0.0", status: candidate,
+     notes: "notes da observação dizem se é atribuível aos controladores."}
+  - {id: FIN-PRETAX-INCOME, name: Lucro antes dos impostos, unit_kind: monetary, period_type: fiscal_year, collection: collected, version: "1.0.0", status: candidate}
+  - {id: FIN-INCOME-TAX, name: Imposto de renda, unit_kind: monetary, period_type: fiscal_year, collection: collected, version: "1.0.0", status: candidate}
+  - {id: FIN-CAPEX, name: Investimentos (CAPEX), unit_kind: monetary, period_type: fiscal_year, collection: collected, version: "1.0.0", status: candidate,
+     notes: "notes da observação dizem se inclui aquisições."}
+  - {id: FIN-NET-DEBT, name: Dívida líquida como reportada, unit_kind: monetary, period_type: instant, collection: collected, version: "1.0.0", status: candidate,
+     notes: "basis informa se inclui arrendamentos."}
+  - {id: FIN-GROSS-DEBT, name: Dívida bruta (empréstimos e financiamentos), unit_kind: monetary, period_type: instant, collection: collected, version: "1.0.0", status: candidate}
+  - {id: FIN-CASH, name: Caixa e equivalentes, unit_kind: monetary, period_type: instant, collection: collected, version: "1.0.0", status: candidate,
+     notes: "inclui aplicações financeiras se a empresa as soma; dizer em notes."}
+  - {id: FIN-LEASE-LIABILITIES, name: Passivo de arrendamento, unit_kind: monetary, period_type: instant, collection: collected, version: "1.0.0", status: candidate}
+  - {id: FIN-TOTAL-EQUITY, name: Patrimônio líquido, unit_kind: monetary, period_type: instant, collection: collected, version: "1.0.0", status: candidate}
+  - {id: FIN-EBITDA-MARGIN, name: Margem EBITDA, unit_kind: ratio, period_type: fiscal_year, collection: derived, version: "1.0.0", status: candidate,
+     derivation: "config/calculations.yaml#FIN-EBITDA-MARGIN (FIN-EBITDA / FIN-REVENUE)",
+     notes: "Calculada pela plataforma (natureza calculated). Margem publicada pela empresa entra como observação própria com basis as_reported."}
+  - {id: FIN-ROIC, name: Retorno sobre o capital investido (ROIC), unit_kind: ratio, period_type: fiscal_year, collection: derived, version: "1.0.0", status: candidate,
+     derivation: pending,
+     notes: "Fórmula a definir pelo financial-analyst (insumos previstos: FIN-EBIT, FIN-PRETAX-INCOME, FIN-INCOME-TAX, FIN-TOTAL-EQUITY, FIN-NET-DEBT, FIN-LEASE-LIABILITIES). Não calculada no piloto."}
+  - {id: CTX-CLUBS-TOTAL, name: Unidades no fim do período, unit_kind: count, period_type: instant, collection: collected, version: "1.0.0", status: candidate}
+  - {id: CTX-CLUBS-OWNED, name: Unidades próprias, unit_kind: count, period_type: instant, collection: collected, version: "1.0.0", status: candidate}
+  - {id: CTX-CLUBS-FRANCHISED, name: Unidades franqueadas, unit_kind: count, period_type: instant, collection: collected, version: "1.0.0", status: candidate}
+  # Acrescentada pelo architect em 2026-11-17 (Ciclo 2.1): já usada por coletores (Planet Fitness, The Gym Group)
+  # e necessária como denominador de E16/E03. Conferir perímetro (próprias × sistema) e definição na observação.
+  - {id: CTX-MEMBERS, name: Membros/clientes no fim do período, unit_kind: count, period_type: instant, collection: collected, version: "1.0.0", status: candidate,
+     notes: "definição da empresa (memberships, clientes ativos, inclui ou não congelados); perímetro obrigatório na observação."}
+  - {id: CTX-FLOOR-AREA, name: Área total, unit_kind: area, period_type: instant, collection: collected, version: "1.0.0", status: candidate}
+  - {id: CTX-VISITS, name: Visitas no período, unit_kind: count, period_type: fiscal_year, collection: collected, version: "1.0.0", status: candidate}
+  # --- Acrescentadas por decisão do architect (2026-11-16) a partir dos IDs usados pelos coletores.
+  - {id: FIN-DA, name: Depreciação e amortização, unit_kind: monetary, period_type: fiscal_year, collection: collected, version: "1.0.0", status: candidate}
+  - {id: CTX-VISIT-FREQUENCY, name: Frequência de visitas (como publicada), unit_kind: ratio, period_type: fiscal_year, collection: collected, version: "1.0.0", status: candidate,
+     notes: "definição da empresa (ex.: visitas por membro por período); conferir unidade e denominador na observação."}
+  - {id: CTX-GHG-INTENSITY-PER-CLUB, name: Intensidade de GEE por unidade (como publicada), unit_kind: ratio, period_type: fiscal_year, collection: collected, version: "1.0.0", status: candidate,
+     notes: "métrica publicada pela empresa; não substitui E16 calculado pela plataforma."}
+  - {id: CTX-AUDITOR, name: Auditor independente, unit_kind: categorical, period_type: instant, collection: collected, version: "1.0.0", status: candidate}
+  # Remuneração da administração (FRE/CVM), IDs como em proposed_metrics.opendb-research.jsonl.
+  - {id: CTX-REM-TOTAL-ORGAO, name: Remuneração total do órgão, unit_kind: monetary, period_type: fiscal_year, collection: collected, version: "1.0.0", status: candidate}
+  - {id: CTX-REM-MAX-INDIVIDUAL, name: Maior remuneração individual, unit_kind: monetary, period_type: fiscal_year, collection: collected, version: "1.0.0", status: candidate}
+  - {id: CTX-REM-MIN-INDIVIDUAL, name: Menor remuneração individual, unit_kind: monetary, period_type: fiscal_year, collection: collected, version: "1.0.0", status: candidate}
+  - {id: CTX-REM-MEDIA-INDIVIDUAL, name: Remuneração média individual, unit_kind: monetary, period_type: fiscal_year, collection: collected, version: "1.0.0", status: candidate}
+  - {id: CTX-REM-VAR-BONUS-RECONHECIDO, name: Bônus reconhecido, unit_kind: monetary, period_type: fiscal_year, collection: collected, version: "1.0.0", status: candidate}
+  - {id: CTX-REM-VAR-BONUS-EFETIVO, name: Bônus efetivamente pago, unit_kind: monetary, period_type: fiscal_year, collection: collected, version: "1.0.0", status: candidate}
+  - {id: CTX-REM-VAR-BONUS-MAXIMO, name: Bônus máximo previsto, unit_kind: monetary, period_type: fiscal_year, collection: collected, version: "1.0.0", status: candidate}
+  - {id: CTX-REM-VAR-BONUS-METAS, name: Bônus previsto se metas atingidas, unit_kind: monetary, period_type: fiscal_year, collection: collected, version: "1.0.0", status: candidate}
+  - {id: CTX-REM-VAR-PLR-RECONHECIDO, name: PLR reconhecida, unit_kind: monetary, period_type: fiscal_year, collection: collected, version: "1.0.0", status: candidate}
+  - {id: CTX-REM-VAR-PLR-EFETIVO, name: PLR efetivamente paga, unit_kind: monetary, period_type: fiscal_year, collection: collected, version: "1.0.0", status: candidate}
+  # Complemento do architect (2026-11-16): contexto, NÃO pontuáveis; IDs como usados pelos coletores.
+  - {id: CTX-SYSTEM-WIDE-SALES, name: Vendas do sistema (próprias + franquias), unit_kind: monetary, period_type: fiscal_year, collection: collected, version: "1.0.0", status: candidate, notes: "contexto; não pontuável."}
+  - {id: CTX-AUV, name: Receita média por unidade (AUV), unit_kind: monetary, period_type: fiscal_year, collection: collected, version: "1.0.0", status: candidate, notes: "contexto; não pontuável; definição da empresa."}
+  - {id: CTX-SAME-STORE-SALES-GROWTH, name: Crescimento de vendas mesmas lojas, unit_kind: ratio, period_type: fiscal_year, collection: collected, version: "1.0.0", status: candidate, notes: "contexto; não pontuável; definição da empresa."}
+  - {id: CTX-BOARD-SIZE, name: Número de membros do conselho, unit_kind: count, period_type: instant, collection: collected, version: "1.0.0", status: candidate, notes: "contexto; não pontuável."}
+  - {id: CTX-NATIONAL-EMPLOYEES, name: Empregados nacionais (como publicado), unit_kind: count, period_type: instant, collection: collected, version: "1.0.0", status: candidate, notes: "contexto; não pontuável; definição da empresa."}
+  # Ciclo 2 (data-engineer, 2026-11-17; reauditoria R-9): fraqueza material de controle interno
+  # sobre relatórios financeiros (ICFR) declarada pela administração. NÃO é G20 (republicação de
+  # demonstrações): observações G20 com esse conteúdo foram reclassificadas por NOVA observação
+  # (staging *.reclass.jsonl); as originais ficam em Silver com seus eventos de verificação.
+  - {id: CTX-ICFR-MATERIAL-WEAKNESS, name: Fraqueza material de controle interno sobre relatórios financeiros (como declarada), unit_kind: categorical, period_type: fiscal_year, collection: collected, version: "1.0.0", status: candidate,
+     notes: "contexto; não pontuável; fato declarado pela administração (Item 9A do 10-K ou equivalente); não entra no painel de risco como G20."}

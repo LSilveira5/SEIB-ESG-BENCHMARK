@@ -1,0 +1,235 @@
+entries:
+  - id: brasa
+    name: brasa (brasa-core)
+    entry_type: library
+    category: financial_tooling
+    provider: Wilson Freitas
+    url: https://github.com/wilsonfreitas/brasa
+    repository: https://github.com/wilsonfreitas/brasa
+    code_openness: open_source
+    code_license: MIT
+    data_openness: unknown
+    data_license: null
+    access_type: local_library
+    authentication: none
+    cost: free
+    geographic_coverage: Brasil (B3, BCB, ANBIMA, CVM, conforme templates)
+    historical_coverage: unknown
+    update_frequency: sob demanda (download local executado pelo usuário)
+    related_indicators: [X-FIN, X-MARKET, X-MACRO, X-BENCH-B3]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: active
+    repo_activity_note: "API do GitHub em 2026-11-16: pushed_at 2026-11-08, último release v0.5.0 (2026-11-01), archived=false, 58 estrelas, linguagem Python."
+    integration_status: under_evaluation
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://api.github.com/repos/wilsonfreitas/brasa
+        note: Licença MIT, archived=false, pushed_at 2026-11-08, linguagem Python.
+        accessed: 2026-11-16
+      - url: https://api.github.com/repos/wilsonfreitas/brasa/releases/latest
+        note: Último release v0.5.0 publicado em 2026-11-01.
+        accessed: 2026-11-16
+      - url: https://raw.githubusercontent.com/wilsonfreitas/brasa/HEAD/README.md
+        note: Descreve motor ETL dirigido por templates YAML (download, parse, transformação, consulta), pacote PyPI brasa-core, armazenamento local em parquet e banco de metadados; pyproject exige Python >=3.11.
+        accessed: 2026-11-16
+    limitations: >-
+      Projeto 0.x (versão em desenvolvimento 0.5.1.dev0; renomeado de brasa-marketdata para
+      brasa-core na 0.5.0, com mudança de empacotamento), portanto API instável e mantenedor
+      único aparente. Termos de uso dos dados da B3/ANBIMA/CVM/BCB baixados NÃO foram
+      localizados nesta pesquisa (data_openness e permissões de armazenamento/redistribuição
+      ficam unknown; cada fonte precisa ser catalogada à parte no Source Registry). Suporte
+      a Windows não verificado (README exemplifica caminhos Linux). Não foi instalado nem
+      executado.
+    notes: >-
+      Avaliar na Fase 3 (Bronze) como acelerador de ingestão de dados brasileiros
+      (B3/CVM/BCB) com saída em Parquet, alinhado a DuckDB. Antes de adotar: testar em
+      Windows, fixar versão e registrar os termos de cada fonte. Não adotar para dados
+      cuja permissão de armazenamento seja unknown.
+
+  - id: brasa-templates
+    name: brasa-templates
+    entry_type: repository
+    category: financial_tooling
+    provider: Wilson Freitas
+    url: https://github.com/wilsonfreitas/brasa-templates
+    repository: https://github.com/wilsonfreitas/brasa-templates
+    code_openness: open_source
+    code_license: MIT
+    data_openness: unknown
+    data_license: null
+    access_type: local_library
+    authentication: none
+    cost: free
+    geographic_coverage: Brasil (B3, BCB, ANBIMA, CVM)
+    historical_coverage: unknown
+    update_frequency: sob demanda (templates versionados no Git)
+    related_indicators: [X-FIN, X-MARKET, X-MACRO, X-BENCH-B3]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: active
+    repo_activity_note: "API do GitHub em 2026-11-16: pushed_at 2026-11-02, archived=false, 1 estrela; releases/latest retornou 404 (nenhum release publicado)."
+    integration_status: under_evaluation
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://api.github.com/repos/wilsonfreitas/brasa-templates
+        note: Licença MIT, archived=false, pushed_at 2026-11-02; endpoint de release latest retorna Not Found.
+        accessed: 2026-11-16
+      - url: https://raw.githubusercontent.com/wilsonfreitas/brasa-templates/HEAD/README.md
+        note: Templates, planos de download e regras de validação para o brasa; avisa que templates podem executar Python e só devem ser usados se confiáveis.
+        accessed: 2026-11-16
+    limitations: >-
+      Sem releases versionados (apenas commits), 1 estrela, repositório muito recente.
+      Templates podem executar código Python (risco de execução; revisar antes de usar).
+      Termos de uso dos dados de cada fonte não verificados. Cobertura efetiva por
+      conjunto de dados não inventariada nesta pesquisa.
+    notes: >-
+      Avaliar junto com o brasa na Fase 3. Útil como referência de URLs e layouts de
+      arquivos públicos brasileiros mesmo sem adotar o motor; revisar cada template antes
+      de qualquer execução.
+
+  - id: edgartools
+    name: EdgarTools
+    entry_type: library
+    category: financial_tooling
+    provider: Dwight Gunning
+    url: https://github.com/dgunning/edgartools
+    repository: https://github.com/dgunning/edgartools
+    code_openness: open_source
+    code_license: MIT
+    data_openness: open_with_conditions
+    data_license: "Dados públicos da SEC EDGAR; política de acesso justo da SEC (identificação por e-mail, limite de 10 requisições/s)"
+    access_type: local_library
+    authentication: none
+    cost: free
+    geographic_coverage: EUA (empresas registradas na SEC, incluindo emissores estrangeiros que arquivam no EDGAR)
+    historical_coverage: unknown
+    update_frequency: contínua (feed do EDGAR)
+    related_indicators: [X-FIN, X-BENCH-INTL, G-BOARD, G-COMPENSATION]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: active
+    repo_activity_note: "API do GitHub em 2026-11-16: pushed_at 2026-11-16, último release v6.2.0 (2026-11-15), archived=false, 2858 estrelas, Python."
+    integration_status: under_evaluation
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://api.github.com/repos/dgunning/edgartools
+        note: Licença MIT, archived=false, pushed_at 2026-11-16.
+        accessed: 2026-11-16
+      - url: https://api.github.com/repos/dgunning/edgartools/releases/latest
+        note: Último release v6.2.0 em 2026-11-15.
+        accessed: 2026-11-16
+      - url: https://raw.githubusercontent.com/dgunning/edgartools/HEAD/README.md
+        note: Biblioteca MIT, Python 3.11+, sem chave de API, exige set_identity com e-mail, respeita limite de 10 req/s da SEC; plataforma hospedada edgar.tools é produto separado.
+        accessed: 2026-11-16
+    limitations: >-
+      Cobre apenas empresas que arquivam na SEC; a Smart Fit (B3) não é coberta. Valor
+      está em pares internacionais (benchmark). Permissões de armazenamento e
+      redistribuição dos dados da SEC não foram verificadas nos termos da SEC. A versão 6.0
+      removeu/renomeou APIs da 5.x (README), indicando churn de API. Suporte a Windows
+      não verificado. Não confundir a biblioteca com o serviço hospedado edgar.tools.
+    notes: >-
+      Avaliar para benchmark internacional (X-BENCH-INTL) a partir da Fase 3; não é
+      prioritária para Smart Fit. Registrar a fonte SEC EDGAR no Source Registry com os
+      termos de uso antes de armazenar dados.
+
+  - id: factset-enterprise-sdk
+    name: FactSet Enterprise SDK
+    entry_type: repository
+    category: financial_tooling
+    provider: FactSet
+    url: https://github.com/factset/enterprise-sdk
+    repository: https://github.com/factset/enterprise-sdk
+    code_openness: open_source
+    code_license: Apache-2.0
+    data_openness: proprietary
+    data_license: "Dados proprietários FactSet, sujeitos ao contrato de assinatura do usuário"
+    access_type: commercial_api
+    authentication: license_entitlement
+    cost: paid
+    geographic_coverage: unknown
+    historical_coverage: unknown
+    update_frequency: unknown
+    related_indicators: [X-FIN, X-MARKET]
+    storage_permission: unknown
+    redistribution_permission: prohibited
+    repo_activity: active
+    repo_activity_note: "API do GitHub em 2026-11-16: pushed_at 2026-11-11, archived=false, 56 estrelas; releases/latest retornou 404 (pacotes são publicados por biblioteca no PyPI/npm/NuGet/Maven)."
+    integration_status: blocked
+    priority: P3
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://api.github.com/repos/factset/enterprise-sdk
+        note: Licença Apache-2.0, archived=false, pushed_at 2026-11-11.
+        accessed: 2026-11-16
+      - url: https://raw.githubusercontent.com/factset/enterprise-sdk/HEAD/README.md
+        note: Clientes gerados (OpenAPI) para as APIs da FactSet em .NET, Java, Python e TypeScript; autenticação via OAuth 2.0 ou API key obtidas no Developer Portal da FactSet, mediante assinatura.
+        accessed: 2026-11-16
+    limitations: >-
+      O código é aberto, mas só funciona com credenciais e entitlements FactSet. O acesso
+      do usuário a APIs FactSet NÃO está confirmado (regra do projeto: não presumir
+      acesso). Redistribuição marcada prohibited por conservadorismo para dados
+      comerciais; os termos contratuais não foram localizados (permissão de
+      armazenamento unknown). Sem releases no GitHub; o versionamento ocorre por pacote.
+    notes: >-
+      Bloqueado até o usuário confirmar acesso e termos de API FactSet. Não automatizar
+      nem raspar a Workstation; a via permitida continua sendo importação manual de
+      exportações autorizadas. Reavaliar apenas após confirmação do usuário.
+
+  - id: openbb
+    name: OpenBB Open Data Platform (ODP)
+    entry_type: library
+    category: financial_tooling
+    provider: OpenBB Inc.
+    url: https://github.com/openbq-org/OpenBB
+    repository: https://github.com/openbq-org/OpenBB
+    code_openness: open_source
+    code_license: Apache-2.0
+    data_openness: restricted
+    data_license: "Depende de cada provedor integrado (muitos exigem chave própria e têm termos distintos)"
+    access_type: local_library
+    authentication: api_key
+    cost: freemium
+    geographic_coverage: unknown
+    historical_coverage: unknown
+    update_frequency: depende do provedor
+    related_indicators: [X-MARKET, X-FIN, X-MACRO]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: active
+    repo_activity_note: "OpenBB-finance/OpenBB redireciona (HTTP 301) para openbq-org/OpenBB. Em 2026-11-16: pushed_at 2026-11-15, archived=false, 75465 estrelas (API de busca do GitHub); release latest na página: ODP Desktop (Latest Stable), tag ODP, 2026-09-30."
+    integration_status: deferred
+    priority: P3
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://api.github.com/repos/OpenBB-finance/OpenBB
+        note: Retorna 301 Moved Permanently para https://api.github.com/repositories/323048702 (repositório movido).
+        accessed: 2026-11-16
+      - url: https://github.com/openbq-org/OpenBB/releases/latest
+        note: Página do release latest (URL final após redirecionamento de OpenBB-finance/OpenBB), tag ODP, ODP Desktop (Latest Stable), 2026-09-30.
+        accessed: 2026-11-16
+      - url: https://raw.githubusercontent.com/openbq-org/OpenBB/HEAD/LICENSE
+        note: Arquivo LICENSE declara que todos os arquivos estão sob Apache-2.0 (a API de busca classifica como NOASSERTION).
+        accessed: 2026-11-16
+      - url: https://raw.githubusercontent.com/openbq-org/OpenBB/HEAD/README.md
+        note: ODP é camada open source de integração (Python, REST, MCP, Excel); pip install openbb; Workspace é produto comercial separado.
+        accessed: 2026-11-16
+    limitations: >-
+      Dados de repositório vieram da API de busca (limite de requisições anônimas da API
+      de repositório esgotado) e da página de releases; a API retorna licença NOASSERTION,
+      mas o LICENSE é Apache-2.0. O repositório mudou de organização, exigindo fixar a URL
+      atual. Agregador de dados de terceiros: termos e licenças de cada provedor não foram
+      avaliados. O release mais recente listado é de um aplicativo desktop, não do pacote
+      Python. Peso das dependências e suporte a Windows não verificados.
+    notes: >-
+      Adiar. Sobrepõe-se ao que brasa e fontes oficiais já oferecem com mais
+      rastreabilidade de proveniência; o conjunto de provedores traz termos heterogêneos.
+      Reavaliar se for necessário um conector multi-provedor para mercado (X-MARKET).

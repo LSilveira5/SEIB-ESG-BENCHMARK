@@ -1,0 +1,591 @@
+# Fontes públicas BR e globais abertas: Social, Governança e Riscos/Controvérsias.
+# Pesquisa de 2026-11-16 (somente leitura; nenhum dataset baixado, nenhuma conta criada).
+# Várias páginas oficiais retornaram 403/404/timeout ao acesso automatizado; as lacunas
+# estão descritas em `limitations` de cada entrada.
+entries:
+  - id: consumidor-gov-br-dados-abertos
+    name: Consumidor.gov.br — Indicadores e Dados Abertos (reclamações)
+    entry_type: dataset
+    category: regulatory
+    provider: Secretaria Nacional do Consumidor (Senacon) / Ministério da Justiça e Segurança Pública
+    url: https://www.consumidor.gov.br/pages/indicador/geral/abrir
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: public_download
+    authentication: unknown
+    cost: free
+    geographic_coverage: Brasil
+    historical_coverage: unknown
+    update_frequency: "mensal (segundo resultados de busca; não confirmado em fonte primária)"
+    related_indicators: [S-CUSTOMER, X-CONTROVERSIES, X-BENCH-B3]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.consumidor.gov.br/pages/dadosabertos/externo/
+        note: >-
+          Página oficial acessada; exibe a seção Indicadores com abas Gerais, Por Empresa,
+          Publicações e Dados Abertos. O conteúdo da aba Dados Abertos não foi capturado
+          (arquivos, campos, licença e termos NÃO verificados).
+        accessed: 2026-11-16
+    limitations: >-
+      Licença, período, campos (nome da empresa/CNPJ), periodicidade e termos de uso dos
+      arquivos não verificados em fonte primária. Resultados de busca indicam arquivos
+      mensais, sem licença explícita. Não verificado se a Smart Fit consta. Reclamações
+      podem conter dados pessoais de consumidores (LGPD): tratar apenas campos
+      agregados/anonimizados e rever a Política de Uso de Dados Pessoais antes de armazenar.
+      Os dados refletem reclamações voluntárias de quem usa a plataforma e empresas
+      aderentes; não representam a totalidade dos consumidores.
+    notes: "Os dados do SINDEC/Procons (Senacon) não foram localizados em fonte primária e não estão catalogados."
+
+  - id: reclame-aqui
+    name: Reclame Aqui (reputação e reclamações de consumidores)
+    entry_type: data_source
+    category: controversies
+    provider: Reclame Aqui
+    url: https://www.reclameaqui.com.br/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: unknown
+    authentication: unknown
+    cost: unknown
+    geographic_coverage: Brasil
+    historical_coverage: unknown
+    update_frequency: contínua
+    related_indicators: [S-CUSTOMER, X-CONTROVERSIES]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: deferred
+    priority: P3
+    last_verified: 2026-11-16
+    verification_status: unverified
+    evidence:
+      - url: https://www.reclameaqui.com.br/termos-de-uso/
+        note: >-
+          Tentativa de leitura dos Termos de Uso retornou HTTP 403 ao acesso automatizado;
+          os termos NÃO foram lidos. A entrada registra apenas a lacuna.
+        accessed: 2026-11-16
+    limitations: >-
+      Termos de uso (coleta automatizada, mineração, reprodução) não verificados: a página
+      oficial bloqueou o acesso e a busca não retornou o texto. Não foi localizada API
+      oficial pública com documentação técnica. Existem scrapers de terceiros (ex.: Apify),
+      que NÃO devem ser usados sem confirmação dos termos. Enquanto os termos não forem
+      lidos por um humano, tratar coleta como não autorizada. Reclamações contêm texto de
+      consumidores (possíveis dados pessoais, LGPD) e a plataforma admite moderação a
+      pedido da empresa (viés de curadoria).
+    notes: >-
+      Adiada (deferred), não bloqueada: não foi comprovada proibição nem permissão.
+      Reavaliar após leitura manual dos termos ou contato com o provedor.
+
+  - id: cnj-datajud-api-publica
+    name: CNJ DataJud — API Pública (metadados processuais)
+    entry_type: api
+    category: controversies
+    provider: Conselho Nacional de Justiça (CNJ)
+    url: https://datajud-wiki.cnj.jus.br/api-publica/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: public_api
+    authentication: unknown
+    cost: free
+    geographic_coverage: Brasil (todos os tribunais, um endpoint por tribunal)
+    historical_coverage: unknown
+    update_frequency: unknown
+    related_indicators: [S-LABOR, G-ETHICS, X-CONTROVERSIES, S-CUSTOMER]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.csjt.jus.br/web/csjt/dados-abertos
+        note: >-
+          Página oficial do CSJT (acessada) aponta para a API pública do DataJud do CNJ para
+          processos nos TRTs/Varas e informa os links da wiki oficial (visão geral
+          https://datajud-wiki.cnj.jus.br/api-publica/ e endpoints
+          https://datajud-wiki.cnj.jus.br/api-publica/endpoints/).
+        accessed: 2026-11-16
+    limitations: >-
+      A wiki do CNJ e a página cnj.jus.br retornaram 403 ao acesso automatizado; mecanismo
+      de autenticação (chave pública), limites, termos de uso e licença NÃO foram lidos em
+      fonte primária (resultados de busca indicam chave pública no cabeçalho
+      Authorization, sujeita a troca, e consultas POST por tribunal; hipótese não
+      confirmada). Contém metadados processuais, possivelmente dados pessoais de partes
+      (LGPD) e cobertura limitada a processos públicos. Busca por parte/empresa depende de
+      campos disponíveis no índice (não verificado); processos sob sigilo ausentes.
+    notes: "Fonte primária para contencioso trabalhista e de consumo quando combinada ao CNPJ/nome; viabilidade da busca por parte não verificada."
+
+  - id: tst-relatorio-geral-justica-trabalho
+    name: TST — Relatório Geral da Justiça do Trabalho
+    entry_type: official_documentation
+    category: social_labor
+    provider: Tribunal Superior do Trabalho (TST)
+    url: https://www.tst.jus.br/web/estatistica/jt/relatorio-geral
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: Brasil (TST, 24 TRTs, Varas do Trabalho)
+    historical_coverage: "edições anuais em PDF de 2003 a 2024 listadas na página"
+    update_frequency: anual
+    related_indicators: [S-LABOR, X-MACRO]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P3
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.tst.jus.br/web/estatistica/jt/relatorio-geral
+        note: >-
+          Página oficial acessada: relatório anual agregado (processos recebidos/julgados,
+          setores com mais ações, por tribunal), PDFs de 2003 a 2024.
+        accessed: 2026-11-16
+    limitations: >-
+      Apenas dados agregados (setor, assunto, tribunal); não identifica empresas, logo não
+      mede a Smart Fit. Útil como contexto/benchmark setorial do contencioso trabalhista.
+      Termos de reutilização não localizados. Para dados por parte, ver DataJud.
+    notes: "Nenhuma API ou dataset aberto estruturado do TST foi verificado; a página CSJT remete ao DataJud."
+
+  - id: pdet-rais-caged-microdados
+    name: MTE/PDET — Microdados RAIS e CAGED
+    entry_type: dataset
+    category: social_labor
+    provider: Ministério do Trabalho e Emprego (MTE) / PDET
+    url: https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/microdados-rais-e-caged
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: open_with_conditions
+    data_license: "CC BY-ND 3.0 (declarada no rodapé da página gov.br; aplicação aos microdados não confirmada)"
+    access_type: public_download
+    authentication: none
+    cost: free
+    geographic_coverage: Brasil
+    historical_coverage: unknown
+    update_frequency: unknown
+    related_indicators: [S-WORKFORCE, S-DIVERSITY, X-BENCH-B3, X-MACRO]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/microdados-rais-e-caged
+        note: >-
+          Página oficial: arquivos txt (separador ;) em FTP ftp://ftp.mtps.gov.br/pdet/microdados/,
+          RAIS (estabelecimentos e vínculos) e Novo CAGED; descritos como "microdados não
+          identificados"; licença CC BY-ND 3.0 no rodapé; atualizada em 17/06/2026.
+        accessed: 2026-11-16
+    limitations: >-
+      Dados descritos como não identificados: NÃO foi verificado se há CNPJ do
+      estabelecimento (provavelmente impede ligar à Smart Fit; hipótese). Anos cobertos e
+      periodicidade não informados na página. A licença CC BY-ND (sem derivações) é do
+      conteúdo do site; implicações para armazenamento e redistribuição de dados derivados
+      exigem revisão. Microdados individuais têm risco de reidentificação (LGPD).
+      Download via FTP.
+    notes: "Útil para benchmarks setoriais (CNAE, ocupação, sexo, raça) mais do que para a empresa individual."
+
+  - id: mte-cadastro-empregadores-trabalho-escravo
+    name: MTE — Cadastro de Empregadores (lista suja do trabalho análogo ao de escravo)
+    entry_type: dataset
+    category: social_labor
+    provider: Ministério do Trabalho e Emprego (MTE) / MDHC
+    url: https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/areas-de-atuacao/cadastro_de_empregadores.pdf
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: Brasil
+    historical_coverage: unknown
+    update_frequency: "semestral (segundo resultados de busca; não confirmado em fonte primária)"
+    related_indicators: [S-LABOR, G-ETHICS, X-CONTROVERSIES]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/areas-de-atuacao/cadastro_de_empregadores.pdf
+        note: >-
+          Documento oficial em PDF acessado, mas o texto não pôde ser extraído (conteúdo
+          binário/imagem). Existência do PDF no gov.br confirmada; conteúdo NÃO lido.
+        accessed: 2026-11-16
+    limitations: >-
+      Formato (PDF, não estruturado), campos (UF, nome, CPF/CNPJ, CNAE, datas), base legal
+      (Portaria Interministerial nº 18/2024) e periodicidade provêm de resultados de busca e
+      notícias, não de leitura primária. Não localizado conjunto em formato máquina (CSV/API).
+      Inclui CPF de pessoas físicas empregadoras (dados pessoais, LGPD). Ausência da empresa
+      na lista não equivale a conformidade. Filiais podem ser listadas sob CNPJ/nome diferente.
+    notes: "Cobrir apenas como sinal de risco; cruzar por CNPJ raiz."
+
+  - id: smartlab-mpt-oit
+    name: SmartLab de Trabalho Decente (MPT/OIT)
+    entry_type: data_source
+    category: social_labor
+    provider: Ministério Público do Trabalho (MPT) / Organização Internacional do Trabalho (OIT)
+    url: https://smartlab.mpt.mp.br/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: open_with_conditions
+    data_license: "CC BY 4.0 e MIT citadas no rodapé do site (qual licença vale para quais dados não confirmado)"
+    access_type: web_document
+    authentication: unknown
+    cost: free
+    geographic_coverage: Brasil
+    historical_coverage: unknown
+    update_frequency: unknown
+    related_indicators: [S-LABOR, S-HEALTH-SAFETY, X-MACRO]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: unknown
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://smartlab.mpt.mp.br/
+        note: >-
+          Página inicial acessada: iniciativa SmartLab com navegação por observatório,
+          dimensão, localidade e card; rodapé cita CC BY 4.0 e MIT; download de microdados
+          exige login e consta como "em breve"; nenhuma API mencionada.
+        accessed: 2026-11-16
+    limitations: >-
+      Temas específicos (trabalho escravo, acidentes) não confirmados na página. Provedor
+      (MPT/OIT) inferido do domínio smartlab.mpt.mp.br, sem declaração na página capturada.
+      Sem API documentada; download exige login (não criado). Os dados são agregados
+      territorial/setorialmente (hipótese) e provavelmente não identificam a Smart Fit.
+      Repositório GitHub citado no rodapé não foi verificado (code_openness registrado como not_applicable por ausência de verificação).
+    notes: "O domínio smartlabbr.org apresentou erro de certificado (aponta para smartlab.mpt.mp.br)."
+
+  - id: portal-transparencia-api-ceis-cnep
+    name: CGU Portal da Transparência — API de Dados (CEIS, CNEP, CEAF)
+    entry_type: api
+    category: governance
+    provider: Controladoria-Geral da União (CGU)
+    url: https://api.portaldatransparencia.gov.br/swagger-ui/index.html
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: public_api
+    authentication: unknown
+    cost: unknown
+    geographic_coverage: Brasil
+    historical_coverage: unknown
+    update_frequency: unknown
+    related_indicators: [G-ETHICS, X-CONTROVERSIES, X-BENCH-B3]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://api.portaldatransparencia.gov.br/v3/api-docs
+        note: >-
+          Especificação OpenAPI oficial ("API REST do Portal da Transparência do Governo
+          Federal", v1.0) lista os caminhos /api-de-dados/ceis, /ceis/{id}, /cnep,
+          /cnep/{id}, /ceaf e /ceaf/{id}; esquema de segurança nomeado "Authorization".
+        accessed: 2026-11-16
+    limitations: >-
+      Apenas os primeiros 100.000 de 170.169 caracteres da especificação foram lidos: nome
+      do cabeçalho da chave, limites de requisições, parâmetros e campos NÃO verificados;
+      cadastro/chave presumivelmente exigidos (não confirmado). Termos de uso/licença do
+      Portal e frequência de atualização não verificados. CEIS/CNEP registram sanções
+      (inclui CPF de pessoas físicas, dados pessoais; LGPD). Ausência de registro não
+      comprova conformidade. A página do Portal (portaldatransparencia.gov.br/sancoes/ceis)
+      retornou HTTP 405 ao acesso automatizado.
+    notes: >-
+      CEIS (Cadastro de Empresas Inidôneas e Suspensas) e CNEP (Cadastro Nacional de
+      Empresas Punidas) conforme denominações oficiais; a descrição de conteúdo vem do
+      nome dos endpoints, não de documentação textual lida.
+
+  - id: receita-federal-cnpj-dados-abertos
+    name: Receita Federal — Dados Abertos do CNPJ (estabelecimentos, empresas, sócios)
+    entry_type: dataset
+    category: regulatory
+    provider: Receita Federal do Brasil (RFB)
+    url: https://dadosabertos.rfb.gov.br/CNPJ/dados_abertos_cnpj/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: public_download
+    authentication: unknown
+    cost: free
+    geographic_coverage: Brasil
+    historical_coverage: unknown
+    update_frequency: "mensal (segundo fontes secundárias; não confirmado)"
+    related_indicators: [X-GEO, S-WORKFORCE, G-OWNERSHIP, X-BENCH-B3, S-ACCESS]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.gov.br/conecta/catalogo/apis/consulta-cnpj
+        note: >-
+          Catálogo oficial Conecta gov.br: a API CNPJ - Consulta de Empresas é voltada a
+          órgãos públicos (adesão ao Conecta) e referencia o conjunto "Cadastro Nacional da
+          Pessoa Jurídica - CNPJ" no Catálogo Nacional de Dados (dados.gov.br). Não comprova
+          licença nem conteúdo do dado aberto.
+        accessed: 2026-11-16
+    limitations: >-
+      O servidor dadosabertos.rfb.gov.br recusou conexão (ECONNREFUSED) e a página RFB de
+      CNPJ não foi acessível: conteúdo (tabela de estabelecimentos com CNAE e endereço,
+      CSV ISO-8859-1), periodicidade, licença e layout vêm apenas de resultados de busca e
+      repositórios de terceiros. Busca indicou Nota Técnica RFB/Cocad nº 47/2024 sobre
+      sigilo, não lida. O site gov.br da RFB declara CC BY-ND 3.0 de forma geral, não
+      específica ao CNPJ. Contém dados pessoais de sócios (parcialmente mascarados, LGPD).
+      A API de consulta CNPJ do Conecta não é dado aberto público.
+    notes: "Útil para localizar unidades por CNPJ/CNAE (ex.: CNAE de academias) e reconstruir a rede de filiais."
+
+  - id: ibama-dados-abertos
+    name: IBAMA — Dados Abertos (fiscalização ambiental, termos de embargo)
+    entry_type: dataset
+    category: environmental
+    provider: Instituto Brasileiro do Meio Ambiente e dos Recursos Naturais Renováveis (IBAMA)
+    url: https://dadosabertos.ibama.gov.br/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: public_download
+    authentication: unknown
+    cost: free
+    geographic_coverage: Brasil
+    historical_coverage: unknown
+    update_frequency: unknown
+    related_indicators: [X-CONTROVERSIES, G-ETHICS, E-WASTE]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P3
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://dadosabertos.ibama.gov.br/
+        note: >-
+          Portal oficial acessado: lista conjuntos de fiscalização, incluindo "Fiscalização -
+          termo de embargo" e termo de destruição/inutilização. Conjunto de autos de infração
+          NÃO apareceu na página capturada.
+        accessed: 2026-11-16
+    limitations: >-
+      Licença, formatos, campos (identificação do autuado/CNPJ) e periodicidade não
+      verificados; conjunto de autos de infração não confirmado nesta consulta. Relevância
+      para academias é provavelmente baixa (hipótese). Dados de autuados pessoas físicas são
+      dados pessoais (LGPD).
+    notes: "Catalogado por completude do escopo de controvérsias; baixa prioridade para uma rede de academias."
+
+  - id: gdelt-project
+    name: GDELT Project (eventos e mídia global)
+    entry_type: data_source
+    category: controversies
+    provider: The GDELT Project
+    url: https://www.gdeltproject.org/data.html
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: open_with_conditions
+    data_license: "Uso irrestrito e gratuito com citação do GDELT Project e link para https://www.gdeltproject.org/ (declarado em about.html)"
+    access_type: public_download
+    authentication: unknown
+    cost: free
+    geographic_coverage: Global (mídia em 65 idiomas traduzidos em tempo real)
+    historical_coverage: "Event DB reduzido desde 1979; GKG 1.0 desde 2013-04-01; GDELT 2.0 em tempo quase real"
+    update_frequency: "15 minutos (GDELT 2.0); diária (GDELT 1.0)"
+    related_indicators: [X-CONTROVERSIES, X-BENCH-INTL, X-BENCH-B3]
+    storage_permission: allowed_with_conditions
+    redistribution_permission: allowed_with_conditions
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.gdeltproject.org/about.html
+        note: >-
+          Página oficial: conjuntos de dados gratuitos e abertos, disponíveis para uso
+          irrestrito (acadêmico, comercial, governamental) e podem ser redistribuídos,
+          hospedados e espelhados, exigindo citação do GDELT e link.
+        accessed: 2026-11-16
+      - url: https://www.gdeltproject.org/data.html
+        note: >-
+          Lista os conjuntos (Event Database, GKG, APIs DOC/GEO/TV, BigQuery), frequência de
+          15 minutos e datas de início de cobertura.
+        accessed: 2026-11-16
+    limitations: >-
+      A página formal de Terms of Use não foi lida (data.html apenas a referencia). Exigência
+      de autenticação não verificada (BigQuery exige conta Google; downloads diretos não
+      confirmados). Documentação técnica da API DOC não consultada nesta rodada. Eventos e
+      tom são extraídos por máquina (natureza: extraído por IA/algoritmo, não verificado);
+      ruído e falsos positivos; cobertura de mídia brasileira para a Smart Fit não verificada.
+      Contém referências a pessoas nomeadas em notícias (LGPD).
+    notes: "Em CLAUDE.md, saída de IA não é dado verificado; usar GDELT como sinal, nunca como evidência de controvérsia."
+
+  - id: hfa-health-fitness-association-research
+    name: Health & Fitness Association (ex-IHRSA) — relatórios de pesquisa
+    entry_type: commercial_provider
+    category: sector_fitness
+    provider: Health & Fitness Association (HFA)
+    url: https://www.healthandfitness.org/research/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: proprietary
+    data_license: "Relatórios restritos a membros (maioria); white paper sobre GLP-1 gratuito; termos de uso não localizados"
+    access_type: web_document
+    authentication: account_login
+    cost: restricted
+    geographic_coverage: Global / EUA (Global Report 2026; escopo detalhado não verificado)
+    historical_coverage: unknown
+    update_frequency: "anual (relatórios 2026 listados)"
+    related_indicators: [X-BENCH-INTL, X-MACRO, S-ACCESS]
+    storage_permission: unknown
+    redistribution_permission: internal_only
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: deferred
+    priority: P3
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.healthandfitness.org/research/
+        note: >-
+          Lista quatro relatórios de 2026: FIT Tracker, Benchmarking Report (apenas
+          membros), HFA Global Report e white paper GLP-1 (gratuito). A página afirma que
+          relatórios são para membros; preços não exibidos.
+        accessed: 2026-11-16
+    limitations: >-
+      Preço de afiliação e acesso ao Global Report não verificados; redistribuição marcada
+      internal_only por cautela (termos não localizados; ajustar após leitura). Cobertura do
+      Brasil/Smart Fit não verificada. Não há API.
+    notes: "Sem acesso pago confirmado; não presumir acesso."
+
+  - id: europeactive-deloitte-eu-health-fitness-market-report
+    name: European Health & Fitness Market Report (EuropeActive/Deloitte)
+    entry_type: commercial_provider
+    category: sector_fitness
+    provider: EuropeActive e Deloitte
+    url: https://europeactive.blackboxpublishers.com/en/publications/ehfmr-deloitte-europeactive/european-health-fitness-market-report-2026
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: proprietary
+    data_license: "Venda de e-book; termos de licença/redistribuição não informados na página"
+    access_type: web_document
+    authentication: account_login
+    cost: paid
+    geographic_coverage: Europa
+    historical_coverage: "edição 2026 (dados de 2025); edições anteriores não verificadas"
+    update_frequency: anual
+    related_indicators: [X-BENCH-INTL, X-MACRO]
+    storage_permission: unknown
+    redistribution_permission: internal_only
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: deferred
+    priority: P3
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://europeactive.blackboxpublishers.com/en/publications/ehfmr-deloitte-europeactive/european-health-fitness-market-report-2026
+        note: >-
+          Página da loja oficial: relatório pago, EUR 399 (EUR 359,10 para membros), vendido
+          como e-book.
+        accessed: 2026-11-16
+      - url: https://www.europeactive.eu/
+        note: Site da EuropeActive credita o European Health & Fitness Market Report 2026 (dados de 2025) com a Deloitte.
+        accessed: 2026-11-16
+    limitations: >-
+      Não cobre o Brasil (escopo Europa, inferido do título). Preço verificado em 2026-11-16;
+      termos de licença do e-book não informados (redistribuição internal_only por cautela).
+      A página de especificações estava vazia. Não comprado nem baixado.
+    notes: "Valor como benchmark internacional de academias; custo exige decisão do usuário."
+
+  - id: acad-brasil-publicacoes
+    name: ACAD Brasil — publicações do setor de academias
+    entry_type: data_source
+    category: sector_fitness
+    provider: ACAD Brasil (Associação Brasileira de Academias)
+    url: https://www.acadbrasil.com.br/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: unknown
+    cost: unknown
+    geographic_coverage: Brasil
+    historical_coverage: unknown
+    update_frequency: unknown
+    related_indicators: [X-BENCH-B3, X-MACRO, S-ACCESS]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P3
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.acadbrasil.com.br/
+        note: >-
+          Site oficial acessado: oferece a revista Edição 115 em download gratuito; seções
+          Biblioteca e Revistas citadas, conteúdo não exibido.
+        accessed: 2026-11-16
+    limitations: >-
+      Relatório/panorama de mercado de academias NÃO localizado; Biblioteca
+      (acadbrasil.com.br/biblioteca/) não verificada. Se existe relatório pago ou para
+      associados, não confirmado. Termos de uso e licença não localizados.
+    notes: "Próximo passo humano ou nova rodada, abrir a Biblioteca e perguntar à ACAD Brasil sobre dados do setor."

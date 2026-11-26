@@ -1,0 +1,292 @@
+# Regras B3 v0.4 (2026-11-19) — EXPERIMENTAL, NÃO ADOTADA. Nenhuma configuração publicada aponta para este arquivo;
+# a comparação com a B3 segue pelas regras v0.3. Cópia da v0.3 (NÃO editada) com UMA mudança: `single_board_date: true`.
+# Ideia testada: quando o total da tabela de gênero (item 7.1D) difere do total da lista de membros (item 7.3) usada no
+# G01, usar a tabela de gênero do FRE do ano-ref seguinte, se tiver o mesmo total; se não, G03 fica sem valor e a
+# companhia SAI do agregado parcial (o pilar parcial exige duas unidades com nota).
+# Por que não foi adotada (auditoria independente, docs/audits/2026-11-19-auditoria-v0.15-b3-data-unica.md):
+#  - igualdade de totais não prova mesma data: em 4 entidades-ano a lista 7.3 é idêntica entre dois anos-ref, os totais
+#    batem e a tabela de gênero muda mesmo assim;
+#  - falsos desencontros: o total do G01 exclui suplentes e os códigos 29/39, a tabela de gênero pode contá-los
+#    (pelo menos 1 caso claro e 2 prováveis);
+#  - a regra tira 9 companhias em 2025 e 10 em 2024, e a saída não é aleatória.
+# Instrução do usuário: se a B3 não conseguir ficar numa data só, deixar como está. Exige o motor 0.12.0.
+# Cabeçalho da v0.3 a seguir.
+# b3_fre_rules v0.3 (2026-11-17) - Ciclo 2.1: comparação ESG nacional por indicador (pedido do usuário).
+# Autor: data-engineer, a pedido do architect. PRELIMINAR, não validado. Arquivo NOVO: a v0.2 segue
+# intacta e válida. Inventário, cobertura e armadilhas: docs/phase-2.1/04_B3_DADOS_ABERTOS.md.
+#
+# ADITIVO em relação à v0.2:
+# - `rules` (G01, G03, G07, S08) e `partial_pillar` são CÓPIA LITERAL da v0.2: mesmas linhas, mesma
+#   resolução, mesmas notas. O agregado parcial continua só com G01 e G03.
+# - `data_only` (novo): indicadores e proxies EXIBIDOS por entidade e ano, SEM nota, SEM posição de
+#   desempenho e fora de qualquer agregado (`direction: none`). Motivo: na matriz v0.3 nenhum deles
+#   é `pillar_score` com direção (S01, S07, G06, G10 são context_only/not_rankable; S09/G02 not_scored;
+#   proxies e contexto não pontuam). A direção do dicionário é só citada (`dictionary_direction`).
+#   Saída: tabela `b3_indicator_values` (valor, n com valor, mediana/mín./máx. do grupo e ordem
+#   DESCRITIVA do maior para o menor valor, rotulada como não sendo posição de desempenho).
+# - Mesmas regras para as 48 companhias e a Smart Fit; entidade por CNPJ/código CVM no registry.
+# - Ausente nunca vira zero; "Sem resposta" nunca vira "não"; categorias são contadas, não inferidas.
+#
+# Bases de ano (`year_basis`):
+#   fre_reference_year         -> ano = ano-ref do FRE (seções 6/7: composição na última versão do ano-ref)
+#   fre_reference_year_minus_1 -> ano = ano-ref − 1 (seção 10: empregados, convenção da v0.2 para S08)
+#   period_end_year            -> ano = ano do fim do exercício declarado no próprio registro (item 8; CGVN)
+# Em toda base: mais de uma versão no mesmo ano -> a mais recente (versão do FRE / data de entrega).
+
+# ----------------------------------------------------------------------------- herdado da v0.2
+version: "0.4.0"
+single_board_date: true   # v0.4: G01 e G03 do mesmo conselho (ver cabeçalho)
+status: preliminary
+group: b3_adjusted
+source_id: cvm-fre
+basis: na
+year_attribution: {instant_max_months_after_year_end: 6, pick: latest_period_end}
+partial_pillar:
+  pillar: G
+  label: "Governança (conselho) — parcial"
+  indicators: [G01, G03]          # G07 fica fora: o FRE só registra separação (ver regra)
+rules:
+  G01:   # % de conselheiros independentes (efetivos)
+    derivation: percent_of_count
+    observation_indicator: G01
+    perimeter_stem: "partial:Conselho de Administração"
+    category_key: cargo
+    numerator_regex: "Independente"
+    denominator_exclude_regex: "Suplente|^29 |^39 "
+    unit: "% do conselho"
+    flags: ["independência = código de cargo declarado no FRE; presidente independente pode constar como código 20"]
+  G03:   # % de mulheres no conselho (efetivos); teto de 50 vem da matriz
+    derivation: percent_of_count
+    observation_indicator: G03
+    perimeter_stem: "partial:Conselho de Administração - Efetivos"
+    category_key: genero
+    numerator_regex: "^Feminino$"
+    denominator_exclude_regex: null
+    unit: "% de assentos"
+  S08:   # % de mulheres na liderança; teto de 50; "Sem resposta" fora do denominador
+    derivation: percent_of_count
+    observation_indicator: S08
+    perimeter_stem: "partial:Liderança"
+    category_key: genero
+    numerator_regex: "^Feminino$"
+    denominator_exclude_regex: "^Sem resposta$"
+    flag_if_excluded_share_above: 0.20
+    unit: "% da liderança"
+  G07:   # separação CEO × presidente do conselho
+    derivation: fixed_map
+    observation_indicator: G07
+    text_contains: "pessoas distintas"
+    mapped_category: separated
+
+# ----------------------------------------------------------------------------- novo na v0.3
+data_only:
+  S07:
+    kind: indicator
+    name: "Participação feminina no quadro de funcionários"
+    method: share_of_counts
+    observation_indicator: S07
+    perimeter_stems: ["partial:Liderança", "partial:Não-liderança"]
+    category_key: genero
+    numerator_regex: "^Feminino$"
+    denominator_exclude_regex: "^Sem resposta$"
+    flag_if_excluded_share_above: 0.20
+    year_basis: fre_reference_year_minus_1
+    unit: "% do quadro"
+    dictionary_direction: "Maior representação pode ser desejável, com referência ao mercado e funções (matriz v0.3: context_only, not_rankable)"
+    source_table: "FRE item 10.1 — fre_cia_aberta_empregado_posicao_declaracao_genero"
+    rule_note: "Feminino ÷ (todas as categorias de gênero − 'Sem resposta') × 100, somando Liderança e Não-liderança; marca se 'Sem resposta' > 20% do total."
+  S01:
+    kind: indicator
+    name: "Número total de funcionários (headcount)"
+    method: sum_of_counts
+    observation_indicator: S01
+    perimeter_stems: ["partial:Liderança", "partial:Não-liderança"]
+    category_key: regiao
+    zero_is_missing: true
+    cross_check: {observation_indicator: S07, perimeter_stems: ["partial:Liderança", "partial:Não-liderança"], category_key: genero}
+    year_basis: fre_reference_year_minus_1
+    unit: "empregados (headcount)"
+    dictionary_direction: "Neutra/contextual (matriz v0.3: context_only, not_rankable)"
+    source_table: "FRE item 10.1 — fre_cia_aberta_empregado_posicao_local"
+    rule_note: "Soma de Liderança e Não-liderança em todas as regiões (Norte, Nordeste, Centro-Oeste, Sudeste, Sul, Exterior). Headcount, não FTE. Total zero = ausente. Marca quando difere do total da tabela por gênero."
+  PX-S09-NEGROS:
+    kind: proxy
+    of_indicator: S09
+    name: "Pessoas pretas e pardas na liderança (% das respostas)"
+    method: share_of_counts
+    observation_indicator: S09
+    perimeter_stems: ["partial:Liderança"]
+    category_key: raca
+    numerator_regex: "^(Preto|Pardo)$"
+    denominator_exclude_regex: "^Sem resposta$"
+    flag_if_excluded_share_above: 0.20
+    year_basis: fre_reference_year_minus_1
+    unit: "% da liderança"
+    dictionary_direction: "S09: maior diversidade pode ser desejável, condicionado à definição e à legalidade (matriz v0.3: not_scored)"
+    source_table: "FRE item 10.1 — fre_cia_aberta_empregado_posicao_declaracao_raca"
+    rule_note: "Proxy de S09 (uma dimensão só: cor ou raça autodeclarada, categorias do IBGE). (Preto + Pardo) ÷ (todas − 'Sem resposta') × 100."
+  PX-S08-DIRETORIA:
+    kind: proxy
+    of_indicator: S08
+    name: "Mulheres na diretoria estatutária"
+    method: share_of_counts
+    observation_indicator: S08
+    perimeter_stems: ["partial:Diretoria"]
+    category_key: genero
+    numerator_regex: "^Feminino$"
+    denominator_exclude_regex: "^Sem resposta$"
+    flag_if_excluded_share_above: 0.20
+    year_basis: fre_reference_year
+    unit: "% da diretoria estatutária"
+    dictionary_direction: "S08: maior representação pode ser desejável (S08 da B3 usa a posição 'Liderança' do item 10.1; esta é só a diretoria estatutária — R-7)"
+    source_table: "FRE item 7.1D — fre_cia_aberta_administrador_declaracao_genero (Diretoria)"
+    rule_note: "Proxy de S08: Feminino ÷ (todas − 'Sem resposta') × 100 na diretoria estatutária da última versão do ano-ref."
+  PX-G02-NEGROS:
+    kind: proxy
+    of_indicator: G02
+    name: "Pessoas pretas e pardas no conselho de administração (efetivos)"
+    method: share_of_counts
+    observation_indicator: G02
+    perimeter_stems: ["partial:Conselho de Administração - Efetivos"]
+    category_key: raca
+    numerator_regex: "^(Preto|Pardo)$"
+    denominator_exclude_regex: "^Sem resposta$"
+    flag_if_excluded_share_above: 0.20
+    year_basis: fre_reference_year
+    unit: "% do conselho"
+    dictionary_direction: "G02: maior diversidade pode ser desejável, sem índice universal (matriz v0.3: not_scored)"
+    source_table: "FRE item 7.1D — fre_cia_aberta_administrador_declaracao_raca (CA efetivos)"
+    rule_note: "Proxy de G02 (uma dimensão). (Preto + Pardo) ÷ (todas − 'Sem resposta') × 100; conselho completo e ninguém na categoria = 0%."
+  G06:
+    kind: indicator
+    name: "Mandato médio dos conselheiros (anos desde o início do primeiro mandato)"
+    method: mean_years_since_category_date
+    observation_indicator: G06
+    perimeter_stems: ["partial:Conselho de Administração - Efetivos"]
+    category_key: inicio_primeiro_mandato
+    year_basis: fre_reference_year
+    unit: "anos"
+    dictionary_direction: "Faixa/contextual; renovação e continuidade devem ser equilibradas (matriz v0.3: context_only, not_rankable)"
+    source_table: "FRE item 7.3 — fre_cia_aberta_administrador_membro_conselho_fiscal (Data_Inicio_Primeiro_Mandato)"
+    rule_note: "Média, ponderada pelo número de conselheiros efetivos, dos anos entre a data de início do primeiro mandato e a data de entrega da versão do FRE (365,25 dias/ano). Datas 'não informado' ficam fora, com marca."
+  PX-G10-FREEFLOAT:
+    kind: proxy
+    of_indicator: G10
+    name: "Ações em circulação (free float), % do total de ações"
+    method: value
+    observation_indicator: G10
+    perimeter_stems: ["partial:ações em circulação (free float)"]
+    year_basis: fre_reference_year
+    unit: "% do total de ações"
+    dictionary_direction: "G10: neutra/contextual (matriz v0.3: context_only, not_rankable)"
+    source_table: "FRE item 6.3 — fre_cia_aberta_distribuicao_capital (Percentual_Total_Acoes_Circulacao)"
+    rule_note: "Componente de G10 como publicado (não é maior acionista, top 3 nem HHI)."
+  CTX-REM-DIR-MAX:
+    kind: context
+    name: "Maior remuneração individual da diretoria estatutária (R$ nominais)"
+    method: value
+    source_id: cvm-fre
+    observation_indicator: CTX-REM-FRE-ITEM
+    perimeter_stems: ["partial:Diretoria Estatutária|campo=max_min_media.Valor_Maior_Remuneracao"]
+    zero_is_missing: true
+    year_basis: period_end_year
+    unit: "BRL"
+    dictionary_direction: "sem direção no dicionário (contexto de G26; não é transparência nem vínculo ESG)"
+    source_table: "FRE item 8.15 — fre_cia_aberta_remuneracao_maxima_minima_media"
+    rule_note: "Valor do exercício ano-ref − 1 na última versão do ano-ref. Zero = ausente (órgão não remunerado ou campo não preenchido). Valores nominais; companhias amparadas por decisão judicial podem não informar."
+  CTX-REM-DIR-VARIABLE-PCT:
+    kind: context
+    name: "Parcela variável e baseada em ações na remuneração da diretoria estatutária"
+    method: share_of_fields
+    source_id: cvm-fre
+    observation_indicator: CTX-REM-FRE-ITEM
+    perimeter_stems: ["partial:Diretoria Estatutária"]
+    category_key: campo
+    numerator_fields: [total_orgao.Bonus, total_orgao.Participacao_Resultados, total_orgao.Participacao_Reunioes,
+                       total_orgao.Comissoes, total_orgao.Outros_Valores_Variaveis, total_orgao.Baseada_Acoes]
+    denominator_field: total_orgao.Total_Remuneracao_Orgao
+    year_basis: period_end_year
+    unit: "% da remuneração do órgão"
+    dictionary_direction: "sem direção no dicionário (G27 exige vínculo a metas ESG, que o FRE estruturado não informa)"
+    source_table: "FRE item 8.2 — fre_cia_aberta_remuneracao_total_orgao"
+    rule_note: "(Bônus + PLR + participação em reuniões + comissões + outros variáveis + baseada em ações) ÷ total do órgão × 100. Qualquer campo ausente ou total zero = ausente."
+  CTX-CGVN-ADHERENCE:
+    kind: context
+    name: "Práticas do Código de Governança adotadas ('Sim'), % das aplicáveis"
+    method: share_of_answers
+    source_id: cvm-cgvn
+    observation_indicator: CTX-CGVN-PRACTICE
+    perimeter_stems: ["partial:Informe do Código de Governança"]
+    category_key: item
+    numerator_regex: "^Sim$"
+    denominator_regex: "^(Sim|Parcialmente|Não)$"
+    year_basis: period_end_year
+    unit: "% das práticas aplicáveis"
+    dictionary_direction: "sem direção: regime 'pratique ou explique' (explicar é cumprir a regra)"
+    source_table: "Informe do Código de Governança — cgvn_cia_aberta_praticas"
+    rule_note: "'Sim' ÷ ('Sim' + 'Parcialmente' + 'Não') × 100; 'Não se Aplica' e resposta vazia ficam fora; contagens de cada resposta na marca."
+  PX-G07-CGVN:
+    kind: proxy
+    of_indicator: G07
+    name: "Código de Governança 2.3.1: diretor-presidente não acumula a presidência do conselho"
+    method: category
+    source_id: cvm-cgvn
+    observation_indicator: CTX-CGVN-PRACTICE
+    perimeter_stems: ["partial:Informe do Código de Governança|item=2.3.1"]
+    year_basis: period_end_year
+    unit: "resposta"
+    dictionary_direction: "G07: separação é geralmente favorável (aqui só a resposta autodeclarada, para conferência com o G07 do FRE)"
+    source_table: "Informe do Código de Governança — item 2.3.1"
+    rule_note: "Resposta como publicada (Sim, Parcialmente, Não, Não se Aplica)."
+  PX-G09-CGVN:
+    kind: proxy
+    of_indicator: G09
+    name: "Código de Governança 4.1.1: comitê de auditoria estatutário (maioria independente, coordenado por independente)"
+    method: category
+    source_id: cvm-cgvn
+    observation_indicator: CTX-CGVN-PRACTICE
+    perimeter_stems: ["partial:Informe do Código de Governança|item=4.1.1"]
+    year_basis: period_end_year
+    unit: "resposta"
+    dictionary_direction: "G09: maior independência é geralmente melhor (o FRE estruturado não marca independência de membro de comitê; esta é a resposta autodeclarada ao Código)"
+    source_table: "Informe do Código de Governança — item 4.1.1"
+    rule_note: "Resposta como publicada; não é a proporção de independentes."
+  PX-G17-CGVN:
+    kind: proxy
+    of_indicator: G17
+    name: "Código de Governança 5.3.2: política de transações com partes relacionadas aprovada pelo conselho"
+    method: category
+    source_id: cvm-cgvn
+    observation_indicator: CTX-CGVN-PRACTICE
+    perimeter_stems: ["partial:Informe do Código de Governança|item=5.3.2"]
+    year_basis: period_end_year
+    unit: "resposta"
+    dictionary_direction: "G17: neutra/contextual; avaliar transparência, condições e controles"
+    source_table: "Informe do Código de Governança — item 5.3.2"
+    rule_note: "Resposta como publicada."
+  PX-G26-CGVN:
+    kind: proxy
+    of_indicator: G26
+    name: "Código de Governança 3.4.1: remuneração da diretoria por política aprovada pelo conselho, com procedimento formal e transparente"
+    method: category
+    source_id: cvm-cgvn
+    observation_indicator: CTX-CGVN-PRACTICE
+    perimeter_stems: ["partial:Informe do Código de Governança|item=3.4.1"]
+    year_basis: period_end_year
+    unit: "resposta"
+    dictionary_direction: "G26: maior transparência é melhor (aqui só a existência declarada da política)"
+    source_table: "Informe do Código de Governança — item 3.4.1"
+    rule_note: "Resposta como publicada."
+  PX-S23-CGVN:
+    kind: proxy
+    of_indicator: S23
+    name: "Código de Governança 5.1.3: canal de denúncias com independência, autonomia e imparcialidade"
+    method: category
+    source_id: cvm-cgvn
+    observation_indicator: CTX-CGVN-PRACTICE
+    perimeter_stems: ["partial:Informe do Código de Governança|item=5.1.3"]
+    year_basis: period_end_year
+    unit: "resposta"
+    dictionary_direction: "S23: maior cobertura e acessibilidade são melhores (aqui só a resposta autodeclarada; não é cobertura)"
+    source_table: "Informe do Código de Governança — item 5.1.3"
+    rule_note: "Resposta como publicada."

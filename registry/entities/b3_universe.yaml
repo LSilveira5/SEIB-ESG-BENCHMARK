@@ -1,0 +1,876 @@
+# Universo B3 ajustado por setor e modelo de negócio (benchmark SEIB_Proposta_Metodologica_v1.0 §9.2).
+# Critérios, exclusões e limitações: docs/phase-2/05_B3_UNIVERSE.md. Fatos lidos em 2026-11-16 de:
+# cadastro CVM (cad_cia_aberta.csv), FCA CVM 2026 (valor_mobiliario), DFP CVM (moeda e fim do exercício) e B3 (GetDetail por código CVM).
+# peer_group: b3_adjusted (enum de Entity ampliado pelo data-engineer em 2026-11-16, a pedido do architect;
+# as menções a `extended` nas notes abaixo são históricas).
+# business_model_tags não é campo do schema Entity; vai em `notes` (R = regra, J = julgamento).
+x-unknown: &unknown {value: unknown, grade: unknown}
+entities:
+  - entity_id: lojas-renner
+    display_name: "Lojas Renner"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Varejo - vestuário"
+    legal_name: {value: "LOJAS RENNER SA", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "92.754.738/0001-62", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "8133", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:LREN3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=8133", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [retail[R], direct_to_consumer[R], physical_network[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Comércio (Atacado e Varejo). Classificação B3: Consumo Cíclico / Comércio / Tecidos. Vestuário e Calçados. Situação do emissor (cadastro): FASE OPERACIONAL. B3: loja de departamentos (comércio varejista). peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: c-and-a-modas
+    display_name: "C&A Modas"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Varejo - vestuário"
+    legal_name: {value: "C&A MODAS S.A.", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "45.242.914/0001-05", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "24848", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:CEAB3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=24848", note: "presente no B3 (GetDetail); ausente do FCA 2026 da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [retail[R], direct_to_consumer[R], physical_network[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Têxtil e Vestuário. Classificação B3: Consumo Cíclico / Comércio / Tecidos. Vestuário e Calçados. Situação do emissor (cadastro): FASE OPERACIONAL. B3: atuação no varejo de vestuário, acessórios e calçados. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: marisa-lojas
+    display_name: "Marisa Lojas"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Varejo - vestuário"
+    legal_name: {value: "MARISA LOJAS SA", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "61.189.288/0001-89", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "22055", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:AMAR3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=22055", note: "presente no B3 (GetDetail); ausente do FCA 2026 da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [retail[R], direct_to_consumer[R], physical_network[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Comércio (Atacado e Varejo). Classificação B3: Consumo Cíclico / Comércio / Tecidos. Vestuário e Calçados. Situação do emissor (cadastro): FASE OPERACIONAL. B3: comércio varejista de artigos do vestuário. Ticker no FCA da CVM veio malformado; usado o do B3. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: grazziotin
+    display_name: "Grazziotin"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Varejo - vestuário"
+    legal_name: {value: "GRAZZIOTIN SA", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "92.012.467/0001-70", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "4537", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:CGRA3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=4537", note: "confirmado também no FCA da CVM"}
+      - {type: ticker, value: "B3:CGRA4", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=4537", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [retail[R], direct_to_consumer[R], physical_network[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Comércio (Atacado e Varejo). Classificação B3: Consumo Cíclico / Comércio / Tecidos. Vestuário e Calçados. Situação do emissor (cadastro): FASE OPERACIONAL. B3: comércio varejista de vestuário e bazar. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: guararapes-confeccoes
+    display_name: "Guararapes Confecções"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Varejo - vestuário"
+    legal_name: {value: "GUARARAPES CONFECÇÕES SA", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "08.402.943/0001-52", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "4669", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:RIAA3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=4669", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [retail[J], direct_to_consumer[J], physical_network[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Têxtil e Vestuário. Classificação B3: Consumo Cíclico / Comércio / Tecidos. Vestuário e Calçados. Situação do emissor (cadastro): FASE OPERACIONAL. Híbrida: B3 descreve \"confecções de roupas e tecidos\"; setor CVM é Comércio. Tags de varejo são julgamento. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: track-and-field
+    display_name: "Track & Field"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Varejo - vestuário"
+    legal_name: {value: "TRACK & FIELD CO S.A", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "59.418.806/0001-47", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "25208", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:TFCO4", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=25208", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [retail[R], direct_to_consumer[R], physical_network[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Têxtil e Vestuário. Classificação B3: Consumo Cíclico / Tecidos. Vestuário e Calçados / Vestuário. Situação do emissor (cadastro): FASE OPERACIONAL. B3: varejo de vestuário, acessórios e calçados. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: azzas-2154
+    display_name: "Azzas 2154"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Varejo - vestuário"
+    legal_name: {value: "AZZAS 2154 S.A.", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "16.590.234/0001-76", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "22349", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:AZZA3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=22349", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [retail[J], direct_to_consumer[J], physical_network[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Têxtil e Vestuário. Classificação B3: Consumo Cíclico / Comércio / Tecidos. Vestuário e Calçados. Situação do emissor (cadastro): FASE OPERACIONAL. Híbrida: B3 descreve industrialização e comércio atacadista e varejista; setor CVM é Têxtil e Vestuário, B3 classifica em Comércio. Tags de varejo são julgamento. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: veste-estilo
+    display_name: "Veste Estilo"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Varejo - vestuário"
+    legal_name: {value: "VESTE SA ESTILO", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "49.669.856/0001-43", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "21440", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:VSTE3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=21440", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [retail[J], direct_to_consumer[J], physical_network[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Emp. Adm. Part. - Comércio (Atacado e Varejo). Classificação B3: Consumo Cíclico / Comércio / Tecidos. Vestuário e Calçados. Situação do emissor (cadastro): FASE OPERACIONAL. Híbrida: B3 descreve confecção por terceiros e importação; setor CVM é Emp. Adm. Part. - Comércio. Tags de varejo são julgamento. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: vivara-participacoes
+    display_name: "Vivara Participações"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Varejo - joalheria/acessórios"
+    legal_name: {value: "VIVARA PARTICIPAÇÕES S.A.", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "33.839.910/0001-11", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "24805", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:VIVA3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=24805", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [retail[J], direct_to_consumer[J], physical_network[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Comércio (Atacado e Varejo). Classificação B3: Consumo Cíclico / Tecidos. Vestuário e Calçados / Acessórios. Situação do emissor (cadastro): FASE OPERACIONAL. Setor CVM Comércio; B3 classifica em Tecidos, Vestuário e Calçados / Acessórios e descreve apenas participação societária. Natureza varejista é julgamento. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: magazine-luiza
+    display_name: "Magazine Luiza"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Varejo - geral/eletro/e-commerce"
+    legal_name: {value: "MAGAZINE LUIZA SA", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "47.960.950/0001-21", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "22470", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:MGLU3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=22470", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [retail[R], direct_to_consumer[R], physical_network[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Comércio (Atacado e Varejo). Classificação B3: Consumo Cíclico / Comércio / Eletrodomésticos. Situação do emissor (cadastro): FASE OPERACIONAL. B3: plataforma de varejo multicanal. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: grupo-casas-bahia
+    display_name: "Grupo Casas Bahia"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Varejo - geral/eletro/e-commerce"
+    legal_name: {value: "GRUPO CASAS BAHIA S.A. - EM RECUPERAÇÃO JUDICIAL", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "33.041.260/0652-90", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "6505", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:BHIA3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=6505", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [retail[R], direct_to_consumer[R], physical_network[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Comércio (Atacado e Varejo). Classificação B3: Consumo Cíclico / Comércio / Eletrodomésticos. Situação do emissor (cadastro): EM RECUPERAÇÃO JUDICIAL OU EQUIVALENTE. Em recuperação judicial segundo o cadastro CVM. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: americanas
+    display_name: "Americanas"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Varejo - geral/eletro/e-commerce"
+    legal_name: {value: "AMERICANAS S.A. - EM RECUPERAÇÃO JUDICIAL", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "00.776.574/0001-56", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "20990", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:AMER3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=20990", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [retail[R], direct_to_consumer[R], physical_network[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Comércio (Atacado e Varejo). Classificação B3: Consumo Cíclico / Comércio / Produtos Diversos. Situação do emissor (cadastro): EM RECUPERAÇÃO JUDICIAL OU EQUIVALENTE. Em recuperação judicial segundo o cadastro CVM. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: lojas-quero-quero
+    display_name: "Lojas Quero-Quero"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Varejo - geral/eletro/e-commerce"
+    legal_name: {value: "LOJAS QUERO QUERO S.A.", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "96.418.264/0218-02", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "25038", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:LJQQ3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=25038", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [retail[R], direct_to_consumer[R], physical_network[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Comércio (Atacado e Varejo). Classificação B3: Consumo Cíclico / Comércio / Produtos Diversos. Situação do emissor (cadastro): FASE OPERACIONAL. B3: varejo especializado em material de construção, eletrodomésticos e afins. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: grupo-sbf
+    display_name: "Grupo SBF"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Varejo - geral/eletro/e-commerce"
+    legal_name: {value: "GRUPO SBF S.A.", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "13.217.485/0001-11", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "24694", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:SBFG3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=24694", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [retail[R], direct_to_consumer[J], physical_network[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Comércio (Atacado e Varejo). Classificação B3: Consumo Cíclico / Comércio / Produtos Diversos. Situação do emissor (cadastro): FASE OPERACIONAL. Setor CVM Comércio; descrição B3 trunca o objeto social. Varejo esportivo é julgamento por nome e setor; relevante para o contexto de fitness. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: westwing
+    display_name: "Westwing Comércio Varejista"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Varejo - geral/eletro/e-commerce"
+    legal_name: {value: "WESTWING COMÉRCIO VAREJISTA S.A.", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_ind_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_ind_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "14.776.142/0001-50", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "25518", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:WEST3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=25518", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [retail[R], direct_to_consumer[R], physical_network[R]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Comércio (Atacado e Varejo). Classificação B3: Consumo Cíclico / Utilidades Domésticas / Móveis. Situação do emissor (cadastro): FASE OPERACIONAL. B3: comércio físico e digital varejista de móveis e artigos domésticos. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: grupo-toky
+    display_name: "Grupo Toky"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Varejo - geral/eletro/e-commerce"
+    legal_name: {value: "GRUPO TOKY S.A. - EM RECUPERAÇÃO JUDICIAL", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "31.553.627/0001-01", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "25461", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:TOKY3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=25461", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [retail[R], direct_to_consumer[R], physical_network[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Comércio (Atacado e Varejo). Classificação B3: Consumo Cíclico / Utilidades Domésticas / Móveis. Situação do emissor (cadastro): EM RECUPERAÇÃO JUDICIAL OU EQUIVALENTE. B3: comércio varejista de móveis. Em recuperação judicial segundo o cadastro CVM. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: enjoei
+    display_name: "Enjoei"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Varejo - geral/eletro/e-commerce"
+    legal_name: {value: "ENJOEI S.A.", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "16.922.038/0001-51", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "25259", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:ENJU3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=25259", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [retail[R], direct_to_consumer[R]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Comércio (Atacado e Varejo). Classificação B3: Tecnologia da Informação / Programas e Serviços / Programas e Serviços. Situação do emissor (cadastro): FASE OPERACIONAL. B3: plataforma digital de compra e venda de produtos usados (marketplace). Sem rede física verificada. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: uniao-pet-participacoes
+    display_name: "União Pet Participações"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Varejo - geral/eletro/e-commerce"
+    legal_name: {value: "UNIÃO PET PARTICIPAÇÕES S.A.", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "53.153.938/0001-08", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "27766", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:AUAU3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=27766", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [retail[R], direct_to_consumer[R], physical_network[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Comércio (Atacado e Varejo). Classificação B3: Consumo Cíclico / Comércio / Produtos Diversos. Situação do emissor (cadastro): FASE OPERACIONAL. B3: comércio varejista de animais vivos e artigos para animais. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: companhia-brasileira-de-distribuicao
+    display_name: "Companhia Brasileira de Distribuição"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Varejo - alimentar"
+    legal_name: {value: "COMPANHIA BRASILEIRA DE DISTRIBUIÇÃO", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "47.508.411/0001-56", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "14826", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:PCAR3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=14826", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [retail[R], direct_to_consumer[R], physical_network[J], labor_intensive[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Comércio (Atacado e Varejo). Classificação B3: Consumo não Cíclico / Comércio e Distribuição / Alimentos. Situação do emissor (cadastro): EM RECUPERAÇÃO EXTRAJUDICIAL. B3: comércio varejista (alimentos). Em recuperação judicial segundo o cadastro CVM. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: grupo-mateus
+    display_name: "Grupo Mateus"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Varejo - alimentar"
+    legal_name: {value: "GRUPO MATEUS S.A.", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "24.990.777/0001-09", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "25186", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:GMAT3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=25186", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [retail[R], direct_to_consumer[R], physical_network[J], labor_intensive[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Emp. Adm. Part. - Comércio (Atacado e Varejo). Classificação B3: Consumo não Cíclico / Comércio e Distribuição / Alimentos. Situação do emissor (cadastro): FASE OPERACIONAL. Setor CVM Emp. Adm. Part. - Comércio; B3: Comércio e Distribuição / Alimentos (descrição B3 é de holding). peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: sendas-distribuidora
+    display_name: "Sendas Distribuidora"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Varejo - alimentar"
+    legal_name: {value: "SENDAS DISTRIBUIDORA S.A.", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_ind_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_ind_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "06.057.223/0001-71", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "25372", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:ASAI3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=25372", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [retail[J], physical_network[J], labor_intensive[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Comércio (Atacado e Varejo). Classificação B3: Consumo não Cíclico / Comércio e Distribuição / Alimentos. Situação do emissor (cadastro): FASE OPERACIONAL. B3: atacadista de autosserviços (atacarejo). Venda a consumidor final não verificada. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: raia-drogasil
+    display_name: "Raia Drogasil"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Varejo - farmácias"
+    legal_name: {value: "RAIA DROGASIL S.A.", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "61.585.865/0001-51", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "5258", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:RADL3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=5258", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [retail[R], direct_to_consumer[R], physical_network[J], labor_intensive[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Comércio (Atacado e Varejo). Classificação B3: Saúde / Comércio e Distribuição / Medicamentos e Outros Produtos. Situação do emissor (cadastro): FASE OPERACIONAL. B3: comércio de produtos farmacêuticos e perfumaria. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: empreendimentos-pague-menos
+    display_name: "Empreendimentos Pague Menos"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Varejo - farmácias"
+    legal_name: {value: "EMPREENDIMENTOS PAGUE MENOS SA", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "06.626.253/0001-51", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "22608", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:PGMN3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=22608", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [retail[R], direct_to_consumer[R], physical_network[J], labor_intensive[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Comércio (Atacado e Varejo). Classificação B3: Saúde / Comércio e Distribuição / Medicamentos e Outros Produtos. Situação do emissor (cadastro): FASE OPERACIONAL. B3: comércio de produtos farmacêuticos sem manipulação. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: dimed
+    display_name: "Dimed Distribuidora de Medicamentos"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Varejo - farmácias"
+    legal_name: {value: "DIMED SA DISTRIBUIDORA DE MEDICAMENTOS", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "92.665.611/0001-77", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "9342", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:PNVL3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=9342", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [retail[R], direct_to_consumer[R], physical_network[J], labor_intensive[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Comércio (Atacado e Varejo). Classificação B3: Saúde / Comércio e Distribuição / Medicamentos e Outros Produtos. Situação do emissor (cadastro): FASE OPERACIONAL. Nome comercial no cadastro CVM: Panvel Farmácias. B3: comércio varejista de medicamentos e perfumaria (a entidade também distribui; mix não verificado). peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: d1000-varejo-farma
+    display_name: "D1000 Varejo Farma Participações"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Varejo - farmácias"
+    legal_name: {value: "D1000 VAREJO FARMA PARTICIPAÇÕES S.A.", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "12.108.897/0001-50", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "25046", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:DMVF3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=25046", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [retail[J], direct_to_consumer[J], physical_network[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Comércio (Atacado e Varejo). Classificação B3: Saúde / Comércio e Distribuição / Medicamentos e Outros Produtos. Situação do emissor (cadastro): FASE OPERACIONAL. Setor CVM Comércio; B3 descreve holding. Mix varejo/distribuição não verificado. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: cogna-educacao
+    display_name: "Cogna Educação"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Educação"
+    legal_name: {value: "COGNA EDUCAÇÃO S.A.", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "02.800.026/0001-40", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "17973", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:COGN3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=17973", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [recurring_services[J], physical_network[J], labor_intensive[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Emp. Adm. Part. - Educação. Classificação B3: Consumo Cíclico / Diversos / Serviços Educacionais. Situação do emissor (cadastro): FASE OPERACIONAL. Setor CVM Emp. Adm. Part. - Educação; B3: Serviços Educacionais. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: yduqs
+    display_name: "YDUQS Participações"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Educação"
+    legal_name: {value: "YDUQS PARTICIPACOES S.A.", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "08.807.432/0001-10", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "21016", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:YDUQ3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=21016", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [recurring_services[J], physical_network[J], labor_intensive[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Emp. Adm. Part. - Educação. Classificação B3: Consumo Cíclico / Diversos / Serviços Educacionais. Situação do emissor (cadastro): FASE OPERACIONAL. Setor CVM Emp. Adm. Part. - Educação; B3: educação de nível superior. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: ser-educacional
+    display_name: "Ser Educacional"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Educação"
+    legal_name: {value: "SER EDUCACIONAL S.A.", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "04.986.320/0001-13", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "23221", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:SEER3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=23221", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [recurring_services[J], physical_network[J], labor_intensive[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Educação. Classificação B3: Consumo Cíclico / Diversos / Serviços Educacionais. Situação do emissor (cadastro): FASE OPERACIONAL. B3: administração de instituições de ensino. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: anima-holding
+    display_name: "Ânima Holding"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Educação"
+    legal_name: {value: "ANIMA HOLDING S/A", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "09.288.252/0001-32", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "23248", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:ANIM3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=23248", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [recurring_services[J], physical_network[J], labor_intensive[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Educação. Classificação B3: Consumo Cíclico / Diversos / Serviços Educacionais. Situação do emissor (cadastro): FASE OPERACIONAL. B3: administração de instituições de ensino superior. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: cruzeiro-do-sul-educacional
+    display_name: "Cruzeiro do Sul Educacional"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Educação"
+    legal_name: {value: "CRUZEIRO DO SUL EDUCACIONAL S.A.", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "62.984.091/0001-02", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "25526", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:CSED3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=25526", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [recurring_services[J], physical_network[J], labor_intensive[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Educação. Classificação B3: Consumo Cíclico / Diversos / Serviços Educacionais. Situação do emissor (cadastro): FASE OPERACIONAL. B3: serviços do setor de educação. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: vitru-educacao
+    display_name: "Vitru Educação"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Educação"
+    legal_name: {value: "VITRU EDUCAÇÃO S.A.", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "20.512.706/0001-40", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "27057", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:VTRU3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=27057", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [recurring_services[J], physical_network[J], labor_intensive[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Educação. Classificação B3: Consumo Cíclico / Diversos / Serviços Educacionais. Situação do emissor (cadastro): FASE OPERACIONAL. B3: participação societária e educação; o formato (presencial x polos) não foi verificado. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: bioma-educacao
+    display_name: "Bioma Educação"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Educação"
+    legal_name: {value: "BIOMA EDUCAÇÃO S.A.", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "45.987.245/0001-92", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "701", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:BIED3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=701", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [recurring_services[J], physical_network[J], labor_intensive[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Emp. Adm. Part. - Educação. Classificação B3: Consumo Cíclico / Diversos / Serviços Educacionais. Situação do emissor (cadastro): FASE OPERACIONAL. B3: serviços educacionais. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: grupo-salta-educacao
+    display_name: "Grupo Salta Educação"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Educação"
+    legal_name: {value: "GRUPO SALTA EDUCAÇÃO S.A.", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "17.765.891/0001-70", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "27820", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:SALT3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=27820", note: "confirmado também no FCA da CVM"}
+      - {type: ticker, value: "B3:SALT5", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=27820", note: "presente no B3 (GetDetail); ausente do FCA 2026 da CVM"}
+      - {type: ticker, value: "B3:SALT6", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=27820", note: "presente no B3 (GetDetail); ausente do FCA 2026 da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [recurring_services[J], physical_network[J], labor_intensive[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Emp. Adm. Part. - Educação. Classificação B3: Consumo Cíclico / Diversos / Serviços Educacionais. Situação do emissor (cadastro): FASE OPERACIONAL. B3: educação básica e cursos livres. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: hapvida
+    display_name: "Hapvida Participações e Investimentos"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Saúde"
+    legal_name: {value: "HAPVIDA PARTICIPAÇÕES E INVESTIMENTOS S.A.", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "05.197.443/0001-38", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "24392", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:HAPV3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=24392", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [recurring_services[J], physical_network[J], labor_intensive[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Serviços Médicos. Classificação B3: Saúde / Serv.Méd.Hospit..Análises e Diagnósticos / Serv.Méd.Hospit..Análises e Diagnósticos. Situação do emissor (cadastro): FASE OPERACIONAL. Setor CVM Serviços Médicos; B3 descreve holding. Existência de rede própria não confirmada nas fontes lidas. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: rede-dor-sao-luiz
+    display_name: "Rede D'Or São Luiz"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Saúde"
+    legal_name: {value: "REDE D'OR SÃO LUIZ S.A.", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "06.047.087/0001-39", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "24821", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:RDOR3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=24821", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [physical_network[J], labor_intensive[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Serviços Médicos. Classificação B3: Saúde / Serv.Méd.Hospit..Análises e Diagnósticos / Serv.Méd.Hospit..Análises e Diagnósticos. Situação do emissor (cadastro): FASE OPERACIONAL. Setor CVM Serviços Médicos; B3: serviços médico-hospitalares. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: hospital-mater-dei
+    display_name: "Hospital Mater Dei"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Saúde"
+    legal_name: {value: "HOSPITAL MATER DEI S.A.", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "16.676.520/0001-59", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "25690", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:MATD3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=25690", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [physical_network[J], labor_intensive[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Serviços Médicos. Classificação B3: Saúde / Serv.Méd.Hospit..Análises e Diagnósticos / Serv.Méd.Hospit..Análises e Diagnósticos. Situação do emissor (cadastro): FASE OPERACIONAL. Setor CVM Serviços Médicos; B3: serviços médico-hospitalares. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: oncoclinicas
+    display_name: "Oncoclínicas do Brasil Serviços Médicos"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Saúde"
+    legal_name: {value: "ONCOCLÍNICAS DO BRASIL SERVIÇOS MÉDICOS S.A.", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "12.104.241/0004-02", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "26123", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:ONCO3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=26123", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [recurring_services[J], physical_network[J], labor_intensive[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Serviços Médicos. Classificação B3: Saúde / Serv.Méd.Hospit..Análises e Diagnósticos / Serv.Méd.Hospit..Análises e Diagnósticos. Situação do emissor (cadastro): FASE OPERACIONAL. B3: exploração de serviços médicos. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: fleury
+    display_name: "Fleury"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Saúde"
+    legal_name: {value: "FLEURY SA", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "60.840.055/0001-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "21881", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:FLRY3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=21881", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [recurring_services[J], physical_network[J], labor_intensive[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Serviços Médicos. Classificação B3: Saúde / Serv.Méd.Hospit..Análises e Diagnósticos / Serv.Méd.Hospit..Análises e Diagnósticos. Situação do emissor (cadastro): FASE OPERACIONAL. B3: serviços médicos e medicina diagnóstica. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: diagnosticos-da-america
+    display_name: "Diagnósticos da América"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Saúde"
+    legal_name: {value: "DIAGNOSTICOS DA AMERICA SA", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "61.486.650/0001-83", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "19623", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:DASA3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=19623", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [recurring_services[J], physical_network[J], labor_intensive[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Serviços Médicos. Classificação B3: Saúde / Serv.Méd.Hospit..Análises e Diagnósticos / Serv.Méd.Hospit..Análises e Diagnósticos. Situação do emissor (cadastro): FASE OPERACIONAL. B3: medicina diagnóstica, hospitais e oncologia. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: alianca-saude
+    display_name: "Alliança Saúde e Participações"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Saúde"
+    legal_name: {value: "ALLIANÇA SAÚDE E PARTICIPAÇÕES S.A.", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "42.771.949/0001-35", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "24058", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:AALR3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=24058", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [recurring_services[J], physical_network[J], labor_intensive[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Serviços Médicos. Classificação B3: Saúde / Serv.Méd.Hospit..Análises e Diagnósticos / Serv.Méd.Hospit..Análises e Diagnósticos. Situação do emissor (cadastro): FASE OPERACIONAL. B3: medicina diagnóstica. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: bradsaude
+    display_name: "Bradsaúde"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Saúde"
+    legal_name: {value: "BRADSAÚDE S.A.", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "58.119.199/0001-51", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "20125", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:SAUD3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=20125", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [recurring_services[J], physical_network[J], labor_intensive[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Serviços Médicos. Classificação B3: Saúde / Serv.Méd.Hospit..Análises e Diagnósticos / Serv.Méd.Hospit..Análises e Diagnósticos. Situação do emissor (cadastro): FASE OPERACIONAL. B3: operadoras de saúde e odontologia, hospitais e clínicas. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: mpm-corporeos
+    display_name: "MPM Corpóreos"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Saúde"
+    legal_name: {value: "MPM CORPÓREOS S.A.", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "26.659.061/0001-59", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "25445", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:ESPA3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=25445", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [recurring_services[J], physical_network[J], labor_intensive[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Serviços Médicos. Classificação B3: Consumo não Cíclico / Produtos de Uso Pessoal e de Limpeza / Produtos de Uso Pessoal. Situação do emissor (cadastro): FASE OPERACIONAL. Setor CVM Serviços Médicos; B3 classifica em Produtos de Uso Pessoal e descreve holding. Natureza de rede de clínicas é julgamento. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: international-meal-company
+    display_name: "International Meal Company Alimentação"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Restaurantes"
+    legal_name: {value: "INTERNATIONAL MEAL COMPANY ALIMENTAÇÃO S.A.", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "17.314.329/0001-20", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "23574", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:MEAL3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=23574", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [direct_to_consumer[R], physical_network[R], labor_intensive[J], retail[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Alimentos. Classificação B3: Consumo Cíclico / Hoteis e Restaurantes / Restaurante e Similares. Situação do emissor (cadastro): FASE OPERACIONAL. B3: Restaurante e Similares; setor de varejo de alimentação. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: cvc-brasil
+    display_name: "CVC Brasil Operadora e Agência de Viagens"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Lazer/turismo/hotelaria"
+    legal_name: {value: "CVC BRASIL OPERADORA E AGÊNCIA DE VIAGENS SA", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "10.760.260/0001-19", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "23310", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:CVCB3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=23310", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [direct_to_consumer[R], physical_network[J], labor_intensive[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Hospedagem e Turismo. Classificação B3: Consumo Cíclico / Viagens e Lazer / Viagens e Turismo. Situação do emissor (cadastro): FASE OPERACIONAL. B3: serviços de turismo (intermediação). Rede de agências não verificada. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: hoteis-othon
+    display_name: "Hotéis Othon"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Lazer/turismo/hotelaria"
+    legal_name: {value: "HOTEIS OTHON S.A. - EM RECUPERAÇÃO JUDICIAL", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "33.200.049/0001-47", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "6700", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:HOOT3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=6700", note: "presente no B3 (GetDetail); ausente do FCA 2026 da CVM"}
+      - {type: ticker, value: "B3:HOOT4", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=6700", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [direct_to_consumer[R], physical_network[R], labor_intensive[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Hospedagem e Turismo. Classificação B3: Consumo Cíclico / Hoteis e Restaurantes / Hotelaria. Situação do emissor (cadastro): EM RECUPERAÇÃO JUDICIAL OU EQUIVALENTE. B3: hotelaria. Em recuperação judicial segundo o cadastro CVM. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: allpark
+    display_name: "Allpark Empreendimentos, Participações e Serviços"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Serviços diversos ao consumidor"
+    legal_name: {value: "ALLPARK EMPREENDIMENTOS, PARTICIPAÇÕES E SERVIÇOS S.A.", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "60.537.263/0001-66", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "24953", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:ALPK3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=24953", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [recurring_services[J], physical_network[J], direct_to_consumer[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Serviços Transporte e Logística. Classificação B3: Bens Industriais / Serviços / Serviços Diversos. Situação do emissor (cadastro): FASE OPERACIONAL. B3: gestão de estacionamentos e publicidade; setor CVM Serviços Transporte e Logística. peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: localiza
+    display_name: "Localiza Rent a Car"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Locação de veículos"
+    legal_name: {value: "LOCALIZA RENT A CAR SA", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "16.670.085/0001-55", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "19739", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:RENT3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=19739", note: "confirmado também no FCA da CVM"}
+      - {type: ticker, value: "B3:RENT4", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=19739", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [recurring_services[J], physical_network[J], direct_to_consumer[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Serviços Transporte e Logística. Classificação B3: Consumo Cíclico / Diversos / Aluguel de carros. Situação do emissor (cadastro): FASE OPERACIONAL. B3: aluguel de carros e gestão de frotas (consumidor e frotas corporativas, mistura não separada). peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."
+
+  - entity_id: movida
+    display_name: "Movida Participações"
+    entity_type: group
+    parent_entity_id: null
+    peer_group: b3_adjusted
+    role: "benchmark B3 ajustado: Locação de veículos"
+    legal_name: {value: "MOVIDA PARTICIPAÇÕES S.A.", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+    country_hq: {value: BR, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv", note: "país do endereço cadastral (campo PAIS = BRASIL)"}
+    presentation_currency: {value: BRL, grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: MOEDA = REAL"}
+    fiscal_year_end: {value: "12-31", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip", note: "DFP 2025, dfp_cia_aberta_DRE_con_2025.csv: DT_FIM_EXERC"}
+    accounting_standard: *unknown
+    identifiers:
+      - {type: cnpj, value: "21.314.559/0001-66", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: cvm_code, value: "23825", grade: primary, source: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"}
+      - {type: ticker, value: "B3:MOVI3", grade: primary, source: "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/codeCVM=23825", note: "confirmado também no FCA da CVM"}
+    as_of: "2026-11-16"
+    notes: "business_model_tags: [recurring_services[J], physical_network[J], direct_to_consumer[J]] (R = regra a partir do setor CVM/B3; J = julgamento do research). Setor CVM (SETOR_ATIV): Serviços Transporte e Logística. Classificação B3: Consumo Cíclico / Diversos / Aluguel de carros. Situação do emissor (cadastro): FASE OPERACIONAL. B3: aluguel de carros e gestão de frotas (consumidor e frotas corporativas, mistura não separada). peer_group pretendido: b3_adjusted (o enum atual não o aceita; usado extended)."

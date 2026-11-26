@@ -1,0 +1,197 @@
+links:
+  - indicator_ref: S-CUSTOMER
+    source_id: consumidor-gov-br-dados-abertos
+    coverage: potential
+    rationale: A plataforma publica indicadores por empresa e uma aba de Dados Abertos com reclamações de consumidores.
+    limitations: Conteúdo da aba Dados Abertos e presença da Smart Fit não verificados; a base cobre apenas empresas aderentes.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-CONTROVERSIES
+    source_id: consumidor-gov-br-dados-abertos
+    coverage: indirect
+    rationale: Volume e tipo de reclamações são proxy de conflito com consumidores, exigindo cálculo e normalização.
+    limitations: Não é registro de controvérsia; viés de autosseleção; dados pessoais exigem tratamento LGPD.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: S-CUSTOMER
+    source_id: reclame-aqui
+    coverage: under_investigation
+    rationale: Plataforma privada de reclamações com reputação de empresas; potencial insumo de satisfação.
+    limitations: Termos de uso e acesso programático não verificados (403); coleta não autorizada até leitura dos termos.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-CONTROVERSIES
+    source_id: reclame-aqui
+    coverage: under_investigation
+    rationale: Reclamações públicas podem sinalizar problemas recorrentes de cobrança e cancelamento.
+    limitations: Termos não lidos; conteúdo moderável a pedido da empresa e sem API oficial verificada.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: S-LABOR
+    source_id: cnj-datajud-api-publica
+    coverage: potential
+    rationale: O DataJud é a base nacional de processos judiciais, incluindo a Justiça do Trabalho, acessível por API pública por tribunal.
+    limitations: Documentação primária da API não lida (403); campos de parte e viabilidade de busca por CNPJ não verificados; Smart Fit não verificada.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-CONTROVERSIES
+    source_id: cnj-datajud-api-publica
+    coverage: potential
+    rationale: Litígios cíveis, de consumo e trabalhistas são insumo de controvérsias.
+    limitations: Metadados processuais sem mérito; processos sigilosos ausentes; dados pessoais de partes.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: S-CUSTOMER
+    source_id: cnj-datajud-api-publica
+    coverage: potential
+    rationale: Ações de consumidor contra a companhia aparecem em processos cíveis.
+    limitations: Classificação por assunto e identificação da parte não verificadas.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: S-LABOR
+    source_id: tst-relatorio-geral-justica-trabalho
+    coverage: indirect
+    rationale: Relatório agregado de contencioso trabalhista por setor, útil como referência setorial.
+    limitations: Não identifica empresas; PDF anual agregado.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: S-WORKFORCE
+    source_id: pdet-rais-caged-microdados
+    coverage: potential
+    rationale: RAIS e Novo CAGED trazem vínculos, estabelecimentos e movimentação de emprego, conforme listado na página oficial.
+    limitations: Descritos como não identificados; presença de CNPJ não verificada; Smart Fit possivelmente não isolável.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: S-DIVERSITY
+    source_id: pdet-rais-caged-microdados
+    coverage: indirect
+    rationale: Microdados podem permitir benchmark setorial por sexo e raça (campos não confirmados na página).
+    limitations: Layout dos arquivos não lido; benchmark por CNAE, não por empresa.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-BENCH-B3
+    source_id: pdet-rais-caged-microdados
+    coverage: indirect
+    rationale: Referência setorial de emprego para comparar companhias da B3.
+    limitations: Sem vínculo direto com companhias listadas; depende de identificação do estabelecimento.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: S-LABOR
+    source_id: mte-cadastro-empregadores-trabalho-escravo
+    coverage: potential
+    rationale: A lista suja registra empregadores flagrados com trabalho análogo ao de escravo, com CNPJ/CPF segundo fontes secundárias.
+    limitations: Conteúdo do PDF não lido; ausência na lista não é desempenho bom; Smart Fit não verificada.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-CONTROVERSIES
+    source_id: mte-cadastro-empregadores-trabalho-escravo
+    coverage: potential
+    rationale: Inclusão na lista é evento adverso grave e público.
+    limitations: PDF semestral; formato não estruturado; cobertura por CNPJ a verificar.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: G-ETHICS
+    source_id: mte-cadastro-empregadores-trabalho-escravo
+    coverage: indirect
+    rationale: Falha de compliance trabalhista na cadeia de contratação é sinal de integridade.
+    limitations: Exige interpretação; a lista cobre apenas casos com decisão administrativa final.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: S-LABOR
+    source_id: smartlab-mpt-oit
+    coverage: under_investigation
+    rationale: Iniciativa MPT/OIT sobre trabalho decente, com observatórios temáticos.
+    limitations: Temas e granularidade não verificados; sem API; download exige login.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: S-HEALTH-SAFETY
+    source_id: smartlab-mpt-oit
+    coverage: under_investigation
+    rationale: Possíveis indicadores de acidentes de trabalho em observatório próprio, a confirmar.
+    limitations: Tema não confirmado na página capturada.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: G-ETHICS
+    source_id: portal-transparencia-api-ceis-cnep
+    coverage: potential
+    rationale: A especificação OpenAPI oficial expõe endpoints de CEIS e CNEP (sanções a empresas) e CEAF.
+    limitations: Parâmetros, campos, chave e termos não lidos; Smart Fit e comparáveis não consultados; ausência não prova conformidade.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-CONTROVERSIES
+    source_id: portal-transparencia-api-ceis-cnep
+    coverage: potential
+    rationale: Sanções administrativas de CEIS/CNEP são eventos adversos de integridade.
+    limitations: Não consultado para as empresas de interesse; atualização desconhecida.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-GEO
+    source_id: receita-federal-cnpj-dados-abertos
+    coverage: potential
+    rationale: A base de estabelecimentos traz endereço e CNAE por filial, segundo fontes secundárias, permitindo localizar unidades.
+    limitations: Conteúdo não verificado em fonte primária; sem coordenadas (geocodificação necessária); site RFB inacessível.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: G-OWNERSHIP
+    source_id: receita-federal-cnpj-dados-abertos
+    coverage: indirect
+    rationale: O quadro societário (QSA) pode apoiar a identificação de relações societárias.
+    limitations: Sócios com dados mascarados; não substitui formulário de referência; não verificado.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: S-ACCESS
+    source_id: receita-federal-cnpj-dados-abertos
+    coverage: indirect
+    rationale: Contagem de estabelecimentos por município/CNAE como proxy de capilaridade territorial.
+    limitations: Reflete registros cadastrais, não unidades em operação.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-CONTROVERSIES
+    source_id: ibama-dados-abertos
+    coverage: under_investigation
+    rationale: O portal publica termos de embargo e fiscalização ambiental, possíveis sinais de infração.
+    limitations: Autos de infração não confirmados; baixa relevância provável para academias.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-CONTROVERSIES
+    source_id: gdelt-project
+    coverage: potential
+    rationale: Base global de eventos e mídia com atualização de 15 minutos, usada como sinal de cobertura de imprensa.
+    limitations: Cobertura da imprensa brasileira sobre a Smart Fit não testada; extração automática não verificada.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-BENCH-INTL
+    source_id: gdelt-project
+    coverage: indirect
+    rationale: Comparação de intensidade de cobertura adversa entre operadores internacionais.
+    limitations: Exige resolução de entidades e cálculo; ruído alto.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-BENCH-INTL
+    source_id: hfa-health-fitness-association-research
+    coverage: potential
+    rationale: Relatórios globais e de benchmarking do setor de academias.
+    limitations: Acesso restrito a membros; escopo geográfico e métricas não verificados.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-BENCH-INTL
+    source_id: europeactive-deloitte-eu-health-fitness-market-report
+    coverage: potential
+    rationale: Relatório anual de mercado de academias da Europa, pago, útil como par internacional.
+    limitations: Escopo Europa; conteúdo não lido; custo de EUR 399.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-MACRO
+    source_id: europeactive-deloitte-eu-health-fitness-market-report
+    coverage: indirect
+    rationale: Contexto setorial de mercado (membros, receitas), a confirmar.
+    limitations: Conteúdo não verificado; não cobre o Brasil.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-MACRO
+    source_id: acad-brasil-publicacoes
+    coverage: under_investigation
+    rationale: Entidade do setor brasileiro de academias que publica revista; possível fonte de dados setoriais.
+    limitations: Nenhum relatório de mercado localizado; Biblioteca não verificada.
+    evidence: []
+    last_verified: 2026-11-16

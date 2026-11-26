@@ -1,0 +1,553 @@
+# Provedores comerciais e ratings ESG institucionais (pesquisa de 2026-11-16).
+# Nenhum dado comercial é versionado. Termos efetivos de FactSet dependem do contrato/programa
+# do usuário. Para os demais, os termos citados são os de páginas PÚBLICAS de cada provedor
+# e podem diferir de um contrato de licença.
+entries:
+  - id: factset-workstation
+    name: FactSet Workstation (acesso via programa CFA Institute Research Challenge)
+    entry_type: commercial_provider
+    category: financial_market
+    provider: FactSet Research Systems
+    url: https://www.factset.com/
+    repository: null
+    code_openness: proprietary
+    code_license: "Software proprietário; termos de licença não localizados em documento público"
+    data_openness: proprietary
+    data_license: "Termos do contrato/programa do usuário (não públicos); não localizados"
+    access_type: licensed_terminal
+    authentication: license_entitlement
+    cost: restricted
+    geographic_coverage: "unknown — cobertura por conjunto de dados depende do entitlement do usuário"
+    historical_coverage: "unknown — depende do conjunto de dados e do entitlement"
+    update_frequency: "unknown"
+    related_indicators: [X-FIN, X-MARKET, X-BENCH-INTL, X-BENCH-B3, X-RATINGS, X-CONTROVERSIES]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: blocked
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.factset.com/legal
+        note: >-
+          Existe hub público "Legal Statement & Privacy Policies" da FactSet. Na coleta
+          (WebFetch) a página renderizou apenas o título; o texto dos termos NÃO foi lido,
+          portanto nada sobre armazenamento/redistribuição de dados foi comprovado.
+        accessed: 2026-11-16
+      - url: https://www.factset.com/solutions/esg
+        note: >-
+          Existe página de soluções ESG da FactSet ("ESG Investing Solutions"); apenas o
+          título foi lido, sem o conteúdo (WebFetch não renderizou o corpo).
+        accessed: 2026-11-16
+      - url: https://insight.factset.com/resources/truvalue-labs-sasb-codified-datafeed
+        note: >-
+          Página oficial da FactSet que descreve o Truvalue SASB Scores DataFeed como produto
+          listado no Open:FactSet Marketplace, com acesso por contato comercial (ver entrada
+          factset-truvalue-sasb-scores).
+        accessed: 2026-11-16
+    limitations: >-
+      NÃO VERIFICADO em documento público: (1) mecanismos de exportação da Workstation. Busca
+      web retornou apenas fontes secundárias/terceiras (guias de universidades, blog da
+      Microsoft de 2021) sobre um complemento de Office (fórmulas =FDS, "FactSet Office COM
+      Add-In", complemento para Excel 365/web) e sobre download de dados de gráficos para Excel;
+      a brochura oficial "office-integration-brochure.pdf" retornou 404 e nenhuma página de
+      suporte oficial foi lida. (2) Termos de armazenamento, uso interno, derivação e
+      redistribuição: não localizados; os termos efetivos são os do contrato/programa do
+      usuário e PRECISAM ser confirmados por ele. (3) Termos do CFA Institute Research
+      Challenge sobre FactSet: o release da FactSet (investor.factset.com) retornou 403 e a
+      página rpc.cfainstitute.org retornou 404; apenas um resultado de busca (snippet, não
+      aberto) cita que a FactSet dá acesso à Workstation aos participantes. (4) Se o acesso do
+      usuário inclui conteúdo ESG (Truvalue etc.), APIs ou o complemento de Office: desconhecido.
+      Regra do projeto: proibido automatizar ou raspar a Workstation; só importação manual de
+      arquivos exportados por mecanismo autorizado, com origem e restrições registradas; dados
+      nunca versionados.
+    notes: >-
+      Conteúdo ESG documentado publicamente pela FactSet: Truvalue Labs (entrada própria). Não
+      presumir que o entitlement do usuário cobre Smart Fit, B3 ou dados ESG.
+
+  - id: factset-developer-portal-api
+    name: FactSet Developer Portal / APIs (developer.factset.com)
+    entry_type: api
+    category: financial_market
+    provider: FactSet Research Systems
+    url: https://developer.factset.com/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: proprietary
+    data_license: "Termos de API/contrato FactSet não localizados em documento público"
+    access_type: commercial_api
+    authentication: unknown
+    cost: unknown
+    geographic_coverage: "unknown"
+    historical_coverage: "unknown"
+    update_frequency: "unknown"
+    related_indicators: [X-FIN, X-MARKET, X-RATINGS]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: blocked
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://developer.factset.com/
+        note: >-
+          O portal existe ("FactSet Developer Portal"). A página é renderizada no cliente e a
+          coleta obteve apenas o título: nenhum catálogo de API, requisito de acesso ou
+          termo foi lido.
+        accessed: 2026-11-16
+      - url: https://developer.factset.com/api-catalog/factset-esg-api
+        note: >-
+          A URL existe e abre com título "FactSet Developer Portal"; o corpo (descrição,
+          endpoints, autenticação) NÃO foi renderizado na coleta. Não comprova endpoints.
+        accessed: 2026-11-16
+    limitations: >-
+      Acesso do usuário ao Developer Portal/APIs NÃO está confirmado (por isso blocked).
+      Nenhuma página de documentação de API foi lida com conteúdo; portanto nenhuma API é
+      listada como verificada. Hipótese NÃO verificada (resultado de busca, snippet de
+      pypi/nuget, não aberto): existe uma "FactSet ESG API" com SDKs fds.sdk.FactSetESG e rotas
+      como sasb-ranks e sdg-scores, autenticação por chave de API ou OAuth2, limite de 10
+      requisições/s. Confirmar abrindo o portal em navegador com JavaScript, por um humano.
+      Não criar contas nem tentar autenticar.
+    notes: Página de marketing/portal sem conteúdo lido não comprova endpoint de API.
+
+  - id: factset-truvalue-sasb-scores
+    name: FactSet Truvalue SASB Scores DataFeed (Truvalue Labs)
+    entry_type: commercial_provider
+    category: esg_ratings
+    provider: FactSet (Truvalue Labs)
+    url: https://insight.factset.com/resources/truvalue-labs-sasb-codified-datafeed
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: proprietary
+    data_license: "Licença comercial FactSet; termos não localizados"
+    access_type: unknown
+    authentication: unknown
+    cost: unknown
+    geographic_coverage: "Global; página cita mais de 260.000 empresas públicas e privadas"
+    historical_coverage: "Desde 2007 (conforme página oficial)"
+    update_frequency: "Orientado a eventos; entrega diária (conforme página oficial)"
+    related_indicators: [X-CONTROVERSIES, X-RATINGS, X-BENCH-INTL]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://insight.factset.com/resources/truvalue-labs-sasb-codified-datafeed
+        note: >-
+          Página oficial: machine learning sobre informação ESG não estruturada, 26 categorias
+          SASB, scores Insight/Pulse/Momentum/Volume, Adjusted Insight, Industry Percentiles e ESG
+          Ranks; mais de 260.000 empresas; mais de 150.000 fontes em mais de 30 idiomas; dados
+          desde 2007; DataFeed listado no Open:FactSet Marketplace; acesso por contato comercial.
+        accessed: 2026-11-16
+    limitations: >-
+      Cobertura de Smart Fit não verificada. Não se sabe se o entitlement do usuário (Workstation
+      do CFA Research Challenge) inclui Truvalue, nem quais canais (Workstation, Office, feed)
+      o entregam. Termos de armazenamento/redistribuição não localizados. Métricas são
+      autodeclaradas pelo fornecedor (marketing). Dado é estimado/derivado por ML a partir de
+      notícias e fontes externas: natureza "calculado/estimado", não "reportado".
+    notes: Insumo para controvérsias e sinal de risco ESG; usar apenas se importado manualmente de exportação autorizada.
+
+  - id: cfa-research-challenge-student-resources
+    name: CFA Institute Research Challenge — recursos para participantes
+    entry_type: official_documentation
+    category: financial_tooling
+    provider: CFA Institute
+    url: https://www.cfainstitute.org/societies/challenge/student-preparation
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: not_applicable
+    data_license: null
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: "Global (programa)"
+    historical_coverage: "Temporada vigente"
+    update_frequency: "Anual (por temporada)"
+    related_indicators: [X-RATINGS, X-FIN]
+    storage_permission: not_applicable
+    redistribution_permission: not_applicable
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.cfainstitute.org/societies/challenge/student-preparation
+        note: >-
+          Lista Official Rules, Participation Agreement, guias de relatório, guias ESG e leituras
+          de valuation, e diz que os recursos vêm do CFA Institute e de patrocinadores. NÃO cita
+          FactSet nem LSEG nem termos de acesso a dados (conforme leitura em 2026-11-16).
+        accessed: 2026-11-16
+    limitations: >-
+      Os termos que regem o uso/armazenamento/redistribuição dos dados da plataforma do programa
+      estão nas Official Rules, no Participation Agreement e nos termos do fornecedor, que o
+      usuário deve ler e confirmar. NÃO VERIFICADO: busca web retornou fontes conflitantes sobre
+      qual plataforma a temporada atual fornece (um snippet cita LSEG Workspace for Students;
+      outro, release da FactSet, cita Workstation); nenhuma foi aberta com sucesso. Tratar como
+      pergunta ao usuário/organizador local.
+    notes: Entrada de documentação, não fonte de dados.
+
+  - id: msci-esg-ratings
+    name: MSCI ESG Ratings
+    entry_type: commercial_provider
+    category: esg_ratings
+    provider: MSCI
+    url: https://www.msci.com/esg-ratings
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: proprietary
+    data_license: "MSCI Terms of Use (https://www.msci.com/legal/terms-of-use) e Order Form"
+    access_type: unknown
+    authentication: unknown
+    cost: unknown
+    geographic_coverage: "Global; página cita mais de 10.000 empresas (via MSCI ONE, clientes)"
+    historical_coverage: "unknown"
+    update_frequency: "unknown"
+    related_indicators: [X-RATINGS, X-CONTROVERSIES, X-BENCH-INTL]
+    storage_permission: prohibited
+    redistribution_permission: prohibited
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.msci.com/legal/terms-of-use
+        note: >-
+          Sem Order Form o uso é interno e não produtivo; proíbe copiar, criar derivados ou usar
+          o material para popular base de dados (2(d)(ii)); proíbe redistribuir/revender
+          (2(d)(iv)); proíbe bots/scrapers/agentes de IA (2(d)(viii)).
+        accessed: 2026-11-16
+      - url: https://www.msci.com/esg-ratings
+        note: >-
+          Ratings são notas relativas ao setor de AAA a CCC; chamadas para "Request a demo"; a
+          página não descreve busca pública.
+        accessed: 2026-11-16
+      - url: https://www.msci.com/data-and-analytics/sustainability-solutions/esg-ratings-climate-search-tool
+        note: >-
+          A página diz que clientes acessam dados de mais de 10.000 empresas via MSCI ONE; não
+          descreve busca gratuita pública.
+        accessed: 2026-11-16
+    limitations: >-
+      Uma ferramenta pública gratuita de busca (ESG Ratings & Climate Search Tool) foi citada em
+      resultados de busca (cobrindo cerca de 2.900 constituintes do MSCI ACWI e com link para
+      "ESG Search Tool Terms of Use") mas as páginas MSCI abertas hoje apontam para o MSCI ONE
+      (clientes); a existência atual da ferramenta pública e seus termos específicos NÃO foram
+      verificados. Cobertura de Smart Fit não verificada. As permissões refletem os termos
+      gerais do site, não um contrato de licença.
+    notes: Provável uso apenas consulta manual; não armazenar/derivar sem licença.
+
+  - id: sustainalytics-esg-risk-ratings
+    name: Morningstar Sustainalytics ESG Risk Ratings
+    entry_type: commercial_provider
+    category: esg_ratings
+    provider: Morningstar Sustainalytics
+    url: https://www.sustainalytics.com/esg-ratings
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: proprietary
+    data_license: "Legal Disclaimer e Terms of Use da Sustainalytics"
+    access_type: unknown
+    authentication: unknown
+    cost: unknown
+    geographic_coverage: "Global; release de 2020 cita mais de 4.000 empresas públicas com rating público de alto nível"
+    historical_coverage: "unknown"
+    update_frequency: "unknown"
+    related_indicators: [X-RATINGS, X-CONTROVERSIES, X-BENCH-INTL]
+    storage_permission: unknown
+    redistribution_permission: prohibited
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.sustainalytics.com/legal-disclaimers
+        note: >-
+          Ratings e dados são proprietários e para uso interno não comercial; "may not be copied,
+          distributed or used in any other way, including via citation" sem autorização escrita;
+          sem distribuição a usuários da Índia; armazenamento não tratado expressamente.
+        accessed: 2026-11-16
+      - url: https://www.sustainalytics.com/esg-news/news-details/2020/07/22/sustainalytics-makes-its-esg-ratings-and-data-on-more-than-4-000-companies-publicly-accessible-on-its-website
+        note: >-
+          Release de 2020: ratings de alto nível de mais de 4.000 empresas públicas tornados
+          visíveis no site (escala negligible a severe); não é o produto completo.
+        accessed: 2026-11-16
+      - url: https://www.sustainalytics.com/esg-ratings
+        note: >-
+          Brochura/relatório de amostra; ratings disponíveis via Global Access, datafeeds, API e
+          distribuição por terceiros; a página não diz quais são pagos nem preços.
+        accessed: 2026-11-16
+    limitations: >-
+      Não verificado se a busca pública por empresa está ativa e sem login hoje (página de
+      "disclosure reports" mostrou apenas placeholders e links de Sign In). Cobertura de Smart
+      Fit não verificada. Termos de armazenamento ambíguos: o disclaimer proíbe copiar; tratar
+      como proibido até confirmação (candidato a escalonamento ao architect). Página Terms of
+      Use dedicada retornou 404.
+    notes: Morningstar usa Sustainalytics como base de seus ratings de empresas (informação secundária, não verificada).
+
+  - id: sp-global-esg-scores
+    name: S&P Global ESG Scores (Corporate Sustainability Assessment)
+    entry_type: commercial_provider
+    category: esg_ratings
+    provider: S&P Global
+    url: https://www.spglobal.com/esg/scores/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: proprietary
+    data_license: "S&P Global Terms of Use (https://www.spglobal.com/en/terms-of-use); não lido"
+    access_type: unknown
+    authentication: unknown
+    cost: unknown
+    geographic_coverage: "Global; release de 2021 cita 9.200 empresas (95% do valor de mercado global)"
+    historical_coverage: "unknown (release cita mudanças históricas)"
+    update_frequency: "unknown (CSA anual — não verificado)"
+    related_indicators: [X-RATINGS, X-BENCH-INTL, X-BENCH-B3]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://press.spglobal.com/2021-02-16-S-P-Global-makes-over-9-000-ESG-Scores-publicly-available-to-help-increase-transparency-of-corporate-sustainability-performance
+        note: >-
+          Release de 2021: scores públicos de 0-100 com dimensões E, S e G, comparação com pares e
+          mudanças históricas, via localizador em spglobal.com/esg/scores; baseado no CSA; não
+          declara condições de uso, remete aos termos do site.
+        accessed: 2026-11-16
+    limitations: >-
+      A página atual do localizador (spglobal.com/esg/scores) e os termos de uso retornaram 403
+      e NÃO foram lidos; evidência é de 2021. Escopo atual do que é público vs. pago, e se
+      armazenar/redistribuir é permitido: desconhecido. Cobertura de Smart Fit não verificada.
+    notes: Dados granulares do CSA são produto pago separado (não verificado em fonte primária aberta).
+
+  - id: lseg-esg-scores
+    name: LSEG ESG Scores
+    entry_type: commercial_provider
+    category: esg_ratings
+    provider: LSEG (Refinitiv)
+    url: https://www.lseg.com/en/data-analytics/sustainable-finance/esg-scores
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: proprietary
+    data_license: "LSEG Website Terms of Use for LSEG ESG Information; licença comercial para uso além de referência"
+    access_type: unknown
+    authentication: unknown
+    cost: freemium
+    geographic_coverage: "Global; 16 mil+ empresas, cobertura de 99% do FTSE All-World (autodeclarado, março/2026)"
+    historical_coverage: "unknown (página cita dados point-in-time para backtest)"
+    update_frequency: "unknown"
+    related_indicators: [X-RATINGS, X-CONTROVERSIES, X-BENCH-INTL, X-BENCH-B3]
+    storage_permission: prohibited
+    redistribution_permission: prohibited
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.lseg.com/content/dam/data-analytics/en_us/documents/policies/lseg-esg-website-terms-of-use.pdf
+        note: >-
+          Informação ESG do site é para fins informativos e não comerciais; reprodução,
+          redistribuição ou qualquer cópia ou transmissão é proibida sem consentimento escrito;
+          não pode ser usada para índices, derivados ou fins comerciais.
+        accessed: 2026-11-16
+      - url: https://www.lseg.com/en/data-analytics/sustainable-finance/esg-scores
+        note: >-
+          Descreve o ESG Scores Finder (consulta por empresa), escala 0 a 5, 12 temas, canais
+          (Workspace, Datastream, nuvem, APIs); uso não comercial só com aprovação escrita;
+          uso comercial/redistribuição exige licença; scores legados serão substituídos.
+        accessed: 2026-11-16
+      - url: https://www.lseg.com/content/dam/data-analytics/en_us/documents/policies/lseg-esg-ratings-redistribution-and-third-party-use-guidelines.pdf
+        note: >-
+          Diretrizes para clientes autorizados a redistribuir ratings (atribuição, link de
+          divulgações regulatórias, sem modificação); republicação exige consentimento escrito.
+        accessed: 2026-11-16
+    limitations: >-
+      Autenticação/registro do localizador público não verificado. As permissões "prohibited"
+      valem para o conteúdo público do site sem licença; um contrato (p. ex. Workspace) pode
+      conceder outros direitos. Cobertura de Smart Fit não verificada. Metodologia em transição
+      (novo score substitui o legado).
+    notes: Não usar scraping do localizador; consulta manual apenas.
+
+  - id: iss-esg-corporate-rating
+    name: ISS ESG Corporate Rating
+    entry_type: commercial_provider
+    category: esg_ratings
+    provider: ISS STOXX
+    url: https://www.iss-stoxx.com/esg/ratings/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: proprietary
+    data_license: "Termos ISS STOXX não localizados"
+    access_type: unknown
+    authentication: unknown
+    cost: unknown
+    geographic_coverage: "Global; página cita 8.600 empresas no Corporate Rating (autodeclarado)"
+    historical_coverage: "unknown"
+    update_frequency: "unknown"
+    related_indicators: [X-RATINGS, X-BENCH-INTL]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P3
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.iss-stoxx.com/esg/ratings/
+        note: >-
+          Lista Corporate Rating (8.600 empresas), Sovereign, Fund; acesso por DataDesk,
+          ProxyExchange e STOXX Data Distribution Platform (login de cliente); a página não
+          menciona consulta pública gratuita por empresa.
+        accessed: 2026-11-16
+    limitations: >-
+      A ausência de menção a consulta pública não prova que ela não existe; custo e termos não
+      localizados. Cobertura de Smart Fit não verificada. Domínio antigo issgovernance.com
+      redireciona (301) para iss-stoxx.com.
+    notes: "Prioridade baixa; parece restrito a clientes."
+
+  - id: cdp-corporate-scores
+    name: CDP Scores and A Lists (pontuações públicas corporativas)
+    entry_type: commercial_provider
+    category: esg_ratings
+    provider: CDP
+    url: https://www.cdp.net/en/data/scores
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: restricted
+    data_license: "CDP Terms (uso interno não comercial salvo consentimento escrito; demais usos exigem licença de dados)"
+    access_type: web_document
+    authentication: unknown
+    cost: freemium
+    geographic_coverage: "Global; mais de 22.100 empresas divulgaram em 2025 (autodeclarado)"
+    historical_coverage: "Pelo menos 2024 e 2025 em páginas de scores (anos anteriores não verificados)"
+    update_frequency: "Anual (ciclo de divulgação)"
+    related_indicators: [X-RATINGS, E-GHG, E-WATER, E-CLIMATE-TRANS, X-BENCH-INTL]
+    storage_permission: internal_only
+    redistribution_permission: prohibited
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.cdp.net/en/data/scores
+        note: >-
+          Scores públicos (temas por controladora) e A Lists 2025; scores só para uso interno não
+          comercial sem consentimento escrito; outros usos exigem licença; restrições para
+          organizações listadas na Índia; não menciona Brasil.
+        accessed: 2026-11-16
+      - url: https://www.cdp.net/en/data
+        note: >-
+          Maioria dos datasets via licença (GHG completo, alinhamento net zero, respostas
+          corporativas, scores detalhados); gratuitos apenas dados de cidades/estados/regiões.
+        accessed: 2026-11-16
+    limitations: >-
+      Participação da Smart Fit/empresas brasileiras no CDP não verificada. Páginas de termos
+      específicas (Terms and conditions) não foram lidas; permissões derivam do texto da página
+      de scores. Empresas que não respondem ficam sem score (ausência não é desempenho ruim).
+    notes: Dado autodeclarado pelas empresas e pontuado pelo CDP.
+
+  - id: bloomberg-esg-scores
+    name: Bloomberg ESG Scores
+    entry_type: commercial_provider
+    category: esg_ratings
+    provider: Bloomberg
+    url: https://professional.bloomberg.com/products/bloomberg-terminal/sustainable-finance/scores/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: proprietary
+    data_license: "Termos Bloomberg Terminal / Data License não localizados"
+    access_type: licensed_terminal
+    authentication: license_entitlement
+    cost: paid
+    geographic_coverage: "Global; 12 mil+ empresas e 135 países (autodeclarado)"
+    historical_coverage: "Mais de 10 anos de série histórica (autodeclarado)"
+    update_frequency: "Recalculado conforme novos dados; atualização mensal citada em fonte secundária de busca"
+    related_indicators: [X-RATINGS, X-BENCH-INTL]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P3
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://professional.bloomberg.com/products/bloomberg-terminal/sustainable-finance/scores/
+        note: >-
+          Scores disponíveis via Bloomberg Terminal ou Data License; cobertura e histórico
+          autodeclarados; única opção gratuita é o portal corporativo para a própria empresa
+          ver seu score.
+        accessed: 2026-11-16
+    limitations: >-
+      Termos de uso e armazenamento não localizados; cobertura de Smart Fit não verificada;
+      custo exato não informado ("paid" decorre de acesso por Terminal/Data License). Sem
+      indicação de que o usuário tem acesso.
+    notes: Prioridade baixa; sem acesso presumido.
+
+  - id: reprisk-platform
+    name: RepRisk Platform
+    entry_type: commercial_provider
+    category: controversies
+    provider: RepRisk
+    url: https://www.reprisk.com/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: proprietary
+    data_license: "Termos RepRisk não localizados"
+    access_type: unknown
+    authentication: unknown
+    cost: unknown
+    geographic_coverage: "Global; página cita 361.871 empresas e 124.930 projetos (autodeclarado)"
+    historical_coverage: "unknown"
+    update_frequency: "Diária (conforme página)"
+    related_indicators: [X-CONTROVERSIES, X-RATINGS]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: cataloged
+    priority: P3
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.reprisk.com/
+        note: >-
+          Página institucional: plataforma de triagem e monitoramento de riscos ESG atualizada
+          diariamente, produtos de métricas de risco, integração de dados, relatórios; acesso
+          por demonstração; sem preços ou termos de uso de dados.
+        accessed: 2026-11-16
+    limitations: >-
+      Página de marketing: não comprova API. Custo, termos, histórico e cobertura de Smart Fit
+      não verificados. Página de termos (/legal) retornou 404.
+    notes: Fonte de controvérsias; prioridade baixa.

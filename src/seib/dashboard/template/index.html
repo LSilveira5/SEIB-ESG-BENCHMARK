@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>SEIB — Dashboard ESG (PRELIMINAR, não validado)</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="topo">
+  <div class="marca">
+    <strong>SEIB</strong>
+    <span class="sub">Smart Fit ESG Institutional Benchmark — análise quantitativa ESG</span>
+  </div>
+  <div class="selo-topo" id="selo-topo">
+    <span class="selo-tag">&#9888; PRELIMINAR — não validado</span>
+    <span id="selo-versao">versão do modelo: carregando…</span>
+  </div>
+  <div class="uso">Uso interno · arquivo local · sem rede</div>
+</header>
+<nav id="abas" aria-label="Telas do dashboard"></nav>
+<main id="main" tabindex="-1">
+  <div class="aviso-carga" id="aviso-carga">
+    <p><strong>Carregando os dados…</strong></p>
+    <p>Se esta mensagem não sumir, o arquivo <code>dashboard_data.js</code> não foi encontrado ao lado deste
+    <code>index.html</code> ou o JavaScript está desativado. Gere o dashboard com
+    <code>uv run seib-dashboard</code> e abra <code>exports/ciclo2/dashboard/index.html</code>.</p>
+  </div>
+</main>
+<aside id="gaveta" class="gaveta" hidden aria-label="Painel de evidência e auditoria"></aside>
+<div id="gaveta-fundo" class="gaveta-fundo" hidden></div>
+<footer id="rodape">
+  PRELIMINAR — não validado. Posição relativa entre poucas empresas não é nível absoluto de sustentabilidade.
+  Ausência de divulgação não é desempenho ruim. Escopo exclusivamente ESG.
+</footer>
+<script src="dashboard_data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

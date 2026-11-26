@@ -1,0 +1,20 @@
+# Métricas de contexto que registram em Silver os PROXIES derivados (PX-*) do SEIB.
+# Autor: esg-specialist, Ciclo 2.1, 2026-11-17 (delegação do architect).
+# Por que CTX-PX-*: o padrão de id de métrica do registry só aceita FIN-/CTX- (catalog.METRIC_ID_PATTERN),
+# e uma observação derivada precisa de indicador ou métrica cadastrada. O prefixo CTX-PX- mantém o proxy com
+# id próprio em Silver, separado do indicador original (regra: proxy não se mistura ao original).
+# Definição completa de cada proxy (fórmula, limitações, comparabilidade): config/scoring/proxy_metrics_v0.4.yaml.
+# Na tabela harmonizada, a linha usa o id PX-* com proxy_of = indicador original e aponta a versão CTX-PX-*.
+metrics:
+  - {id: CTX-PX-E03-DENS, name: "Proxy PX-E03-DENS: energia por aluno estimada pela densidade de alunos por academia",
+     unit_kind: ratio, period_type: fiscal_year, collection: derived, version: "1.0.0", status: candidate,
+     derivation: "config/derivations_esg_v1.yaml#DRV-CTX-PX-E03-DENS-SMARTFIT-2025 e -2024",
+     notes: "Proxy de E03 (nunca E03). Natureza estimated: extrapola a energia por academia medida para todas as academias próprias."}
+  - {id: CTX-PX-E16-PERCLUB, name: "Proxy PX-E16-PERCLUB: Escopo 1 + Escopo 2 location por academia (média do exercício)",
+     unit_kind: ratio, period_type: fiscal_year, collection: derived, version: "1.0.0", status: candidate,
+     derivation: "config/derivations_esg_v1.yaml#DRV-CTX-PX-E16-PERCLUB-*",
+     notes: "Proxy de E16 (denominador academia, não aluno). Natureza calculated."}
+  - {id: CTX-PX-E16-MEMBEST, name: "Proxy PX-E16-MEMBEST: Escopo 1 + 2 location por aluno com alunos das próprias estimados",
+     unit_kind: ratio, period_type: fiscal_year, collection: derived, version: "1.0.0", status: candidate,
+     derivation: "config/derivations_esg_v1.yaml#DRV-CTX-PX-E16-MEMBEST-PLANETFITNESS-*",
+     notes: "Proxy de E16 só para a Planet Fitness: alunos das academias próprias estimados pela participação delas no total de academias. Natureza estimated."}

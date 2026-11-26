@@ -1,0 +1,907 @@
+# Fontes jurídicas do Ciclo 3 (pisos legais das rubricas v0.2).
+# Responsável: research. Verificação: 2026-11-17.
+# Catalogam TEXTOS NORMATIVOS e comentários secundários usados em docs/phase-3/02_PISOS_LEGAIS.md.
+# Entradas com prefixo leg- foram lidas em texto primário (o que a nota de evidência comprova);
+# entradas com prefixo sec- comprovam apenas fonte secundária. Termos de reutilização: unknown.
+entries:
+- id: leg-eu-diretiva-2019-1937
+  name: Diretiva (UE) 2019/1937 (proteção de denunciantes) - texto no EUR-Lex
+  entry_type: official_documentation
+  category: regulatory
+  provider: Parlamento Europeu e Conselho da UE
+  url: https://eur-lex.europa.eu/eli/dir/2019/1937/oj
+  repository: null
+  code_openness: not_applicable
+  code_license: null
+  data_openness: unknown
+  data_license: unknown
+  access_type: web_document
+  authentication: none
+  cost: free
+  geographic_coverage: UE
+  historical_coverage: Texto de 23/10/2019; transposição até 17/12/2021 (art. 26)
+  update_frequency: unknown
+  related_indicators:
+  - G-ETHICS
+  - G-BOARD
+  - G-COMPENSATION
+  - E-CLIMATE-TRANS
+  - S-LABOR
+  storage_permission: unknown
+  redistribution_permission: unknown
+  repo_activity: not_applicable
+  repo_activity_note: null
+  integration_status: cataloged
+  priority: P1
+  last_verified: '2026-11-17'
+  verification_status: partially_verified
+  evidence:
+  - url: https://eur-lex.europa.eu/eli/dir/2019/1937/oj
+    note: 'PDF do OJ lido: art. 4(1)(d) (pessoas sob supervisão de contratados, subcontratados e fornecedores), art. 8(2)-(3) (canal interno para trabalhadores; pode abranger terceiros; aplica-se a entidades
+      privadas com 50+ trabalhadores) e art. 26 (prazo de 17/12/2023 para 50-249).'
+    accessed: '2026-11-17'
+  limitations: Texto da diretiva, não das transposições nacionais. Fonte primária.
+  notes: Pisos legais das rubricas v0.2 (Ciclo 3). Termos de reutilização do texto não verificados.
+- id: leg-eu-esrs-reg-delegado-2023-2772
+  name: Regulamento Delegado (UE) 2023/2772 (ESRS) - texto no EUR-Lex
+  entry_type: official_documentation
+  category: regulatory
+  provider: Comissão Europeia
+  url: https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202302772
+  repository: null
+  code_openness: not_applicable
+  code_license: null
+  data_openness: unknown
+  data_license: unknown
+  access_type: web_document
+  authentication: none
+  cost: free
+  geographic_coverage: UE
+  historical_coverage: OJ de 22/12/2023 (versão original, antes de revisão simplificada)
+  update_frequency: unknown
+  related_indicators:
+  - G-ETHICS
+  - G-BOARD
+  - G-COMPENSATION
+  - E-CLIMATE-TRANS
+  - S-LABOR
+  storage_permission: unknown
+  redistribution_permission: unknown
+  repo_activity: not_applicable
+  repo_activity_note: null
+  integration_status: cataloged
+  priority: P1
+  last_verified: '2026-11-17'
+  verification_status: partially_verified
+  evidence:
+  - url: https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202302772
+    note: 'PDF do OJ lido: ESRS 2 GOV-1, GOV-2, GOV-3, MDR-T; E1-1 par. 16; E1-4 par. 30-34; S2-3, S2-4; G1-1 par. 10-11; G1-3 par. 21.'
+    accessed: '2026-11-17'
+  limitations: Versão original de 2023; revisão simplificada dos ESRS (Omnibus I) não lida. Fonte primária.
+  notes: Pisos legais das rubricas v0.2 (Ciclo 3). Termos de reutilização do texto não verificados.
+- id: leg-eu-csddd-2024-1760
+  name: Diretiva (UE) 2024/1760 (CSDDD) - texto no EUR-Lex
+  entry_type: official_documentation
+  category: regulatory
+  provider: Parlamento Europeu e Conselho da UE
+  url: https://eur-lex.europa.eu/eli/dir/2024/1760/oj
+  repository: null
+  code_openness: not_applicable
+  code_license: null
+  data_openness: unknown
+  data_license: unknown
+  access_type: web_document
+  authentication: none
+  cost: free
+  geographic_coverage: UE
+  historical_coverage: OJ de 05/07/2024 (texto original)
+  update_frequency: unknown
+  related_indicators:
+  - G-ETHICS
+  - G-BOARD
+  - G-COMPENSATION
+  - E-CLIMATE-TRANS
+  - S-LABOR
+  storage_permission: unknown
+  redistribution_permission: unknown
+  repo_activity: not_applicable
+  repo_activity_note: null
+  integration_status: cataloged
+  priority: P1
+  last_verified: '2026-11-17'
+  verification_status: partially_verified
+  evidence:
+  - url: https://eur-lex.europa.eu/eli/dir/2024/1760/oj
+    note: 'PDF do OJ lido: art. 2 (limiares 1.000 empregados e EUR 450 mi, texto original) e art. 37 (cronograma original).'
+    accessed: '2026-11-17'
+  limitations: Texto ORIGINAL. Alterações do Omnibus I (escopo e datas) não lidas em fonte primária; ver entradas secundárias. Fonte primária.
+  notes: Pisos legais das rubricas v0.2 (Ciclo 3). Termos de reutilização do texto não verificados.
+- id: leg-nl-wet-bescherming-klokkenluiders
+  name: Wet bescherming klokkenluiders (BWBR0037852) - wetten.overheid.nl
+  entry_type: official_documentation
+  category: regulatory
+  provider: Governo dos Países Baixos
+  url: https://wetten.overheid.nl/BWBR0037852/2023-02-18
+  repository: null
+  code_openness: not_applicable
+  code_license: null
+  data_openness: unknown
+  data_license: unknown
+  access_type: web_document
+  authentication: none
+  cost: free
+  geographic_coverage: Países Baixos
+  historical_coverage: Versão vigente desde 18/02/2023, consultada em 17/11/2026
+  update_frequency: unknown
+  related_indicators:
+  - G-ETHICS
+  - G-BOARD
+  - G-COMPENSATION
+  - E-CLIMATE-TRANS
+  - S-LABOR
+  storage_permission: unknown
+  redistribution_permission: unknown
+  repo_activity: not_applicable
+  repo_activity_note: null
+  integration_status: cataloged
+  priority: P1
+  last_verified: '2026-11-17'
+  verification_status: partially_verified
+  evidence:
+  - url: https://wetten.overheid.nl/BWBR0037852/2023-02-18
+    note: 'Art. 2: empregador com em regra 50+ empregados deve estabelecer procedimento de denúncia interna para eles; art. 1 define werknemer (vínculo de emprego ou subordinação), sem incluir fornecedores.'
+    accessed: '2026-11-17'
+  limitations: Alguns incisos do art. 2 constam como ainda não em vigor; datas de vigência por inciso não conferidas. Fonte primária.
+  notes: Pisos legais das rubricas v0.2 (Ciclo 3). Termos de reutilização do texto não verificados.
+- id: leg-no-apenhetsloven
+  name: Åpenhetsloven (Lov 2021-06-18-99) - Lovdata
+  entry_type: official_documentation
+  category: regulatory
+  provider: Governo da Noruega
+  url: https://lovdata.no/lov/2021-06-18-99
+  repository: null
+  code_openness: not_applicable
+  code_license: null
+  data_openness: unknown
+  data_license: unknown
+  access_type: web_document
+  authentication: none
+  cost: free
+  geographic_coverage: Noruega
+  historical_coverage: Em vigor desde 01/07/2022; última alteração vigente desde 01/11/2024 (nota da página)
+  update_frequency: unknown
+  related_indicators:
+  - G-ETHICS
+  - G-BOARD
+  - G-COMPENSATION
+  - E-CLIMATE-TRANS
+  - S-LABOR
+  storage_permission: unknown
+  redistribution_permission: unknown
+  repo_activity: not_applicable
+  repo_activity_note: null
+  integration_status: cataloged
+  priority: P1
+  last_verified: '2026-11-17'
+  verification_status: partially_verified
+  evidence:
+  - url: https://lovdata.no/lov/2021-06-18-99
+    note: '§3 (limiares de empresa maior), §4 (diligência OCDE), §5 (relato: impactos negativos reais, riscos, medidas e seu resultado ou resultado esperado; prazo 30/06), §6 (direito à informação).'
+    accessed: '2026-11-17'
+  limitations: Conteúdo lido via ferramenta de extração; citação literal limitada. Fonte primária.
+  notes: Pisos legais das rubricas v0.2 (Ciclo 3). Termos de reutilização do texto não verificados.
+- id: leg-no-arbeidsmiljoloven-2a
+  name: Arbeidsmiljøloven §2 A-6 (rotinas de varsling) - Lovdata
+  entry_type: official_documentation
+  category: regulatory
+  provider: Governo da Noruega
+  url: https://lovdata.no/dokument/NL/lov/2005-06-17-62/§2a-6
+  repository: null
+  code_openness: not_applicable
+  code_license: null
+  data_openness: unknown
+  data_license: unknown
+  access_type: web_document
+  authentication: none
+  cost: free
+  geographic_coverage: Noruega
+  historical_coverage: Vigente na consulta
+  update_frequency: unknown
+  related_indicators:
+  - G-ETHICS
+  - G-BOARD
+  - G-COMPENSATION
+  - E-CLIMATE-TRANS
+  - S-LABOR
+  storage_permission: unknown
+  redistribution_permission: unknown
+  repo_activity: not_applicable
+  repo_activity_note: null
+  integration_status: cataloged
+  priority: P1
+  last_verified: '2026-11-17'
+  verification_status: partially_verified
+  evidence:
+  - url: https://lovdata.no/dokument/NL/lov/2005-06-17-62/§2a-6
+    note: '§2 A-6(1): empresas que empregam regularmente ao menos cinco trabalhadores devem ter rotinas de varsling interno.'
+    accessed: '2026-11-17'
+  limitations: Definição de arbeidstaker e abertura a terceiros não lidas. Fonte primária.
+  notes: Pisos legais das rubricas v0.2 (Ciclo 3). Termos de reutilização do texto não verificados.
+- id: leg-no-allmennaksjeloven-6-11a
+  name: Allmennaksjeloven §6-11 a (representação de gênero no conselho) - Lovdata
+  entry_type: official_documentation
+  category: regulatory
+  provider: Governo da Noruega
+  url: https://lovdata.no/dokument/NL/lov/1997-06-13-45/§6-11a
+  repository: null
+  code_openness: not_applicable
+  code_license: null
+  data_openness: unknown
+  data_license: unknown
+  access_type: web_document
+  authentication: none
+  cost: free
+  geographic_coverage: Noruega
+  historical_coverage: Vigente na consulta
+  update_frequency: unknown
+  related_indicators:
+  - G-ETHICS
+  - G-BOARD
+  - G-COMPENSATION
+  - E-CLIMATE-TRANS
+  - S-LABOR
+  storage_permission: unknown
+  redistribution_permission: unknown
+  repo_activity: not_applicable
+  repo_activity_note: null
+  integration_status: cataloged
+  priority: P1
+  last_verified: '2026-11-17'
+  verification_status: partially_verified
+  evidence:
+  - url: https://lovdata.no/dokument/NL/lov/1997-06-13-45/§6-11a
+    note: 'Conselho com 9+ membros: no máximo 60% do mesmo gênero; faixas menores por tamanho; eleitos por empregados em §6-11 b.'
+    accessed: '2026-11-17'
+  limitations: Extensão a outras formas societárias (2024) só por fonte secundária. Fonte primária.
+  notes: Pisos legais das rubricas v0.2 (Ciclo 3). Termos de reutilização do texto não verificados.
+- id: leg-br-lei-14457-2022
+  name: Lei 14.457/2022 (art. 23, prevenção ao assédio) - Planalto
+  entry_type: official_documentation
+  category: regulatory
+  provider: Presidência da República do Brasil
+  url: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/lei/l14457.htm
+  repository: null
+  code_openness: not_applicable
+  code_license: null
+  data_openness: unknown
+  data_license: unknown
+  access_type: web_document
+  authentication: none
+  cost: free
+  geographic_coverage: Brasil
+  historical_coverage: Publicada em 22/09/2022
+  update_frequency: unknown
+  related_indicators:
+  - G-ETHICS
+  - G-BOARD
+  - G-COMPENSATION
+  - E-CLIMATE-TRANS
+  - S-LABOR
+  storage_permission: unknown
+  redistribution_permission: unknown
+  repo_activity: not_applicable
+  repo_activity_note: null
+  integration_status: cataloged
+  priority: P1
+  last_verified: '2026-11-17'
+  verification_status: partially_verified
+  evidence:
+  - url: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/lei/l14457.htm
+    note: 'Art. 23: empresas com CIPA adotam regras de conduta sobre assédio, procedimento de denúncia com anonimato garantido e capacitação ao menos a cada 12 meses.'
+    accessed: '2026-11-17'
+  limitations: Escopo é assédio e violência, não canal de denúncia geral. Fonte primária.
+  notes: Pisos legais das rubricas v0.2 (Ciclo 3). Termos de reutilização do texto não verificados.
+- id: leg-br-decreto-11129-2022
+  name: Decreto 11.129/2022 (regulamenta a Lei 12.846) - Planalto
+  entry_type: official_documentation
+  category: regulatory
+  provider: Presidência da República do Brasil
+  url: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/d11129.htm
+  repository: null
+  code_openness: not_applicable
+  code_license: null
+  data_openness: unknown
+  data_license: unknown
+  access_type: web_document
+  authentication: none
+  cost: free
+  geographic_coverage: Brasil
+  historical_coverage: Vigente na consulta
+  update_frequency: unknown
+  related_indicators:
+  - G-ETHICS
+  - G-BOARD
+  - G-COMPENSATION
+  - E-CLIMATE-TRANS
+  - S-LABOR
+  storage_permission: unknown
+  redistribution_permission: unknown
+  repo_activity: not_applicable
+  repo_activity_note: null
+  integration_status: cataloged
+  priority: P1
+  last_verified: '2026-11-18'
+  verification_status: partially_verified
+  evidence:
+  - url: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/d11129.htm
+    note: Art. 56 define programa de integridade; art. 57 lista parâmetros de avaliação, entre eles treinamentos periódicos (IV) e canais de denúncia abertos a funcionários e terceiros (X).
+    accessed: '2026-11-17'
+  - url: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/d11129.htm
+    note: "ARQUIVO LOCAL entregue pelo usuário em data/raw/legal/decreto.pdf (a data deste registro é a do recebimento, 2026-11-18, não a de acesso à URL; origem do download não registrada): PDF do Diário Oficial (17 páginas, sem camada de texto), identificado como Decreto 11.129 pela p.1 (renderização local); art. 57 caput e incisos III, IV, X e XIII lidos na p.14 como parâmetros de avaliação para fins do art. 7º VIII da Lei 12.846."
+    accessed: 2026-11-18
+  limitations: "Parâmetros de avaliação, não obrigação geral; a Lei 12.846 não foi lida diretamente. Fonte primária. Segunda rodada: só as páginas 1 e 11-14 foram renderizadas e só a p.14 lida; o restante do decreto não foi lido."
+  notes: Pisos legais das rubricas v0.2 (Ciclo 3). Termos de reutilização do texto não verificados.
+- id: leg-us-15usc78j1
+  name: 15 U.S.C. 78j-1 (SOX 301, comitê de auditoria) - Cornell LII
+  entry_type: official_documentation
+  category: regulatory
+  provider: Congresso dos EUA (texto via Cornell LII)
+  url: https://www.law.cornell.edu/uscode/text/15/78j-1
+  repository: null
+  code_openness: not_applicable
+  code_license: null
+  data_openness: unknown
+  data_license: unknown
+  access_type: web_document
+  authentication: none
+  cost: free
+  geographic_coverage: EUA
+  historical_coverage: Vigente na consulta
+  update_frequency: unknown
+  related_indicators:
+  - G-ETHICS
+  - G-BOARD
+  - G-COMPENSATION
+  - E-CLIMATE-TRANS
+  - S-LABOR
+  storage_permission: unknown
+  redistribution_permission: unknown
+  repo_activity: not_applicable
+  repo_activity_note: null
+  integration_status: cataloged
+  priority: P1
+  last_verified: '2026-11-17'
+  verification_status: partially_verified
+  evidence:
+  - url: https://www.law.cornell.edu/uscode/text/15/78j-1
+    note: '(m)(4): procedimentos do comitê de auditoria para queixas contábeis, incluindo submissão confidencial e anônima por empregados.'
+    accessed: '2026-11-17'
+  limitations: Espelho acadêmico do US Code. Fonte primária.
+  notes: Pisos legais das rubricas v0.2 (Ciclo 3). Termos de reutilização do texto não verificados.
+- id: leg-us-18usc1514a
+  name: 18 U.S.C. 1514A (SOX 806, proteção a denunciantes) - Cornell LII
+  entry_type: official_documentation
+  category: regulatory
+  provider: Congresso dos EUA (texto via Cornell LII)
+  url: https://www.law.cornell.edu/uscode/text/18/1514A
+  repository: null
+  code_openness: not_applicable
+  code_license: null
+  data_openness: unknown
+  data_license: unknown
+  access_type: web_document
+  authentication: none
+  cost: free
+  geographic_coverage: EUA
+  historical_coverage: Vigente na consulta
+  update_frequency: unknown
+  related_indicators:
+  - G-ETHICS
+  - G-BOARD
+  - G-COMPENSATION
+  - E-CLIMATE-TRANS
+  - S-LABOR
+  storage_permission: unknown
+  redistribution_permission: unknown
+  repo_activity: not_applicable
+  repo_activity_note: null
+  integration_status: cataloged
+  priority: P1
+  last_verified: '2026-11-17'
+  verification_status: partially_verified
+  evidence:
+  - url: https://www.law.cornell.edu/uscode/text/18/1514A
+    note: Proíbe retaliação por companhias abertas e seus contratados, subcontratados e agentes contra empregado que informa fraude.
+    accessed: '2026-11-17'
+  limitations: Espelho acadêmico do US Code. Fonte primária.
+  notes: Pisos legais das rubricas v0.2 (Ciclo 3). Termos de reutilização do texto não verificados.
+- id: leg-us-regsk-402-407
+  name: Regulation S-K Items 402 e 407 - Cornell LII (eCFR)
+  entry_type: official_documentation
+  category: regulatory
+  provider: SEC (texto via Cornell LII)
+  url: https://www.law.cornell.edu/cfr/text/17/229.407
+  repository: null
+  code_openness: not_applicable
+  code_license: null
+  data_openness: unknown
+  data_license: unknown
+  access_type: web_document
+  authentication: none
+  cost: free
+  geographic_coverage: EUA
+  historical_coverage: Vigente na consulta
+  update_frequency: unknown
+  related_indicators:
+  - G-ETHICS
+  - G-BOARD
+  - G-COMPENSATION
+  - E-CLIMATE-TRANS
+  - S-LABOR
+  storage_permission: unknown
+  redistribution_permission: unknown
+  repo_activity: not_applicable
+  repo_activity_note: null
+  integration_status: cataloged
+  priority: P1
+  last_verified: '2026-11-17'
+  verification_status: partially_verified
+  evidence:
+  - url: https://www.law.cornell.edu/cfr/text/17/229.407
+    note: Item 407(c)(2)(vi) diversidade no comitê de indicação e 407(h) supervisão de risco; Item 402(b) CD&A e Instruction 4 (níveis de meta não obrigatórios). Item 1C trata de cibersegurança, não ESG.
+    accessed: '2026-11-17'
+  limitations: 402(v) e demais trechos não lidos; NYSE 303A.10 não acessado em fonte primária. Fonte primária.
+  notes: Pisos legais das rubricas v0.2 (Ciclo 3). Termos de reutilização do texto não verificados.
+- id: leg-au-modern-slavery-act-2018
+  name: Modern Slavery Act 2018 (Cth) - Federal Register of Legislation
+  entry_type: official_documentation
+  category: regulatory
+  provider: Parlamento da Austrália
+  url: https://legislation.gov.au/C2018A00153/2024-10-14/2024-10-14/text/original/epub/OEBPS/document_1/document_1.html
+  repository: null
+  code_openness: not_applicable
+  code_license: null
+  data_openness: unknown
+  data_license: unknown
+  access_type: web_document
+  authentication: none
+  cost: free
+  geographic_coverage: Austrália
+  historical_coverage: Compilação de 14/10/2024
+  update_frequency: unknown
+  related_indicators:
+  - G-ETHICS
+  - G-BOARD
+  - G-COMPENSATION
+  - E-CLIMATE-TRANS
+  - S-LABOR
+  storage_permission: unknown
+  redistribution_permission: unknown
+  repo_activity: not_applicable
+  repo_activity_note: null
+  integration_status: cataloged
+  priority: P1
+  last_verified: '2026-11-17'
+  verification_status: partially_verified
+  evidence:
+  - url: https://legislation.gov.au/C2018A00153/2024-10-14/2024-10-14/text/original/epub/OEBPS/document_1/document_1.html
+    note: 's5: entidade com receita consolidada de ao menos A$100 milhões; s16(1)(d)-(e): ações para avaliar e tratar riscos, incluindo diligência e remediação, e como avalia a eficácia.'
+    accessed: '2026-11-17'
+  limitations: Compilação de 2024; reformas em consulta não verificadas. Fonte primária.
+  notes: Pisos legais das rubricas v0.2 (Ciclo 3). Termos de reutilização do texto não verificados.
+- id: leg-au-asic-rg270
+  name: ASIC RG 270 - Whistleblower policies
+  entry_type: official_documentation
+  category: regulatory
+  provider: ASIC
+  url: https://asic.gov.au/regulatory-resources/find-a-document/regulatory-guides/rg-270-whistleblower-policies/
+  repository: null
+  code_openness: not_applicable
+  code_license: null
+  data_openness: unknown
+  data_license: unknown
+  access_type: web_document
+  authentication: none
+  cost: free
+  geographic_coverage: Austrália
+  historical_coverage: Página consultada em 17/11/2026
+  update_frequency: unknown
+  related_indicators:
+  - G-ETHICS
+  - G-BOARD
+  - G-COMPENSATION
+  - E-CLIMATE-TRANS
+  - S-LABOR
+  storage_permission: unknown
+  redistribution_permission: unknown
+  repo_activity: not_applicable
+  repo_activity_note: null
+  integration_status: cataloged
+  priority: P1
+  last_verified: '2026-11-17'
+  verification_status: partially_verified
+  evidence:
+  - url: https://asic.gov.au/regulatory-resources/find-a-document/regulatory-guides/rg-270-whistleblower-policies/
+    note: Companhias abertas, companhias fechadas grandes e trustees de super registráveis devem ter política de whistleblower.
+    accessed: '2026-11-17'
+  limitations: Data de início e definição de whistleblower elegível (fornecedores) NÃO localizadas; Corporations Act Pt 9.4AAA não lido. Fonte primária.
+  notes: Pisos legais das rubricas v0.2 (Ciclo 3). Termos de reutilização do texto não verificados.
+- id: leg-uk-frc-corporate-governance-code
+  name: UK Corporate Governance Code - página do FRC
+  entry_type: official_documentation
+  category: regulatory
+  provider: Financial Reporting Council
+  url: https://www.frc.org.uk/library/standards-codes-policy/corporate-governance/uk-corporate-governance-code/
+  repository: null
+  code_openness: not_applicable
+  code_license: null
+  data_openness: unknown
+  data_license: unknown
+  access_type: web_document
+  authentication: none
+  cost: free
+  geographic_coverage: Reino Unido
+  historical_coverage: Código 2024 aplicável a exercícios iniciados em 01/01/2025
+  update_frequency: unknown
+  related_indicators:
+  - G-ETHICS
+  - G-BOARD
+  - G-COMPENSATION
+  - E-CLIMATE-TRANS
+  - S-LABOR
+  storage_permission: unknown
+  redistribution_permission: unknown
+  repo_activity: not_applicable
+  repo_activity_note: null
+  integration_status: cataloged
+  priority: P1
+  last_verified: '2026-11-18'
+  verification_status: partially_verified
+  evidence:
+  - url: https://www.frc.org.uk/library/standards-codes-policy/corporate-governance/uk-corporate-governance-code/
+    note: A página informa que o Código 2024 se aplica desde 01/01/2025 e que a Provision 29 vale desde 01/01/2026.
+    accessed: '2026-11-17'
+  - url: https://www.frc.org.uk/library/standards-codes-policy/corporate-governance/uk-corporate-governance-code/
+    note: "ARQUIVO LOCAL entregue pelo usuário em data/raw/legal/uk_corporate_governance_code_2024_krcm5ss.pdf (a data deste registro é a do recebimento, 2026-11-18, não a de acesso à URL; origem do download não registrada): texto integral do Código 2024 lido: Provision 6 (p.8), remuneração (p.16-17), comply-or-explain (p.5); p.6: o Código 2024 se aplica a períodos contábeis iniciados a partir de 01/01/2025 (Provision 29: 01/01/2026), logo para o FY2024 vale o Código 2018, não recebido."
+    accessed: 2026-11-18
+  - url: https://www.frc.org.uk/library/standards-codes-policy/corporate-governance/uk-corporate-governance-code/
+    note: "ARQUIVO LOCAL entregue pelo usuário em data/raw/legal/2018-uk-corporate-governance-code-final.pdf (a data deste registro é a do recebimento, 2026-11-18, não a de acesso à URL; origem do download não registrada): UK Corporate Governance Code de julho de 2018, aplicável a períodos contábeis iniciados a partir de 01/01/2019 (p.6), ou seja, ao FY2024; Provision 6 com o mesmo texto do Código 2024 (p.8); remuneração, Provisions 32-41 (p.16-17), sem ESG; Provision 29 sobre risco (p.15)."
+    accessed: 2026-11-18
+  limitations: "Na rodada 1 o texto da Provision 6 e demais provisões não foi lido (hoje lido, ver evidência de 2026-11-18). Fonte primária. Segunda rodada: Provision 6 lida nos Códigos 2024 e 2018; o 2024 só se aplica a períodos iniciados a partir de 01/01/2025 (p.6), para o FY2024 vale o 2018 (lido)."
+  notes: Pisos legais das rubricas v0.2 (Ciclo 3). Termos de reutilização do texto não verificados.
+- id: sec-eu-stop-the-clock-csrd-csddd
+  name: Stop-the-clock (Diretiva (UE) 2025/794) - resumos de escritórios
+  entry_type: official_documentation
+  category: regulatory
+  provider: Escritórios de advocacia (Garrigues, A&O Shearman, McCann FitzGerald)
+  url: https://www.garrigues.com/en_GB/new/stop-clock-directive-published-official-journal-european-union
+  repository: null
+  code_openness: not_applicable
+  code_license: null
+  data_openness: unknown
+  data_license: unknown
+  access_type: web_document
+  authentication: none
+  cost: free
+  geographic_coverage: UE
+  historical_coverage: Publicada em 16/04/2025
+  update_frequency: unknown
+  related_indicators:
+  - G-ETHICS
+  - G-BOARD
+  - G-COMPENSATION
+  - E-CLIMATE-TRANS
+  - S-LABOR
+  storage_permission: unknown
+  redistribution_permission: unknown
+  repo_activity: not_applicable
+  repo_activity_note: null
+  integration_status: cataloged
+  priority: P1
+  last_verified: '2026-11-17'
+  verification_status: partially_verified
+  evidence:
+  - url: https://www.garrigues.com/en_GB/new/stop-clock-directive-published-official-journal-european-union
+    note: 'Fonte SECUNDÁRIA: adia CSRD ondas 2 e 3 em dois anos; onda 1 inalterada; CSDDD transposição para 26/07/2027 e aplicação inicial 26/07/2028 (texto original).'
+    accessed: '2026-11-17'
+  limitations: 'Texto do EUR-Lex não lido. Omnibus I (adotado em 2026 segundo fontes secundárias) alterou escopo; não verificado em fonte primária. Fonte secundária: não comprova o texto legal.'
+  notes: Pisos legais das rubricas v0.2 (Ciclo 3). Termos de reutilização do texto não verificados.
+- id: sec-nl-csrd-status-debrauw
+  name: Status da implementação holandesa da CSRD - De Brauw
+  entry_type: official_documentation
+  category: regulatory
+  provider: De Brauw Blackstone Westbroek
+  url: https://www.debrauw.com/articles/further-delay-in-dutch-implementation-of-csrd-expected-following-council-of-state-advice
+  repository: null
+  code_openness: not_applicable
+  code_license: null
+  data_openness: unknown
+  data_license: unknown
+  access_type: web_document
+  authentication: none
+  cost: free
+  geographic_coverage: Países Baixos
+  historical_coverage: Artigo de 17/06/2026
+  update_frequency: unknown
+  related_indicators:
+  - G-ETHICS
+  - G-BOARD
+  - G-COMPENSATION
+  - E-CLIMATE-TRANS
+  - S-LABOR
+  storage_permission: unknown
+  redistribution_permission: unknown
+  repo_activity: not_applicable
+  repo_activity_note: null
+  integration_status: cataloged
+  priority: P1
+  last_verified: '2026-11-17'
+  verification_status: partially_verified
+  evidence:
+  - url: https://www.debrauw.com/articles/further-delay-in-dutch-implementation-of-csrd-expected-following-council-of-state-advice
+    note: 'Fonte SECUNDÁRIA: a lei holandesa de implementação não estava em vigor em 06/2026; Conselho de Estado criticou o efeito retroativo; SER também informa implementação não concluída.'
+    accessed: '2026-11-17'
+  limitations: 'Notícia posterior (16/11/2026) sobre abandono da retroatividade não lida; checar Staatsblad. Fonte secundária: não comprova o texto legal.'
+  notes: Pisos legais das rubricas v0.2 (Ciclo 3). Termos de reutilização do texto não verificados.
+- id: sec-no-csrd-status-thommessen
+  name: Implementação norueguesa da CSRD - Thommessen
+  entry_type: official_documentation
+  category: regulatory
+  provider: Thommessen
+  url: https://www.thommessen.no/en/sustainability/database/regulation/corporate-sustainable-reporting-directive
+  repository: null
+  code_openness: not_applicable
+  code_license: null
+  data_openness: unknown
+  data_license: unknown
+  access_type: web_document
+  authentication: none
+  cost: free
+  geographic_coverage: Noruega
+  historical_coverage: Página consultada em 17/11/2026
+  update_frequency: unknown
+  related_indicators:
+  - G-ETHICS
+  - G-BOARD
+  - G-COMPENSATION
+  - E-CLIMATE-TRANS
+  - S-LABOR
+  storage_permission: unknown
+  redistribution_permission: unknown
+  repo_activity: not_applicable
+  repo_activity_note: null
+  integration_status: cataloged
+  priority: P1
+  last_verified: '2026-11-17'
+  verification_status: partially_verified
+  evidence:
+  - url: https://www.thommessen.no/en/sustainability/database/regulation/corporate-sustainable-reporting-directive
+    note: 'Fonte SECUNDÁRIA: regras em vigor desde 01/11/2024 e primeiro grupo reportou em 2025 (exercício 2024).'
+    accessed: '2026-11-17'
+  limitations: 'Outro resultado de busca sugeria vigência posterior; contradição não resolvida em fonte primária (Lovdata, regjeringen.no). Fonte secundária: não comprova o texto legal.'
+  notes: Pisos legais das rubricas v0.2 (Ciclo 3). Termos de reutilização do texto não verificados.
+- id: sec-us-sec-climate-rule-status
+  name: Status da regra climática da SEC - Mintz e outros
+  entry_type: official_documentation
+  category: regulatory
+  provider: Mintz (escritório de advocacia)
+  url: https://www.mintz.com/insights-center/viewpoints/2026-03-16-eighth-circuit-orders-sec-either-defend-climate-disclosure
+  repository: null
+  code_openness: not_applicable
+  code_license: null
+  data_openness: unknown
+  data_license: unknown
+  access_type: web_document
+  authentication: none
+  cost: free
+  geographic_coverage: EUA
+  historical_coverage: 2024-2026
+  update_frequency: unknown
+  related_indicators:
+  - G-ETHICS
+  - G-BOARD
+  - G-COMPENSATION
+  - E-CLIMATE-TRANS
+  - S-LABOR
+  storage_permission: unknown
+  redistribution_permission: unknown
+  repo_activity: not_applicable
+  repo_activity_note: null
+  integration_status: cataloged
+  priority: P1
+  last_verified: '2026-11-17'
+  verification_status: partially_verified
+  evidence:
+  - url: https://www.mintz.com/insights-center/viewpoints/2026-03-16-eighth-circuit-orders-sec-either-defend-climate-disclosure
+    note: 'Fonte SECUNDÁRIA: SEC suspendeu a regra em 04/2024, retirou a defesa em 03/2025 e propôs a rescisão em 2026; nenhuma decisão de mérito.'
+    accessed: '2026-11-17'
+  limitations: 'Documentos da SEC e do Eighth Circuit não lidos. Fonte secundária: não comprova o texto legal.'
+  notes: Pisos legais das rubricas v0.2 (Ciclo 3). Termos de reutilização do texto não verificados.
+- id: sec-br-cvm-193-244
+  name: Resolução CVM 193 e alteração pela Resolução CVM 244/2026 - fontes secundárias
+  entry_type: official_documentation
+  category: regulatory
+  provider: Mattos Filho e outros
+  url: https://www.mattosfilho.com.br/unico/cvm-obrigatoriedade-relatorio-sustentabilidade/
+  repository: null
+  code_openness: not_applicable
+  code_license: null
+  data_openness: unknown
+  data_license: unknown
+  access_type: web_document
+  authentication: none
+  cost: free
+  geographic_coverage: Brasil
+  historical_coverage: Resolução CVM 244 de 29/05/2026 (segundo fontes secundárias)
+  update_frequency: unknown
+  related_indicators:
+  - G-ETHICS
+  - G-BOARD
+  - G-COMPENSATION
+  - E-CLIMATE-TRANS
+  - S-LABOR
+  storage_permission: unknown
+  redistribution_permission: unknown
+  repo_activity: not_applicable
+  repo_activity_note: null
+  integration_status: cataloged
+  priority: P1
+  last_verified: '2026-11-17'
+  verification_status: partially_verified
+  evidence:
+  - url: https://www.mattosfilho.com.br/unico/cvm-obrigatoriedade-relatorio-sustentabilidade/
+    note: 'Fonte SECUNDÁRIA: obrigatoriedade a partir de 2026 revogada; regime pratique-ou-explique desde 01/01/2027.'
+    accessed: '2026-11-17'
+  limitations: 'Página do escritório retornou 403; texto oficial da CVM 244 não lido. Fonte secundária: não comprova o texto legal.'
+  notes: Pisos legais das rubricas v0.2 (Ciclo 3). Termos de reutilização do texto não verificados.
+- id: sec-au-aasb-s2-grupos
+  name: AASB S2 e grupos de entrada em vigor - fontes secundárias
+  entry_type: official_documentation
+  category: regulatory
+  provider: Allens, KPMG e outros
+  url: https://www.allens.com.au/insights-news/insights/2024/09/mandatory-climate-related-financial-reporting-legislation/
+  repository: null
+  code_openness: not_applicable
+  code_license: null
+  data_openness: unknown
+  data_license: unknown
+  access_type: web_document
+  authentication: none
+  cost: free
+  geographic_coverage: Austrália
+  historical_coverage: 'Grupo 1: exercícios iniciados em 01/01/2025; Grupo 2: 01/07/2026; Grupo 3: 01/07/2027'
+  update_frequency: unknown
+  related_indicators:
+  - G-ETHICS
+  - G-BOARD
+  - G-COMPENSATION
+  - E-CLIMATE-TRANS
+  - S-LABOR
+  storage_permission: unknown
+  redistribution_permission: unknown
+  repo_activity: not_applicable
+  repo_activity_note: null
+  integration_status: cataloged
+  priority: P1
+  last_verified: '2026-11-17'
+  verification_status: partially_verified
+  evidence:
+  - url: https://www.allens.com.au/insights-news/insights/2024/09/mandatory-climate-related-financial-reporting-legislation/
+    note: 'Fonte SECUNDÁRIA: datas dos grupos; Grupo 2 = dois de três (receita A$200 mi, ativos A$500 mi, 250 empregados), e demais.'
+    accessed: '2026-11-17'
+  limitations: 'Lei (Corporations Act s296A) e classificação da Viva Leisure NÃO verificadas. Fonte secundária: não comprova o texto legal.'
+  notes: Pisos legais das rubricas v0.2 (Ciclo 3). Termos de reutilização do texto não verificados.
+- id: sec-uk-fca-diversity-listing-rules
+  name: FCA Listing Rules - metas de diversidade do conselho (UKLR 6.6.6R) - Handbook e resumos
+  entry_type: official_documentation
+  category: regulatory
+  provider: FCA e escritórios
+  url: https://handbook.fca.org.uk/handbook/UKLR/6/Annex1R.pdf
+  repository: null
+  code_openness: not_applicable
+  code_license: null
+  data_openness: unknown
+  data_license: unknown
+  access_type: web_document
+  authentication: none
+  cost: free
+  geographic_coverage: Reino Unido
+  historical_coverage: Regra de 2022, hoje em UKLR
+  update_frequency: unknown
+  related_indicators:
+  - G-ETHICS
+  - G-BOARD
+  - G-COMPENSATION
+  - E-CLIMATE-TRANS
+  - S-LABOR
+  storage_permission: unknown
+  redistribution_permission: unknown
+  repo_activity: not_applicable
+  repo_activity_note: null
+  integration_status: cataloged
+  priority: P1
+  last_verified: '2026-11-18'
+  verification_status: partially_verified
+  evidence:
+  - url: https://handbook.fca.org.uk/handbook/UKLR/6/Annex1R.pdf
+    note: 'Fonte parcialmente secundária: comply-or-explain para 40% de mulheres no conselho, uma mulher em cargo sênior e um membro de minoria étnica.'
+    accessed: '2026-11-17'
+  - url: https://handbook.fca.org.uk/handbook/UKLR/6/Annex1R.pdf
+    note: "ARQUIVO LOCAL entregue pelo usuário em data/raw/legal/UKLR 6 Equity shares (commercial companies)_ continuing obligations.pdf (a data deste registro é a do recebimento, 2026-11-18, não a de acesso à URL; origem do download não registrada): UKLR 6 (FCA Handbook, versão de novembro de 2026) lido: 6.6.6R(5)-(6) (p.21), (8) TCFD (p.22), (9)-(11) diversidade (p.22-23), orientação sobre planos de transição (p.25). O arquivo UKLR.pdf (conjunto completo) também foi recebido e não foi usado."
+    accessed: 2026-11-18
+  limitations: "Texto vigente da UKLR 6.6.6R NÃO lido (a página do Handbook veio vazia). Fonte secundária: não comprova o texto legal. Segunda rodada: texto da UKLR 6.6.6R lido em arquivo local (versão de nov/2026, não necessariamente a vigente em 2024-2025); esta entrada permanece com a classificação original de fonte parcialmente secundária."
+  notes: Pisos legais das rubricas v0.2 (Ciclo 3). Termos de reutilização do texto não verificados.
+- id: sec-au-asx-cgc-4th-edition
+  name: ASX Corporate Governance Principles and Recommendations, 4ª edição - resumos
+  entry_type: official_documentation
+  category: regulatory
+  provider: Allens, Piper Alderman e outros
+  url: https://www.allens.com.au/insights-news/insights/2019/03/asx-corporate-governance-principles-and-recommendations-4th/
+  repository: null
+  code_openness: not_applicable
+  code_license: null
+  data_openness: unknown
+  data_license: unknown
+  access_type: web_document
+  authentication: none
+  cost: free
+  geographic_coverage: Austrália
+  historical_coverage: 4ª edição, para exercícios iniciados em 01/01/2020
+  update_frequency: unknown
+  related_indicators:
+  - G-ETHICS
+  - G-BOARD
+  - G-COMPENSATION
+  - E-CLIMATE-TRANS
+  - S-LABOR
+  storage_permission: unknown
+  redistribution_permission: unknown
+  repo_activity: not_applicable
+  repo_activity_note: null
+  integration_status: cataloged
+  priority: P1
+  last_verified: '2026-11-17'
+  verification_status: partially_verified
+  evidence:
+  - url: https://www.allens.com.au/insights-news/insights/2019/03/asx-corporate-governance-principles-and-recommendations-4th/
+    note: 'Fonte SECUNDÁRIA: Rec. 1.5 (objetivos mensuráveis de gênero; 30% de cada gênero no S&P/ASX 300) e Rec. 7.4 (risco ambiental e social material).'
+    accessed: '2026-11-17'
+  limitations: 'PDF oficial da ASX retornou 404; edição vigente em 2026 não confirmada. Fonte secundária: não comprova o texto legal.'
+  notes: Pisos legais das rubricas v0.2 (Ciclo 3). Termos de reutilização do texto não verificados.
+- id: sec-nl-wet-ingroeiquotum-streefcijfers
+  name: Wet ingroeiquotum en streefcijfers (arts. 2:166, 2:276 e 2:142b BW) - resumos
+  entry_type: official_documentation
+  category: regulatory
+  provider: Escritórios e comentaristas
+  url: https://zoek.officielebekendmakingen.nl/stb-2022-182.pdf
+  repository: null
+  code_openness: not_applicable
+  code_license: null
+  data_openness: unknown
+  data_license: unknown
+  access_type: web_document
+  authentication: none
+  cost: free
+  geographic_coverage: Países Baixos
+  historical_coverage: Lei de 2022
+  update_frequency: unknown
+  related_indicators:
+  - G-ETHICS
+  - G-BOARD
+  - G-COMPENSATION
+  - E-CLIMATE-TRANS
+  - S-LABOR
+  storage_permission: unknown
+  redistribution_permission: unknown
+  repo_activity: not_applicable
+  repo_activity_note: null
+  integration_status: cataloged
+  priority: P1
+  last_verified: '2026-11-17'
+  verification_status: partially_verified
+  evidence:
+  - url: https://zoek.officielebekendmakingen.nl/stb-2022-182.pdf
+    note: 'Fonte SECUNDÁRIA: grandes NV e BV fixam metas apropriadas e ambiciosas para conselho, supervisão e subtopo; cota de um terço para o conselho de supervisão de listadas.'
+    accessed: '2026-11-17'
+  limitations: 'Stb. 2022, 182 apareceu em buscas e NÃO foi lido. Fonte secundária: não comprova o texto legal.'
+  notes: Pisos legais das rubricas v0.2 (Ciclo 3). Termos de reutilização do texto não verificados.

@@ -1,0 +1,11 @@
+# Métricas de insumo do grupo b3_adjusted vindas de dados abertos estruturados da CVM (Ciclo 2.1).
+# data-engineer, 2026-11-17. Contexto: docs/phase-2.1/04_B3_DADOS_ABERTOS.md. Nenhuma é pontuável:
+# são campos reportados no FRE (item 8) e no Informe do Código de Governança, guardados como
+# publicados; percentuais e médias são feitos pelas regras de config/scoring/b3_fre_rules_v0.3.yaml.
+metrics:
+  - {id: CTX-REM-FRE-ITEM, name: "Remuneração da administração por campo do FRE (item 8, valor reconhecido no exercício)", unit_kind: monetary, period_type: fiscal_year, collection: collected, version: "1.0.0", status: candidate,
+     notes: "perímetro 'partial:<órgão>|campo=<nome do campo no CSV da CVM>'; valor como publicado em R$, nominal; campo vazio não gera observação (ausente não é zero)."}
+  - {id: CTX-REM-FRE-MEMBERS, name: "Número de membros do órgão no item 8 do FRE (média anual, como publicada)", unit_kind: count, period_type: fiscal_year, collection: collected, version: "1.0.0", status: candidate,
+     notes: "Numero_Membros e Numero_Membros_Remunerados como publicados (podem ser fracionários: média de 12 meses)."}
+  - {id: CTX-CGVN-PRACTICE, name: "Resposta do Informe do Código de Governança a uma prática recomendada", unit_kind: categorical, period_type: fiscal_year, collection: collected, version: "1.0.0", status: candidate,
+     notes: "perímetro 'partial:Informe do Código de Governança|item=<ID_Item>'; valor = Pratica_Adotada como publicada (Sim, Parcialmente, Não, Não se Aplica); resposta vazia não gera observação."}

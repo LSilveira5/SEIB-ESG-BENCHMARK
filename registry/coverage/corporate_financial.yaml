@@ -1,0 +1,399 @@
+# Coverage Matrix — fontes corporativas, financeiras, de mercado e macro (verificado em 2026-11-16).
+# 'confirmed' somente com documentação primária que comprove a publicação do dado para o escopo.
+links:
+  # ---------------- CVM DFP / ITR
+  - indicator_ref: X-FIN
+    source_id: cvm-dfp
+    coverage: potential
+    rationale: A página do dataset descreve as oito demonstrações anuais (BPA, BPP, DFC, DMPL, DRA, DRE, DVA) de companhias abertas; a Smart Fit (SMFT3) disponibiliza a DFP na sua central de resultados, o que a confirma como emissora obrigada.
+    limitations: Arquivo/linha específica da Smart Fit não foi baixada nem inspecionada; dados autodeclarados.
+    evidence:
+      - url: https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp
+        note: Conteúdo e licença do dataset DFP.
+        accessed: 2026-11-16
+      - url: https://investor.smartfit.com.br/
+        note: RI da Smart Fit lista DFP e ITR na Central de Resultados e seção Documentos Entregues à CVM.
+        accessed: 2026-11-16
+    last_verified: 2026-11-16
+  - indicator_ref: G-RISK-AUDIT
+    source_id: cvm-dfp
+    coverage: potential
+    rationale: O dataset inclui Pareceres e Declarações (parecer do auditor) das companhias abertas.
+    limitations: Ressalvas e conteúdo do parecer da Smart Fit não verificados; controles internos e gestão de riscos não estão neste conjunto.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-FIN
+    source_id: cvm-itr
+    coverage: potential
+    rationale: A página do dataset descreve as demonstrações trimestrais das companhias abertas; a Smart Fit publica ITR na central de resultados.
+    limitations: Linhas da Smart Fit não inspecionadas; demonstrações intermediárias sujeitas a reapresentação.
+    evidence:
+      - url: https://dados.cvm.gov.br/dataset/cia_aberta-doc-itr
+        note: Conteúdo e licença do dataset ITR.
+        accessed: 2026-11-16
+      - url: https://investor.smartfit.com.br/
+        note: RI da Smart Fit lista ITR por trimestre (4T25 a 3T26).
+        accessed: 2026-11-16
+    last_verified: 2026-11-16
+  # ---------------- CVM FRE
+  - indicator_ref: G-BOARD
+    source_id: cvm-fre
+    coverage: potential
+    rationale: O FRE estruturado inclui composição e experiência do conselho, conselho fiscal e comitês (itens 12.5 a 12.10); a Smart Fit é emissora registrada e consta como entregando documentos à CVM.
+    limitations: Independência e avaliação do conselho dependem de campos específicos não inspecionados; preenchimento da Smart Fit por ano não verificado.
+    evidence:
+      - url: https://dados.cvm.gov.br/dataset/cia_aberta-doc-fre
+        note: Lista os grupos de CSV de composição de conselho, conselho fiscal e comitês.
+        accessed: 2026-11-16
+      - url: https://investor.smartfit.com.br/
+        note: Smart Fit (SMFT3) com seção Documentos Entregues à CVM e Governança Corporativa.
+        accessed: 2026-11-16
+    last_verified: 2026-11-16
+  - indicator_ref: G-COMPENSATION
+    source_id: cvm-fre
+    coverage: potential
+    rationale: O FRE inclui remuneração total por órgão, máxima/mínima/média, variável e baseada em ações (itens 13.x).
+    limitations: Vínculo da remuneração a metas ESG não confirmado em campo estruturado; texto pode estar apenas em campos livres.
+    evidence:
+      - url: https://dados.cvm.gov.br/dataset/cia_aberta-doc-fre
+        note: Descreve arquivos de remuneração da administração.
+        accessed: 2026-11-16
+      - url: https://investor.smartfit.com.br/
+        note: Smart Fit é emissora registrada com documentos entregues à CVM.
+        accessed: 2026-11-16
+    last_verified: 2026-11-16
+  - indicator_ref: G-OWNERSHIP
+    source_id: cvm-fre
+    coverage: potential
+    rationale: O FRE inclui posição acionária, distribuição de capital, direitos das ações e transações com partes relacionadas (itens 15 a 18 e 16.2).
+    limitations: Acordos de acionistas e free float exigem verificação de campos específicos; dados da Smart Fit não inspecionados.
+    evidence:
+      - url: https://dados.cvm.gov.br/dataset/cia_aberta-doc-fre
+        note: Descreve arquivos de acionistas, capital e partes relacionadas.
+        accessed: 2026-11-16
+      - url: https://investor.smartfit.com.br/
+        note: Smart Fit com seção Composição Acionária e documentos entregues à CVM.
+        accessed: 2026-11-16
+    last_verified: 2026-11-16
+  - indicator_ref: G-RISK-AUDIT
+    source_id: cvm-fre
+    coverage: potential
+    rationale: O FRE inclui arquivos de auditores e responsáveis (fre_cia_auditor e relacionados).
+    limitations: Cobre auditor independente, não a eficácia de controles internos; seções de riscos são textuais.
+    evidence:
+      - url: https://dados.cvm.gov.br/dataset/cia_aberta-doc-fre
+        note: Lista os arquivos de auditor e responsáveis do FRE.
+        accessed: 2026-11-16
+      - url: https://investor.smartfit.com.br/
+        note: Smart Fit é emissora registrada com documentos entregues à CVM.
+        accessed: 2026-11-16
+    last_verified: 2026-11-16
+  - indicator_ref: S-DIVERSITY
+    source_id: cvm-fre
+    coverage: potential
+    rationale: A partir de 2023 (Anexo C), o FRE estruturado traz membros do conselho e conselho fiscal por gênero, raça/cor e PCD, e empregados por cargo, local, faixa etária, gênero e raça.
+    limitations: Válido apenas para FRE da versão 2023 em diante; preenchimento da Smart Fit e granularidade por país não verificados (empregados fora do Brasil podem não constar).
+    evidence:
+      - url: https://dados.cvm.gov.br/dataset/cia_aberta-doc-fre
+        note: Descreve os itens 7.1D e 10.1A de diversidade e empregados.
+        accessed: 2026-11-16
+      - url: https://investor.smartfit.com.br/
+        note: Smart Fit é emissora registrada com documentos entregues à CVM.
+        accessed: 2026-11-16
+    last_verified: 2026-11-16
+  - indicator_ref: S-WORKFORCE
+    source_id: cvm-fre
+    coverage: potential
+    rationale: O FRE (Anexo C, 2023+) traz empregados por cargo, localização e faixa etária (item 10.1A).
+    limitations: Rotatividade, remuneração média e terceirização não estão confirmadas; escopo geográfico pode se limitar ao Brasil.
+    evidence:
+      - url: https://dados.cvm.gov.br/dataset/cia_aberta-doc-fre
+        note: Descreve arquivos de empregados por cargo, local e faixa etária.
+        accessed: 2026-11-16
+      - url: https://investor.smartfit.com.br/
+        note: Smart Fit é emissora registrada com documentos entregues à CVM.
+        accessed: 2026-11-16
+    last_verified: 2026-11-16
+  - indicator_ref: S-LABOR
+    source_id: cvm-fre
+    coverage: potential
+    rationale: O FRE contém seções textuais sobre processos judiciais e administrativos, inclusive trabalhistas.
+    limitations: Seções de processos não foram verificadas no dicionário de dados; podem ser textuais e não estruturadas.
+    evidence: []
+    last_verified: 2026-11-16
+  # ---------------- CVM IPE / cadastro
+  - indicator_ref: G-DISCLOSURE
+    source_id: cvm-ipe
+    coverage: potential
+    rationale: O IPE inclui categorias como Relatório de Sustentabilidade e Carta Anual de Governança Corporativa, úteis para avaliar a divulgação.
+    limitations: Não verificado se a Smart Fit protocolou essas categorias; documentos não estruturados.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: G-ETHICS
+    source_id: cvm-ipe
+    coverage: potential
+    rationale: O IPE inclui políticas (risco, partes relacionadas, negociação de valores mobiliários) e regimentos de comitês.
+    limitations: Não verificado quais políticas a Smart Fit protocolou; programa de integridade e canal de denúncia podem não estar no IPE.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-CONTROVERSIES
+    source_id: cvm-ipe
+    coverage: indirect
+    rationale: Fatos relevantes e comunicados ao mercado registram eventos adversos e litígios relevantes divulgados pela companhia.
+    limitations: Apenas eventos que a companhia considera relevantes; ausência de fato relevante não prova ausência de controvérsia.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: G-OWNERSHIP
+    source_id: cvm-ipe
+    coverage: potential
+    rationale: O IPE inclui estatuto social, atas de assembleia e avisos aos acionistas.
+    limitations: Documentos textuais; Smart Fit não inspecionada.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-BENCH-B3
+    source_id: cvm-cadastro-cias-abertas
+    coverage: indirect
+    rationale: O cadastro oferece CNPJ e situação de registro das companhias abertas, base para montar o universo de comparação na B3 e resolver entidades por CNPJ.
+    limitations: Não fornece métricas comparáveis; campo de setor não verificado.
+    evidence: []
+    last_verified: 2026-11-16
+  # ---------------- BCB / Tesouro / macro
+  - indicator_ref: X-MARKET
+    source_id: bcb-sgs-api
+    coverage: confirmed
+    rationale: A página do dataset Selic (série 11) comprova a publicação de taxa de juros diária via API em api.bcb.gov.br, insumo de custo de capital.
+    limitations: Comprovado para a série Selic; outras séries (CDI, câmbio, inflação) não foram verificadas individualmente. Escopo é macro, não específico da Smart Fit.
+    evidence:
+      - url: https://dadosabertos.bcb.gov.br/dataset/11-taxa-de-juros---selic
+        note: Série Selic diária desde 1986 com endpoints JSON/CSV.
+        accessed: 2026-11-16
+    last_verified: 2026-11-16
+  - indicator_ref: X-MACRO
+    source_id: bcb-sgs-api
+    coverage: potential
+    rationale: O SGS publica séries macroeconômicas brasileiras (inflação, câmbio, atividade).
+    limitations: Séries específicas e licença por série não verificadas além da Selic.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-MARKET
+    source_id: tesouro-transparente-taxas-tesouro-direto
+    coverage: indirect
+    rationale: O dataset publica diariamente taxas de títulos públicos (Selic, IPCA, IGPM, prefixados) desde 2002, insumo de taxa livre de risco.
+    limitations: Taxas de varejo do Tesouro Direto, não a curva de referência; é proxy que exige cálculo para custo de capital.
+    evidence:
+      - url: https://www.tesourotransparente.gov.br/ckan/dataset/taxas-dos-titulos-ofertados-pelo-tesouro-direto
+        note: Descrição, periodicidade diária e cobertura desde 2002.
+        accessed: 2026-11-16
+    last_verified: 2026-11-16
+  - indicator_ref: X-MACRO
+    source_id: ibge-api-agregados
+    coverage: potential
+    rationale: A API agregados (SIDRA) lista pesquisas do IBGE (por exemplo, Cadastro Central de Empresas) com dados econômicos e demográficos.
+    limitations: Tabelas e variáveis relevantes para o setor de academias não identificadas; documentação e termos não lidos (HTTP 403).
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: S-ACCESS
+    source_id: ibge-api-agregados
+    coverage: indirect
+    rationale: Dados demográficos e de renda por território podem servir de proxy para acessibilidade de preço e capilaridade, exigindo cálculo.
+    limitations: Nenhum agregado específico verificado; depende de cruzar com localização de unidades.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-GEO
+    source_id: ibge-api-agregados
+    coverage: indirect
+    rationale: Níveis territoriais do IBGE fornecem bases para análise espacial das unidades.
+    limitations: A API de agregados não traz geometrias nem endereços de unidades; malhas geográficas seriam de outro serviço do IBGE, não verificado.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-MACRO
+    source_id: ipeadata-api-odata
+    coverage: potential
+    rationale: A API OData do Ipeadata expõe séries macroeconômicas, regionais e sociais.
+    limitations: Séries específicas não verificadas; termos de uso não localizados; agrega séries de terceiros.
+    evidence: []
+    last_verified: 2026-11-16
+  # ---------------- B3
+  - indicator_ref: X-MARKET
+    source_id: b3-cotacoes-historicas
+    coverage: potential
+    rationale: A página descreve série histórica de preços e volume do mercado à vista da B3 desde 1986, incluindo ações.
+    limitations: Presença de SMFT3 não verificada em arquivo; coleta automatizada é proibida pela B3; preços sem ajuste por proventos.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-BENCH-B3
+    source_id: b3-cotacoes-historicas
+    coverage: potential
+    rationale: A série cobre os emissores listados na B3, permitindo comparar retornos de pares.
+    limitations: Mesmas restrições de coleta e termos; universo de pares comparáveis na B3 é pequeno.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-BENCH-B3
+    source_id: b3-ise-b3
+    coverage: under_investigation
+    rationale: O ISE B3 é índice de sustentabilidade de companhias listadas na B3 e pode servir de benchmark e de lista de pares.
+    limitations: Composição, metodologia, termos e participação da Smart Fit no ISE não verificados.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-RATINGS
+    source_id: b3-ise-b3
+    coverage: under_investigation
+    rationale: A seleção no ISE B3 funciona como sinal institucional de sustentabilidade, mas não é score ESG individual divulgado.
+    limitations: Não verificado se a B3 publica notas por empresa; não participar do índice não implica desempenho ruim.
+    evidence: []
+    last_verified: 2026-11-16
+  # ---------------- Smart Fit RI
+  - indicator_ref: X-FIN
+    source_id: smartfit-ri
+    coverage: confirmed
+    rationale: A Central de Resultados do site de RI da Smart Fit publica ITR/DFP, release, apresentação e planilha dinâmica por trimestre.
+    limitations: Conteúdo dos documentos não inspecionado; termos de uso ausentes na página; histórico anterior a 4T25 não verificado.
+    evidence:
+      - url: https://investor.smartfit.com.br/
+        note: Central de Resultados com ITR/DFP, release, apresentação e planilha dinâmica.
+        accessed: 2026-11-16
+    last_verified: 2026-11-16
+  - indicator_ref: G-BOARD
+    source_id: smartfit-ri
+    coverage: confirmed
+    rationale: A seção Governança Corporativa do site de RI lista informações do conselho e da diretoria, informe de governança e reuniões.
+    limitations: Composição detalhada, independência e comitês não inspecionadas.
+    evidence:
+      - url: https://investor.smartfit.com.br/
+        note: Seção Governança Corporativa com conselho, diretoria e informe de governança.
+        accessed: 2026-11-16
+    last_verified: 2026-11-16
+  - indicator_ref: G-OWNERSHIP
+    source_id: smartfit-ri
+    coverage: confirmed
+    rationale: A seção de governança do site de RI inclui Composição Acionária e estatuto.
+    limitations: Conteúdo não inspecionado; acordos de acionistas não verificados.
+    evidence:
+      - url: https://investor.smartfit.com.br/
+        note: Menus de Composição Acionária e estatuto e políticas.
+        accessed: 2026-11-16
+    last_verified: 2026-11-16
+  - indicator_ref: G-ETHICS
+    source_id: smartfit-ri
+    coverage: potential
+    rationale: O site de RI lista Canal de Denúncia e políticas na seção de governança.
+    limitations: Existência do canal confirmada pelo menu; conteúdo, estatísticas de uso e programa de integridade não verificados.
+    evidence:
+      - url: https://investor.smartfit.com.br/
+        note: Menu de Governança lista Canal de Denúncia e estatuto e políticas.
+        accessed: 2026-11-16
+    last_verified: 2026-11-16
+  - indicator_ref: G-DISCLOSURE
+    source_id: smartfit-ri
+    coverage: potential
+    rationale: O site de RI agrega documentos financeiros e de governança e uma seção de Sustentabilidade, que pode conter relato ESG.
+    limitations: Conteúdo da seção Sustentabilidade não inspecionado; relatório anual/de sustentabilidade não localizado como seção dedicada; aderência a frameworks e asseguração não verificadas.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: E-GHG
+    source_id: smartfit-ri
+    coverage: potential
+    rationale: A seção Sustentabilidade do site pode divulgar inventário de emissões.
+    limitations: Não inspecionada; existência de inventário GEE não verificada.
+    evidence: []
+    last_verified: 2026-11-16
+  # ---------------- Pares internacionais
+  - indicator_ref: X-FIN
+    source_id: sec-edgar-apis
+    coverage: potential
+    rationale: A documentação oficial comprova as APIs XBRL (companyfacts, frames) de 10-K/10-Q, e os endpoints de submissions confirmam Planet Fitness (PLNT) e Life Time (LTH) como emissores com 10-K em fev/2026.
+    limitations: Apenas tags XBRL padrão; métricas operacionais (membros, unidades) normalmente estão em texto; outros pares fora dos EUA não cobertos.
+    evidence:
+      - url: https://www.sec.gov/search-filings/edgar-application-programming-interfaces
+        note: Descrição das APIs submissions e XBRL.
+        accessed: 2026-11-16
+      - url: https://data.sec.gov/submissions/CIK0001637207.json
+        note: Planet Fitness, 10-K mais recente em 2026-02-25.
+        accessed: 2026-11-16
+      - url: https://data.sec.gov/submissions/CIK0001869198.json
+        note: Life Time, 10-K mais recente em 2026-02-24.
+        accessed: 2026-11-16
+    last_verified: 2026-11-16
+  - indicator_ref: X-BENCH-INTL
+    source_id: sec-edgar-apis
+    coverage: potential
+    rationale: Planet Fitness e Life Time, operadores de academias listados nos EUA, têm filings acessíveis pelas APIs da SEC (endpoints verificados).
+    limitations: Apenas dois pares; comparabilidade de métricas ESG depende de extração documental.
+    evidence:
+      - url: https://data.sec.gov/submissions/CIK0001637207.json
+        note: Planet Fitness (PLNT) com filings.
+        accessed: 2026-11-16
+      - url: https://data.sec.gov/submissions/CIK0001869198.json
+        note: Life Time (LTH) com filings.
+        accessed: 2026-11-16
+    last_verified: 2026-11-16
+  - indicator_ref: G-BOARD
+    source_id: sec-edgar-apis
+    coverage: potential
+    rationale: Os proxy statements (DEF 14A) dos emissores americanos trazem composição do conselho.
+    limitations: Proxy statements não foram verificados para PLNT e LTH; dados em texto, fora das APIs XBRL.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: G-COMPENSATION
+    source_id: sec-edgar-apis
+    coverage: potential
+    rationale: Proxy statements trazem remuneração de executivos.
+    limitations: Não verificado para os pares; dados em texto/HTML.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-BENCH-INTL
+    source_id: companies-house-api
+    coverage: under_investigation
+    rationale: A API pode dar acesso a registros de pares britânicos, como The Gym Group.
+    limitations: Nenhum par britânico verificado; exige chave de API não criada; formato dos filings pode ser PDF/iXBRL.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: G-BOARD
+    source_id: companies-house-api
+    coverage: potential
+    rationale: O registro britânico inclui diretores e oficiais de empresas.
+    limitations: Cobertura de companhias listadas (plc) não verificada; presença de dados pessoais sujeita a restrições.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-BENCH-INTL
+    source_id: basic-fit-investors
+    coverage: potential
+    rationale: O site de RI da Basic-Fit publica annual reports e resultados de um grande operador europeu de academias.
+    limitations: Conteúdo dos relatórios e métricas ESG não inspecionados diretamente; termos desconhecidos.
+    evidence: []
+    last_verified: 2026-11-16
+  - indicator_ref: X-FIN
+    source_id: basic-fit-investors
+    coverage: potential
+    rationale: A página de RI lista Annual Reports, Financial Results e investor presentations da Basic-Fit.
+    limitations: Conteúdo não inspecionado; sem termos de uso lidos; formatos (PDF) exigem extração.
+    evidence:
+      - url: https://corporate.basic-fit.com/investors
+        note: Seções Annual Reports, Financial Results, Investor Presentations e Financial Calendar.
+        accessed: 2026-11-16
+    last_verified: 2026-11-16
+  - indicator_ref: E-GHG
+    source_id: basic-fit-investors
+    coverage: under_investigation
+    rationale: A página de RI tem link para uma seção Sustainability que pode conter dados de emissões.
+    limitations: Seção não inspecionada.
+    evidence: []
+    last_verified: 2026-11-16
+  # ---------------- Damodaran
+  - indicator_ref: X-MARKET
+    source_id: damodaran-online
+    coverage: confirmed
+    rationale: A página lista datasets de prêmio de risco implícito, prêmio de risco-país, custo de capital por indústria e betas, insumos diretos do custo de capital.
+    limitations: Médias setoriais e por região, não específicas da Smart Fit; termos de uso não lidos; defasagem de até um ano.
+    evidence:
+      - url: https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html
+        note: Lista de datasets de ERP, CRP, custo de capital e betas, atualizados em janeiro de 2026.
+        accessed: 2026-11-16
+    last_verified: 2026-11-16
+  - indicator_ref: X-BENCH-INTL
+    source_id: damodaran-online
+    coverage: indirect
+    rationale: Betas e custo de capital por indústria e região servem de referência setorial para comparação.
+    limitations: Não há dados de pares individuais; classificação setorial de academias não verificada.
+    evidence: []
+    last_verified: 2026-11-16

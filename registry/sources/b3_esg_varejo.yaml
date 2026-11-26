@@ -1,0 +1,33 @@
+entries:
+  - id: sbf-ri-sustentabilidade
+    name: "Grupo SBF - RI, Governança Corporativa, Sustentabilidade (Relatório de Sustentabilidade)"
+    entry_type: data_source
+    category: corporate_disclosure
+    provider: "Grupo SBF (Centauro, Fisia)"
+    url: "https://ri.gruposbf.com.br/governanca-corporativa/sustentabilidade/"
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: web_document
+    authentication: none
+    cost: free
+    geographic_coverage: "Companhia e subsidiárias (Centauro, Fisia, SBF Ventures); escopo exato por indicador não verificado"
+    historical_coverage: "Relatórios de sustentabilidade 2023, 2024 e 2025 localizados"
+    update_frequency: "anual"
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: "https://ri.gruposbf.com.br/governanca-corporativa/sustentabilidade/"
+        note: "Página lida em 2026-11-16: lista o Relatório Anual de Sustentabilidade 2025 (31.03.2026) com PDF no gerenciador de arquivos do RI; relatório 2024 obtido por URL do mesmo gerenciador de arquivos; sem termos de uso localizados."
+        accessed: 2026-11-16
+    limitations: "Permissões de armazenamento e redistribuição desconhecidas; uso interno. Relatório 2025 declara não ter asseguração externa (p.78)."
+    notes: "Fonte criada pelo agente de coleta ESG do universo B3 varejo; PDFs em data/raw/sbf-ri-sustentabilidade/."

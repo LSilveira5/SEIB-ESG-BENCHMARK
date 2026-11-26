@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Dados: nada em data/ é versionado, exceto os READMEs (ADR-0004, ADR-0005).
+data/**
+!data/README.md
+!data/**/
+!data/**/README.md
+
+# Exportações de provedores comerciais nunca são versionadas, onde quer que estejam.
+*.factset.*
+**/restricted/**
+!**/restricted/README.md
+
+# Credenciais e segredos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets*.y*ml
+credentials*.json
+
+# Bancos locais
+*.duckdb
+*.duckdb.wal
+*.db
+*.sqlite*
+
+# Artefatos gerados
+exports/
+.claude/settings.local.json
+.claude/agent-memory-local/
+
+# SO / editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Cópia em planilha do Data Dictionary: referência para leitura humana, fora do git (o CSV é a
+# fonte versionada; o hash da planilha fica em registry/indicators/original/SHA256SUMS).
+registry/indicators/original/*.xlsx
+
+# Caches de ferramentas
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+*.log
+
+# SO (Windows/OneDrive)
+desktop.ini
+~$*

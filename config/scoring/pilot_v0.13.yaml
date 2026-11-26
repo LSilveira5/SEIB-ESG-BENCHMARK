@@ -1,0 +1,343 @@
+# Parametros do motor de scoring - SEIB v0.13 (PRELIMINAR). Ciclo 4. Copia da v0.12 (NAO editada). Unica mudanca:
+# rubrics_file -> rubrics_v0.7 (pisos legais v0.3). Nenhuma nota muda. Cabecalho da v0.12 a seguir.
+# Parametros do motor de scoring - SEIB v0.12 (PRELIMINAR). Ciclo 4. Copia da v0.11 (NAO editada). Unica mudanca:
+# rubrics_file -> rubrics_v0.6 (status dos pisos legais: 27 confirmados, 9 corrigidos, 6 nao verificados). Nenhuma nota muda;
+# mudam as marcas de nota condicional e os cenarios C21/C21b. Cabecalho da v0.11 a seguir.
+# Parametros do motor de scoring - SEIB v0.11 (PRELIMINAR). Ciclo 4. Copia da v0.10 auditada (NAO editada). Mudancas:
+#  1. pending_user_approval vazio: decisoes de metodo delegadas pelo usuario ao architect em 2026-11-18 e mantidas;
+#  2. robust_limit_markers aceita "Posição robusta" (V10-2): alcanca tambem o E16 2025 da Basic-Fit e da Smart Fit,
+#     cujas posicoes foram testadas nos extremos (docs/phase-2.1/05_HARMONIZACAO_V07.md §3.1). So confianca; nenhuma nota muda;
+#  3. harmonized_inputs_file -> v0.11 (texto de uma ressalva; nenhum valor mudou).
+# Cabecalho da v0.10 a seguir.
+# Parametros do motor de scoring - SEIB v0.10 (PRELIMINAR, nao validado). Ciclo 4.
+# v0.10 (architect, 2026-11-18): copia da v0.9 (NAO editada). DUAS mudancas de regra, as duas DECIDIDAS PELO USUARIO
+# em 2026-11-18 (docs/phase-4/03_DECISOES_CICLO_4.md, DU-1 e DU-2):
+#  1. method_v03.esg.weights: E 0,25 / S 0,40 / G 0,35 (antes 0,30 / 0,35 / 0,35; cenario C29 mostra os antigos);
+#  2. method_v03.confidence.robust_limit_markers: ["posição robusta"] (motor 0.10.0): valor-limite cuja flag declara
+#     posicao testada nos extremos nao conta como classe fraca na confianca (cenario C30 mostra a regra antiga).
+#     Nao muda nenhuma nota; muda so o grau de confianca. Vale para as seis empresas.
+#  3. (auditoria da v0.9) harmonized_inputs_file -> v0.10: S02 da Smart Fit volta ao valor de grupo do FRE (AD-19, V9-2);
+#     pendencias AD-17 e AD-18 listadas (V9-2, V9-3); cenario C31 (V9-6); marca condicional pelo piso global (V9-4).
+# Cabecalho da v0.9 a seguir.
+# Parametros do motor de scoring - SEIB v0.9 (PRELIMINAR, nao validado). Ciclo 4.
+# v0.9 (architect, 2026-11-18): copia da v0.8 publicada (sha 3db23922...), em resposta a reauditoria
+# docs/audits/2026-11-18-reauditoria-v0.8.1-ciclo-3.md. Arquivo novo; a v0.8 nao foi editada (Z-9). Mudancas:
+#  1. version "0.9.0" e rotulo;
+#  2. method_v03.marks_v09: true (motor 0.9.0): marcas de piso legal nao verificado e de nivel 0 por declaracao de
+#     ausencia (Z-6, Z-7), nota ESG condicional, empate tecnico por cenario (Z-13), estabilidade na mesma base (Z-8e);
+#  3. cenarios C25 (sem S23, Z-4) e C26 (G39 com leitura simetrica ampla, Z-3) em sensitivity.cell_toggles;
+#  4. publication_v04.pending_user_approval lista as decisoes de metodo aplicadas sem aprovacao explicita (Z-2).
+#  5. harmonized_inputs_file -> v0.9 (S02 da The Gym Group 2025, estimado, AD-18) e rubrics_file -> rubrics_v0.5
+#     (AD-17: SATS G27 pelo relatorio de remuneracao). Cenarios C27 e C28 mostram a nota sem cada uma das duas.
+# Nenhuma REGRA de metodo mudou; as notas mudam em relacao a v0.8 so por esses dois dados novos
+# (docs/phase-4/03_DECISOES_CICLO_4.md).
+# Cabecalho da v0.8 a seguir.
+# Parametros do motor de scoring - SEIB v0.8 (PRELIMINAR, nao validado, nao auditado). Ciclo 3.
+# v0.8 (data-engineer, 2026-11-17, delegacao do architect): copia da v0.7. Mudancas:
+#  1. version "0.8.0" e rotulo "SEIB v0.8, nao validado";
+#  2. bloco `method_v03` (motor 0.8.0) ligado para o grupo fitness_core com os valores padrao de
+#     docs/phase-3/01_ESPECIFICACAO_MOTOR_V08.md §2.1 (metodo docs/methodology/SCORING_METHOD_V0.3.md);
+#  3. ADENDO DO ARCHITECT (decisao sob o mandato do usuario): `method_v03.force_indicative: [S08]` e S08 SAI
+#     de `publication_v04.force_descriptive`. S08 (participacao feminina na alta gestao) tem >= 4 pares, mas
+#     as definicoes de alta gestao nao sao homogeneas (V-2): a nota existe, sai sempre no nivel INDICATIVO
+#     (nunca pleno), conta para o pilar S como componente indicativo e rebaixa a confianca. Com o adendo,
+#     `force_indicative` prevalece sobre o `publication_override: force_descriptive` do scoring_set_v0.3.
+#     O cenario de sensibilidade C17 passa a ser o INVERSO: "S08 so descritivo".
+#  4. harmonized_inputs_file aponta PROVISORIAMENTE para a v0.7 (a tabela harmonizada v0.8 sera feita pelo
+#     esg-specialist; o architect troca o caminho depois).
+#  5. (esg-specialist, 2026-11-17, delegacao do architect) SO os caminhos: harmonized_inputs_file -> v0.8 e
+#     method_v03.rubrics_file -> rubrics_v0.3. Nenhum outro parametro mudou (docs/phase-3/03_RUBRICAS_E_HARMONIZACAO_V08.md).
+#  6. (data-engineer, 2026-11-18, delegacao do architect; motor 0.8.1, auditoria docs/audits/2026-11-17-auditoria-v0.8-ciclo-3.md):
+#     method_v03.esg.ranking_scope: all_pillars (Y-2), pillar_levels.full_min_structural_coverage: 0.50 (Y-6),
+#     cenarios C20-C24 (Y-12/Y-13; C24 = exclusion_toggles "sem a exclusao E19 da SATS 2024"), mapa de
+#     jurisdicoes (conferencia do mapa do arquivo de rubricas, cenario C21) e comentarios obsoletos corrigidos (Y-16).
+#     Por pedido posterior do architect: rubrics_file -> rubrics_v0.4 e rubric_passes_file -> rubric_passes_v0.2
+#     (regras de nivel v0.4 R-1 a R-3 no motor, ativadas pela versao >= 0.4.0 do arquivo de rubricas). Com ranking_scope: any e full_min_structural_coverage: null o
+#     motor 0.8.1 reproduz as notas, niveis e posicoes do 0.8.0.
+# Com `method_v03.enabled: false` este arquivo reproduz a v0.7 (salvo rotulo/versao/SHA e o S08, que deixa
+# de ser descritivo forcado: ver item 3). Arquivo novo; a v0.7 nao foi editada.
+# Cabecalho da v0.7 a seguir.
+# Parametros do motor de scoring - SEIB v0.7 (PRELIMINAR, nao validado, nao auditado). Ciclo 2.1.
+# v0.7 (esg-specialist, 2026-11-17, delegacao do architect): copia da v0.6; unicas mudancas: versao, rotulo,
+# harmonized_inputs_file (v0.7, com as derivacoes do Ciclo 2.1) e proxy_metrics_file (v0.4). Nenhum outro parametro
+# mudou. Parametros que bloqueiam decisoes do architect (eligibility.natures sem 'estimated';
+# comparability.fiscal_offset_exclude_months: 6) estao descritos em docs/phase-2.1/05_HARMONIZACAO_V07.md, nao alterados.
+# Cabecalho da v0.6 a seguir.
+# Parametros do motor de scoring - SEIB v0.6 (PRELIMINAR, nao validado, nao auditado). Ciclo 2.
+# v0.6 (esg-specialist, 2026-11-17, delegacao do architect): incorpora o lote de coleta
+# dirigida .c6 (Silver 20261117T163216728785Z-ingest-6f50b1) na tabela harmonizada v0.6.
+# Decisoes: docs/phase-2/18_C6_HARMONIZATION.md. Unica mudanca de parametro: tabela harmonizada
+# e rotulos de versao. Arquivo novo; a v0.5 nao foi editada. Cabecalho da v0.5 a seguir.
+# Parametros do motor de scoring - SEIB v0.5 (PRELIMINAR, nao validado). Ciclo 2.
+# v0.5 (2026-11-17): responde a reauditoria da v0.4
+# (docs/audits/2026-11-17-reauditoria-v0.4-ciclo-2.md, achado W-1). Decisao do usuario de
+# 2026-11-17: incluir a Basic-Fit no G09 (2 de 3). Regra unica de G09 na tabela harmonizada
+# v0.5. Unica mudanca de parametro: tabela harmonizada e rotulos de versao. Arquivo novo; a
+# v0.4 nao foi editada.
+version: "0.13.0"
+status: preliminary
+label: "Ranking ESG preliminar — SEIB v0.13"
+roles_file: config/scoring/indicator_roles_v0.1.yaml   # formato antigo, mantido para reproduzir v0.2
+indicator_matrix_file: config/scoring/indicator_matrix_v0.3.yaml   # substitui os papeis da v0.1
+proxy_metrics_file: config/scoring/proxy_metrics_v0.4.yaml
+b3_rules_file: config/scoring/b3_fre_rules_v0.3.yaml   # v0.7: indicadores B3 exibidos sem nota (dados abertos CVM)
+harmonized_inputs_file: config/scoring/harmonized_inputs_v0.11.yaml   # v0.10 (S02 TGG 2025 estimado; S02 Smart Fit de grupo)
+
+universe:
+  # H1.1 — só o conjunto de referência define os postos.
+  reference_set: [smartfit, basic-fit, planet-fitness, the-gym-group, sats, viva-leisure]
+  # Posicionadas contra o conjunto de referência por interpolação; não alteram as notas dele.
+  positioned_only:
+    - life-time
+    - xponential-fitness
+    - leejam-sports
+    - fast-fitness-japan
+    - curves-holdings
+    - bluefit
+    - bodytech
+    - selfit
+
+# Grupos de comparação. Cada grupo tem seu próprio conjunto de referência e seus
+# próprios rankings; notas de um grupo não se misturam com as de outro.
+comparison_groups:
+  fitness_core:
+    description: "Redes de academias — grupo de referência do piloto"
+    reference_from: universe
+  b3_adjusted:
+    description: "B3 — varejo e setores correlatos (pedido do usuário, 2026-11-16)"
+    reference_peer_groups: [b3_adjusted]      # entidades com esse peer_group no registry
+    include_focal: [smartfit]                  # Smart Fit entra no conjunto de referência
+    positioned_only: []
+    indicators: governance_social_only         # ambiental só quando houver coleta
+    # B-1 da auditoria: composição de administradores (seção 7 do FRE: G01, G03, G07)
+    # retrata a data da versão do formulário, não o exercício de referência. Regra: usar,
+    # para o exercício Y, a versão do FRE com data de entrega até 6 meses depois do fim
+    # de Y (a mais recente dentro da janela); versões entregues depois ficam fora de Y.
+    # Empregados (seção 10: S08) seguem o ano de referência do FRE (ano-ref − 1).
+    board_snapshot_rule: {max_months_after_fiscal_year_end: 6, pick: latest_within_window}
+
+eligibility:                      # H1.2
+  natures: [reported, ai_extracted, calculated, estimated]   # v0.7: estimated só entra por linha `use` com teste de robustez (doc 05)
+  exclude_verification_outcomes: [rejected]
+  require_verification: false     # confirmado pelo usuário em 2026-11-16: ai_extracted não
+                                  # verificado entra no ranking preliminar, sempre marcado
+
+normalization:                    # H1.3–H1.5
+  method: mean_rank_percentile    # nota = 100 × (posto − 1) / (n − 1), na direção favorável
+  min_peers: 4
+  drop_if_all_tied: true
+  # C-1 da auditoria: vale também para indicadores de mapa fixo (boolean/categorical).
+  # Indicador em que todos os pares com valor recebem a mesma nota não discrimina: sai do
+  # exercício, não conta para a cobertura do pilar nem para a nota.
+  drop_if_all_tied_applies_to_fixed_maps: true
+  transforms:
+    S06: abs                      # "mais próximo de zero"
+    # Decisão do usuário (2026-11-16): participação feminina pontua até a paridade.
+    S08: {cap: 50, unit: percent}
+    G03: {cap: 50, unit: percent}
+  fixed_maps:
+    G07: {separated: 100, combined: 0}
+    G22: {none: 0, limited: 50, reasonable: 100}
+    G05: {full_attendance: 100}     # "todos presentes em todas as reuniões", como publicado
+    G21: {published: 100, not_published: 0}   # só insumo de DDQ, não entra em pilar
+
+pillars:                          # H2
+  weighting: equal_by_theme_then_unit   # tema = coluna "Subcategoria" do dicionário
+  min_weighted_coverage: 0.50
+  min_scored_units: 2
+
+esg_performance:                  # H3
+  weights: {E: 0.30, S: 0.35, G: 0.35}   # mantidos pelo usuário em 2026-11-16
+  missing_pillar_policy: no_consolidation   # ou renormalize_flagged
+  sensitivity:
+    - {E: 0.3333, S: 0.3333, G: 0.3334}
+    - {E: 0.40, S: 0.30, G: 0.30}
+    - {E: 0.20, S: 0.40, G: 0.40}
+
+disclosure_data_quality:          # H4 — nunca multiplica o desempenho
+  weights: {R: 0.30, C: 0.25, A: 0.20, T: 0.15, K: 0.10}
+  not_assessed: [K]               # peso redistribuído e sinalizado
+  traceability_verification_factor: {confirmed: 1.0, unverified: 0.5}
+  coverage_priority_indicators:   # protocolo de coleta §2
+    E: [E01, E05, E11, E12, E13, E14, E18, E19, E21, E29, E31]
+    S: [S01, S02, S03, S07, S08, S10, S15, S16, S17, S25, S30, S35, S36]
+    G: [G01, G02, G03, G04, G05, G07, G08, G09, G10, G19, G21, G22, G24, G26, G27, G39]
+  timeliness_days: {full_score_until: 120, zero_score_from: 365}
+
+risk_controversy:                 # H5
+  overall_state: not_assessed     # não existe base externa de controvérsias
+  critical_alerts:
+    - {indicator: S15, rule: gt_zero}
+    - {indicator: G19, rule: not_unmodified}
+    - {indicator: G20, rule: any_disclosed}
+    - {indicator: G11, rule: gt_zero}
+    - {indicator: G18, rule: gt_zero}
+
+comparability:                    # H6 — exclui o valor da comparação, nunca da base
+  comparison_year: period_end_calendar_year
+  # H6.3b (architect, 2026-11-16, hipótese): fotografia de governança ou de pessoal
+  # (period_type instant) publicada em documento que relata o exercício Y — proxy,
+  # Formulário de Referência, relatório de governança — é atribuída a Y quando a
+  # data-base cai até 6 meses depois do fim do exercício, com marca "data-base posterior".
+  instant_snapshot_attribution: {max_months_after_fiscal_year_end: 6, flag: "data-base posterior ao exercício"}
+  fiscal_offset_flag_months: 3
+  fiscal_offset_exclude_months: 6
+  exclude_perimeters: [unstated]
+  require_same_basis: true
+  # Só estas bases são bases de MEDIÇÃO e impedem a comparação quando divergem. Qualquer
+  # outro texto em `basis` (count, pct, component:*, nomes de categoria etc.) é só
+  # discriminador de observação usado na coleta e é neutro para comparabilidade. Para
+  # valores derivados (ratio, percent_of_count, sum), vale a base de medição dos insumos.
+  measurement_bases: [location_based, market_based, pre_ifrs16, post_ifrs16, adjusted, as_reported]
+  monetary_indicators_comparable: false
+
+not_assessed_outputs: [FMS, IMS]
+
+# Cenários exibidos AO LADO do resultado oficial, nunca no lugar dele. O oficial usa os
+# parâmetros acima. Cada cenário só sobrepõe as chaves listadas e sai rotulado.
+scenarios:
+  exploratory_min3:
+    label: "EXPLORATÓRIO — mínimo de 3 pares (abaixo do limiar do piloto; leitura indicativa)"
+    overrides: {normalization: {min_peers: 3}}
+
+# ---- Regras de publicacao do Ciclo 2 (decisao do usuario, 2026-11-17) ----
+publication:
+  ranking_min_peers: 4            # 4 ou mais pares comparaveis: ranking quantitativo e nota
+  descriptive_peers: 3            # exatamente 3: comparacao descritiva, sem posicao nem nota
+  # menos de 3: so dados e limitacoes
+  pillar_min_weighted_coverage: 0.50
+  closed_fiscal_years_only: true  # R-2: exercicio nao encerrado fora de resumo e ranking
+  last_closed_fiscal_year: 2025
+  primary_universe: [smartfit, basic-fit, planet-fitness, the-gym-group, sats, viva-leisure]
+  complementary_reference: [life-time]
+
+# Taxonomia de ausencia (R-10; decisao do usuario). Toda celula sem valor utilizavel da
+# matriz recebe exatamente uma categoria.
+absence_categories: [not_disclosed, not_applicable, not_collected, not_comparable, not_verifiable, estimated, in_conflict]
+
+# DDQ (R-8): so componentes disponiveis para TODAS as entidades do grupo no exercicio;
+# rastreabilidade sem o fator de verificacao do proprio SEIB.
+disclosure_data_quality_v03:
+  common_components_only: true
+  traceability_uses_seib_verification: false
+
+# B3 (R-1): a composicao de conselho do FRE estruturado retrata a ULTIMA versao do ano-ref,
+# entregue em geral em abril-maio do ano seguinte, depois da AGO. Nao e apresentada como
+# "exercicio Y"; a comparacao fica restrita ao grupo B3.
+b3_board_label: "composição do conselho na última versão do FRE do ano-ref (em geral maio do ano seguinte, após a AGO)"
+
+# ---- v0.4: decisoes da auditoria da v0.3 ----
+publication_v04:
+  # V-2: indicadores que ficam em comparacao descritiva mesmo com 4 ou mais pares, porque
+  # as definicoes entre empresas nao sao homogeneas. Sem nota, sem posicao, fora da
+  # cobertura do pilar.
+  # v0.8 (adendo do architect): S08 saiu daqui e foi para method_v03.force_indicative.
+  force_descriptive: []
+  # V-5: o cenario exploratorio nao gera pilares nem rankings.
+  scenarios_emit_pillars: false
+  scenarios_emit_rankings: false
+  # V-1: descartar uma linha `use` da tabela harmonizada e erro, nao aviso.
+  dropped_use_row_is_error: true
+  # V-6: DDQ sem nota agregada comparada entre entidades; so componentes por entidade.
+  ddq_aggregate_comparison: false
+  ddq_for_b3: false
+  # V-12: troca do preferido de seguranca (S16 -> S17) pendente de aprovacao do usuario.
+  # v0.11: o usuário delegou ao architect, em 2026-11-18, as decisões de método que estavam pendentes ("sobre os
+  # métodos, deixo que você decida, desde que saia o resultado na tabela"). Todas foram mantidas como aplicadas;
+  # registro e cenário de cada uma em docs/phase-4/03_DECISOES_CICLO_4.md §8. Lista vazia = nada pendente.
+  pending_user_approval: []
+
+# ---- v0.8: metodo de scoring v0.3 (motor 0.8.0) ----
+# Especificacao: docs/phase-3/01_ESPECIFICACAO_MOTOR_V08.md §2.1 (valores = padroes oficiais).
+# enabled: false (ou bloco ausente) = motor v0.7 byte a byte.
+method_v03:
+  enabled: true
+  groups: [fitness_core]                       # b3_adjusted continua no caminho v0.7
+  scoring_set_file: config/scoring/scoring_set_v0.3.yaml
+  rubrics_file: config/scoring/rubrics_v0.7.yaml               # v0.7 (pisos legais v0.3, depois da auditoria da v0.12)
+  rubric_passes_file: config/scoring/rubric_passes_v0.2.yaml   # v0.2 (esg-specialist, lote .c12)
+  # Pisos legais: legal_floor_status por rubrica x jurisdicao vem do arquivo de rubricas (lido pelo motor 0.8.1 so
+  # para o cenario C21). As exclusoes de criterio (criterion_exclusions) do arquivo de rubricas SAO lidas e
+  # aplicadas pelo motor desde o 0.8.0 (C-1): resumo em manifest.json -> method_v03.criterion_exclusions.
+  # Jurisdicao de cada entidade: fonte = mapa `jurisdictions` do arquivo de rubricas; este mapa e conferencia
+  # (divergencia = erro de carga).
+  marks_v09: true                              # motor 0.9.0 (reauditoria v0.8.1)
+  marks_v010: true                             # motor 0.10.0 (auditoria da v0.9: V9-4, V9-5)
+  jurisdictions: {smartfit: BR, basic-fit: NL, planet-fitness: US, the-gym-group: UK, sats: "NO", viva-leisure: AU}
+  proxy_substitution_file: config/scoring/proxy_substitution_v0.1.yaml
+  # ADENDO DO ARCHITECT: nota sempre INDICATIVA (nunca plena) mesmo com >= 4 pares; prevalece sobre o
+  # publication_override do scoring set. S08: definicoes de alta gestao nao homogeneas (V-2).
+  force_indicative: [S08]
+  indicator_publication:
+    full_min_peers: 4
+    indicative_min_peers: 3
+  weighting:
+    theme_redistribution: true
+    unranked_units_leave_base: true
+    rubric_weight_cap: 0.50
+  proxies:
+    enabled: true
+    weight_factor: 0.50
+  pillar_levels:
+    indicative_min_coverage: 0.25
+    full_min_coverage: 0.50
+    min_scored_units: 2
+    full_min_evaluated_themes_group: 2
+    full_min_company_themes: 2
+    full_max_indicative_plus_proxy_share: 0.50
+    full_requires_non_rubric_unit: true
+    full_min_structural_coverage: 0.50      # 0.8.1 (Y-6): plena exige tambem cobertura estrutural >= 50%
+    publish_indicative: true
+  confidence:
+    high: {min_coverage: 0.75, min_structural_coverage: 0.50, min_units: 3, min_company_themes: 2,
+           max_weak_share: 0.25, max_indicative_share: 0.0, require_full_level: true}
+    medium: {min_coverage: 0.50, min_units: 2, max_weak_share: 0.50, max_indicative_plus_proxy_share: 0.50}
+    weak_classes: [proxy, estimated, provisional, limit, penalized, imputed]
+    # v0.10 (decisão do usuário, 2026-11-18): limite com posição testada nos extremos não conta como fraco (cenário C30)
+    robust_limit_markers: ["posição robusta", "Posição robusta"]   # v0.11: duas grafias (auditoria da v0.10, V10-2)
+    flag_prefixes: {limit: ["LIMITE INFERIOR", "LIMITE SUPERIOR"], estimated: ["ESTIMATIVA"], provisional: ["PROVISÓRIO"]}
+  esg:
+    weights: {E: 0.25, S: 0.40, G: 0.35}     # decisão do usuário (2026-11-18), que a fundamenta nos pesos de pilar da MSCI para o setor (não conferidos pelo architect: o mapa da MSCI exige cadastro); antes 30/35/35 (cenário C29)
+    min_pillars: 2
+    required_pillars: [G]
+    full_requires_all_pillars_full: true
+    ranking_scope: all_pillars              # 0.8.1 (Y-2): ranking principal so com E, S e G; os demais em esg_partial
+  stats:
+    focal_entity: smartfit
+    include_positioned: false
+  sensitivity:
+    enabled: true
+    # C17 com o adendo: "S08 so descritivo" (retira S08 de force_indicative e o torna descritivo).
+    # C15 com o oficial 0.50: INVERSO ("sem a exigencia de cobertura estrutural"). C20 com o oficial all_pillars:
+    # INVERSO ("seis juntas", ranking_scope: any). C21 piso GLOBAL: rubrica retirada para todas se qualquer jurisdicao esta unverified;
+    # C21b: so as celulas da empresa cuja propria jurisdicao esta unverified (definicao antiga); C22 provisorios
+    # >= 2 rebaixados a 1; C23 declaracao de ausencia como silencio; C24 = exclusion_toggles abaixo.
+    scenarios: [C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13, C14, C15, C16, C17, C18, C19,
+                C20, C21, C21b, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31]
+    cell_toggles:
+      - {scenario_id: C25, label: "Sem o canal de denúncia (S23) na nota social (Z-4)", exclude_units: [S23]}
+      - scenario_id: C26
+        label: "G39 com leitura simétrica ampla: cargo responsável por título e periodicidade anual contam para todas (Z-3)"
+        level_overrides:
+          - {indicator_id: G39, entity_id: basic-fit, fiscal_year: 2025, level: 2}
+          - {indicator_id: G39, entity_id: basic-fit, fiscal_year: 2024, level: 3}
+          - {indicator_id: G39, entity_id: smartfit, fiscal_year: 2024, level: 2}
+      - scenario_id: C27
+        label: "SATS G27 no nível 0: vale a declaração do relatório anual, não o relatório de remuneração (inverso da AD-17)"
+        level_overrides:
+          - {indicator_id: G27, entity_id: sats, fiscal_year: 2025, level: 0}
+          - {indicator_id: G27, entity_id: sats, fiscal_year: 2024, level: 0}
+      - scenario_id: C28
+        label: "Sem a rotatividade estimada da The Gym Group (S02 volta a 3 pares; inverso da AD-18)"
+        exclude_cells:
+          - {indicator_id: S02, entity_id: the-gym-group, fiscal_year: 2025}
+      - scenario_id: C31
+        label: "Planet Fitness G13 2024 no nível 3: operações próprias tratadas como o quadro inteiro da empresa (V9-6)"
+        level_overrides:
+          - {indicator_id: G13, entity_id: planet-fitness, fiscal_year: 2024, level: 3}
+    exclusion_toggles:
+      - {scenario_id: C24, label: "E19 da SATS 2024 aceito (sem a exclusao AD-1/AD-8 do ano-base)",
+         indicator_id: E19, entity_id: sats, fiscal_year: 2024, slug: ghg_target_base_year}
+    stability_stable_max_range: 1
+    stability_moderate_max_range: 2
+    stability_min_ranked_share: 0.80

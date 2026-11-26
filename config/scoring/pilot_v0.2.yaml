@@ -1,0 +1,128 @@
+# Parâmetros do motor de scoring do piloto — SEIB v0.2 (PRELIMINAR, não validado).
+# v0.2 (2026-11-17): responde à auditoria independente (docs/audits/2026-11-17-fase-2-piloto.md):
+# C-1 indicador de mapa fixo em que todos empatam é retirado; B-1 composição de conselho
+# do FRE atribuída pela data-base; C-3 nova versão em arquivo novo.
+# Toda regra é hipótese do piloto, descrita em docs/methodology/SCORING_PILOT_V0.1.md.
+# Mudança de parâmetro = nova versão deste arquivo; cada resultado registra a versão usada.
+version: "0.2.0"
+status: preliminary
+label: "Ranking ESG preliminar — SEIB v0.2, não validado"
+roles_file: config/scoring/indicator_roles_v0.1.yaml
+harmonized_inputs_file: config/scoring/harmonized_inputs_v0.2.yaml
+
+universe:
+  # H1.1 — só o conjunto de referência define os postos.
+  reference_set: [smartfit, basic-fit, planet-fitness, the-gym-group, sats, viva-leisure]
+  # Posicionadas contra o conjunto de referência por interpolação; não alteram as notas dele.
+  positioned_only:
+    - life-time
+    - xponential-fitness
+    - leejam-sports
+    - fast-fitness-japan
+    - curves-holdings
+    - bluefit
+    - bodytech
+    - selfit
+
+# Grupos de comparação. Cada grupo tem seu próprio conjunto de referência e seus
+# próprios rankings; notas de um grupo não se misturam com as de outro.
+comparison_groups:
+  fitness_core:
+    description: "Redes de academias — grupo de referência do piloto"
+    reference_from: universe
+  b3_adjusted:
+    description: "B3 — varejo e setores correlatos (pedido do usuário, 2026-11-16)"
+    reference_peer_groups: [b3_adjusted]      # entidades com esse peer_group no registry
+    include_focal: [smartfit]                  # Smart Fit entra no conjunto de referência
+    positioned_only: []
+    indicators: governance_social_only         # ambiental só quando houver coleta
+    # B-1 da auditoria: composição de administradores (seção 7 do FRE: G01, G03, G07)
+    # retrata a data da versão do formulário, não o exercício de referência. Regra: usar,
+    # para o exercício Y, a versão do FRE com data de entrega até 6 meses depois do fim
+    # de Y (a mais recente dentro da janela); versões entregues depois ficam fora de Y.
+    # Empregados (seção 10: S08) seguem o ano de referência do FRE (ano-ref − 1).
+    board_snapshot_rule: {max_months_after_fiscal_year_end: 6, pick: latest_within_window}
+
+eligibility:                      # H1.2
+  natures: [reported, ai_extracted, calculated]
+  exclude_verification_outcomes: [rejected]
+  require_verification: false     # confirmado pelo usuário em 2026-11-16: ai_extracted não
+                                  # verificado entra no ranking preliminar, sempre marcado
+
+normalization:                    # H1.3–H1.5
+  method: mean_rank_percentile    # nota = 100 × (posto − 1) / (n − 1), na direção favorável
+  min_peers: 4
+  drop_if_all_tied: true
+  # C-1 da auditoria: vale também para indicadores de mapa fixo (boolean/categorical).
+  # Indicador em que todos os pares com valor recebem a mesma nota não discrimina: sai do
+  # exercício, não conta para a cobertura do pilar nem para a nota.
+  drop_if_all_tied_applies_to_fixed_maps: true
+  transforms:
+    S06: abs                      # "mais próximo de zero"
+    # Decisão do usuário (2026-11-16): participação feminina pontua até a paridade.
+    S08: {cap: 50, unit: percent}
+    G03: {cap: 50, unit: percent}
+  fixed_maps:
+    G07: {separated: 100, combined: 0}
+    G22: {none: 0, limited: 50, reasonable: 100}
+    G05: {full_attendance: 100}     # "todos presentes em todas as reuniões", como publicado
+    G21: {published: 100, not_published: 0}   # só insumo de DDQ, não entra em pilar
+
+pillars:                          # H2
+  weighting: equal_by_theme_then_unit   # tema = coluna "Subcategoria" do dicionário
+  min_weighted_coverage: 0.50
+  min_scored_units: 2
+
+esg_performance:                  # H3
+  weights: {E: 0.30, S: 0.35, G: 0.35}   # mantidos pelo usuário em 2026-11-16
+  missing_pillar_policy: no_consolidation   # ou renormalize_flagged
+  sensitivity:
+    - {E: 0.3333, S: 0.3333, G: 0.3334}
+    - {E: 0.40, S: 0.30, G: 0.30}
+    - {E: 0.20, S: 0.40, G: 0.40}
+
+disclosure_data_quality:          # H4 — nunca multiplica o desempenho
+  weights: {R: 0.30, C: 0.25, A: 0.20, T: 0.15, K: 0.10}
+  not_assessed: [K]               # peso redistribuído e sinalizado
+  traceability_verification_factor: {confirmed: 1.0, unverified: 0.5}
+  coverage_priority_indicators:   # protocolo de coleta §2
+    E: [E01, E05, E11, E12, E13, E14, E18, E19, E21, E29, E31]
+    S: [S01, S02, S03, S07, S08, S10, S15, S16, S17, S25, S30, S35, S36]
+    G: [G01, G02, G03, G04, G05, G07, G08, G09, G10, G19, G21, G22, G24, G26, G27, G39]
+  timeliness_days: {full_score_until: 120, zero_score_from: 365}
+
+risk_controversy:                 # H5
+  overall_state: not_assessed     # não existe base externa de controvérsias
+  critical_alerts:
+    - {indicator: S15, rule: gt_zero}
+    - {indicator: G19, rule: not_unmodified}
+    - {indicator: G20, rule: any_disclosed}
+    - {indicator: G11, rule: gt_zero}
+    - {indicator: G18, rule: gt_zero}
+
+comparability:                    # H6 — exclui o valor da comparação, nunca da base
+  comparison_year: period_end_calendar_year
+  # H6.3b (architect, 2026-11-16, hipótese): fotografia de governança ou de pessoal
+  # (period_type instant) publicada em documento que relata o exercício Y — proxy,
+  # Formulário de Referência, relatório de governança — é atribuída a Y quando a
+  # data-base cai até 6 meses depois do fim do exercício, com marca "data-base posterior".
+  instant_snapshot_attribution: {max_months_after_fiscal_year_end: 6, flag: "data-base posterior ao exercício"}
+  fiscal_offset_flag_months: 3
+  fiscal_offset_exclude_months: 6
+  exclude_perimeters: [unstated]
+  require_same_basis: true
+  # Só estas bases são bases de MEDIÇÃO e impedem a comparação quando divergem. Qualquer
+  # outro texto em `basis` (count, pct, component:*, nomes de categoria etc.) é só
+  # discriminador de observação usado na coleta e é neutro para comparabilidade. Para
+  # valores derivados (ratio, percent_of_count, sum), vale a base de medição dos insumos.
+  measurement_bases: [location_based, market_based, pre_ifrs16, post_ifrs16, adjusted, as_reported]
+  monetary_indicators_comparable: false
+
+not_assessed_outputs: [FMS, IMS]
+
+# Cenários exibidos AO LADO do resultado oficial, nunca no lugar dele. O oficial usa os
+# parâmetros acima. Cada cenário só sobrepõe as chaves listadas e sai rotulado.
+scenarios:
+  exploratory_min3:
+    label: "EXPLORATÓRIO — mínimo de 3 pares (abaixo do limiar do piloto; leitura indicativa)"
+    overrides: {normalization: {min_peers: 3}}

@@ -1,0 +1,51 @@
+# SATS ASA (Oslo Børs: SATS) — fonte de documentos oficiais de RI para o piloto de coleta (ciclo 1).
+# Verificado em 2026-11-16 por leitura da página oficial de relatórios e do robots.txt.
+entries:
+  - id: sats-ir
+    name: SATS Group — Reports & presentations (relatórios anuais e trimestrais, hospedados em storage.mfn.se)
+    entry_type: data_source
+    category: corporate_disclosure
+    provider: SATS ASA (distribuição dos PDFs via MFN, storage.mfn.se)
+    url: https://satsgroup.com/reports-presentations/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: public_download
+    authentication: none
+    cost: free
+    geographic_coverage: "SATS ASA e subsidiárias (Noruega, Suécia, Dinamarca e Finlândia)"
+    historical_coverage: "Relatórios anuais de 2016 a 2025 listados na página; relatórios trimestrais de 2019 ao 3T26"
+    update_frequency: "anual (relatório anual) e trimestral"
+    related_indicators: []
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://satsgroup.com/reports-presentations/
+        note: >-
+          Página oficial lista links para os relatórios anuais 2016-2025 (PDF em storage.mfn.se),
+          incluindo os de 2022 a 2025 baixados no piloto. Termos de uso e licença dos documentos
+          não foram localizados nesta página.
+        accessed: 2026-11-16
+      - url: https://satsgroup.com/robots.txt
+        note: >-
+          robots.txt do domínio satsgroup.com proíbe /wp-content/uploads/, /files/ e
+          /reports-presentations/ipo-documents/; os PDFs usados estão em storage.mfn.se e são
+          vinculados a partir de /reports-presentations/ (não proibida).
+        accessed: 2026-11-16
+    limitations: >-
+      Termos de uso, licença e permissão de redistribuição dos PDFs não verificados (unknown).
+      Armazenamento interno autorizado apenas pela decisão do piloto (instrução de 2026-11-16),
+      a ratificar pelo usuário. O relatório anual inclui demonstrações financeiras IFRS,
+      relatório de sustentabilidade (ESRS no de 2025; GRI nos anteriores) e governança.
+      O robots.txt de storage.mfn.se não foi consultado.
+    notes: >-
+      Documentos baixados individualmente (Annual Report 2022, 2023, 2024 e 2025). Dados trimestrais,
+      planilhas "analytical tool" e demais relatórios não foram coletados.

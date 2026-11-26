@@ -1,0 +1,62 @@
+# Alavancas da análise contrafactual do SEIB (ADR-0010). PRELIMINAR.
+# Lido por `uv run seib-score counterfactual` (src/seib/scoring/counterfactual.py). NÃO é lido pelo motor da
+# nota oficial e não altera nenhuma saída oficial. Nenhum alvo "mediana dos pares" é digitado aqui: a regra
+# `peer_median` é calculada na execução, com os valores harmonizados das demais empresas do conjunto de
+# referência no exercício, e o valor usado fica gravado em counterfactual_manifest.json.
+#
+# Regras de alvo: peer_median | fixed_value (value) | rubric_level (level 0-3, nível mínimo).
+# A alavanca nunca piora a empresa: se o valor atual já é igual ou melhor que o alvo, fica "sem efeito".
+# Os níveis de rubrica aqui são SUPOSTOS: na nota oficial um nível exige evidência documental.
+version: 0.1.0
+status: preliminary
+label: "CONTRAFACTUAL — hipotético, não é previsão nem saída oficial"
+group_id: fitness_core
+fiscal_year: 2025          # exercício de referência; dados dos pares congelados nele
+focal_entity: smartfit
+
+levers:
+  - id: L-G01
+    indicator_id: G01
+    pillar: G
+    description: "Independência do conselho no nível da mediana dos pares"
+    target: {rule: peer_median}
+  - id: L-G03
+    indicator_id: G03
+    pillar: G
+    description: "Mulheres no conselho no nível da mediana dos pares"
+    target: {rule: peer_median}
+  - id: L-G09
+    indicator_id: G09
+    pillar: G
+    description: "Comitê de auditoria inteiramente independente"
+    target: {rule: fixed_value, value: 100.0}
+  - id: L-G27
+    indicator_id: G27
+    pillar: G
+    description: "Métrica ESG na remuneração variável, nível 1 da rubrica (elemento ESG presente, sem peso nem meta)"
+    target: {rule: rubric_level, level: 1}
+  - id: L-G39
+    indicator_id: G39
+    pillar: G
+    description: "Supervisão de ESG pelo conselho, nível 2 da rubrica (periodicidade de reporte definida e executivo responsável nomeado)"
+    target: {rule: rubric_level, level: 2}
+  - id: L-E19
+    indicator_id: E19
+    pillar: E
+    description: "Meta climática quantificada com compromisso registrado na SBTi, nível 2 da rubrica (alavanca ambiental opcional)"
+    target: {rule: rubric_level, level: 2}
+  - id: L-E19-L1
+    indicator_id: E19
+    pillar: E
+    description: "Meta climática quantificada, sem compromisso na SBTi, nível 1 da rubrica (alavanca ambiental opcional)"
+    target: {rule: rubric_level, level: 1}
+
+scenarios:
+  - {id: CF-G01, label: "Só independência do conselho na mediana dos pares", levers: [L-G01]}
+  - {id: CF-G03, label: "Só mulheres no conselho na mediana dos pares", levers: [L-G03]}
+  - {id: CF-G09, label: "Só comitê de auditoria 100% independente", levers: [L-G09]}
+  - {id: CF-G27, label: "Só métrica ESG na remuneração variável (nível 1)", levers: [L-G27]}
+  - {id: CF-G39, label: "Só supervisão de ESG pelo conselho (nível 2)", levers: [L-G39]}
+  - {id: CF-GOV, label: "Todas as alavancas de governança", levers: [L-G01, L-G03, L-G09, L-G27, L-G39]}
+  - {id: CF-GOV-E19, label: "Todas as de governança mais meta climática com compromisso SBTi (nível 2)", levers: [L-G01, L-G03, L-G09, L-G27, L-G39, L-E19]}
+  - {id: CF-GOV-E19-L1, label: "Todas as de governança mais meta climática quantificada (nível 1)", levers: [L-G01, L-G03, L-G09, L-G27, L-G39, L-E19-L1]}

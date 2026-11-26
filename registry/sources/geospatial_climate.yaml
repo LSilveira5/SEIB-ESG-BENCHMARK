@@ -1,0 +1,547 @@
+# Source Registry — fontes territoriais, climáticas, hídricas e de perigo (agente geospatial-climate).
+# Verificado em 2026-11-16 por leitura de páginas oficiais (WebFetch/WebSearch). Nenhum dado foi baixado.
+# Nenhuma das fontes identifica unidades da Smart Fit: todas exigem cruzamento com a localização das
+# unidades (perigo != exposição != vulnerabilidade). Campos não confirmados estão como `unknown`/null.
+entries:
+  - id: ibge-malhas-territoriais
+    name: IBGE - Malhas territoriais (malha municipal digital)
+    entry_type: dataset
+    category: geospatial
+    provider: IBGE - Instituto Brasileiro de Geografia e Estatística
+    url: https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais/15774-malhas.html
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: public_download
+    authentication: none
+    cost: free
+    geographic_coverage: "Brasil (municípios, UFs, regiões, regiões geográficas imediatas e intermediárias)"
+    historical_coverage: "Edições anuais; edição 2024 verificada no FTP (arquivos de 2025-04-29); edição 2025 mencionada, não verificada"
+    update_frequency: "Anual (notas metodológicas 2023 e 2024 existem)"
+    related_indicators: [X-GEO, E-CLIMATE-PHYS, E-WATER]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_municipais/municipio_2024/Brasil/
+        note: "Diretório oficial do FTP do IBGE com BR_Municipios_2024.zip (199M), BR_UF_2024.zip, BR_Pais_2024.zip, BR_Regioes_2024.zip e regiões geográficas, todos datados de 2025-04-29."
+        accessed: 2026-11-16
+      - url: https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais/15774-malhas.html
+        note: "Página oficial do produto Malha Municipal (acesso direto retornou 403 ao WebFetch; existência do produto e formato Shapefile/SIRGAS 2000 vieram de resultado de busca citando as notas metodológicas 2024, não de leitura direta)."
+        accessed: 2026-11-16
+    limitations: "Resolução espacial: limites administrativos (escala/generalização não verificada). Datum informado em resultado de busca: SIRGAS 2000 (EPSG:4674), coordenadas geográficas; formato Shapefile (sem GeoJSON oficial para a malha municipal, conforme o mesmo resultado). Termos de uso/licença não localizados (página bloqueada) - tratar como unknown até leitura direta. Apenas Brasil: sem equivalente para os demais países. Natureza: base cartográfica oficial (não é dado climático); serve para agregação e junção, não para localizar unidades."
+    notes: "Identificador CD_MUN permite cruzar com bases municipais (Atlas Digital de Desastres, SGB). Base de Faces de Logradouros (geocodificação) existe no IBGE, mas não foi avaliada."
+
+  - id: inmet-dados-historicos-bdmep
+    name: INMET - Dados históricos (estações automáticas) e BDMEP
+    entry_type: dataset
+    category: climate
+    provider: INMET - Instituto Nacional de Meteorologia
+    url: https://portal.inmet.gov.br/dadoshistoricos
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: public_download
+    authentication: none
+    cost: free
+    geographic_coverage: "Brasil (estações meteorológicas do INMET)"
+    historical_coverage: "Arquivos anuais de 2000 a 2026 (2026 'até 31/10/2026')"
+    update_frequency: "Arquivo do ano corrente atualizado até uma data de corte (31/10/2026 em 2026-11-16)"
+    related_indicators: [E-CLIMATE-PHYS, E-ENERGY]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://portal.inmet.gov.br/dadoshistoricos
+        note: "Lista de arquivos ZIP anuais 'AUTOMÁTICA' (2000-2026, o de 2026 parcial) em portal.inmet.gov.br/uploads/dadoshistoricos/; link para o BDMEP; nenhum termo de uso na página."
+        accessed: 2026-11-16
+      - url: https://bdmep.inmet.gov.br/
+        note: "Página do BDMEP (menciona séries diárias de estações convencionais); conteúdo, período, variáveis e eventual cadastro não descritos na página lida."
+        accessed: 2026-11-16
+    limitations: "Natureza: OBSERVADO, mas pontual (estações), não grade: exige interpolação ou associação à estação mais próxima, com distância e altitude registradas. Resolução temporal horária NÃO confirmada (a página não diz; arquivos não abertos). Conteúdo dos ZIPs, variáveis, formato interno (CSV não confirmado) e lacunas/controle de qualidade não verificados. BDMEP (convencionais, diário) não detalhado: cadastro e período desconhecidos. Cobertura espacial irregular (estações escassas em certas regiões). Apenas Brasil. Licença e termos não localizados."
+    notes: "Candidata para calor extremo observado (temperatura/umidade) próximo às unidades; não substitui reanálise/projeções."
+
+  - id: cemaden-dados-abertos
+    name: CEMADEN - Monitoramento e dados abertos (rede observacional)
+    entry_type: data_source
+    category: climate
+    provider: CEMADEN - Centro Nacional de Monitoramento e Alertas de Desastres Naturais (MCTI)
+    url: https://www.gov.br/cemaden/pt-br
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: unknown
+    authentication: unknown
+    cost: unknown
+    geographic_coverage: "Brasil (municípios monitorados pela rede do CEMADEN; abrangência não verificada)"
+    historical_coverage: unknown
+    update_frequency: "Monitoramento operacional e boletins (periodicidade não verificada)"
+    related_indicators: [E-CLIMATE-PHYS]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.gov.br/cemaden/pt-br
+        note: "Página oficial: mapa interativo da rede observacional, painel de alertas, boletins (secas, hidrológico, El Niño), previsão de risco geo-hidrológico, Projeto Pluviômetros nas Comunidades; link 'Dados Abertos' para http://www.cemaden.gov.br/mapainterativo/."
+        accessed: 2026-11-16
+    limitations: "Natureza: observado (pluviômetros, estações) e produtos de alerta/previsão de risco geo-hidrológico, voltados à operação (curto prazo), não a análise climatológica de longo prazo. Formato, API, resolução espacial/temporal, histórico e licença NÃO verificados (somente a página inicial foi lida; o mapa interativo não foi aberto). Apenas Brasil. Alertas por município não equivalem a exposição de uma unidade."
+    notes: "Avaliar em etapa posterior se há série histórica baixável e termos de uso."
+
+  - id: ana-dados-abertos-snirh
+    name: ANA - Dados abertos e SNIRH/HidroWeb (recursos hídricos)
+    entry_type: data_source
+    category: environmental
+    provider: ANA - Agência Nacional de Águas e Saneamento Básico
+    url: https://dadosabertos.ana.gov.br/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: open_with_conditions
+    data_license: "Página de dados abertos da ANA: dados disponíveis 'sem restrição de licenças, patentes ou mecanismos de controle'; rodapé do site gov.br/ana: CC BY-ND 3.0. Licença específica por conjunto de dados não verificada."
+    access_type: public_download
+    authentication: unknown
+    cost: free
+    geographic_coverage: "Brasil (bacias hidrográficas nacionais)"
+    historical_coverage: "Depende do conjunto (HidroWeb: acervo hidrológico; não verificado)"
+    update_frequency: "Telemetria em tempo real e acervos periódicos (periodicidade não verificada)"
+    related_indicators: [E-WATER, E-CLIMATE-PHYS]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.gov.br/ana/pt-br/acesso-a-informacao/dados-abertos
+        note: "Lista o Portal de Dados Abertos (dadosabertos.ana.gov.br), HidroWeb (acervo hidrológico), Telemetria e SNIRH; afirma dados sem restrição de licenças/patentes; rodapé indica CC BY-ND 3.0 para o conteúdo do site; não lista formatos nem API."
+        accessed: 2026-11-16
+      - url: https://dadosabertos.ana.gov.br/
+        note: "Portal oficial (a página carregada expôs apenas o nome da agência; catálogo, formatos e licenças por dataset não foram lidos)."
+        accessed: 2026-11-16
+    limitations: "Natureza: observado (estações hidrométricas/pluviométricas) e cadastros/inventários de gestão hídrica. Formatos (API, CSV, shapefile) e resolução NÃO verificados. Dados de bacia/rio não equivalem a abastecimento da unidade (a unidade é abastecida por concessionárias): servem a contexto de disponibilidade, não a consumo. Conflito aparente de termos: 'sem restrição' (dados abertos) x CC BY-ND (site): confirmar por dataset antes de armazenar derivados. Apenas Brasil."
+    notes: "Possível fonte para disponibilidade hídrica regional; não há consumo por empresa."
+
+  - id: wri-aqueduct-40
+    name: WRI Aqueduct Water Risk Atlas 4.0 (dados globais)
+    entry_type: dataset
+    category: environmental
+    provider: WRI - World Resources Institute
+    url: https://www.wri.org/data/aqueduct-global-maps-40-data
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: open_with_conditions
+    data_license: "WRI: dados 'sem restrição de uso ou distribuição', com pedido de atribuição ao WRI (conforme o catálogo do Google Earth Engine que cita os termos da WRI; página oficial da WRI bloqueada: 403)."
+    access_type: public_download
+    authentication: unknown
+    cost: free
+    geographic_coverage: "Global (sub-bacias; agregação por país e província)"
+    historical_coverage: "Baseline (período-base não verificado na fonte lida) e projeções centradas em 2030, 2050 e 2080; catálogo GEE indica disponibilidade 2010-2080"
+    update_frequency: "Versão 4.0; periodicidade de atualização não verificada"
+    related_indicators: [E-WATER, E-CLIMATE-PHYS]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P0
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://developers.google.com/earth-engine/datasets/catalog/WRI_Aqueduct_Water_Risk_V4_baseline_annual
+        note: "Catálogo do Earth Engine (secundário, redistribuidor) cita termos da WRI: sem restrição de uso/distribuição, atribuição solicitada; 13 indicadores (quantidade, qualidade, reputacionais), 5 do modelo PCR-GLOBWB 2; dados por sub-bacia; projeções 2030/2050/2080."
+        accessed: 2026-11-16
+      - url: https://doi.org/10.46830/writn.23.00061
+        note: "Nota técnica oficial do Aqueduct 4.0 (apareceu em busca; texto não aberto). Resultado de busca sobre ela: sub-bacias HydroBASINS nível 6, reamostragem de grades de 5 arc-min, estresse hídrico de base com PCR-GLOBWB 2."
+        accessed: 2026-11-16
+    limitations: "Natureza: MODELADO (PCR-GLOBWB 2) e PROJETADO (cenários); não é observação. Resolução espacial: sub-bacia (HydroBASINS nível 6), não ponto: todas as unidades na mesma sub-bacia recebem o mesmo valor e não captura abastecimento municipal real. Página oficial da WRI inacessível (403): licença (CC BY 4.0 não confirmada), formatos e período-base vêm de fonte secundária ou não foram verificados. Cenários e horizonte a registrar por uso. Mede perigo (estresse hídrico) em bacia, não a exposição/vulnerabilidade da unidade."
+    notes: "Aqueduct é a base usual para estresse hídrico em screening; confirmar licença na página da WRI antes de armazenar."
+
+  - id: copernicus-era5-single-levels
+    name: Copernicus C3S - ERA5 hourly data on single levels (CDS)
+    entry_type: dataset
+    category: climate
+    provider: ECMWF / Copernicus Climate Change Service (C3S)
+    url: https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: open_with_conditions
+    data_license: "CC-BY (conforme a página do dataset); citar DOI 10.24381/cds.adbb2d47"
+    access_type: unknown
+    authentication: unknown
+    cost: free
+    geographic_coverage: "Global"
+    historical_coverage: "1940-presente"
+    update_frequency: "Diária, com latência de ~5 dias (ERA5T preliminar; versão final 2-3 meses depois)"
+    related_indicators: [E-CLIMATE-PHYS, E-ENERGY]
+    storage_permission: allowed_with_conditions
+    redistribution_permission: allowed_with_conditions
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels
+        note: "Reanálise global ECMWF, horária, 1940-presente; grade 0,25 grau (~31 km é aproximação da fonte lida) para a atmosfera e 0,5 para ondas; ensemble de 10 membros a cada 3 h; formato GRIB (NetCDF citado no resumo); licença CC-BY; DOI 10.24381/cds.adbb2d47; latência ~5 dias; ERA5T pode diferir da versão final."
+        accessed: 2026-11-16
+    limitations: "Natureza: REANÁLISE (modelo + assimilação), não observação direta; grade de ~0,25 grau suaviza ilhas de calor urbanas e extremos locais; precipitação de reanálise tem vieses. Exige cadastro/chave no CDS para baixar? NÃO verificado na página lida (access_type e authentication ficam unknown). Formato principal GRIB (requer eccodes/cfgrib); NetCDF só citado. Licença exata (CC-BY x licença Copernicus) e termos de armazenamento não confirmados além da menção CC-BY. Volume grande: não baixar sem autorização. Cobre toda a América Latina (global)."
+    notes: "Base para séries históricas de temperatura/precipitação por ponto; ERA5-Land (9 km) é produto distinto, não avaliado."
+
+  - id: chirps-precipitacao
+    name: CHIRPS - Climate Hazards Group InfraRed Precipitation with Station data
+    entry_type: dataset
+    category: climate
+    provider: UC Santa Barbara - Climate Hazards Center (CHC)
+    url: https://www.chc.ucsb.edu/data/chirps
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: open
+    data_license: "Domínio público (página do CHC: 'public domain as registered with Creative Commons'; direitos autorais renunciados)"
+    access_type: unknown
+    authentication: unknown
+    cost: free
+    geographic_coverage: "Quase global, 50S-50N (inclui Brasil e América Latina tropical e subtropical; sul do Chile/Argentina acima de 50S fora de cobertura)"
+    historical_coverage: "1981-quase presente"
+    update_frequency: "Produto operacional; CHIRPS v2 termina após dezembro de 2026, com recomendação de migrar para o CHIRPS v3"
+    related_indicators: [E-CLIMATE-PHYS, E-WATER]
+    storage_permission: allowed
+    redistribution_permission: allowed
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.chc.ucsb.edu/data/chirps
+        note: "Grade 0,05 grau; produtos diário e pentadal; 50S-50N; 1981-quase presente; combina imagens de satélite e estações com a climatologia CHPclim v1; domínio público; v2 encerra após dez/2026, recomendada transição para v3; referência científica em Nature Scientific Data (sdata201566)."
+        accessed: 2026-11-16
+    limitations: "Natureza: ESTIMATIVA satélite+pluviômetros (não observação direta pontual). Somente precipitação (sem temperatura): não serve a calor extremo. Resolução ~5 km; incerteza maior em terreno complexo e áreas com poucas estações. Formato e forma de acesso (GeoTIFF/NetCDF) NÃO constam na página lida. CHIRPS v2 em descontinuação: avaliar v3 (não verificado aqui). Cobertura 50S-50N exclui o extremo sul."
+    notes: "Útil para seca/estiagem e extremos de chuva como insumo de perigo; combinar com xarray/rasterio."
+
+  - id: nasa-nex-gddp-cmip6
+    name: NASA NEX-GDDP-CMIP6 - projeções climáticas reduzidas de escala
+    entry_type: dataset
+    category: climate
+    provider: NASA Center for Climate Simulation (NCCS) / NASA Earth Exchange
+    url: https://www.nccs.nasa.gov/services/data-collections/land-based-products/nex-gddp-cmip6
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: open
+    data_license: "CC0 (domínio público) desde setembro de 2022, conforme o AWS Open Data Registry; lançado originalmente sob CC-BY-SA 4.0. Página da NASA não declara termos."
+    access_type: public_download
+    authentication: unknown
+    cost: free
+    geographic_coverage: "Global (180W-180E, 90N-60S)"
+    historical_coverage: "Historical e projeções SSP (período exato não verificado nas páginas lidas)"
+    update_frequency: "Sem atualizações futuras planejadas (AWS registry); versões 1.0, 1.1, 1.2 listadas pela NASA"
+    related_indicators: [E-CLIMATE-PHYS]
+    storage_permission: allowed_with_conditions
+    redistribution_permission: allowed_with_conditions
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P1
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.nccs.nasa.gov/services/data-collections/land-based-products/nex-gddp-cmip6
+        note: "Resolução 0,25 grau (~25 km), diária; NetCDF4; acesso por bucket AWS S3 NEX-GDDP-CMIP6 e THREDDS do NCCS; ~38 TB; cobertura global; afirma 'todos os quatro SSPs Tier 1'."
+        accessed: 2026-11-16
+      - url: https://registry.opendata.aws/nex-gddp-cmip6/
+        note: "AWS Open Data Registry: CC0 desde set/2022 (antes CC-BY-SA 4.0); NetCDF CF-1.7; subconjunto COG (GeoTIFF) diário/mensal; pede citação com data de acesso; sem atualizações planejadas; afirma que o arquivo principal cobre dois dos quatro SSPs Tier 1."
+        accessed: 2026-11-16
+    limitations: "Natureza: PROJETADO, estatisticamente reduzido de escala e com correção de viés de modelos globais CMIP6 (não observação nem previsão). CONTRADIÇÃO entre fontes: NASA diz que cobre os quatro SSPs Tier 1; o AWS registry diz que o arquivo principal cobre dois (o subconjunto COG cita ssp245 e ssp585 para dois modelos) - não resolvida. Variáveis, período exato por cenário, lista de modelos e termos oficiais da NASA não verificados. Resolução ~25 km não capta ilha de calor urbana. Escolha de modelo, cenário e horizonte é decisão metodológica (escalar ao architect). Volume ~38 TB: não baixar."
+    notes: "Para horizontes futuros (ex.: 2030-2050) usar conjunto de modelos, não um único modelo; registrar cenário e horizonte."
+
+  - id: mapbiomas-cobertura-uso-terra
+    name: MapBiomas - Cobertura e uso da terra (Brasil e rede América Latina)
+    entry_type: dataset
+    category: environmental
+    provider: Projeto MapBiomas (rede multi-institucional)
+    url: https://brasil.mapbiomas.org/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: open_with_conditions
+    data_license: "CC BY 4.0 (conforme a página do MapBiomas Brasil; atribuição obrigatória)"
+    access_type: unknown
+    authentication: unknown
+    cost: free
+    geographic_coverage: "Brasil; rede com 17 países (coleções citadas para Bolívia, Peru, Colômbia, Venezuela, Chile, Argentina, Uruguai, Equador e Paraguai; detalhes não verificados)"
+    historical_coverage: "Cobertura e uso da terra desde 1985; desmatamento 1987-2025; fogo e água desde 1985 (conforme página)"
+    update_frequency: "Coleções anuais (Coleção 11 citada; coleção vigente não confirmada)"
+    related_indicators: [E-CLIMATE-PHYS, X-GEO, E-WATER]
+    storage_permission: allowed_with_conditions
+    redistribution_permission: allowed_with_conditions
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P3
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://brasil.mapbiomas.org/
+        note: "Mapas Landsat 30 m processados na Google Earth Engine; série de cobertura desde 1985; dados 'públicos, abertos e gratuitos' com atribuição, CC BY 4.0; downloads em GeoTIFF temporariamente suspensos (dados via ativos do Earth Engine); estrutura compartilhada pela rede de 17 países."
+        accessed: 2026-11-16
+    limitations: "Natureza: classificação por aprendizado de máquina sobre imagens Landsat (ESTIMADO, com acurácia a verificar por classe/ano). Resolução 30 m, anual. Não é perigo climático: é contexto (impermeabilização, cobertura vegetal) para interpretar perigos de enchente/calor. Acesso atual via Google Earth Engine (exige conta GEE); downloads GeoTIFF suspensos na data. Cobertura fora do Brasil depende de cada coleção nacional (não verificada). Licença exata por coleção/país não confirmada."
+    notes: "Prioridade baixa nesta etapa; útil depois para caracterizar o entorno das unidades."
+
+  - id: inpe-queimadas-focos
+    name: INPE - Programa Queimadas (focos de calor ativos)
+    entry_type: data_source
+    category: environmental
+    provider: INPE - Instituto Nacional de Pesquisas Espaciais
+    url: https://terrabrasilis.dpi.inpe.br/queimadas/portal/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: unknown
+    authentication: unknown
+    cost: unknown
+    geographic_coverage: "Brasil e América do Sul (abrangência não confirmada na página lida)"
+    historical_coverage: "Registros de focos de calor desde 1998 (conforme resultado de busca sobre o BDQueimadas; não verificado em fonte primária)"
+    update_frequency: "Processamento quase imediato (segundo material do programa citado em busca; não verificado)"
+    related_indicators: [E-CLIMATE-PHYS]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P3
+    last_verified: 2026-11-16
+    verification_status: unverified
+    evidence:
+      - url: https://terrabrasilis.dpi.inpe.br/queimadas/portal/
+        note: "Portal oficial: apenas as seções 'Sistemas', 'Dados para download', 'Relatórios' e 'Informações do Programa' foram legíveis; formatos, política de dados e cobertura não puderam ser confirmados."
+        accessed: 2026-11-16
+    limitations: "Entrada praticamente não verificada: política de dados, licença, formatos (CSV/shapefile), satélite de referência e cobertura fora do Brasil não confirmados. Natureza: detecção de focos de calor por satélite (observado indireto), pontos com resolução do sensor (~1 km ou mais), não perímetros de áreas queimadas. Foco ativo não implica perigo de incêndio à unidade (academias em área urbana têm exposição distinta)."
+    notes: "Candidata de baixa prioridade; a plataforma PROJETA (INPE/CPTEC) com projeções Eta regionalizadas não foi catalogada porque o host projeta.cptec.inpe.br não resolveu e as informações vieram só de resultados de busca."
+
+  - id: openstreetmap-dados
+    name: OpenStreetMap - dados geográficos colaborativos
+    entry_type: data_source
+    category: geospatial
+    provider: OpenStreetMap Foundation e colaboradores
+    url: https://www.openstreetmap.org/copyright
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: open_with_conditions
+    data_license: "ODbL-1.0 (atribuição e share-alike para bases derivadas); documentação CC BY-SA 2.0"
+    access_type: unknown
+    authentication: unknown
+    cost: free
+    geographic_coverage: "Global (qualidade e completude variam por região; não verificada para as cidades da Smart Fit)"
+    historical_coverage: "Estado corrente; histórico não verificado"
+    update_frequency: "Contínua (edição colaborativa)"
+    related_indicators: [X-GEO, S-ACCESS]
+    storage_permission: allowed_with_conditions
+    redistribution_permission: allowed_with_conditions
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.openstreetmap.org/copyright
+        note: "Dados sob ODbL pela OpenStreetMap Foundation: copiar, distribuir e adaptar com crédito; obras derivadas apenas sob a mesma licença; exige atribuição; cobertura mundial; OSM não oferece API/tiles gratuitos a terceiros (políticas de uso separadas)."
+        accessed: 2026-11-16
+    limitations: "Licença dos DADOS (ODbL) é distinta da das ferramentas que os consultam (ex.: OSMnx, MIT). Share-alike pode afetar bases derivadas que combinem OSM com outros dados: avaliar com o architect antes de armazenar. Natureza: dado colaborativo, sem garantia de completude, atualidade nem precisão posicional; endereços de academias podem estar ausentes ou desatualizados. Canais de obtenção (extratos, Overpass) e seus limites não avaliados aqui. Não substitui a lista oficial de unidades da empresa."
+    notes: "Para localizar/validar unidades, a fonte primária deve ser o cadastro da Smart Fit (endereços/coordenadas); OSM serve a contexto e conferência."
+
+  - id: nominatim-osmf-geocodificacao
+    name: Nominatim (instância pública da OSMF) - política de uso para geocodificação
+    entry_type: api
+    category: geospatial
+    provider: OpenStreetMap Foundation (Operations Working Group)
+    url: https://operations.osmfoundation.org/policies/nominatim/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: open_with_conditions
+    data_license: "ODbL-1.0 (dados OSM retornados) mais a política de uso do serviço público"
+    access_type: public_api
+    authentication: none
+    cost: unknown
+    geographic_coverage: "Global (conforme OSM)"
+    historical_coverage: "Estado corrente do OSM"
+    update_frequency: "Contínua"
+    related_indicators: [X-GEO]
+    storage_permission: allowed_with_conditions
+    redistribution_permission: allowed_with_conditions
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://operations.osmfoundation.org/policies/nominatim/
+        note: "Máximo absoluto de 1 requisição por segundo por aplicação; geocodificação em massa desencorajada (tarefas únicas pequenas, single thread; scripts com mais de um dia ou recorrentes limitados a 4 req/min); cache de resultados exigido; User-Agent/Referer identificando a aplicação; atribuição OSM; dados sob ODbL com share-alike."
+        accessed: 2026-11-16
+    limitations: "Serviço público sem SLA; geocodificação de todas as unidades em lote contraria o espírito da política: preferir instância própria, outro provedor com termos que permitam armazenar, ou coordenadas da própria empresa. A política não fixa prazo de armazenamento, mas ODbL impõe share-alike e atribuição; resultados armazenados podem ser obra derivada (dúvida de licença com impacto em armazenamento: escalar ao architect). Precisão do geocódigo (rua x bairro) varia no Brasil e na América Latina e deve ser registrada por unidade. Custo do serviço público não afirmado na política lida."
+    notes: "Qualquer uso deve registrar o nível de precisão e a data da geocodificação."
+
+  - id: sgb-setorizacao-risco-geologico
+    name: SGB (Serviço Geológico do Brasil) - Cartografia e setorização de risco geológico
+    entry_type: data_source
+    category: environmental
+    provider: SGB - Serviço Geológico do Brasil (antiga CPRM)
+    url: https://www.sgb.gov.br/publique/Gestao-Territorial/Geologia-de-Engenharia-e-Riscos-Geologicos/Setorizacao-de-Risco-Geologico-6652.html
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: unknown
+    authentication: unknown
+    cost: unknown
+    geographic_coverage: "Brasil, parcial (municípios e áreas mapeados pelo SGB; lista não verificada)"
+    historical_coverage: unknown
+    update_frequency: "Por município/estado, conforme levantamentos (periodicidade não verificada)"
+    related_indicators: [E-CLIMATE-PHYS, X-GEO]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.sgb.gov.br/publique/Gestao-Territorial/Geologia-de-Engenharia-e-Riscos-Geologicos/Setorizacao-de-Risco-Geologico-6652.html
+        note: "Página oficial remete a Cartografia de Riscos Geológicos, de Perigo Geológico, Cartografias Geotécnicas, Suscetibilidade a Movimentos Gravitacionais de Massa e Inundações (produtos por estado), PMRR e geoportal 'Mapa para Prevenção de Desastres'; não traz lista de municípios, formatos ou termos."
+        accessed: 2026-11-16
+    limitations: "Natureza: mapeamento técnico de PERIGO/risco geo-hidrológico (modelado e de campo), em áreas selecionadas: ausência de setor mapeado NÃO significa ausência de risco. Resolução, escala, datum, formatos (shapefile/geoportal), licença e municípios cobertos não verificados (somente a página-índice foi lida). Apenas Brasil. Setor de risco em encosta/várzea não indica que uma unidade específica esteja exposta."
+    notes: "Produtos por estado devem ser inspecionados em etapa seguinte para saber se cobrem as cidades onde há unidades."
+
+  - id: atlas-digital-desastres-mdr
+    name: Atlas Digital de Desastres no Brasil (Sedec/MIDR; S2iD)
+    entry_type: dataset
+    category: regulatory
+    provider: Sedec/MIDR - Secretaria Nacional de Proteção e Defesa Civil, com Ceped/UFSC
+    url: https://atlasdigital.mdr.gov.br/
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: unknown
+    data_license: null
+    access_type: unknown
+    authentication: unknown
+    cost: unknown
+    geographic_coverage: "Brasil (registros por município)"
+    historical_coverage: "1991-2025 (conforme a página)"
+    update_frequency: "Mantido pela Sedec/MIDR com Ceped/UFSC (periodicidade não informada)"
+    related_indicators: [E-CLIMATE-PHYS]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://atlasdigital.mdr.gov.br/
+        note: "Registros oficiais de desastres no Brasil, 1991-2025, em nível municipal, filtráveis por UF, tipo de desastre e categoria de impacto; fonte indicada como Sedec/MIDR; seção Downloads existe mas formatos não descritos; sem licença ou termos na página; a página não cita o S2iD."
+        accessed: 2026-11-16
+    limitations: "Natureza: REGISTRO ADMINISTRATIVO de ocorrências (reportadas por municípios, com decreto/reconhecimento), não medida física: subnotificação e variação de critério entre municípios e anos. Granularidade municipal: não localiza o evento nem a unidade. Reflete impactos passados (perigo realizado), não projeção. A relação com o S2iD foi apenas inferida pelo escopo do pedido, não pela página. Formatos, licença e termos não verificados. Apenas Brasil."
+    notes: "Útil como evidência histórica de eventos (enchentes, secas) por município; a vulnerabilidade da unidade não decorre disso."
+
+  - id: thinkhazard-gfdrr
+    name: ThinkHazard! (GFDRR) - triagem de perigos naturais
+    entry_type: data_source
+    category: environmental
+    provider: GFDRR - Global Facility for Disaster Reduction and Recovery (Banco Mundial)
+    url: https://thinkhazard.org/
+    repository: https://github.com/GFDRR/thinkhazard
+    code_openness: open_source
+    code_license: "GPL-3.0 (informado por catálogo de terceiros; não confirmado no LICENSE do repositório)"
+    data_openness: open_with_conditions
+    data_license: "Cada camada mantém a licença original dos dados, descrita nos metadados da camada (conforme resultado de busca sobre a página de disclaimer); termos dos dados de inundação (Fathom) restringem divulgação"
+    access_type: public_api
+    authentication: unknown
+    cost: free
+    geographic_coverage: "Global (classificação nos níveis administrativos 0, 1 e 2)"
+    historical_coverage: "Camadas com períodos de retorno/cenários próprios; não verificados"
+    update_frequency: "Por versão das camadas (ex.: inundação Fathom v3, escassez de água Aqueduct v4, deslizamento UNEP/GIRI 2025 - conforme resultado de busca)"
+    related_indicators: [E-CLIMATE-PHYS, E-WATER]
+    storage_permission: unknown
+    redistribution_permission: unknown
+    repo_activity: unknown
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P2
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://thinkhazard.org/
+        note: "Página inicial: 'identifique perigos naturais na sua área de projeto'; lista os perigos inundação fluvial, urbana e costeira, terremoto, deslizamento, tsunami, vulcão, ciclone, escassez de água, calor extremo e incêndio florestal; sem licença ou nível administrativo na página lida."
+        accessed: 2026-11-16
+    limitations: "Natureza: classificação qualitativa (alto/médio/baixo/muito baixo) do PERIGO, derivada de camadas de terceiros (modelada); reporta o NÍVEL MÁXIMO por unidade administrativa (ADM2/ADM1/ADM0), não o perigo no ponto: inadequado para atribuir risco a uma unidade específica. Detalhes (ADM2, fontes das camadas, licença do código GPL-3.0, conflito entre FAO GAUL e World Bank para fronteiras) vieram de resultados de busca, não de leitura direta das páginas de documentação. API, termos de uso e licença dos dados não verificados. Atividade do repositório não verificada (repo_activity unknown)."
+    notes: "Bom como triagem inicial e para comparar países da América Latina; não substitui camadas de perigo de alta resolução. Se for integrado, verificar atividade do repositório GFDRR/thinkhazard."
+
+  - id: mcti-fator-emissao-sin
+    name: MCTI - Fator médio de emissão de CO2 do Sistema Interligado Nacional (SIN)
+    entry_type: dataset
+    category: regulatory
+    provider: MCTI - Ministério da Ciência, Tecnologia e Inovação
+    url: https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/sirene/dados-e-ferramentas/fatores-de-emissao
+    repository: null
+    code_openness: not_applicable
+    code_license: null
+    data_openness: open_with_conditions
+    data_license: "Rodapé do site gov.br/mcti: Creative Commons Atribuição-SemDerivações 3.0 (CC BY-ND 3.0); sem termos específicos para a planilha"
+    access_type: public_download
+    authentication: none
+    cost: free
+    geographic_coverage: "Brasil (Sistema Interligado Nacional)"
+    historical_coverage: "Planilha de 2026 listada ('Inventario_2026_janset'); anos anteriores do fator médio não aparecem na página lida"
+    update_frequency: "Não declarada na página (arquivo do ano corrente parece parcial, jan-set)"
+    related_indicators: [E-GHG, E-ENERGY, E-CLIMATE-TRANS]
+    storage_permission: allowed_with_conditions
+    redistribution_permission: unknown
+    repo_activity: not_applicable
+    repo_activity_note: null
+    integration_status: under_evaluation
+    priority: P0
+    last_verified: 2026-11-16
+    verification_status: partially_verified
+    evidence:
+      - url: https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/sirene/dados-e-ferramentas/fatores-de-emissao
+        note: "Página do fator médio do SIN para inventários corporativos: arquivo XLSX (~13 KB) 'Inventario_2026_janset'; descreve o fator médio como média das emissões de todas as usinas; rodapé do site informa CC BY-ND 3.0; método de margem de operação com base 2006-2026 (outro produto)."
+        accessed: 2026-11-16
+    limitations: "Não é geoespacial nem climático: é fator de emissão nacional para Escopo 2 (abordagem por localização, Brasil). Exige o consumo de eletricidade (kWh) por unidade, que não vem desta fonte. Não cobre outros países da América Latina onde a Smart Fit opera (outros fatores de rede nacionais devem ser levantados separadamente). Periodicidade, metodologia detalhada (ONS não confirmado para o fator médio) e anos anteriores não verificados. CC BY-ND (sem derivações) do site pode limitar republicação de versões modificadas: confirmar com o architect antes de redistribuir."
+    notes: "Para Escopo 2 por mercado (market-based) é preciso informações de contratos/certificados da empresa, não desta fonte."
