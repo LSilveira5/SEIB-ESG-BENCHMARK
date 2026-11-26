@@ -140,8 +140,8 @@ Leitura:
 Requer Python 3.12 e [uv](https://docs.astral.sh/uv/).
 
 ```bash
-git clone https://github.com/<usuario>/<repositorio>.git
-cd <repositorio>
+git clone https://github.com/LSilveira5/SEIB-ESG-BENCHMARK.git
+cd SEIB-ESG-BENCHMARK
 uv sync
 ```
 
