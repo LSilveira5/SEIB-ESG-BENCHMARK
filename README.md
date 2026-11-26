@@ -167,7 +167,8 @@ OK: 188 fontes, 27 repositórios, 28 temas, 133 relações de cobertura, 120 ind
 
 **Motor de nota.** `uv run seib-score` lê a base Silver em `data/`, que não está no repositório (2,3 GB
 de documentos e observações, parte deles de uso restrito). Sem ela, os testes que dependem dos dados
-reais aparecem como `skipped`. Para reconstruir a base, os documentos públicos listados no catálogo
+reais aparecem como `skipped`, e `seib-score` para com código 2, listando os insumos da tabela
+harmonizada que não encontrou: é o comportamento esperado, o motor não calcula nota sem a evidência. Para reconstruir a base, os documentos públicos listados no catálogo
 (`registry/sources/`) precisam ser baixados e ingeridos com `uv run seib-data ingest`; o protocolo de
 coleta está em [`docs/phase-2/02_COLLECTION_PROTOCOL.md`](docs/phase-2/02_COLLECTION_PROTOCOL.md). Com a
 base presente:
