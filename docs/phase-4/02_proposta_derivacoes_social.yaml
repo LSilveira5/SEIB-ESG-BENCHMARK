@@ -1,0 +1,134 @@
+# PROPOSTA (Ciclo 4, Frente 2) de derivações sociais. NÃO É CONFIG: não é lido pelo motor nem
+# por `seib-data calc`. Para entrar em vigor, o architect copia as regras aprovadas para
+# config/derivations_esg_v1.yaml (ou para um novo arquivo de derivações) e roda `calc`.
+# Autor: esg-specialist, 2026-11-18. Formato: o de config/derivations_esg_v1.yaml.
+# Análise e riscos: docs/phase-4/01_HARMONIZACAO_SOCIAL.md.
+#
+# Insumos novos lidos neste ciclo estão em staging (não ingeridos):
+#   data/staging/the-gym-group/observations.c14.jsonl  (S02 new_hires_count 954; S01 médias por categoria)
+# Os demais insumos já estão em Silver (chaves naturais conferidas na matriz longa do Ciclo 2.1).
+version: 1
+kind: esg_derivations
+status: proposal
+description: >
+  Regras propostas pelo esg-specialist para destravar o pilar Social (S02 com 4 pares em 2025,
+  S07 da Smart Fit no perímetro de grupo). Preliminares; dependem de aprovação do architect.
+
+rules:
+  # ---------------------------------------------------------------- 1. S02 The Gym Group 2025
+  - id: DRV-S02-TGG-2025-ROLLFWD
+    rule_version: "0.1.0"
+    description: >
+      Turnover uniforme da plataforma (saídas ÷ quadro final × 100) com SAÍDAS IMPLÍCITAS pela
+      identidade de estoque: saídas = quadro em 31/12/2024 + contratações de 2025 − quadro em
+      31/12/2025. Quadros do AR (582 F + 1.269 M em 2024, AR 2024 p.43; 662 F + 1.341 M em
+      2025, AR 2025 p.36), contratações do GRI 401-1 (954, GRI Content Index 2025 p.8).
+      Conta: (1.851 + 954 − 2.003) ÷ 2.003 × 100 = 802 ÷ 2.003 × 100 = 40,04 %.
+    decided_by: "PENDENTE (proposta do esg-specialist)"
+    decision_ref: "docs/phase-4/01_HARMONIZACAO_SOCIAL.md §2"
+    output:
+      entity_id: the-gym-group
+      indicator_id: S02
+      perimeter: group
+      basis: leavers_over_closing_headcount
+      period_type: fiscal_year
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      unit: "%"
+      nature: calculated
+      comparability_flags:
+        - "definição uniforme da plataforma (saídas ÷ quadro final)"
+        - "SAÍDAS IMPLÍCITAS: identidade de estoque (quadro inicial + contratações − quadro final); a empresa não publica saídas"
+        - "supõe ausência de transferências/aquisições de pessoal no ano e mesma base de headcount nos dois anos (AR, todos os empregados, gênero binário forçado)"
+        - "contratações incluem temporários (49 em 31/12/2025); a fonte não separa"
+        - "sensibilidade: com quadro médio (1.927) = 41,6 %; com média mensal da nota 7 (1.924) = 41,7 %"
+    formula: "(f_open + m_open + hires - f_close - m_close) / (f_close + m_close) * 100"
+    inputs:
+      f_open:  {indicator_id: S07, perimeter: group, basis: count_female, period_type: instant,
+                period_end: 2024-12-31, source_id: the-gym-group-investors}
+      m_open:  {indicator_id: S07, perimeter: group, basis: count_male, period_type: instant,
+                period_end: 2024-12-31, source_id: the-gym-group-investors}
+      hires:   {indicator_id: S02, perimeter: group, basis: new_hires_count, period_type: fiscal_year,
+                period_end: 2025-12-31, source_id: the-gym-group-investors}
+      f_close: {indicator_id: S07, perimeter: group, basis: count_female, period_type: instant,
+                period_end: 2025-12-31, source_id: the-gym-group-investors}
+      m_close: {indicator_id: S07, perimeter: group, basis: count_male, period_type: instant,
+                period_end: 2025-12-31, source_id: the-gym-group-investors}
+    # Atenção ao ingerir: f_close tem DUAS observações 2025 com perímetro group e bases distintas
+    # (count_female = 662 do AR; count_female_gri_self_declared = 646 do GRI). A chave usa a base
+    # count_female (AR), simétrica à de 2024. Se a chave natural ficar ambígua, fixar version_id
+    # (ffddf9d4-7ed5-53aa-a4e2-f4489710910f; male 7f7aac97-3950-5cfc-a411-e05013e7f9da;
+    #  2024: dd238d1b-7251-5cd7-bdaa-038a466a84cd e cbee9eed-0229-5997-90a7-e3c9a6702629).
+
+  # ---------------------------------------------------------------- 2. S07 Smart Fit 2025 (grupo)
+  - id: DRV-S07-SMARTFIT-2025-10P
+    rule_version: "0.1.0"
+    description: >
+      Participação feminina no perímetro de grupo publicado (10 países com unidades próprias,
+      exclui Marrocos): 9.381 ÷ 22.681 × 100 = 41,36 % (RS 2025 p.46, tabela por sexo
+      registrado). Alternativa ao valor Brasil do FRE (43,55 %), para casar com o perímetro de
+      grupo dos pares.
+    decided_by: "PENDENTE (proposta do esg-specialist)"
+    decision_ref: "docs/phase-4/01_HARMONIZACAO_SOCIAL.md §1"
+    output:
+      entity_id: smartfit
+      indicator_id: S07
+      perimeter: "partial:10 paises com unidades proprias (exclui Marrocos)"
+      basis: women_over_headcount
+      period_type: instant
+      period_start: 2025-12-31
+      period_end: 2025-12-31
+      unit: "% da força de trabalho"
+      nature: calculated
+      comparability_flags:
+        - "perímetro de grupo (10 países); exclui Marrocos e franquias"
+        - "sexo registrado (tabela p.46), não a autodeclaração de gênero da p.54 (cobertura 75 %)"
+        - "sensibilidade: Brasil/FRE 43,55 % — a posição da SF frente à PF (42,94 %) troca conforme o perímetro"
+    formula: "women / (women + men) * 100"
+    inputs:
+      women: {indicator_id: S07, perimeter: "partial:10 paises com unidades proprias (exclui Marrocos)", basis: count_women,
+              period_type: instant, period_end: 2025-12-31, source_id: smartfit-relatorio-sustentabilidade}
+      men:   {indicator_id: S07, perimeter: "partial:10 paises com unidades proprias (exclui Marrocos)", basis: count_men,
+              period_type: instant, period_end: 2025-12-31, source_id: smartfit-relatorio-sustentabilidade}
+
+  # ---------------------------------------------------------------- 3. S12 The Gym Group (desabilitada)
+  - id: DRV-S12-TGG-2025-WAVG
+    rule_version: "0.1.0"
+    enabled: false
+    disabled_reason: >
+      Não recomendada para pontuação (S12 fica "só dado": só BF e TGG medem toda a força de
+      trabalho). Qualquer ponderação cai em [93 %, 95 %]; registrada apenas para o caso de o
+      architect decidir exibir um número único. Pesos = média mensal operacional/administrativa
+      da nota 7 do AR 2025 (aproximação de "gym operations" vs "support functions").
+    description: "(95 × 1.674 + 93 × 250) ÷ 1.924 = 94,74 %."
+    decided_by: "PENDENTE"
+    output:
+      entity_id: the-gym-group
+      indicator_id: S12
+      perimeter: group
+      basis: na
+      period_type: fiscal_year
+      period_start: 2025-01-01
+      period_end: 2025-12-31
+      unit: "% of employees"
+      nature: estimated
+      comparability_flags:
+        - "pesos aproximados: categorias contábeis (operacional/administrativo) ≠ populações do GRI 404-3"
+    formula: "(ops_pct * ops_n + sup_pct * sup_n) / (ops_n + sup_n)"
+    inputs:
+      ops_pct: {indicator_id: S12, perimeter: "partial:gym operations workforce", basis: na, period_type: fiscal_year,
+                period_end: 2025-12-31, source_id: the-gym-group-investors}
+      sup_pct: {indicator_id: S12, perimeter: "partial:support functions workforce", basis: na, period_type: fiscal_year,
+                period_end: 2025-12-31, source_id: the-gym-group-investors}
+      ops_n:   {indicator_id: S01, perimeter: group, basis: avg_employees_operational, period_type: fiscal_year,
+                period_end: 2025-12-31, source_id: the-gym-group-investors}
+      sup_n:   {indicator_id: S01, perimeter: group, basis: avg_employees_administrative, period_type: fiscal_year,
+                period_end: 2025-12-31, source_id: the-gym-group-investors}
+
+# NÃO PROPOSTAS (motivo em 01_HARMONIZACAO_SOCIAL.md):
+#  - S06 SATS: média das razões por tipo de contrato não é o gap do grupo (sem níveis salariais; paradoxo de composição).
+#  - S06 Smart Fit grupo: o site publica só 2 estabelecimentos (sha256 idêntico aos já registrados); a WAVG de 5,96 % segue fora (X-06).
+#  - S10 TGG média ponderada: sem headcount pelas 9 categorias de treinamento.
+#  - S17 TGG por milhão de horas: numerador 0 dá 0 em qualquer base, mas a empresa não rastreia horas e a definição de
+#    "recordable" não é a da BF/PF; conversão aritmética possível, comparabilidade não.
+#  - S07 distância à paridade |x − 50|: é TRANSFORMAÇÃO de pontuação (motor), não derivação de dado; ver §1 do documento.

@@ -1,0 +1,721 @@
+indicator_id,pillar,scoring_eligibility,entity_id,reference_year,class,verification,evidence_or_target,base_status_v0_6
+E01,E,context_only,smartfit,2025,1,só extraído (IA),RS25 p.41 (só extraído (IA)); perímetro parcial,VAL
+E01,E,context_only,basic-fit,2025,1,verificado,AR25 p.41 (verificado),VAL
+E01,E,context_only,planet-fitness,2025,1,estimativa da empresa,ESG25 p.46 (estimativa da empresa),VAL
+E01,E,context_only,the-gym-group,2025,1,só extraído (IA),AR25 p.20 (só extraído (IA)),VAL
+E01,E,context_only,sats,2025,1,verificado,AR25 p.54 (verificado),VAL
+E01,E,context_only,viva-leisure,2025,8,,"AR25 (texto integral, busca energy/kWh/emission) e AR26 sem métrica ambiental; AR25 p.33 e AR26 p.73: Viva ""avalia"" AASB S2 (entidade Tier 2), sem dado; primeira divulgação obrigatória futura",NA
+E02,E,pillar_score,smartfit,2025,7,,"PX-E02-ELECPERCLUB (novo, §7): 992.376 GJ só eletricidade ÷ 1.206 unidades com fatura (RS25 p.41); E02 fica fora (R-6: só eletricidade, combustíveis não controlados)",EXCL
+E02,E,pillar_score,basic-fit,2025,1,verificado,"linha ""use"" harmonizada v0.6; AR25 p.41 ; 22 ; 21 (verificado)",USE
+E02,E,pillar_score,planet-fitness,2025,1,"calculado, não verificado","linha ""use"" harmonizada v0.6; ESG25 p.46 ; 40 (calculado, não verificado); perímetro parcial",USE
+E02,E,pillar_score,the-gym-group,2025,1,verificado,"linha ""use"" harmonizada v0.6; AR25 p.20 ; 14 ; 13 (verificado)",USE
+E02,E,pillar_score,sats,2025,1,verificado,"linha ""use"" harmonizada v0.6; AR25 p.54 ; 7 ; 15 (verificado)",USE
+E02,E,pillar_score,viva-leisure,2025,8,,"sem energia publicada (AR25/AR26); AR25 p.33 e AR26 p.73: Viva ""avalia"" AASB S2 (entidade Tier 2), sem dado; primeira divulgação obrigatória futura",NA
+E03,E,context_only,smartfit,2025,8,,alunos do perímetro das 1.206 unidades com fatura não publicados (RS25 p.41; REL4T25 p.2 só base total); alternativa: E02/PX-E02-ELECPERCLUB,IND
+E03,E,context_only,basic-fit,2025,6,,"E01 298.309 MWh (AR25 p.41) ÷ média de memberships Basic-Fit (4,25→4,82 mi, AR25 p.9); marca: E01 inclui 39 Clever Fit desde 10/11/2025",NA
+E03,E,context_only,planet-fitness,2025,8,,membros dos clubes próprios não publicados (ESG25; 10K25 só sistema); alternativa: E02,IND
+E03,E,context_only,the-gym-group,2025,6,,"E01 53.798.928 kWh (AR25 p.20) ÷ média de membros 891k→923k (AR25 p.13); perímetro grupo, só próprias",NONE
+E03,E,context_only,sats,2025,6,,E01 94.749 MWh (AR25 p.54) ÷ média de membros 733k→755k (AR25 p.8/AR24); perímetro grupo,NA
+E03,E,context_only,viva-leisure,2025,8,,sem energia (AR25/AR26),NA
+E04,E,context_only,smartfit,2025,8,,"nota not_available: RS25 (Relatorio de Sustentabilidade 2025, secao Ambiental (pp. 36-) Area construida das unidades nao divulgada na secao ambiental nem nos trechos lidos do relatorio.",NA
+E04,E,context_only,basic-fit,2025,8,,"nota not_available: AR25 (AR2025 pp41-42) AR2025 Sustainability statement, E1-5/E1-6 (pp 41-46) read; floor area not disclosed (energy estimated per m2 internally only).",NA
+E04,E,context_only,planet-fitness,2025,1,só extraído (IA),ESG25 p.46 (só extraído (IA)),VAL
+E04,E,context_only,the-gym-group,2025,8,,"nota not_available: AR25 (Annual Report 2025 pp.13-20) Total floor area not found, so energy per area cannot be derived.",NA
+E04,E,context_only,sats,2025,8,,nota not_available: AR25 (pp.53-54) No energy per built area; total floor area not disclosed.,NA
+E04,E,context_only,viva-leisure,2025,8,,sem energia (AR25/AR26),NA
+E05,E,pillar_score,smartfit,2025,7,,"PX-E05-ELEC: 298.780,94 GJ renovável ÷ 992.376 GJ eletricidade = 30,11% (RS25 p.41); combustíveis não controlados impedem E05",EXCL
+E05,E,pillar_score,basic-fit,2025,1,verificado,"linha ""use"" harmonizada v0.6; AR25 p.41 (verificado)",USE
+E05,E,pillar_score,planet-fitness,2025,1,só extraído (IA),"linha ""use"" harmonizada v0.6; ESG25 p.46 (só extraído (IA))",USE
+E05,E,pillar_score,the-gym-group,2025,7,,"PX-E05-ELEC: ~92% da eletricidade (SASB25 p.1; SECR25 p.6, 100% nos sites com controle); E05 exigiria kWh renovável exato (não publicado)",EXCL
+E05,E,pillar_score,sats,2025,1,verificado,"linha ""use"" harmonizada v0.6; AR25 p.54 (verificado)",USE
+E05,E,pillar_score,viva-leisure,2025,8,,"sem energia (AR25/AR26); AR25 p.33 e AR26 p.73: Viva ""avalia"" AASB S2 (entidade Tier 2), sem dado; primeira divulgação obrigatória futura",NA
+E06,E,context_only,smartfit,2025,7,,PX-E06-UNITCOUNT: 370 unidades BR mercado livre/GD + 6 CO solar (RS25 p.39); % exigiria provar atributo renovável e denominador por país (REL4T25),VAL
+E06,E,context_only,basic-fit,2025,8,,"nota not_available: AR25 (AR2025 pp41-42) AR2025 Sustainability statement, E1-5/E1-6 (pp 41-46) read; share of clubs on renewable energy not given (only country-level GO explanation)",NA
+E06,E,context_only,planet-fitness,2025,8,,ESG25 lido por inteiro (métricas pp.40-52): só % de energia renovável; busca textual sem contagem de clubes,NONE
+E06,E,context_only,the-gym-group,2025,3,,"SECR25 p.6: sites com controle da energia comprada ""powered by 100% renewable electricity""; nº de sites com controle não extraído (amostrado)",NONE
+E06,E,context_only,sats,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+E06,E,context_only,viva-leisure,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+E07,E,context_only,smartfit,2025,1,só extraído (IA),RS25 p.39 (só extraído (IA)); perímetro parcial,VAL
+E07,E,context_only,basic-fit,2025,8,,"nota not_available: AR25 (AR2025 pp41-48) No count or share of clubs with automated HVAC/energy systems. Qualitative only (remote facility management, HVAC control, heat pumps, solar",NA
+E07,E,context_only,planet-fitness,2025,1,só extraído (IA),ESG25 p.46 (só extraído (IA)),VAL
+E07,E,context_only,the-gym-group,2025,8,,busca textual BMS/HVAC control em AR25/SR25/SECR25/GRI25 sem ocorrência,NONE
+E07,E,context_only,sats,2025,8,,"nota not_available: AR25 (AR2025 pp32,51-52) ""A growing number of clubs have adopted digital solutions"" for energy efficiency; no count (2023: 33 of 276 clubs). LED roll-out and energy",NA
+E07,E,context_only,viva-leisure,2025,8,,nota not_available: AR25 (Full text searched) No energy-efficiency or solar initiative described; only the printing remark.,NA
+E08,E,not_scored,smartfit,2025,1,estimativa da empresa,RS25 p.39 (estimativa da empresa); perímetro parcial,VAL
+E08,E,not_scored,basic-fit,2025,8,,nota not_available: AR25 (AR2025 pp41-48) No saving attributed to automation; no energy STIP KPI for 2025.,NA
+E08,E,not_scored,planet-fitness,2025,8,,"nota not_available: ESG25-Summary (2025 ESG Summary (read in full): pp.1-3 incl. endnotes) No energy savings attributed to automation/HVAC controls are quantified (only share of clubs with Save Energy HVAC, E07).",NA
+E08,E,not_scored,the-gym-group,2025,3,,"SECR25 p.2 seção ""Energy Saving Projects"" (indício por busca textual; verificar se há kWh economizados)",NONE
+E08,E,not_scored,sats,2025,8,,nota not_available: AR25 (AR2025 pp51-52) No energy saving (MWh or %) attributed to automation/digital solutions; AR2025 p51 states achieved/expected GHG reductions of actions are no,NA
+E08,E,not_scored,viva-leisure,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+E09,E,context_only,smartfit,2025,6,,"contagens por país (RS25 p.40: Chile 19, Colômbia 109) ÷ unidades próprias por país (REL4T25); perímetro parcial",IND
+E09,E,context_only,basic-fit,2025,8,,AR25 pp.41-46 lidas: cobertura de monitoramento não declarada,UI_note
+E09,E,context_only,planet-fitness,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+E09,E,context_only,the-gym-group,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+E09,E,context_only,sats,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+E09,E,context_only,viva-leisure,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+E10,E,not_scored,smartfit,2025,6,,E01 2025 992.376 GJ ÷ E01 2024 806.433 GJ (RS25 p.41; RS24) − 1; perímetro mudou (993→1.206 unidades): não same-store,IND
+E10,E,not_scored,basic-fit,2025,6,,298.309 ÷ 259.404 MWh − 1 (AR25 p.41); perímetro mudou (Clever Fit 2025),IND
+E10,E,not_scored,planet-fitness,2024,6,,E01 clubes próprios 479.764.473 ÷ 429.914.548 kBtu − 1 (ESG25 p.46; ESG24); nº de clubes mudou,IND
+E10,E,not_scored,the-gym-group,2025,6,,53.798.928 ÷ 52.553.498 kWh − 1 (AR25 p.20; AR24),NONE
+E10,E,not_scored,sats,2025,6,,94.749 ÷ 101.356 MWh − 1 (AR25 p.54; AR24),NONE
+E10,E,not_scored,viva-leisure,2025,8,,sem energia,NONE
+E11,E,context_only,smartfit,2025,1,só extraído (IA),RS25 p.37 (só extraído (IA)); perímetro parcial,VAL
+E11,E,context_only,basic-fit,2025,1,só extraído (IA),AR25 p.44 (só extraído (IA)),VAL
+E11,E,context_only,planet-fitness,2025,1,só extraído (IA),ESG25 p.47 (só extraído (IA)),VAL
+E11,E,context_only,the-gym-group,2025,1,verificado,AR25 p.20 (verificado),VAL
+E11,E,context_only,sats,2025,1,só extraído (IA),AR25 p.53 (só extraído (IA)),VAL
+E11,E,context_only,viva-leisure,2025,8,,"AR25 p.33 e AR26 p.73: Viva ""avalia"" AASB S2 (entidade Tier 2), sem dado; primeira divulgação obrigatória futura",POT
+E12,E,context_only,smartfit,2025,1,só extraído (IA),RS25 p.37 (só extraído (IA)); perímetro parcial,VAL
+E12,E,context_only,basic-fit,2025,1,só extraído (IA),AR25 p.44 (só extraído (IA)),VAL
+E12,E,context_only,planet-fitness,2025,1,só extraído (IA),ESG25 p.47 (só extraído (IA)),VAL
+E12,E,context_only,the-gym-group,2025,1,verificado,AR25 p.20 (verificado),VAL
+E12,E,context_only,sats,2025,2,,"conflito 3.287 (tabela E1-6, p.53) × 3.274 (narrativa) em Silver; decisão 1 do architect = 3.287; falta registrar a resolução (data-engineer)",VAL
+E12,E,context_only,viva-leisure,2025,8,,"AR25 p.33 e AR26 p.73: Viva ""avalia"" AASB S2 (entidade Tier 2), sem dado; primeira divulgação obrigatória futura",POT
+E13,E,context_only,smartfit,2025,8,,nota not_available: RS25 (p.37 (GRI 305-2) lida) O relatorio publica um unico valor de Escopo 2 sem declarar metodo; market-based nao e apresentado separadamente.,NA
+E13,E,context_only,basic-fit,2025,1,só extraído (IA),AR25 p.44 (só extraído (IA)),VAL
+E13,E,context_only,planet-fitness,2025,1,só extraído (IA),ESG25 p.47 (só extraído (IA)),VAL
+E13,E,context_only,the-gym-group,2025,1,só extraído (IA),AR25 p.20 (só extraído (IA)),VAL
+E13,E,context_only,sats,2025,1,só extraído (IA),AR25 p.53 (só extraído (IA)),VAL
+E13,E,context_only,viva-leisure,2025,8,,"AR25 p.33 e AR26 p.73: Viva ""avalia"" AASB S2 (entidade Tier 2), sem dado; primeira divulgação obrigatória futura",POT
+E14,E,context_only,smartfit,2025,1,só extraído (IA),RS25 p.37 (só extraído (IA)); perímetro parcial,VAL
+E14,E,context_only,basic-fit,2025,1,só extraído (IA),AR25 p.44 (só extraído (IA)),VAL
+E14,E,context_only,planet-fitness,2025,1,estimativa da empresa,ESG25 p.47 (estimativa da empresa),VAL
+E14,E,context_only,the-gym-group,2025,1,só extraído (IA),AR25 p.20 (só extraído (IA)),VAL
+E14,E,context_only,sats,2025,1,só extraído (IA),AR25 p.53 (só extraído (IA)),VAL
+E14,E,context_only,viva-leisure,2025,8,,"AR25 p.33 e AR26 p.73: Viva ""avalia"" AASB S2 (entidade Tier 2), sem dado; primeira divulgação obrigatória futura",POT
+E15,E,context_only,smartfit,2025,6,,"(E11+E12 Brasil, RS25 p.37) ÷ receita líquida do segmento Brasil (REL4T25/DFP25); marca: Escopo 2 sem método declarado",IND
+E15,E,context_only,basic-fit,2025,1,só extraído (IA),AR25 p.45 (só extraído (IA)),VAL
+E15,E,context_only,planet-fitness,2025,6,,"(E11+E12 próprias, ESG25 p.47) ÷ receita do segmento Corporate-owned clubs (10K25, nota de segmentos); não usar receita consolidada",IND
+E15,E,context_only,the-gym-group,2025,6,,"(1.554+8.040 tCO2e, AR25 p.20) ÷ receita £244,9 mi (AR25 p.55)",IND
+E15,E,context_only,sats,2025,1,só extraído (IA),AR25 p.54 (só extraído (IA)),VAL
+E15,E,context_only,viva-leisure,2025,8,,"sem emissões; AR25 p.33 e AR26 p.73: Viva ""avalia"" AASB S2 (entidade Tier 2), sem dado; primeira divulgação obrigatória futura",NA
+E16,E,pillar_score,smartfit,2025,4,,"perímetro do inventário só ""Dados do Brasil"" (RS25 p.37, nota 1); candidato: Registro Público de Emissões (Programa GHG Protocol Brasil/FGV) com limites organizacionais; a confirmar pelo research",EXCL
+E16,E,pillar_score,basic-fit,2025,6,,"(6.851+23.216 tCO2e, AR25 p.44) ÷ 4,82 mi memberships Basic-Fit (AR25 p.9); denominador exclui 39 Clever Fit sob controle desde 10/11/2025 (~0,3% das emissões estimado, não verificado): exige decisão de tolerância de perímetro do architect",EXCL
+E16,E,pillar_score,planet-fitness,2025,7,,PX-E16-PERCLUB: (6.665+34.062) ÷ clubes próprios (ESG25 p.47; CTX-CLUBS-OWNED); membros dos próprios não publicados,EXCL
+E16,E,pillar_score,the-gym-group,2025,1,verificado,"linha ""use"" harmonizada v0.6; AR25 p.20 ; 13 (verificado)",USE
+E16,E,pillar_score,sats,2025,2,,"(139+3.287) ÷ 755.000 = 4,54 kg/aluno; bloqueado pelo conflito de Escopo 2 em Silver (ver E12)",EXCL
+E16,E,pillar_score,viva-leisure,2025,8,,"AR25 p.33 e AR26 p.73: Viva ""avalia"" AASB S2 (entidade Tier 2), sem dado; primeira divulgação obrigatória futura",NA
+E17,E,not_scored,smartfit,2025,8,,"primeiro inventário (ano-base 2025, RS25 p.37): sem histórico",NA
+E17,E,not_scored,basic-fit,2025,1,só extraído (IA),AR25 p.44 (só extraído (IA)),VAL
+E17,E,not_scored,planet-fitness,2024,6,,"(E11+E12 2025) ÷ (E11+E12 2024) − 1, clubes próprios (ESG25 p.47; ESG24)",IND
+E17,E,not_scored,the-gym-group,2025,1,só extraído (IA),SECR25 p.2 (só extraído (IA)); perímetro parcial,VAL
+E17,E,not_scored,sats,2025,6,,(139+3.287) ÷ (140+3.781) − 1 (AR25 p.53; AR24),NONE
+E17,E,not_scored,viva-leisure,2025,8,,"AR25 p.33 e AR26 p.73: Viva ""avalia"" AASB S2 (entidade Tier 2), sem dado; primeira divulgação obrigatória futura",NONE
+E18,E,context_only,smartfit,2025,1,só extraído (IA),RS25 p.37 (só extraído (IA)); perímetro parcial,VAL
+E18,E,context_only,basic-fit,2025,1,só extraído (IA),AR25 p.43 (só extraído (IA)),VAL
+E18,E,context_only,planet-fitness,2025,1,só extraído (IA),KPMG GHG review p.4 (só extraído (IA)),VAL
+E18,E,context_only,the-gym-group,2025,3,,AR25 p.20 / SR25 p.5: tabela de categorias de Escopo 3 (amostrado; não extraído),NONE
+E18,E,context_only,sats,2025,1,só extraído (IA),AR25 p.53 (só extraído (IA)),VAL
+E18,E,context_only,viva-leisure,2025,8,,"AR25 p.33 e AR26 p.73: Viva ""avalia"" AASB S2 (entidade Tier 2), sem dado; primeira divulgação obrigatória futura",POT
+E19,E,context_only,smartfit,2025,8,,RS25 pp.36-37 sem meta validada; SBTi Target Dashboard armazenado (2026-11-16) sem Smart Fit,NA
+E19,E,context_only,basic-fit,2025,1,só extraído (IA),AR25 p.44 (só extraído (IA)),VAL
+E19,E,context_only,planet-fitness,2025,8,,ESG25 sem meta validada; SBTi Target Dashboard armazenado sem Planet Fitness,NA
+E19,E,context_only,the-gym-group,2025,1,só extraído (IA),AR25 p.19 (só extraído (IA)),VAL
+E19,E,context_only,sats,2025,1,só extraído (IA),AR25 p.52 (só extraído (IA)),VAL
+E19,E,context_only,viva-leisure,2025,8,,"AR25 p.33 e AR26 p.73: Viva ""avalia"" AASB S2 (entidade Tier 2), sem dado; primeira divulgação obrigatória futura; ausente do SBTi Target Dashboard armazenado",POT
+E20,E,context_only,smartfit,2025,8,,"nota not_available: RS25 (Relatorio de Sustentabilidade 2025, secao Ambiental (pp. 36-) Investimento em descarbonizacao/eficiencia nao segregado em valores.",NA
+E20,E,context_only,basic-fit,2025,3,,AR25 nota 2.3: investimentos em solar/bombas de calor citados; valor não localizado (leitura incompleta),UI_note
+E20,E,context_only,planet-fitness,2025,8,,"nota not_available: ESG25-Summary (2025 ESG Summary (read in full): pp.1-3 incl. endnotes) No decarbonization investment amount, % of CAPEX or tCO2e avoided is published.",NA
+E20,E,context_only,the-gym-group,2025,3,,"AR25 p.21 ""investment in energy efficiency"" (indício por busca textual; valor não confirmado)",NONE
+E20,E,context_only,sats,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+E20,E,context_only,viva-leisure,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+E21,E,context_only,smartfit,2025,1,só extraído (IA),RS25 p.42 (só extraído (IA)); perímetro parcial,VAL
+E21,E,context_only,basic-fit,2025,8,,nota not_available: AR25 (AR2025 p35 and pp41-47) Water assessed as not material (no pools/saunas; minimal wastewater). No water figure in the sustainability statement (AR2025 p35 and pp41-4,NA
+E21,E,context_only,planet-fitness,2025,1,estimativa da empresa,ESG25 p.48 (estimativa da empresa),VAL
+E21,E,context_only,the-gym-group,2025,8,,nota not_available: SR25 (Water sections of ARA/SR; SASB and GRI index 2025) No absolute water use. Only qualitative text and the initiative potential to save over half a million litres weekly (not a consumption figur,NA
+E21,E,context_only,sats,2025,8,,"nota not_available: AR25 (AR2025 pp50-54) Environment section read, including the water consumption sub-section (shower timers, motion sensors); qualitative only, no m3/ML figure.",NA
+E21,E,context_only,viva-leisure,2025,8,,"nota not_available: AR25 (Full text searched: Chair and CEO letters, Directors report,) Searched emission, carbon, greenhouse, solar, renewable, kWh, waste, recycl, injur, accident, lost time, safety, climate, ESG, sustainab. On",NA
+E22,E,pillar_score,smartfit,2025,7,,PX-E22-WDLPERCLUB: 777 ML captação ÷ 478 unidades com telemetria (RS25 p.42),EXCL
+E22,E,pillar_score,basic-fit,2025,8,,água avaliada como não material na DMA (AR25 p.35; índice ESRS p.76),NA
+E22,E,pillar_score,planet-fitness,2025,7,,"PX-E22-WDLPERCLUB: 148.932 mil galões ÷ 292 clubes próprios (ESG25 p.48); captação, não consumo",EXCL
+E22,E,pillar_score,the-gym-group,2025,8,,nota not_available: ?  ausente,NA
+E22,E,pillar_score,sats,2025,8,,nota not_available: ?  ausente,NA
+E22,E,pillar_score,viva-leisure,2025,8,,nota not_available: ?  ausente,NA
+E23,E,context_only,smartfit,2025,8,,captação só de 478 unidades; alunos desse perímetro não publicados (RS25 p.42),IND
+E23,E,context_only,basic-fit,2025,8,,nota not_available: AR25 (AR2025 p76 (ESRS datapoints list: E3 items marked Not materi) Water and marine resources (E3) assessed as not material in the DMA; ESRS index p76 read.,NA
+E23,E,context_only,planet-fitness,2025,8,,membros dos clubes próprios não publicados,IND
+E23,E,context_only,the-gym-group,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+E23,E,context_only,sats,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+E23,E,context_only,viva-leisure,2025,8,,"nota not_available: AR25 (Annual Report 2025 (51 PDF pages, each page a two-page sprea) Annual Report 2025 contains no environmental metrics (energy, water, waste, emissions, incidents); the only environmental text is the statem",NA
+E24,E,context_only,smartfit,2025,8,,visitas do perímetro das 478 unidades não publicadas,IND
+E24,E,context_only,basic-fit,2025,8,,nota not_available: AR25 (AR2025 p76 (ESRS datapoints list: E3 items marked Not materi) Water and marine resources (E3) assessed as not material in the DMA; ESRS index p76 read.,NA
+E24,E,context_only,planet-fitness,2025,6,,"E21 próprias 148.932 mil galões (ESG25 p.48, inclui CSC) ÷ check-ins dos clubes próprios (CTX-VISITS); captação, não consumo",IND
+E24,E,context_only,the-gym-group,2025,8,,nota not_available: AR25 (Annual Report 2025 p.20) No water per visit published.,NA
+E24,E,context_only,sats,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+E24,E,context_only,viva-leisure,2025,8,,"nota not_available: AR25 (Annual Report 2025 (51 PDF pages, each page a two-page sprea) Annual Report 2025 contains no environmental metrics (energy, water, waste, emissions, incidents); the only environmental text is the statem",NA
+E25,E,context_only,smartfit,2025,1,só extraído (IA),RS25 p.42 (só extraído (IA)); perímetro parcial,VAL
+E25,E,context_only,basic-fit,2025,8,,nota not_available: AR25 (AR2025 p76 (ESRS datapoints list: E3 items marked Not materi) Water and marine resources (E3) assessed as not material in the DMA; ESRS index p76 read.,NA
+E25,E,context_only,planet-fitness,2025,8,,nota not_available: ESG25-Summary (2025 ESG Summary (read in full): pp.1-3 incl. endnotes) No water telemetry/metering coverage is published.,NA
+E25,E,context_only,the-gym-group,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+E25,E,context_only,sats,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+E25,E,context_only,viva-leisure,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+E26,E,not_scored,smartfit,2025,8,,nota not_available: RS25 (p.42 lida) Reutilizacao de agua nao mencionada.,NA
+E26,E,not_scored,basic-fit,2025,8,,nota not_available: AR25 (AR2025 p76 (ESRS datapoints list: E3 items marked Not materi) Water and marine resources (E3) assessed as not material in the DMA; ESRS index p76 read.,NA
+E26,E,not_scored,planet-fitness,2024,1,só extraído (IA),ESG24 p.26 (só extraído (IA)); perímetro parcial,VAL
+E26,E,not_scored,the-gym-group,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+E26,E,not_scored,sats,2025,8,,índice ESRS AR25 p.72: água/recursos marinhos NM; seção ambiental pp.50-54 sem reúso,NONE
+E26,E,not_scored,viva-leisure,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+E27,E,materiality_input,smartfit,2025,1,só extraído (IA),RS25 p.42 (só extraído (IA)),VAL
+E27,E,materiality_input,basic-fit,2025,4,,"água não material na DMA (AR25 p.35), mas estresse hídrico aparece na análise de cenários (p.41); geoespacial: endereços das unidades (sites das empresas) × WRI Aqueduct 4.0 / ThinkHazard / Copernicus; a confirmar pelo research e geospatial-climate",NA
+E27,E,materiality_input,planet-fitness,2024,4,,CRS e ESG24 sem % de unidades; geoespacial: endereços das unidades (sites das empresas) × WRI Aqueduct 4.0 / ThinkHazard / Copernicus; a confirmar pelo research e geospatial-climate,NA
+E27,E,materiality_input,the-gym-group,2025,4,,AR25 pp.20-22 qualitativo; geoespacial: endereços das unidades (sites das empresas) × WRI Aqueduct 4.0 / ThinkHazard / Copernicus; a confirmar pelo research e geospatial-climate,NA
+E27,E,materiality_input,sats,2025,4,,AR25 p.49 cita escassez hídrica qualitativamente; geoespacial: endereços das unidades (sites das empresas) × WRI Aqueduct 4.0 / ThinkHazard / Copernicus; a confirmar pelo research e geospatial-climate,NONE
+E27,E,materiality_input,viva-leisure,2025,4,,geoespacial: endereços das unidades (sites das empresas) × WRI Aqueduct 4.0 / ThinkHazard / Copernicus; a confirmar pelo research e geospatial-climate,NONE
+E28,E,context_only,smartfit,2025,8,,nota not_available: RS25 (p.42 lida) Planos de gestao hidrica por unidade nao quantificados; empresa declara nao captar em area de estresse hidrico.,NA
+E28,E,context_only,basic-fit,2025,8,,nota not_available: AR25 (AR2025 p76 (ESRS datapoints list: E3 items marked Not materi) Water and marine resources (E3) assessed as not material in the DMA; ESRS index p76 read.,NA
+E28,E,context_only,planet-fitness,2025,8,,nota not_available: ESG25-Summary (2025 ESG Summary (read in full): pp.1-3 incl. endnotes) No water-management-plan coverage is published (water management is a highest-priority material topic in the 2025 summary but no coverage me,NA
+E28,E,context_only,the-gym-group,2025,8,,"busca textual sem plano de gestão hídrica (ocorrência ""Water Stewardship"" é cargo, AR25 p.20)",NONE
+E28,E,context_only,sats,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+E28,E,context_only,viva-leisure,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+E29,E,context_only,smartfit,2025,8,,nota not_available: RS25 (RS25 p.37-38) Nenhum total de resíduos em toneladas publicado (ver E31). Nota anterior do lote gap permanece válida.,NA
+E29,E,context_only,basic-fit,2025,8,,"nota not_available: AR25 (AR2025 p35 and pp41-47) No waste tonnage published; waste appears only as Scope 3 category 5 (10,782 tCO2eq 2024; 18,440 tCO2eq 2025), estimated from Dutch collecti",NA
+E29,E,context_only,planet-fitness,2025,1,só extraído (IA),ESG25 p.49 (só extraído (IA)),VAL
+E29,E,context_only,the-gym-group,2025,1,verificado,AR25 p.20 (verificado),VAL
+E29,E,context_only,sats,2025,8,,"nota not_available: AR25 (AR2025 pp50-54) Circular economy sub-section read (equipment repair, paper reduction, recyclable bottles, digital tickets); no waste tonnage. Only waste-rel",NA
+E29,E,context_only,viva-leisure,2025,8,,"nota not_available: AR25 (Full text searched: Chair and CEO letters, Directors report,) Searched emission, carbon, greenhouse, solar, renewable, kWh, waste, recycl, injur, accident, lost time, safety, climate, ESG, sustainab. On",NA
+E30,E,pillar_score,smartfit,2025,8,,nota not_available: ?  ausente,NA
+E30,E,pillar_score,basic-fit,2025,8,,nota not_available: ?  ausente,NA
+E30,E,pillar_score,planet-fitness,2025,8,,"publicado 14.523 ""tons"" (ESG25 p.49), massa contratada para coleta e unidade ambígua; notas 11-12 (p.55) não esclarecem; só a empresa pode resolver",EXCL
+E30,E,pillar_score,the-gym-group,2025,1,verificado,"linha ""use"" harmonizada v0.6; AR25 p.20 ; 13 (verificado)",USE
+E30,E,pillar_score,sats,2025,8,,nota not_available: ?  ausente,NA
+E30,E,pillar_score,viva-leisure,2025,8,,nota not_available: ?  ausente,NA
+E31,E,pillar_score,smartfit,2025,8,,nota not_available: ?  ausente,NA
+E31,E,pillar_score,basic-fit,2025,8,,nota not_available: ?  ausente,NA
+E31,E,pillar_score,planet-fitness,2025,8,,"mesma limitação de E30 (massas contratadas, não pesadas, ESG25 p.49)",EXCL
+E31,E,pillar_score,the-gym-group,2025,1,verificado,"linha ""use"" harmonizada v0.6; AR25 p.20 (verificado)",USE
+E31,E,pillar_score,sats,2025,8,,nota not_available: ?  ausente,NA
+E31,E,pillar_score,viva-leisure,2025,8,,nota not_available: ?  ausente,NA
+E32,E,context_only,smartfit,2025,8,,"nota not_available: RS25 (p.38 (Economia circular e gestao de residuos) lida) O relatorio descreve projetos e pesos pontuais (uniformes 8,34 t; equipamentos 0,83 t) mas nao publica % a aterro.",NA
+E32,E,context_only,basic-fit,2025,8,,"E5-5 marcado não material (AR25 pp.46-47, p.77)",NA
+E32,E,context_only,planet-fitness,2025,6,,"11.485 ÷ 14.523 tons = 79,1% (ESG25 p.49); herda a limitação de massa contratada",IND
+E32,E,context_only,the-gym-group,2025,1,só extraído (IA),AR25 p.20 (só extraído (IA)),VAL
+E32,E,context_only,sats,2025,8,,AR25 pp.50-54 sem tonelagem de resíduos,NONE
+E32,E,context_only,viva-leisure,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+E33,E,risk_panel,smartfit,2025,1,só extraído (IA),"linha ""use"" harmonizada v0.6; RS25 p.38 (só extraído (IA))",USE
+E33,E,risk_panel,basic-fit,2025,8,,"nota not_available: AR25 (AR2025 pp46-47, p77 (E5-5 non-recycled and hazardous waste: ) Waste outflow metrics (E5-5) marked not material; resource inflows (equipment weight) disclosed instead; pp46-47 read.",NA
+E33,E,risk_panel,planet-fitness,2025,8,,"nota not_available: ESG25 (ESG Report 2025 (lido por inteiro, 55 p.): Social pp.8-23, E) Resíduos perigosos não publicados.",NA
+E33,E,risk_panel,the-gym-group,2025,8,,busca textual sem ocorrência,NONE
+E33,E,risk_panel,sats,2025,8,,índice ESRS AR25 p.72: resíduos perigosos NM,NONE
+E33,E,risk_panel,viva-leisure,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+E34,E,pillar_score,smartfit,2025,7,,"PX-E34-REVLOGMASS: uniformes 8,34 t e equipamentos 0,83 t (RS25 p.38), sem total descartado",EXCL
+E34,E,pillar_score,basic-fit,2025,8,,"AR25 p.46: só peso de equipamento adquirido (2,90 t/clube) e ""smart refurbishment"" sem meta nem %",IND
+E34,E,pillar_score,planet-fitness,2025,1,só extraído (IA),"linha ""use"" harmonizada v0.6; ESG25 p.49 (só extraído (IA))",USE
+E34,E,pillar_score,the-gym-group,2025,8,,"busca em AR25/SR25/GRI25 sem % de reúso (só capex de reposição, AR25 p.73)",UI
+E34,E,pillar_score,sats,2025,8,,"AR25 p.52: vida útil estendida por reparos, sem %",IND
+E34,E,pillar_score,viva-leisure,2025,8,,nota not_available: ?  ausente,NA
+E35,E,not_scored,smartfit,2025,1,só extraído (IA),DFP25 p.99 (só extraído (IA)),VAL
+E35,E,not_scored,basic-fit,2025,1,só extraído (IA),AR25 p.49 (só extraído (IA)),VAL
+E35,E,not_scored,planet-fitness,2025,3,,"10K25 nota de imobilizado (vida útil de equipamentos), não extraída",NA
+E35,E,not_scored,the-gym-group,2025,3,,"AR25 notas contábeis: vida útil do imobilizado (equipamentos), não extraída",NONE
+E35,E,not_scored,sats,2025,3,,AR25 notas: vida útil contábil do imobilizado (pp.50-54 sem dado ambiental),NA
+E35,E,not_scored,viva-leisure,2025,3,,"AR25 pp.31-32 política de depreciação, não extraída",NONE
+E36,E,context_only,smartfit,2025,8,,"nota not_available: RS25 (p.38 (Economia circular e gestao de residuos) lida) O relatorio descreve projetos e pesos pontuais (uniformes 8,34 t; equipamentos 0,83 t) mas nao publica cobertura de gestao de residuos.",NA
+E36,E,context_only,basic-fit,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+E36,E,context_only,planet-fitness,2025,3,,"ESG25 p.30 ""Corporate club waste management practices"" (qualitativo; cobertura % não confirmada)",NONE
+E36,E,context_only,the-gym-group,2025,3,,"AR25 p.20 / SR25 p.5 linha ""Waste Management"" (amostrado; é emissão de Escopo 3, não cobertura): verificar",NONE
+E36,E,context_only,sats,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+E36,E,context_only,viva-leisure,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+E37,E,context_only,smartfit,2025,1,só extraído (IA),RS25 p.63 (só extraído (IA)),VAL
+E37,E,context_only,basic-fit,2025,8,,"nota not_available: AR25 (AR2025 pp63,72) No supplier environmental assessment coverage; procurement policy still being professionalised.",NA
+E37,E,context_only,planet-fitness,2025,2,,"observação em Silver é % do gasto em materiais com atributo ambiental (ESG25 p.49), não cobertura de avaliação de fornecedores: reclassificar como contexto",VAL
+E37,E,context_only,the-gym-group,2025,7,,"PX-E37-SBTSPEND: 27,0% do gasto com fornecedores com SBT (AR25 p.17)",VAL
+E37,E,context_only,sats,2025,3,,AR25 pp.50 e 69: avaliação de fornecedores citada qualitativamente (indício),NONE
+E37,E,context_only,viva-leisure,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+E38,E,materiality_input,smartfit,2025,4,,RS25 e FRE26 sem % de unidades expostas; geoespacial: endereços das unidades (sites das empresas) × WRI Aqueduct 4.0 / ThinkHazard / Copernicus; a confirmar pelo research e geospatial-climate,NA
+E38,E,materiality_input,basic-fit,2025,4,,"AR25 p.41: perigos físicos por horizonte, sem % de clubes; geoespacial: endereços das unidades (sites das empresas) × WRI Aqueduct 4.0 / ThinkHazard / Copernicus; a confirmar pelo research e geospatial-climate",VAL
+E38,E,materiality_input,planet-fitness,2024,4,,"CRS pp.4-6: impactos modelados em US$, sem % de clubes; geoespacial: endereços das unidades (sites das empresas) × WRI Aqueduct 4.0 / ThinkHazard / Copernicus; a confirmar pelo research e geospatial-climate",IND
+E38,E,materiality_input,the-gym-group,2025,3,,"SR25 p.7: ""Flood exposure is assessed"", sudeste da Inglaterra mais exposto (indício; % não confirmado); alternativa geoespacial: endereços das unidades (sites das empresas) × WRI Aqueduct 4.0 / ThinkHazard / Copernicus; a confirmar pelo research e geospatial-climate",POT
+E38,E,materiality_input,sats,2025,4,,AR25 pp.49-51 qualitativo; geoespacial: endereços das unidades (sites das empresas) × WRI Aqueduct 4.0 / ThinkHazard / Copernicus; a confirmar pelo research e geospatial-climate,NA
+E38,E,materiality_input,viva-leisure,2025,4,,geoespacial: endereços das unidades (sites das empresas) × WRI Aqueduct 4.0 / ThinkHazard / Copernicus; a confirmar pelo research e geospatial-climate,POT
+E39,E,risk_panel,smartfit,2025,4,,"registros públicos de fiscalização ambiental (IBAMA autos de infração dados abertos, CETESB; evento de 2021 já em _controversies); a confirmar pelo research; expectativa baixa",UI_note
+E39,E,risk_panel,basic-fit,2025,4,,registros públicos de fiscalização ambiental (autoridades ambientais NL/BE/FR/ES); a confirmar pelo research; expectativa baixa,UI_note
+E39,E,risk_panel,planet-fitness,2025,4,,registros públicos de fiscalização ambiental (EPA ECHO); a confirmar pelo research; expectativa baixa,NA
+E39,E,risk_panel,the-gym-group,2025,4,,registros públicos de fiscalização ambiental (Environment Agency public register); a confirmar pelo research; expectativa baixa,NONE
+E39,E,risk_panel,sats,2025,4,,registros públicos de fiscalização ambiental (Miljødirektoratet); a confirmar pelo research; expectativa baixa,NONE
+E39,E,risk_panel,viva-leisure,2025,4,,registros públicos de fiscalização ambiental (EPAs estaduais AU); a confirmar pelo research; expectativa baixa,NA
+E40,E,context_only,smartfit,2025,8,,"nota not_available: RS25 (Relatorio de Sustentabilidade 2025, secao Ambiental (pp. 36-) Investimentos em resiliencia nao divulgados.",NA
+E40,E,context_only,basic-fit,2025,8,,AR25 pp.39-41: análise de risco físico sem valor de investimento,UI_note
+E40,E,context_only,planet-fitness,2024,8,,CRS pp.5-6: investimentos descritos sem valores,POT
+E40,E,context_only,the-gym-group,2025,3,,"AR25 p.22 / SR25 p.7 ""potential spend"" em resiliência a enchentes (indício)",NONE
+E40,E,context_only,sats,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+E40,E,context_only,viva-leisure,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+S01,S,context_only,smartfit,2025,1,só extraído (IA),RS25 p.46 (só extraído (IA)); perímetro parcial,VAL
+S01,S,context_only,basic-fit,2025,1,só extraído (IA),AR25 p.167 (só extraído (IA)),VAL
+S01,S,context_only,planet-fitness,2025,1,só extraído (IA),ESG25 p.40 (só extraído (IA)),VAL
+S01,S,context_only,the-gym-group,2025,1,só extraído (IA),AR25 p.61 (só extraído (IA)),VAL
+S01,S,context_only,sats,2025,1,só extraído (IA),AR25 p.61 (só extraído (IA)),VAL
+S01,S,context_only,viva-leisure,2025,1,só extraído (IA),AR25 p.10 (só extraído (IA)),VAL
+S02,S,pillar_score,smartfit,2025,1,verificado,"linha ""use"" harmonizada v0.6; FRE26 p.301 (verificado)",USE
+S02,S,pillar_score,basic-fit,2025,1,verificado,"linha ""use"" harmonizada v0.6; AR25 p.58 (verificado)",USE
+S02,S,pillar_score,planet-fitness,2025,8,,ESG25 (lido por inteiro) e 10K25 Item 1 Human Capital sem taxa de turnover,POT
+S02,S,pillar_score,the-gym-group,2025,8,,GRI25 p.8 (GRI 401-1) só contratações (954); AR25/SR25 sem desligamentos,IND
+S02,S,pillar_score,sats,2025,2,,"23,33% em Silver (AR25 p.62, Note S1.1); fora por definição não declarada e efeito pontual de qualidade de dado: SATS reporta sob ESRS (S1-6 define saídas ÷ média de empregados) — decisão do architect sobre presumir a definição ESRS",EXCL
+S02,S,pillar_score,viva-leisure,2025,8,,AR25 sem turnover; WGEA traz só pedidos de demissão (ver S03),NA
+S03,S,context_only,smartfit,2025,8,,"nota not_available: RS25 (RS25 p.48-49) Tabelas de contratações/desligamentos e texto lidos nos RS e nos FRE (10.1): só o total de desligamentos, sem motivo (pedido de demissão × d",NA
+S03,S,context_only,basic-fit,2025,8,,nota not_available: AR25 (AR2025 p58) Voluntary vs involuntary split not published; only total departures.,NA
+S03,S,context_only,planet-fitness,2025,8,,10K25 Item 1 e ESG25 sem turnover voluntário,POT
+S03,S,context_only,the-gym-group,2025,8,,"nota not_available: GRI25 (GRI 401-1 (index p8)) GRI 401-1 gives hires (954) and hire rates only, no leavers.",NA
+S03,S,context_only,sats,2025,8,,nota not_available: AR25 (AR2025 p62) Only total employee turnover (or none in 2023); no voluntary split.,NA
+S03,S,context_only,viva-leisure,2025,3,,"WGEA Employee Data Tables 2026, Tabela 3 Q5 ""voluntarily resigned"" por gênero/categoria ÷ 2.256 empregados (p.1); período WGEA 2025-26 a confirmar (provável abr/2025–mar/2026)",NA
+S04,S,context_only,smartfit,2025,8,,"nota not_available: RS25 (Relatorio de Sustentabilidade 2025, secao Social (pp. 44-64)) Absenteismo nao divulgado.",NA
+S04,S,context_only,basic-fit,2025,8,,nota not_available: AR25 (AR2025 pp55-62) Own-workforce sections read; no absenteeism or sick-leave rate published.,NA
+S04,S,context_only,planet-fitness,2025,8,,nota not_available: ESG25-Summary (2025 ESG Summary (read in full): pp.1-3 incl. endnotes) Absenteeism rate is not published.,NA
+S04,S,context_only,the-gym-group,2025,8,,busca textual sem taxa de absenteísmo,NONE
+S04,S,context_only,sats,2025,7,,"PX-S04-SICKLEAVE: licença médica 5,3% (AR25 p.61); absenteísmo não publicado",VAL
+S04,S,context_only,viva-leisure,2025,8,,busca textual nos documentos armazenados de 2025: só ocorrências irrelevantes (políticas/termos genéricos),NONE
+S05,S,not_scored,smartfit,2025,8,,"nota not_available: RS25 (Relatorio de Sustentabilidade 2025, secao Social (pp. 44-64)) Remuneracao media de empregados nao divulgada; empresa nao divulga a proporcao da remuneracao total anual (p.69).",NA
+S05,S,not_scored,basic-fit,2025,6,,"AR25 p.61: CEO pay ratio publicado → remuneração mediana = remuneração do CEO (relatório de remuneração) ÷ razão; mediana, não média",NA
+S05,S,not_scored,planet-fitness,2025,3,,"PRX26 p.62: remuneração anual total do empregado mediano (CEO pay ratio 422:1) — mediana, não média",NA
+S05,S,not_scored,the-gym-group,2025,3,,"AR25 p.45: tabela de CEO pay ratio com remuneração do empregado no 25º, 50º e 75º percentis — mediana, não média",NONE
+S05,S,not_scored,sats,2025,8,,AR25 p.62 Note S1.3: só razão salarial mulheres/homens; sem remuneração média,NONE
+S05,S,not_scored,viva-leisure,2025,8,,WGEA-R p.6 só perguntas sobre análise de pay gap; AR25 sem remuneração média de empregados,NONE
+S06,S,pillar_score,smartfit,2025,4,,"RS25 p.51 só razões por categoria; candidato: Relatório de Transparência Salarial (Lei 14.611/2023, MTE, semestral, por CNPJ com 100+ empregados), razão agregada mulheres/homens no Brasil; a confirmar pelo research",EXCL
+S06,S,pillar_score,basic-fit,2025,1,verificado,"linha ""use"" harmonizada v0.6; AR25 p.61 (verificado)",USE
+S06,S,pillar_score,planet-fitness,2025,8,,ESG25 p.19: só declaração de ausência de gap estatisticamente significativo; sem obrigação legal de publicação nos EUA,EXCL
+S06,S,pillar_score,the-gym-group,2025,1,verificado,"linha ""use"" harmonizada v0.6; UK GPG Service p.? (verificado); perímetro parcial",USE
+S06,S,pillar_score,sats,2025,7,,PX-S06-FMRATIO: razão salarial mulheres/homens por tipo de contrato (AR25 p.61); gap não ajustado marcado NM no índice ESRS (AR25 p.73),EXCL
+S06,S,pillar_score,viva-leisure,2025,4,,WGEA publica o gender pay gap por empregador (média e mediana da remuneração total; ciclo anual) — não está entre os documentos WGEA armazenados; a confirmar pelo research,NA
+S07,S,context_only,smartfit,2025,1,só extraído (IA),FRE26 p.299 (só extraído (IA)); perímetro parcial,VAL
+S07,S,context_only,basic-fit,2025,1,só extraído (IA),AR25 p.55 (só extraído (IA)); perímetro parcial,VAL
+S07,S,context_only,planet-fitness,2025,1,só extraído (IA),ESG25 p.43 (só extraído (IA)),VAL
+S07,S,context_only,the-gym-group,2025,3,,"GRI25 p.2 (GRI 2-7): 646 mulheres de 2.003 empregados = 32,3% (amostrado; valor em Silver é só de cargos de gestão)",VAL
+S07,S,context_only,sats,2025,1,só extraído (IA),AR25 p.61 (só extraído (IA)),VAL
+S07,S,context_only,viva-leisure,2025,1,só extraído (IA),CGS25 p.5 (só extraído (IA)),VAL
+S08,S,pillar_score,smartfit,2025,1,verificado,"linha ""use"" harmonizada v0.6; RS25 p.54 (verificado); perímetro parcial",USE
+S08,S,pillar_score,basic-fit,2025,1,verificado,"linha ""use"" harmonizada v0.6; AR25 p.58 (verificado); perímetro parcial",USE
+S08,S,pillar_score,planet-fitness,2025,2,,4 executive officers (PRX26) com gênero deduzido de tratamento: fora por V-2/R-7; ESG25 p.43 traz % mulheres em manager+ (recorte amplo) — decisão de nível de liderança,EXCL
+S08,S,pillar_score,the-gym-group,2025,1,verificado,"linha ""use"" harmonizada v0.6; AR25 p.17 (verificado); perímetro parcial",USE
+S08,S,pillar_score,sats,2025,1,verificado,"linha ""use"" harmonizada v0.6; AR25 p.61 (verificado); perímetro parcial",USE
+S08,S,pillar_score,viva-leisure,2025,1,verificado,"linha ""use"" harmonizada v0.6; CGS25 p.5 (verificado); perímetro parcial",USE
+S09,S,not_scored,smartfit,2025,1,"reportado (dado estruturado), não verificado","CVM-FRE dados abertos p.? (reportado (dado estruturado), não verificado); perímetro parcial",VAL
+S09,S,not_scored,basic-fit,2025,6,,"AR25 pp.58-59, 108: gênero da alta gestão e distribuição etária publicados → índice composto (fórmula a definir)",IND
+S09,S,not_scored,planet-fitness,2025,1,só extraído (IA),ESG25 p.44 (só extraído (IA)),VAL
+S09,S,not_scored,the-gym-group,2025,1,só extraído (IA),AR25 p.17 (só extraído (IA)); perímetro parcial,VAL
+S09,S,not_scored,sats,2025,8,,AR25 p.59: política de diversidade sem métrica de liderança além de gênero,NONE
+S09,S,not_scored,viva-leisure,2025,8,,CGS25 p.4: política; sem métrica,NONE
+S10,S,context_only,smartfit,2025,1,só extraído (IA),RS25 p.52 (só extraído (IA)); perímetro parcial,VAL
+S10,S,context_only,basic-fit,2025,1,só extraído (IA),AR25 p.60 (só extraído (IA)),VAL
+S10,S,context_only,planet-fitness,2025,8,,"ESG25: só usuários e cursos da PFU, sem horas por empregado",NA
+S10,S,context_only,the-gym-group,2025,1,só extraído (IA),GRI25 p.15 (só extraído (IA)); perímetro parcial,VAL
+S10,S,context_only,sats,2025,1,só extraído (IA),AR25 p.62 (só extraído (IA)),VAL
+S10,S,context_only,viva-leisure,2025,8,,AR25 sem horas de treinamento,NA
+S11,S,context_only,smartfit,2025,8,,nota not_available: RS25 (pp.51-52 lidas) Investimento em treinamento (moeda) nao divulgado.,NA
+S11,S,context_only,basic-fit,2025,8,,"nota not_available: AR25 (AR2025 p60) AR2025 Our people (S1) pp54-62 read; training hours only, no spend.",NA
+S11,S,context_only,planet-fitness,2025,8,,"nota not_available: ESG25-Summary (2025 ESG Summary (read in full): pp.1-3 incl. endnotes) Training investment (currency per FTE) is not published; only the tuition-reimbursement program (up to $5,250/yr from 2025) is described.",NA
+S11,S,context_only,the-gym-group,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+S11,S,context_only,sats,2025,8,,busca textual nos documentos armazenados de 2025: só ocorrências irrelevantes (políticas/termos genéricos),NONE
+S11,S,context_only,viva-leisure,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+S12,S,context_only,smartfit,2025,1,só extraído (IA),RS25 p.52 (só extraído (IA)); perímetro parcial,VAL
+S12,S,context_only,basic-fit,2025,1,só extraído (IA),AR25 p.60 (só extraído (IA)),VAL
+S12,S,context_only,planet-fitness,2025,8,,"nota not_available: ESG25 (ESG Report 2025 (lido por inteiro, 55 p.): Social pp.8-23, E) Cobertura de avaliações de desempenho: descrição qualitativa para o CSC (avaliações anual e intermediária), sem % de cobertura.",NA
+S12,S,context_only,the-gym-group,2025,1,só extraído (IA),GRI25 p.15 (só extraído (IA)); perímetro parcial,VAL
+S12,S,context_only,sats,2025,1,só extraído (IA),AR25 p.60 (só extraído (IA)),VAL
+S12,S,context_only,viva-leisure,2025,8,,busca textual sem cobertura de avaliação,NONE
+S13,S,not_scored,smartfit,2025,8,,"nota not_available: RS25 (Relatorio de Sustentabilidade 2025, secao Social (pp. 44-64)) Taxa de promocoes internas nao divulgada (so mobilidade qualitativa).",NA
+S13,S,not_scored,basic-fit,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+S13,S,not_scored,planet-fitness,2025,8,,nota not_available: ESG25-Summary (2025 ESG Summary (read in full): pp.1-3 incl. endnotes) Internal promotion rate is not published (earlier reports cite only YoY % changes in women promoted at HQ).,NA
+S13,S,not_scored,the-gym-group,2025,1,só extraído (IA),AR25 p.17 (só extraído (IA)); perímetro parcial,VAL
+S13,S,not_scored,sats,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+S13,S,not_scored,viva-leisure,2025,3,,"WGEA Employee Data Tables 2026, Tabela 3 Q1-Q2: promoções por gênero/categoria ÷ 2.256 empregados",NONE
+S14,S,context_only,smartfit,2025,8,,FRE26 10.3 pp.303-305 e RS25 p.50: benefícios descritos sem % de cobertura,POT
+S14,S,context_only,basic-fit,2025,8,,"AR25 seção S1 sem cobertura de benefícios (nota: ""not located"")",UI_note
+S14,S,context_only,planet-fitness,2025,1,só extraído (IA),ESG25 p.42 (só extraído (IA)),VAL
+S14,S,context_only,the-gym-group,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+S14,S,context_only,sats,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+S14,S,context_only,viva-leisure,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+S15,S,risk_panel,smartfit,2025,1,verificado,"linha ""use"" harmonizada v0.6; RS25 p.57 (verificado); perímetro parcial",USE
+S15,S,risk_panel,basic-fit,2025,1,verificado,"linha ""use"" harmonizada v0.6; AR25 p.62 (verificado)",USE
+S15,S,risk_panel,planet-fitness,2025,8,,"10K25 Item 1 Human Capital, Health & Safety: sem contagem de fatalidades; ESG25 p.45 sem fatalidade de empregados",POT
+S15,S,risk_panel,the-gym-group,2025,1,verificado,"linha ""use"" harmonizada v0.6; GRI25 p.12 (verificado)",USE
+S15,S,risk_panel,sats,2025,8,,índice ESRS AR25 p.73: S1-14 NM,NA
+S15,S,risk_panel,viva-leisure,2025,8,,"nota not_available: AR25 (Full text searched: Chair and CEO letters, Directors report,) Searched emission, carbon, greenhouse, solar, renewable, kWh, waste, recycl, injur, accident, lost time, safety, climate, ESG, sustainab. On",NA
+S16,S,context_only,smartfit,2025,8,,"nota not_available: RS25 (RS25 p.57) Tabela GRI 403-9 lida: óbitos, consequência grave, comunicação obrigatória, horas; sem acidentes com afastamento. O 0,04 de 2025 também é co",NA
+S16,S,context_only,basic-fit,2025,8,,"nota not_available: AR25 (AR2025 pp55-62) No lost-time injury frequency; only the rate of all recorded work-related accidents per million hours (existing S17: 50.24 in 2024, 48.47 in",NA
+S16,S,context_only,planet-fitness,2025,8,,10K25 e ESG25 p.45: só taxa de incidentes por 200.000 h (S17),POT
+S16,S,context_only,the-gym-group,2025,8,,"nota not_available: GRI25 (GRI 403-9 (GRI index 2025 p12-13) / ARA H&S sections) GRI index 2025 states hours worked are not tracked; rates are per 10,000 employees. No LTIFR or lost-day count found.",NA
+S16,S,context_only,sats,2025,8,,"nota not_available: AR25 (AR2025 p73 ESRS index) S1-14 fatalities/accidents/days lost marked NM (not material). No fatality, accident or lost-day figure in the report.",NA
+S16,S,context_only,viva-leisure,2025,8,,"nota not_available: AR25 (Full text searched: Chair and CEO letters, Directors report,) Searched emission, carbon, greenhouse, solar, renewable, kWh, waste, recycl, injur, accident, lost time, safety, climate, ESG, sustainab. On",NA
+S17,S,pillar_score,smartfit,2025,7,,"PX-S17-REPORT1M: 1,83 acidentes de comunicação obrigatória por milhão de horas (143 ÷ 78.239.993 h, RS25 p.57)",EXCL
+S17,S,pillar_score,basic-fit,2025,7,,"PX-S17-ALLACC1M: 48,47 acidentes (todos) por milhão de horas (AR25 p.62)",EXCL
+S17,S,pillar_score,planet-fitness,2025,1,"calculado, não verificado","linha ""use"" harmonizada v0.6; ESG25 p.45 (calculado, não verificado)",USE
+S17,S,pillar_score,the-gym-group,2025,7,,PX-S17-PER1000EMP: 0 casos registráveis por 1.000 empregados (SASB25 p.1; GRI25 p.12-13); horas não acompanhadas,EXCL
+S17,S,pillar_score,sats,2025,8,,índice ESRS AR25 p.73: S1-14 NM; nenhum acidente publicado,NA
+S17,S,pillar_score,viva-leisure,2025,8,,nota not_available: ?  ausente,NA
+S18,S,pillar_score,smartfit,2025,8,,nota not_available: ?  ausente,NA
+S18,S,pillar_score,basic-fit,2025,8,,nota not_available: ?  ausente,NA
+S18,S,pillar_score,planet-fitness,2025,8,,nota not_available: ?  ausente,NA
+S18,S,pillar_score,the-gym-group,2025,8,,nota not_available: ?  ausente,NA
+S18,S,pillar_score,sats,2025,8,,índice ESRS AR25 p.73: dias perdidos NM,NA
+S18,S,pillar_score,viva-leisure,2025,8,,nota not_available: ?  ausente,NA
+S19,S,context_only,smartfit,2025,8,,"nota not_available: RS25 (p.57 lida) Declara treinamentos de SST para todos os colaboradores, sem percentual.",NA
+S19,S,context_only,basic-fit,2025,8,,"nota not_available: AR25 (AR2025 pp62,67) Safety training given but coverage % not published (100% covered by H&S management system).",NA
+S19,S,context_only,planet-fitness,2025,1,só extraído (IA),ESG25-Summary p.2 (só extraído (IA)),VAL
+S19,S,context_only,the-gym-group,2025,3,,GRI25 p.11 (GRI 403-5) treinamento de SST (amostrado; % não confirmado),NONE
+S19,S,context_only,sats,2025,3,,AR25 p.18: treinamento de primeiros socorros para equipes (qualitativo),NONE
+S19,S,context_only,viva-leisure,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+S20,S,context_only,smartfit,2025,8,,nota not_available: RS25 (pp.63-64 lidas) Auditorias trabalhistas em fornecedores nao quantificadas (monitoramento por denuncias e reputacao).,NA
+S20,S,context_only,basic-fit,2025,8,,"nota not_available: AR25 (AR2025 p63) Company states it has not yet established dedicated processes, metrics or targets for supply-chain workers.",NA
+S20,S,context_only,planet-fitness,2025,8,,"nota not_available: ESG25-Summary (2025 ESG Summary (read in full): pp.1-3 incl. endnotes) No supplier labor audits (% of high-risk suppliers, findings) are published; only the Global Vendor Code of Conduct and Human Rights Policy",NA
+S20,S,context_only,the-gym-group,2025,4,,Modern Slavery Act Statement da TGG (site; UK MSA) — auditorias em fornecedores; a confirmar pelo research,NONE
+S20,S,context_only,sats,2025,4,,declaração da Åpenhetsloven (Lei de Transparência norueguesa) citada em AR25 p.56; a confirmar pelo research,NONE
+S20,S,context_only,viva-leisure,2025,4,,Modern Slavery Statement (registro público do Modern Slavery Act australiano); política citada em CGS25 p.2; a confirmar pelo research,NONE
+S21,S,risk_panel,smartfit,2025,2,,"26 ocorrências e 13 processos (RS25 p.73) com perímetros divergentes; evento smartfit-2025-003 (TJSP, discriminação) em _controversies ainda não associado à célula",EXCL
+S21,S,risk_panel,basic-fit,2025,1,verificado,"linha ""use"" harmonizada v0.6; AR25 p.62 (verificado)",USE
+S21,S,risk_panel,planet-fitness,2025,4,,EEOC litigation / decisões judiciais; a confirmar pelo research,NA
+S21,S,risk_panel,the-gym-group,2025,4,,UK Employment Tribunal decisions (gov.uk); a confirmar pelo research,NONE
+S21,S,risk_panel,sats,2025,1,verificado,"linha ""use"" harmonizada v0.6; AR25 p.57 (verificado)",USE
+S21,S,risk_panel,viva-leisure,2025,8,,busca textual: só políticas (CGS25 p.4; WGEA-R pp.13-14),NONE
+S22,S,risk_panel,smartfit,2025,1,só extraído (IA),"linha ""use"" harmonizada v0.6; FRE26 p.176 (só extraído (IA))",USE
+S22,S,risk_panel,basic-fit,2025,8,,"AR25 pp.62, 70-71: sem contagem de reclamações trabalhistas",NA
+S22,S,risk_panel,planet-fitness,2025,4,,NLRB case search / EEOC; a confirmar pelo research,NA
+S22,S,risk_panel,the-gym-group,2025,3,,"GRI25 p.4: 1 relato de whistleblowing sobre ""HR grievances"" em dez/2025 (amostrado)",NONE
+S22,S,risk_panel,sats,2025,1,só extraído (IA),"linha ""use"" harmonizada v0.6; AR25 p.62 (só extraído (IA))",USE
+S22,S,risk_panel,viva-leisure,2025,4,,Fair Work Commission (decisões publicadas); a confirmar pelo research,NONE
+S23,S,context_only,smartfit,2025,1,só extraído (IA),RS25 p.72 (só extraído (IA)),VAL
+S23,S,context_only,basic-fit,2025,1,só extraído (IA),AR25 p.62 (só extraído (IA)),VAL
+S23,S,context_only,planet-fitness,2025,1,só extraído (IA),ESG25-Summary p.2 (só extraído (IA)); perímetro parcial,VAL
+S23,S,context_only,the-gym-group,2025,3,,"AR25 pp.32, 37: arranjos de whistleblowing revisados pelo Comitê de Auditoria (qualitativo)",NONE
+S23,S,context_only,sats,2025,3,,"AR25 pp.62, 65-66: processo de whistleblowing descrito; 228 reclamações por canais (registrado em S22); cobertura % não publicada",IND
+S23,S,context_only,viva-leisure,2025,3,,"CGS25 pp.2, 9: Whistleblower Policy (qualitativo)",NONE
+S24,S,context_only,smartfit,2025,1,só extraído (IA),RS25 p.72 (só extraído (IA)); perímetro parcial,VAL
+S24,S,context_only,basic-fit,2025,8,,nota not_available: AR25 (AR2025 pp70-71) Speak-Up policy described (AR2025 pp70-71); share of reports resolved not published.,NA
+S24,S,context_only,planet-fitness,2025,8,,nota not_available: ESG25-Summary (2025 ESG Summary (read in full): pp.1-3 incl. endnotes) No % of reports resolved is published for the PF Integrity Line or Listen360.,NA
+S24,S,context_only,the-gym-group,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+S24,S,context_only,sats,2025,8,,"nota not_available: AR25 (AR2025 pp62,65) Whistleblowing process described (pp65-66); resolution rate not published. NOTE: narrative still says ""In 2024 ... 186 reports"" while the ta",NA
+S24,S,context_only,viva-leisure,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+S25,S,context_only,smartfit,2025,1,só extraído (IA),REL4T25 p.2 (só extraído (IA)),VAL
+S25,S,context_only,basic-fit,2025,1,só extraído (IA),AR25 p.63 (só extraído (IA)),VAL
+S25,S,context_only,planet-fitness,2025,1,só extraído (IA),10K25 p.? (só extraído (IA)),VAL
+S25,S,context_only,the-gym-group,2025,1,verificado,AR25 p.13 (verificado),VAL
+S25,S,context_only,sats,2025,1,só extraído (IA),AR25 p.8 (só extraído (IA)),VAL
+S25,S,context_only,viva-leisure,2025,1,só extraído (IA),AR25 p.14 (só extraído (IA)),VAL
+S26,S,context_only,smartfit,2025,1,só extraído (IA),REL4T25 p.11 (só extraído (IA)),VAL
+S26,S,context_only,basic-fit,2025,3,,"AR25 p.9: ""4.82 million memberships, a 13% increase"" (amostrado)",IND
+S26,S,context_only,planet-fitness,2025,6,,"S25 20,8 mi ÷ 19,7 mi − 1 (10K25; ESG24), sistema",IND
+S26,S,context_only,the-gym-group,2025,6,,S25 923k ÷ 891k − 1 (AR25 p.13),NONE
+S26,S,context_only,sats,2025,1,só extraído (IA),AR25 p.15 (só extraído (IA)),VAL
+S26,S,context_only,viva-leisure,2025,3,,"AR25 pp.9-10: ""Memberships increased to a record 620,902"" (crescimento citado; amostrado)",NONE
+S27,S,context_only,smartfit,2025,3,,REL4T25: tíquete médio por região (seção não extraída); RS25 p.34 cita +12%,POT
+S27,S,context_only,basic-fit,2025,6,,"receita de memberships ÷ média de memberships (AR25 Business and financial review, p.21)",UI_note
+S27,S,context_only,planet-fitness,2025,8,,"10K25 cita ""average monthly dues"" como métrica acompanhada, sem valor",NONE
+S27,S,context_only,the-gym-group,2025,3,,"AR25 p.12: ARPMM (receita média por membro por mês), +4% (amostrado)",NONE
+S27,S,context_only,sats,2025,1,só extraído (IA),AR25 p.13 (só extraído (IA)); perímetro parcial,VAL
+S27,S,context_only,viva-leisure,2025,6,,receita de memberships ÷ média de membros próprios (AR25 p.14); marca: rede mista próprias/franquias,NONE
+S28,S,context_only,smartfit,2025,4,,consumidor.gov.br (dados abertos por empresa) e Procons; eventos de 2025 (Procon-GO) em _controversies; a confirmar pelo research,NA
+S28,S,context_only,basic-fit,2025,8,,nota not_available: AR25 (AR2025 pp63-68) No complaints-per-thousand-members metric; complaints handling qualitative.,NA
+S28,S,context_only,planet-fitness,2025,4,,Better Business Bureau / procuradorias estaduais; a confirmar pelo research,NA
+S28,S,context_only,the-gym-group,2025,8,,"nota not_available: AR25 (Annual Report 2025 pp.4-6, 12, 24) No complaint counts found in the sections read.",NA
+S28,S,context_only,sats,2025,8,,nota not_available: AR25 (AR2025 pp63-65) Consumers section read; no complaints-per-thousand-members metric.,NA
+S28,S,context_only,viva-leisure,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+S29,S,context_only,smartfit,2025,8,,"nota not_available: RS25 (RS25 (busca por Reclame Aqui/SAC/reclamações)) RS lidos nas menções a SAC e Reclame Aqui: só prêmios e descrição de canais; sem volume de reclamações, base de clientes do perímetro nem ta",NA
+S29,S,context_only,basic-fit,2025,8,,nota not_available: AR25 (AR2025 p66) No resolution rate.,NA
+S29,S,context_only,planet-fitness,2025,8,,nota not_available: ESG25-Summary (2025 ESG Summary (read in full): pp.1-3 incl. endnotes) No complaint resolution rate is published.,NA
+S29,S,context_only,the-gym-group,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+S29,S,context_only,sats,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+S29,S,context_only,viva-leisure,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+S30,S,pillar_score,smartfit,2025,3,,NPS 73 (RS25 p.26; FRE26 p.29); FRE26 p.93 descreve pesquisa eletrônica diária com metodologia NPS — falta amostra; contradição: FRE26 dá 70 em dez/2024 × RS25 72,EXCL
+S30,S,pillar_score,basic-fit,2025,8,,"AR25: busca ""NPS/net promoter"" sem ocorrência",NA
+S30,S,pillar_score,planet-fitness,2025,8,,"ESG25 p.9: só ""NPS três vezes acima da média"" (Espanha), sem valor; Listen360 sem nota publicada",EXCL
+S30,S,pillar_score,the-gym-group,2025,8,,"AR25 p.2: 94% de notas 4-5 não é NPS; busca ""NPS/net promoter"" sem ocorrência",EXCL
+S30,S,pillar_score,sats,2025,8,,AR25: só eNPS de empregados (p.32); relatórios trimestrais Q3/Q4 2025 (FactSet) sem NPS de clientes,NA
+S30,S,pillar_score,viva-leisure,2025,8,,nota not_available: ?  ausente,NA
+S31,S,not_scored,smartfit,2025,8,,"nota not_available: RS25 (Relatorio de Sustentabilidade 2025, secao Social (pp. 44-64)) Acessibilidade fisica: apenas cursos de Libras; sem % de unidades conformes.",NA
+S31,S,not_scored,basic-fit,2025,8,,"nota not_available: AR25 (AR2025 pp37,67) Qualitative only (equipment and services tailored to disabled members, p37); no % of accessible clubs.",NA
+S31,S,not_scored,planet-fitness,2025,1,só extraído (IA),ESG25 p.10 (só extraído (IA)); perímetro parcial,VAL
+S31,S,not_scored,the-gym-group,2025,3,,AR25 p.5: acreditação de deficiência citada (indício; % não confirmado),NONE
+S31,S,not_scored,sats,2025,8,,nota not_available: AR25 (AR2025 pp63-65) No % of accessible clubs; accessibility described as product breadth (S4).,NA
+S31,S,not_scored,viva-leisure,2025,8,,busca textual nos documentos armazenados de 2025: só ocorrências irrelevantes (políticas/termos genéricos),NONE
+S32,S,not_scored,smartfit,2025,4,,mensalidade do plano de entrada (sites/relatórios) ÷ renda local (IBGE PNAD Contínua); a confirmar pelo research,IND
+S32,S,not_scored,basic-fit,2025,4,,mensalidade do plano de entrada (sites/relatórios) ÷ renda local (Eurostat); a confirmar pelo research,UI_note
+S32,S,not_scored,planet-fitness,2025,4,,mensalidade do plano de entrada (sites/relatórios) ÷ renda local (US Census ACS); a confirmar pelo research,NA
+S32,S,not_scored,the-gym-group,2025,4,,mensalidade do plano de entrada (sites/relatórios) ÷ renda local (ONS); a confirmar pelo research,NONE
+S32,S,not_scored,sats,2025,4,,mensalidade do plano de entrada (sites/relatórios) ÷ renda local (SSB/SCB/Statistics Finland/DST); a confirmar pelo research,NONE
+S32,S,not_scored,viva-leisure,2025,4,,mensalidade do plano de entrada (sites/relatórios) ÷ renda local (ABS); a confirmar pelo research,NONE
+S33,S,materiality_input,smartfit,2025,4,,"REL4T25 p.8 distribui por porte de cidade, não por renda; geoespacial: endereços das unidades (sites das empresas) × renda por setor censitário IBGE; a confirmar pelo research e geospatial-climate",POT
+S33,S,materiality_input,basic-fit,2025,4,,endereços dos clubes × renda regional Eurostat/INSEE/CBS; a confirmar pelo research,NONE
+S33,S,materiality_input,planet-fitness,2025,1,só extraído (IA),ESG25-Summary p.2 (só extraído (IA)); perímetro parcial,VAL
+S33,S,materiality_input,the-gym-group,2025,4,,endereços × Index of Multiple Deprivation (ONS); a confirmar pelo research,NONE
+S33,S,materiality_input,sats,2025,4,,endereços × renda municipal SSB/SCB; a confirmar pelo research,NONE
+S33,S,materiality_input,viva-leisure,2025,4,,endereços × ABS SEIFA; a confirmar pelo research,NONE
+S34,S,context_only,smartfit,2025,1,só extraído (IA),RS25 p.59 (só extraído (IA)); perímetro parcial,VAL
+S34,S,context_only,basic-fit,2025,8,,AR25 p.68: só valor (EUR 675 mil) e parceiros; beneficiários não contados,IND
+S34,S,context_only,planet-fitness,2025,1,só extraído (IA),ESG25 p.41 (só extraído (IA)); perímetro parcial,VAL
+S34,S,context_only,the-gym-group,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+S34,S,context_only,sats,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+S34,S,context_only,viva-leisure,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+S35,S,risk_panel,smartfit,2025,7,,"PX-S35-CFATCOUNT: 0 fatalidades de clientes (RS25 p.26, operações próprias) — é contagem de fatalidades, não taxa de incidentes por visitas (a linha use da v0.6 deve ser revista); ATENÇÃO: _controversies registra mortes de clientes em unidades em 2025 (smartfit-2025-004 México; smartfit-2025-005 Fortaleza) — revisar consistência com SASB SV-LF-250a.1",USE
+S35,S,risk_panel,basic-fit,2025,8,,nota not_available: AR25 (AR2025 pp63-68) No customer incident count or rate per visit.,NA
+S35,S,risk_panel,planet-fitness,2025,1,só extraído (IA),"linha ""use"" v0.6; ESG25 p.45: 0,000445 ""per million customers"" (só extraído) — denominador é clientes, não visitas: verificar antes de comparar",USE
+S35,S,risk_panel,the-gym-group,2025,1,verificado,"linha ""use"" harmonizada v0.6; SASB25 p.1 ; 18 (verificado)",USE
+S35,S,risk_panel,sats,2025,8,,nota not_available: AR25 (pp.63-67 (S4)) No incident rate per visits in S4 section.,NA
+S35,S,risk_panel,viva-leisure,2025,8,,"nota not_available: AR25 (Annual Report 2025 (51 PDF pages, each page a two-page sprea) Annual Report 2025 contains no turnover, training-hours, safety, NPS/CSAT, incident, privacy-incident or gender-pay-gap figures; privacy app",NA
+S36,S,risk_panel,smartfit,2025,1,só extraído (IA),"linha ""use"" harmonizada v0.6; RS25 p.79 (só extraído (IA))",USE
+S36,S,risk_panel,basic-fit,2025,4,,Autoriteit Persoonsgegevens (decisões); evento basic-fit-2026-001 é de 2026; a confirmar pelo research,NA
+S36,S,risk_panel,planet-fitness,2025,8,,10K25 Item 1C: só ausência de incidente material (registrado em G29),IND
+S36,S,risk_panel,the-gym-group,2025,4,,ICO enforcement / data security incident trends; a confirmar pelo research,NA
+S36,S,risk_panel,sats,2025,4,,Datatilsynet (decisão de 2023 já em _controversies; 2025 a verificar); a confirmar pelo research,NA
+S36,S,risk_panel,viva-leisure,2025,4,,OAIC (notifiable data breaches; decisões); a confirmar pelo research,NA
+S37,S,context_only,smartfit,2025,8,,nota not_available: RS25 (p.63 lida) Cerca de mil fornecedores; avaliacao social nao pontuada; percentual de fornecedores avaliados nao divulgado.,NA
+S37,S,context_only,basic-fit,2025,8,,nota not_available: AR25 (AR2025 p72) Suppliers not assessed on social criteria (company says not yet fully embedded).,NA
+S37,S,context_only,planet-fitness,2025,8,,ESG25 p.31: só política (RFPs com perguntas de sustentabilidade),IND
+S37,S,context_only,the-gym-group,2025,8,,busca textual nos documentos armazenados de 2025: só ocorrências irrelevantes (políticas/termos genéricos),NONE
+S37,S,context_only,sats,2025,3,,"AR25 p.50: ""assessing whether our suppliers..."" (indício)",NONE
+S37,S,context_only,viva-leisure,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+S38,S,context_only,smartfit,2025,8,,"nota not_available: RS25 (p.63 lida) Conformidade social e clausula contratual, ainda sem criterio de selecao previa pontuado.",NA
+S38,S,context_only,basic-fit,2025,8,,nota not_available: AR25 (AR2025 p72) Supplier selection does not take social criteria into account (company statement).,NA
+S38,S,context_only,planet-fitness,2025,8,,"nota not_available: ESG25 (ESG Report 2025 (lido por inteiro, 55 p.): Social pp.8-23, E) Critérios sociais para fornecedores: apenas referência ao Global Vendor Code of Conduct e à Human Rights Policy (p.45); sem % de fornecedore",NA
+S38,S,context_only,the-gym-group,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+S38,S,context_only,sats,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+S38,S,context_only,viva-leisure,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+S39,S,risk_panel,smartfit,2025,8,,nota not_available: RS25 (pp.58-62 lidas) Reclamacoes comunitarias nao divulgadas.,NA
+S39,S,risk_panel,basic-fit,2025,8,,nota not_available: AR25 (AR2025 p77) S3 community topics assessed as not material.,NA
+S39,S,risk_panel,planet-fitness,2025,8,,nota not_available: ESG25-Summary (2025 ESG Summary (read in full): pp.1-3 incl. endnotes) No community complaint count is published.,NA
+S39,S,risk_panel,the-gym-group,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+S39,S,risk_panel,sats,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+S39,S,risk_panel,viva-leisure,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+S40,S,context_only,smartfit,2025,1,só extraído (IA),RS25 p.59 (só extraído (IA)); perímetro parcial,VAL
+S40,S,context_only,basic-fit,2025,1,só extraído (IA),AR25 p.68 (só extraído (IA)),VAL
+S40,S,context_only,planet-fitness,2025,1,só extraído (IA),ESG25-Summary p.2 (só extraído (IA)),VAL
+S40,S,context_only,the-gym-group,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+S40,S,context_only,sats,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+S40,S,context_only,viva-leisure,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+G01,G,pillar_score,smartfit,2025,1,verificado,"linha ""use"" harmonizada v0.6; FRE25 p.219 ; 212 (verificado)",USE
+G01,G,pillar_score,basic-fit,2025,1,verificado,"linha ""use"" harmonizada v0.6; AR25 p.126 (verificado); perímetro parcial",USE
+G01,G,pillar_score,planet-fitness,2025,1,verificado,"linha ""use"" harmonizada v0.6; PRX26 p.27 ; 24 (verificado)",USE
+G01,G,pillar_score,the-gym-group,2025,1,"calculado, não verificado","linha ""use"" harmonizada v0.6; AR25 p.33 (calculado, não verificado)",USE
+G01,G,pillar_score,sats,2025,1,"calculado, não verificado","linha ""use"" harmonizada v0.6; AR25 p.25 (calculado, não verificado)",USE
+G01,G,pillar_score,viva-leisure,2025,1,"calculado, não verificado","linha ""use"" harmonizada v0.6; AR25 p.12 ; 16 (calculado, não verificado)",USE
+G02,G,not_scored,smartfit,2025,1,"reportado (dado estruturado), não verificado","CVM-FRE dados abertos p.? (reportado (dado estruturado), não verificado); perímetro parcial",VAL
+G02,G,not_scored,basic-fit,2025,6,,"tabela de composição do Conselho de Supervisão (gênero, ano de nascimento, nacionalidade; AR25 pp.107-108) → índice de diversidade (fórmula a definir)",IND
+G02,G,not_scored,planet-fitness,2025,1,só extraído (IA),ESG25 p.50 (só extraído (IA)),VAL
+G02,G,not_scored,the-gym-group,2025,3,,AR25 p.29: origem étnica do conselho e do comitê executivo (Listing Rules UK),NONE
+G02,G,not_scored,sats,2025,3,,AR25 p.25: composição do conselho; política de diversidade p.56,NONE
+G02,G,not_scored,viva-leisure,2025,6,,CGS25 p.5: % por gênero; outras dimensões não quantificadas,IND
+G03,G,pillar_score,smartfit,2025,1,verificado,"linha ""use"" harmonizada v0.6; FRE25 p.212 (verificado)",USE
+G03,G,pillar_score,basic-fit,2025,1,verificado,"linha ""use"" harmonizada v0.6; AR25 p.108 (verificado); perímetro parcial",USE
+G03,G,pillar_score,planet-fitness,2025,1,verificado,"linha ""use"" harmonizada v0.6; PRX26 p.25 (verificado)",USE
+G03,G,pillar_score,the-gym-group,2025,1,"calculado, não verificado","linha ""use"" harmonizada v0.6; AR25 p.29 ; 33 (calculado, não verificado)",USE
+G03,G,pillar_score,sats,2025,1,verificado,"linha ""use"" harmonizada v0.6; AR25 p.25 (verificado)",USE
+G03,G,pillar_score,viva-leisure,2025,1,verificado,"linha ""use"" harmonizada v0.6; CGS25 p.5 (verificado); perímetro parcial",USE
+G04,G,context_only,smartfit,2025,8,,nota not_available: RS25 (RS25 p.66 (GRI 2-9 a 2-18); FRE v8 7.1-7.2 (p.209-225); DFP/) RS25 p.66 afirma não haver contabilização quantitativa das comunicações; o FRE v8 só cita o relacionamento 'nos dias das Reuniões do Conselh,NA
+G04,G,context_only,basic-fit,2025,1,só extraído (IA),AR25 p.128 (só extraído (IA)); perímetro parcial,VAL
+G04,G,context_only,planet-fitness,2025,1,só extraído (IA),PRX26 p.28 (só extraído (IA)),VAL
+G04,G,context_only,the-gym-group,2025,1,só extraído (IA),AR25 p.33 (só extraído (IA)),VAL
+G04,G,context_only,sats,2025,1,só extraído (IA),AR25 p.26 (só extraído (IA)),VAL
+G04,G,context_only,viva-leisure,2025,1,só extraído (IA),AR25 p.16 (só extraído (IA)),VAL
+G05,G,pillar_score,smartfit,2025,8,,nota not_available: ?  ausente,NA
+G05,G,pillar_score,basic-fit,2025,1,só extraído (IA),"linha ""use"" harmonizada v0.6; AR25 p.126 (só extraído (IA)); perímetro parcial",USE
+G05,G,pillar_score,planet-fitness,2025,7,,PX-G05-FLOOR75: todos os conselheiros com ≥75% de presença em conselho + comitês (PRX26 p.28); taxa não publicada,EXCL
+G05,G,pillar_score,the-gym-group,2025,1,"calculado, não verificado","linha ""use"" harmonizada v0.6; AR25 p.33 (calculado, não verificado); perímetro parcial",USE
+G05,G,pillar_score,sats,2025,1,verificado,"linha ""use"" harmonizada v0.6; AR25 p.26 (verificado)",USE
+G05,G,pillar_score,viva-leisure,2025,1,"calculado, não verificado","linha ""use"" harmonizada v0.6; AR25 p.16 (calculado, não verificado); perímetro parcial",USE
+G06,G,context_only,smartfit,2024,8,,"nota not_available: FRE25 (item 7.3 (fichas p.214-233)) FRE v5 lido nos itens 7.1 a 7.4: não publica número de reuniões do conselho, taxa de presença nem mandato médio (apenas datas de eleição e p",NA
+G06,G,context_only,basic-fit,2025,6,,anos de entrada dos 6 membros (AR25 p.125) → mandato médio = média(2025 − ano),IND
+G06,G,context_only,planet-fitness,2025,8,,nota not_available: ESG25 (ESG Report 2025 p.33 (Board Demographics) e p.50 (Board of D) O relatório traz apenas faixas de mandato (FY25: 0-4 anos 30.0% / 5-9 anos 50.0% / 10+ anos 20.0% na tabela p.50); o gráfico da p.33 mostra,NA
+G06,G,context_only,the-gym-group,2025,1,só extraído (IA),AR25 p.29 (só extraído (IA)),VAL
+G06,G,context_only,sats,2025,8,,nota not_available: AR25 (AR2025 p25) Board members are elected for two-year terms; no tenure table or member start dates in the corporate governance statement.,NA
+G06,G,context_only,viva-leisure,2025,3,,"AR25 pp.12-13 perfis dos conselheiros (datas de nomeação, não extraídas)",NONE
+G07,G,pillar_score,smartfit,2025,1,verificado,"linha ""use"" harmonizada v0.6; RS25 p.66 (verificado)",USE
+G07,G,pillar_score,basic-fit,2025,1,verificado,"linha ""use"" harmonizada v0.6; AR25 p.104 (verificado)",USE
+G07,G,pillar_score,planet-fitness,2025,1,só extraído (IA),"linha ""use"" harmonizada v0.6; PRX26 p.28 (só extraído (IA))",USE
+G07,G,pillar_score,the-gym-group,2025,1,verificado,"linha ""use"" harmonizada v0.6; AR25 p.29 (verificado)",USE
+G07,G,pillar_score,sats,2025,1,verificado,"linha ""use"" harmonizada v0.6; AR25 p.25 (verificado)",USE
+G07,G,pillar_score,viva-leisure,2025,1,só extraído (IA),"linha ""use"" harmonizada v0.6; AR25 p.12 (só extraído (IA))",USE
+G08,G,context_only,smartfit,2025,1,só extraído (IA),RS25 p.66 (só extraído (IA)),VAL
+G08,G,context_only,basic-fit,2025,1,só extraído (IA),AR25 p.125 (só extraído (IA)),VAL
+G08,G,context_only,planet-fitness,2025,1,só extraído (IA),PRX25 p.? (só extraído (IA)),VAL
+G08,G,context_only,the-gym-group,2025,1,só extraído (IA),AR25 p.33 (só extraído (IA)),VAL
+G08,G,context_only,sats,2025,1,só extraído (IA),AR25 p.26 (só extraído (IA)),VAL
+G08,G,context_only,viva-leisure,2025,1,só extraído (IA),AR25 p.16 (só extraído (IA)),VAL
+G09,G,pillar_score,smartfit,2025,1,verificado,"linha ""use"" harmonizada v0.6; FRE25 p.237 (verificado)",USE
+G09,G,pillar_score,basic-fit,2025,1,"calculado, não verificado","linha ""use"" harmonizada v0.6; AR25 p.128 (calculado, não verificado); perímetro parcial",USE
+G09,G,pillar_score,planet-fitness,2025,1,"calculado, não verificado","linha ""use"" harmonizada v0.6; PRX26 p.29 (calculado, não verificado)",USE
+G09,G,pillar_score,the-gym-group,2025,1,"calculado, não verificado","linha ""use"" harmonizada v0.6; AR25 p.33 ; 37 (calculado, não verificado); perímetro parcial",USE
+G09,G,pillar_score,sats,2025,1,"calculado, não verificado","linha ""use"" harmonizada v0.6; AR25 p.26 (calculado, não verificado); perímetro parcial",USE
+G09,G,pillar_score,viva-leisure,2025,1,"calculado, não verificado","linha ""use"" harmonizada v0.6; AR25 p.12 (calculado, não verificado); perímetro parcial",USE
+G10,G,context_only,smartfit,2025,1,"reportado (dado estruturado), não verificado","CVM-FRE dados abertos p.? (reportado (dado estruturado), não verificado); perímetro parcial",VAL
+G10,G,context_only,basic-fit,2025,3,,"AR25 p.114: ""Major shareholders"" (não extraído)",NONE
+G10,G,context_only,planet-fitness,2025,1,só extraído (IA),PRX25 p.? (só extraído (IA)),VAL
+G10,G,context_only,the-gym-group,2025,1,só extraído (IA),AR25 p.46 (só extraído (IA)); perímetro parcial,VAL
+G10,G,context_only,sats,2025,1,só extraído (IA),AR25 p.30 (só extraído (IA)),VAL
+G10,G,context_only,viva-leisure,2025,1,só extraído (IA),AR25 p.49 (só extraído (IA)); perímetro parcial,VAL
+G11,G,risk_panel,smartfit,2025,1,verificado,"linha ""use"" harmonizada v0.6; RS25 p.74 (verificado)",USE
+G11,G,risk_panel,basic-fit,2025,8,,"nota not_available: AR25 (AR2025 pp69-72) Business conduct sections read (code of conduct, annual integrity/fraud/corruption risk assessment, Speak-Up); no number of corruption/bribe",NA
+G11,G,risk_panel,planet-fitness,2025,8,,nota not_available: ESG25-Summary (2025 ESG Summary (read in full): pp.1-3 incl. endnotes) No corruption case count is published (compliance training completion and policies only).,NA
+G11,G,risk_panel,the-gym-group,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+G11,G,risk_panel,sats,2025,8,,nota not_available: AR25 (AR2025 p71 index) ESRS index marks G1-4 incidents of corruption or bribery as NR (not reported); no number of cases.,NA
+G11,G,risk_panel,viva-leisure,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+G12,G,risk_panel,smartfit,2025,3,,FRE26 itens 4.4-4.7 (processos relevantes e sanções) não lidos a fundo; eventos 2025 Procon-GO (alegação) em _controversies,UI_note
+G12,G,risk_panel,basic-fit,2025,8,,nota not_available: AR25 (AR2025 pp69-72) No count or amount of penalties/sanctions as a group metric (S1-17: no fines paid in connection with Speak-Up reports in 2024-2025).,NA
+G12,G,risk_panel,planet-fitness,2025,8,,"nota not_available: ESG25 (ESG Report 2025 (lido por inteiro, 55 p.): Social pp.8-23, E) Penalidades e sanções não são tratadas no relatório.",NA
+G12,G,risk_panel,the-gym-group,2025,8,,"nota not_available: AR25 (Annual Report 2025 full text searched for fines, penalties, ) Only generic references to potential fines (UK GDPR) found; no disclosed sanctions or penalties for the year.",NA
+G12,G,risk_panel,sats,2025,1,verificado,"linha ""use"" harmonizada v0.6; AR25 p.57 (verificado)",USE
+G12,G,risk_panel,viva-leisure,2025,4,,ASIC/ACCC (registros de enforcement); a confirmar pelo research,NONE
+G13,G,context_only,smartfit,2025,1,só extraído (IA),RS25 p.74 (só extraído (IA)); perímetro parcial,VAL
+G13,G,context_only,basic-fit,2025,8,,nota not_available: AR25 (AR2025 pp69-72) No % of workers trained in ethics. AR2025 p70: no specific training policy; principles embedded in onboarding.,NA
+G13,G,context_only,planet-fitness,2025,1,só extraído (IA),ESG25 p.52 (só extraído (IA)),VAL
+G13,G,context_only,the-gym-group,2025,3,,GRI25 p.14 (404-1): módulos obrigatórios de antissuborno/whistleblowing; taxa de conclusão não publicada,POT
+G13,G,context_only,sats,2025,8,,nota not_available: AR25 (AR2025 p65) No % trained in ethics/integrity.,NA
+G13,G,context_only,viva-leisure,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+G14,G,not_scored,smartfit,2025,8,,"nota not_available: RS25 (pp.63-64 lidas) Compliance de fornecedores: processos (background check, clausulas) sem metricas.",NA
+G14,G,not_scored,basic-fit,2025,8,,nota not_available: AR25 (AR2025 p72) Supplier Code of Conduct applied to many long-standing suppliers; no evaluation rate.,NA
+G14,G,not_scored,planet-fitness,2024,1,só extraído (IA),ESG24 p.28 (só extraído (IA)),VAL
+G14,G,not_scored,the-gym-group,2025,8,,busca textual nos documentos armazenados de 2025: só ocorrências irrelevantes (políticas/termos genéricos),NONE
+G14,G,not_scored,sats,2025,3,,AR25 p.56: Supplier Code of Conduct (qualitativo; sem taxa),NONE
+G14,G,not_scored,viva-leisure,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+G15,G,context_only,smartfit,2025,8,,nota not_available: RS25 (pp.72-73 lidas) Tempo de resolucao de denuncias nao divulgado (so status).,NA
+G15,G,context_only,basic-fit,2025,8,,nota not_available: AR25 (AR2025 pp70-71) Speak-Up process described; no resolution time.,NA
+G15,G,context_only,planet-fitness,2025,8,,nota not_available: ESG25-Summary (2025 ESG Summary (read in full): pp.1-3 incl. endnotes) No whistleblower resolution time or SLA is published.,NA
+G15,G,context_only,the-gym-group,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+G15,G,context_only,sats,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+G15,G,context_only,viva-leisure,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+G16,G,risk_panel,smartfit,2025,1,só extraído (IA),"linha ""use"" harmonizada v0.6; FRE26 p.218 (só extraído (IA))",USE
+G16,G,risk_panel,basic-fit,2025,8,,"nota not_available: AR25 (AR2025 pp70-71,113) Conflict-of-interest rules described; no number reported.",NA
+G16,G,risk_panel,planet-fitness,2025,1,só extraído (IA),"linha ""use"" harmonizada v0.6; PRX25 p.? (só extraído (IA))",USE
+G16,G,risk_panel,the-gym-group,2025,3,,AR25 p.33: conflitos de interesse dos conselheiros (qualitativo); GRI25 p.3,NONE
+G16,G,risk_panel,sats,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+G16,G,risk_panel,viva-leisure,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+G17,G,context_only,smartfit,2025,1,"reportado (dado estruturado), não verificado","CVM-FRE dados abertos p.? (reportado (dado estruturado), não verificado); perímetro parcial",VAL
+G17,G,context_only,basic-fit,2025,1,só extraído (IA),AR25 p.222 (só extraído (IA)),VAL
+G17,G,context_only,planet-fitness,2025,1,só extraído (IA),PRX26 p.71 (só extraído (IA)),VAL
+G17,G,context_only,the-gym-group,2025,3,,AR25 nota 28 (p.69) transações com partes relacionadas,NONE
+G17,G,context_only,sats,2025,3,,AR25 nota 24 (pp.77-79),NONE
+G17,G,context_only,viva-leisure,2025,3,,AR25 p.41 e p.24: imóveis de partes relacionadas arrendados,NONE
+G18,G,risk_panel,smartfit,2025,8,,"RS25 pp.72-74: denúncias incluem fraude, casos confirmados não quantificados",UI_note
+G18,G,risk_panel,basic-fit,2025,8,,nota not_available: AR25 (AR2025 pp70-71) Annual integrity/fraud risk assessment; no fraud case count.,NA
+G18,G,risk_panel,planet-fitness,2025,8,,busca textual nos documentos armazenados de 2025: só ocorrências irrelevantes (políticas/termos genéricos),NONE
+G18,G,risk_panel,the-gym-group,2025,8,,busca textual nos documentos armazenados de 2025: só ocorrências irrelevantes (políticas/termos genéricos),NONE
+G18,G,risk_panel,sats,2025,8,,busca textual nos documentos armazenados de 2025: só ocorrências irrelevantes (políticas/termos genéricos),NONE
+G18,G,risk_panel,viva-leisure,2025,8,,busca textual nos documentos armazenados de 2025: só ocorrências irrelevantes (políticas/termos genéricos),NONE
+G19,G,risk_panel,smartfit,2025,1,verificado,"linha ""use"" harmonizada v0.6; CVM-DFP dados abertos p.191 (verificado)",USE
+G19,G,risk_panel,basic-fit,2025,1,verificado,"linha ""use"" harmonizada v0.6; AR25 p.131 (verificado)",USE
+G19,G,risk_panel,planet-fitness,2025,1,verificado,"linha ""use"" harmonizada v0.6; 10K25 p.? (verificado)",USE
+G19,G,risk_panel,the-gym-group,2025,1,verificado,"linha ""use"" harmonizada v0.6; AR25 p.48 (verificado)",USE
+G19,G,risk_panel,sats,2025,1,verificado,"linha ""use"" harmonizada v0.6; AR25 p.120 (verificado)",USE
+G19,G,risk_panel,viva-leisure,2025,1,só extraído (IA),"linha ""use"" harmonizada v0.6; AR25 p.46 (só extraído (IA))",USE
+G20,G,risk_panel,smartfit,2025,3,,FRE26 item 2.3 (p.95) não lido; DFPs 2021-2022 versão 2 (comparativos reapresentados),UI_note
+G20,G,risk_panel,basic-fit,2025,1,verificado,"linha ""use"" harmonizada v0.6; AR25 p.222 (verificado)",USE
+G20,G,risk_panel,planet-fitness,2025,3,,"10K25 capa: caixas de ""error corrections/restatements"" (verificar marcação); ESG25 p.55 nota 32 reapresenta dados ESG",NONE
+G20,G,risk_panel,the-gym-group,2025,3,,"AR25 p.2/p.13: FCF de 2024 reapresentado (APM, não demonstração contábil): verificar",NONE
+G20,G,risk_panel,sats,2025,3,,"AR25 p.100: ""Comparative figures have not been restated"" (amostrado)",NONE
+G20,G,risk_panel,viva-leisure,2025,8,,busca textual nos documentos armazenados de 2025: só ocorrências irrelevantes (políticas/termos genéricos),NONE
+G21,G,disclosure_score,smartfit,2025,1,verificado,"linha ""use"" harmonizada v0.6; RS25 p.4 (verificado)",USE
+G21,G,disclosure_score,basic-fit,2025,1,verificado,"linha ""use"" harmonizada v0.6; AR25 p.28 (verificado)",USE
+G21,G,disclosure_score,planet-fitness,2025,1,só extraído (IA),"linha ""use"" harmonizada v0.6; ESG25-Summary p.1 (só extraído (IA))",USE
+G21,G,disclosure_score,the-gym-group,2025,1,verificado,"linha ""use"" harmonizada v0.6; AR25 p.17 (verificado)",USE
+G21,G,disclosure_score,sats,2025,1,verificado,"linha ""use"" harmonizada v0.6; AR25 p.122 (verificado)",USE
+G21,G,disclosure_score,viva-leisure,2025,8,,nota not_available: ?  ausente,NA
+G22,G,disclosure_score,smartfit,2025,1,verificado,"linha ""use"" harmonizada v0.6; RS25 p.91 (verificado)",USE
+G22,G,disclosure_score,basic-fit,2025,1,verificado,"linha ""use"" harmonizada v0.6; AR25 p.131 (verificado)",USE
+G22,G,disclosure_score,planet-fitness,2025,1,só extraído (IA),"linha ""use"" harmonizada v0.6; KPMG GHG review p.2 (só extraído (IA))",USE
+G22,G,disclosure_score,the-gym-group,2025,1,verificado,"linha ""use"" harmonizada v0.6; GRI25 p.1 (verificado)",USE
+G22,G,disclosure_score,sats,2025,1,verificado,"linha ""use"" harmonizada v0.6; AR25 p.122 (verificado)",USE
+G22,G,disclosure_score,viva-leisure,2025,8,,nota not_available: ?  ausente,NA
+G23,G,context_only,smartfit,2025,8,,RS25 pp.5-7: 8 temas materiais; % de métricas materiais cobertas não publicado,IND
+G23,G,context_only,basic-fit,2025,8,,nota not_available: AR25 (AR2025 pp28-30) DMA lists material topics; no percentage of material metrics covered.,NA
+G23,G,context_only,planet-fitness,2025,8,,nota not_available: ESG25-Summary (2025 ESG Summary (read in full): pp.1-3 incl. endnotes) No % of material metrics covered by the report is published.,NA
+G23,G,context_only,the-gym-group,2025,3,,GRI25 p.1 e AR25 p.40: temas materiais (indício; % não publicado),NONE
+G23,G,context_only,sats,2025,3,,AR25 p.31 DMA e índice ESRS (p.34; pp.71-77): % calculável pelo índice (NM/NR) — confirmar,NONE
+G23,G,context_only,viva-leisure,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+G24,G,context_only,smartfit,2025,3,,RS25 p.39 (meta inicial de 270 unidades) e p.63 (OTIF 100%): metas pontuais sem baseline/prazo,IND
+G24,G,context_only,basic-fit,2025,1,só extraído (IA),AR25 p.30 (só extraído (IA)),VAL
+G24,G,context_only,planet-fitness,2025,8,,PRX26 p.33: nova materialidade 2025; sem metas datadas com baseline,POT
+G24,G,context_only,the-gym-group,2025,1,só extraído (IA),AR25 p.17 (só extraído (IA)),VAL
+G24,G,context_only,sats,2025,1,só extraído (IA),AR25 p.52 (só extraído (IA)),VAL
+G24,G,context_only,viva-leisure,2025,8,,nota not_available: CGS25 (CG Statement p4.) No ESG targets other than gender-diversity measurable objectives (Board 40% by end of 2026; Company 35% each gender by end of 2026; Senior M,NA
+G25,G,not_scored,smartfit,2025,8,,"nota not_available: RS25 (SR lido nas secoes citadas) Cumprimento de metas vencidas: unica referencia e ""superando a meta inicial de 270"" (E06), sem lista de metas vencidas.",NA
+G25,G,not_scored,basic-fit,2025,8,,"nota not_available: AR25 (AR2025 p30) No specific targets defined, so no overdue targets.",NA
+G25,G,not_scored,planet-fitness,2025,8,,nota not_available: ESG25-Summary (2025 ESG Summary (read in full): pp.1-3 incl. endnotes) No % of overdue targets met is published; the only dated goals (2025) have no published outcome in the documents provided (the 2025 report i,NA
+G25,G,not_scored,the-gym-group,2025,8,,busca textual nos documentos armazenados de 2025: só ocorrências irrelevantes (políticas/termos genéricos),NONE
+G25,G,not_scored,sats,2025,8,,busca textual nos documentos armazenados de 2025: só ocorrências irrelevantes (políticas/termos genéricos),NONE
+G25,G,not_scored,viva-leisure,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+G26,G,not_scored,smartfit,2025,1,"reportado (dado estruturado), não verificado","CVM-FRE dados abertos p.? (reportado (dado estruturado), não verificado)",VAL
+G26,G,not_scored,basic-fit,2025,3,,"AR25 pp.131, 137-144: relatório de remuneração individual (pontuação metodológica pendente)",POT
+G26,G,not_scored,planet-fitness,2025,1,só extraído (IA),PRX26 p.62 (só extraído (IA)),VAL
+G26,G,not_scored,the-gym-group,2025,3,,AR25 p.42: Single Total Figure Table (auditada),NONE
+G26,G,not_scored,sats,2025,1,só extraído (IA),AR25 p.87 (só extraído (IA)),VAL
+G26,G,not_scored,viva-leisure,2025,1,só extraído (IA),AR25 p.3 (só extraído (IA)),VAL
+G27,G,context_only,smartfit,2025,1,só extraído (IA),FRE26 p.259 (só extraído (IA)),VAL
+G27,G,context_only,basic-fit,2025,1,só extraído (IA),AR25 p.140 (só extraído (IA)),VAL
+G27,G,context_only,planet-fitness,2025,1,só extraído (IA),PRX26 p.41 (só extraído (IA)),VAL
+G27,G,context_only,the-gym-group,2025,1,só extraído (IA),AR25 p.41 (só extraído (IA)); perímetro parcial,VAL
+G27,G,context_only,sats,2025,1,só extraído (IA),AR25 p.34 (só extraído (IA)),VAL
+G27,G,context_only,viva-leisure,2025,8,,nota not_available: AR25 (Remuneration Report 4.4.1-4.4.2 (PDF pp.22)) FY2025 STI: CEO 40% Board approved budget and 60% predetermined individual KPIs; executive KMP 47% budget and 53% individual KPIs. LTI: perf,NA
+G28,G,not_scored,smartfit,2025,3,,RS25 pp.76-77 categorias de riscos; FRE26 4.1 pp.126-163 (qualitativo),POT
+G28,G,not_scored,basic-fit,2025,3,,AR25 pp.28-37: DMA e gestão de riscos (qualitativo),POT
+G28,G,not_scored,planet-fitness,2025,3,,ESG25 pp.24-25: riscos ambientais (qualitativo),NONE
+G28,G,not_scored,the-gym-group,2025,3,,AR25 pp.21-23: TCFD e riscos (qualitativo),NONE
+G28,G,not_scored,sats,2025,3,,AR25 pp.34-35: riscos de sustentabilidade (qualitativo),NONE
+G28,G,not_scored,viva-leisure,2025,3,,AR25 pp.15-16: riscos listados sem ambientais/sociais; clima só como AASB S2 (p.33),IND
+G29,G,risk_panel,smartfit,2025,8,,nota not_available: RS25 (p.79 lida) Incidentes ciberneticos (numero/horas) nao divulgados; so privacidade (S36/G30).,NA
+G29,G,risk_panel,basic-fit,2025,8,,"nota not_available: AR25 (AR2025 pp69-70,80-101) Cyber risk and policies described; no incident or breach counts.",NA
+G29,G,risk_panel,planet-fitness,2025,1,verificado,"linha ""use"" harmonizada v0.6; 10K25 p.? (verificado)",USE
+G29,G,risk_panel,the-gym-group,2025,8,,"nota not_available: AR25 (Annual Report 2025 pp.23, 26) Risk section on cyber and data security read: describes risk and mitigations, no count of incidents.",NA
+G29,G,risk_panel,sats,2025,8,,"AR25 pp.18-19: incidente identificado após o balanço, refere-se a 2026 (sats-2026-001 em _controversies)",UI_note
+G29,G,risk_panel,viva-leisure,2025,8,,busca textual nos documentos armazenados de 2025: só ocorrências irrelevantes (políticas/termos genéricos),NONE
+G30,G,risk_panel,smartfit,2025,1,verificado,"linha ""use"" harmonizada v0.6; RS25 p.79 (verificado)",USE
+G30,G,risk_panel,basic-fit,2025,4,,Autoriteit Persoonsgegevens; a confirmar pelo research,NA
+G30,G,risk_panel,planet-fitness,2025,4,,procuradorias estaduais / FTC; a confirmar pelo research,NA
+G30,G,risk_panel,the-gym-group,2025,4,,ICO; a confirmar pelo research,NA
+G30,G,risk_panel,sats,2025,4,,Datatilsynet; a confirmar pelo research,NONE
+G30,G,risk_panel,viva-leisure,2025,4,,OAIC; a confirmar pelo research,NONE
+G31,G,not_scored,smartfit,2025,3,,RS25 p.79; FRE26 5.3 (qualitativo; pontuação metodológica),POT
+G31,G,not_scored,basic-fit,2025,3,,"AR25 pp.65, 70, 101: DPO, NOREA PCF, ISO 27001 (qualitativo)",POT
+G31,G,not_scored,planet-fitness,2025,1,só extraído (IA),ESG25 p.37 (só extraído (IA)),VAL
+G31,G,not_scored,the-gym-group,2025,1,só extraído (IA),AR25 p.17 (só extraído (IA)); perímetro parcial,VAL
+G31,G,not_scored,sats,2025,3,,"AR25 pp.18, 56: GDPR e política de privacidade (qualitativo)",NONE
+G31,G,not_scored,viva-leisure,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+G32,G,context_only,smartfit,2025,8,,"nota not_available: RS25 (SR pp.27-28 (franquias) lidas) Relatorio cita auditorias constantes e adesao voluntaria de franqueados a praticas (telemetria), sem percentuais/contagens.",NA
+G32,G,context_only,basic-fit,2025,8,,"primeiro ano de franquia (Clever Fit, nov/2025): sem auditoria quantificada (AR25 pp.32-33, 63)",UI_note
+G32,G,context_only,planet-fitness,2025,1,só extraído (IA),ESG25 p.45 (só extraído (IA)); perímetro parcial,VAL
+G32,G,context_only,the-gym-group,2025,8,,nota not_available: AR25 (Annual Report 2025 pp.13-17) No franchised gyms are described; franchise status not stated and no franchise audit data exist in the sections read.,NA
+G32,G,context_only,sats,2025,8,,SATS não informa rede franqueada (AR25); indicador possivelmente não aplicável,NONE
+G32,G,context_only,viva-leisure,2025,8,,"rede franqueada (Plus Fitness) sem dado de auditoria (AR25, busca textual)",NONE
+G33,G,context_only,smartfit,2025,8,,"nota not_available: RS25 (SR pp.27-28 (franquias) lidas) Relatorio cita auditorias constantes e adesao voluntaria de franqueados a praticas (telemetria), sem percentuais/contagens.",NA
+G33,G,context_only,basic-fit,2025,8,,idem G32,UI_note
+G33,G,context_only,planet-fitness,2024,1,só extraído (IA),ESG24 p.24: padrão de energia obrigatório para novas/reformadas (qualitativo),VAL
+G33,G,context_only,the-gym-group,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+G33,G,context_only,sats,2025,8,,sem franquias informadas,NONE
+G33,G,context_only,viva-leisure,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+G34,G,risk_panel,smartfit,2025,8,,"nota not_available: RS25 (SR pp.27-28 (franquias) lidas) Relatorio cita auditorias constantes e adesao voluntaria de franqueados a praticas (telemetria), sem percentuais/contagens.",NA
+G34,G,risk_panel,basic-fit,2025,8,,idem G32,UI_note
+G34,G,risk_panel,planet-fitness,2025,8,,nota not_available: ESG25-Summary (2025 ESG Summary (read in full): pp.1-3 incl. endnotes) No franchise non-conformity count is published.,NA
+G34,G,risk_panel,the-gym-group,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+G34,G,risk_panel,sats,2025,8,,sem franquias informadas,NONE
+G34,G,risk_panel,viva-leisure,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+G35,G,context_only,smartfit,2025,8,,nota not_available: RS25 (pp.63-64 lidas) Avaliacao ESG de fornecedores: nao ha criterio ambiental e criterio social nao pontuado.,NA
+G35,G,context_only,basic-fit,2025,8,,nota not_available: AR25 (AR2025 p72) No supplier ESG assessment coverage.,NA
+G35,G,context_only,planet-fitness,2025,1,só extraído (IA),ESG25 p.31 (só extraído (IA)),VAL
+G35,G,context_only,the-gym-group,2025,8,,busca textual nos documentos armazenados de 2025: só ocorrências irrelevantes (políticas/termos genéricos),NONE
+G35,G,context_only,sats,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+G35,G,context_only,viva-leisure,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+G36,G,context_only,smartfit,2025,8,,nota not_available: RS25 (pp.63-64 lidas) Background check mencionado sem % de casos elegiveis.,NA
+G36,G,context_only,basic-fit,2025,3,,AR25 pp.70-72: declaração de due diligence (ESRS 2 GOV-4) referenciada; métrica não localizada,UI_note
+G36,G,context_only,planet-fitness,2025,8,,nota not_available: ESG25-Summary (2025 ESG Summary (read in full): pp.1-3 incl. endnotes) No due-diligence coverage metric is published.,NA
+G36,G,context_only,the-gym-group,2025,3,,GRI25 p.17: due diligence de processadores de dados (indício),NONE
+G36,G,context_only,sats,2025,3,,AR25 pp.33-34: ciclo de due diligence (ESRS; qualitativo),NONE
+G36,G,context_only,viva-leisure,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+G37,G,context_only,smartfit,2025,8,,nota not_available: RS25 (release p.30 e SR lidos) CAPEX sujeito a criterios ESG nao informado.,NA
+G37,G,context_only,basic-fit,2025,3,,"AR25 pp.47-51: Taxonomia UE — CapEx elegível 39,08% (denominador EUR 775,0 mi), alinhado 0%; conceito difere de G37",IND
+G37,G,context_only,planet-fitness,2025,8,,nota not_available: ESG25-Summary (2025 ESG Summary (read in full): pp.1-3 incl. endnotes) No % of CAPEX subject to ESG criteria is published (only construction/equipment requirements for new and re-equipped clubs).,NA
+G37,G,context_only,the-gym-group,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+G37,G,context_only,sats,2025,3,,AR25 p.45: declaração da Taxonomia UE (não extraída),NONE
+G37,G,context_only,viva-leisure,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+G38,G,not_scored,smartfit,2025,3,,FRE26 7.1(f) pp.219-220; 1.9 p.54 (não adota TCFD); qualitativo,POT
+G38,G,not_scored,basic-fit,2025,3,,"AR25 pp.38-41, 128: análise de cenários e reunião especial do ARC (qualitativo)",IND
+G38,G,not_scored,planet-fitness,2025,3,,CRS e ESG25 p.26 (qualitativo; avaliação de 2023),VAL
+G38,G,not_scored,the-gym-group,2025,3,,"AR25 pp.21-22, 38-41: relatório TCFD (qualitativo)",POT
+G38,G,not_scored,sats,2025,1,só extraído (IA),AR25 p.50 (só extraído (IA)),VAL
+G38,G,not_scored,viva-leisure,2025,8,,AR25 p.33 / AR26 p.73: só avaliação futura da AASB S2,NONE
+G39,G,not_scored,smartfit,2025,1,só extraído (IA),RS25 p.66 (só extraído (IA)),VAL
+G39,G,not_scored,basic-fit,2025,1,só extraído (IA),AR25 p.29 (só extraído (IA)),VAL
+G39,G,not_scored,planet-fitness,2025,1,só extraído (IA),ESG25 p.34 (só extraído (IA)),VAL
+G39,G,not_scored,the-gym-group,2025,1,só extraído (IA),AR25 p.29 (só extraído (IA)),VAL
+G39,G,not_scored,sats,2025,1,só extraído (IA),AR25 p.34 (só extraído (IA)),VAL
+G39,G,not_scored,viva-leisure,2025,3,,CGS25 p.16 (Rec. 7.4): sem comitê ESG; ARC responsável por riscos de sustentabilidade,IND
+G40,G,context_only,smartfit,2025,8,,nota not_available: RS25 (SR secao Governanca lida) Auditoria interna ESG nao mencionada.,NA
+G40,G,context_only,basic-fit,2025,8,,"AR25 pp.79, 98-99: auditoria interna como 3ª linha; cobertura ESG não localizada",UI_note
+G40,G,context_only,planet-fitness,2025,8,,nota not_available: ESG25-Summary (2025 ESG Summary (read in full): pp.1-3 incl. endnotes) No ESG internal audit coverage is published.,NA
+G40,G,context_only,the-gym-group,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+G40,G,context_only,sats,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
+G40,G,context_only,viva-leisure,2025,8,,busca textual sem ocorrência nos documentos armazenados de 2025 (lista no §2 do diagnóstico),NONE
